@@ -1,0 +1,15 @@
+{
+  "name": "Encodeur / Décodeur Base64",
+  "description": "Encodez du texte en Base64 ou décodez-le, avec prise en charge d’UTF-8 et du format URL-safe.",
+  "mode": "Mode",
+  "encode": "Encoder",
+  "decode": "Décoder",
+  "urlSafe": "URL-safe, sans remplissage",
+  "swap": "Utiliser la sortie comme entrée",
+  "input": "Entrée",
+  "output": "Sortie",
+  "placeholderEncode": "Saisissez ou collez du texte…",
+  "placeholderDecode": "Collez le Base64…",
+  "invalid": "L’entrée n’est pas du Base64 valide.",
+  "invalidUtf8": "Les octets décodés ne forment pas un texte UTF-8 valide."
+}

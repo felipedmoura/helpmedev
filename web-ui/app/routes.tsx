@@ -1,0 +1,22 @@
+import type { RouteObject } from 'react-router';
+
+import { NotFound } from '_app/+not-found';
+import { RouteError } from '_app/_catch';
+import { RootLayout } from '_app/_layout';
+import { CategoryRoute } from '_app/categories/[categoryId]';
+import { HomeRoute } from '_app/index';
+import { ToolRoute } from '_app/tools/[toolId]';
+
+/** Route table. Route modules stay thin; UI lives in src/features. */
+export const routes: RouteObject[] = [
+  {
+    element: <RootLayout />,
+    errorElement: <RouteError />,
+    children: [
+      { index: true, element: <HomeRoute /> },
+      { path: 'categories/:categoryId', element: <CategoryRoute /> },
+      { path: 'tools/:toolId', element: <ToolRoute /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+];

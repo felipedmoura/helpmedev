@@ -1,0 +1,103 @@
+{
+  "app": {
+    "name": "HelpMeDev",
+    "tagline": "Des outils pour développeurs qui tournent dans votre navigateur.",
+    "skipToContent": "Aller au contenu",
+    "home": "Accueil HelpMeDev"
+  },
+  "nav": {
+    "primary": "Navigation principale",
+    "categories": "Catégories",
+    "allTools": "Tous les outils",
+    "breadcrumb": "Fil d’Ariane"
+  },
+  "search": {
+    "label": "Rechercher des outils",
+    "placeholder": "Rechercher : json, uuid, dns…",
+    "clear": "Effacer la recherche",
+    "results_one": "{{count}} outil",
+    "results_other": "{{count}} outils"
+  },
+  "home": {
+    "eyebrow": "Boîte à outils open source",
+    "title": "De petits outils pour le quotidien des devs.",
+    "lead": "Formatez, encodez, générez et inspectez. Gratuit, open source et sans compte. Les outils marqués Local n’envoient jamais vos données.",
+    "emptyTitle": "Aucun outil ne correspond à « {{query}} »",
+    "emptyBody": "Essayez un terme plus court ou parcourez une catégorie."
+  },
+  "categories": {
+    "formatters": {
+      "name": "Formateurs",
+      "description": "Mettez en forme et rangez du texte structuré."
+    },
+    "encoders": {
+      "name": "Encodeurs",
+      "description": "Encodez et décodez des données entre représentations."
+    },
+    "generators": {
+      "name": "Générateurs",
+      "description": "Créez des identifiants et des données de test."
+    },
+    "network": {
+      "name": "Réseau",
+      "description": "Inspectez l’infrastructure publique d’internet."
+    }
+  },
+  "processing": {
+    "client": {
+      "label": "Local",
+      "description": "S’exécute entièrement dans votre navigateur. Vos données ne quittent jamais cet appareil."
+    },
+    "server": {
+      "label": "Serveur",
+      "description": "Vos données sont envoyées à l’API HelpMeDev pour être traitées. Rien n’est conservé."
+    }
+  },
+  "tool": {
+    "open": "Ouvrir {{name}}",
+    "tags": "Tags",
+    "references": "Références",
+    "loading": "Chargement de l’outil…",
+    "privacy": "Où vont vos données"
+  },
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "locale": {
+    "label": "Langue"
+  },
+  "actions": {
+    "copy": "Copier",
+    "copied": "Copié",
+    "clear": "Effacer",
+    "retry": "Réessayer",
+    "backHome": "Retour à tous les outils"
+  },
+  "status": {
+    "label": "État de l’API",
+    "up": "Tous les systèmes sont opérationnels",
+    "degraded": "Certains services sont dégradés",
+    "down": "API indisponible",
+    "unknown": "Vérification de l’API…",
+    "unreachable": "API injoignable",
+    "version": "API {{apiVersion}} · v{{version}}"
+  },
+  "errors": {
+    "title": "Une erreur est survenue",
+    "body": "Une erreur inattendue s’est produite. Réessayez ou rechargez la page.",
+    "notFoundTitle": "Page introuvable",
+    "notFoundBody": "La page ou l’outil recherché n’existe pas.",
+    "network": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+    "rateLimited": "Trop de requêtes. Patientez un instant et réessayez.",
+    "unavailable": "Ce service est temporairement indisponible. Réessayez plus tard.",
+    "generic": "La requête a échoué."
+  },
+  "footer": {
+    "license": "Open source sous licence MIT.",
+    "privacy": "Pas de compte. Pas de pistage.",
+    "source": "Code source"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "JSON Formatter",
+  "description": "Pretty-print, minify and validate JSON. Keys can be sorted; numbers are kept exactly as written.",
+  "input": "JSON input",
+  "output": "Result",
+  "placeholder": "Paste JSON here…",
+  "indent": "Indentation",
+  "indentSpaces": "{{count}} spaces",
+  "indentTab": "Tab",
+  "sortKeys": "Sort keys",
+  "minify": "Minify",
+  "invalid": "Invalid JSON.",
+  "invalidAt": "Invalid JSON at line {{line}}, column {{column}}.",
+  "empty": "Formatted JSON appears here."
+}

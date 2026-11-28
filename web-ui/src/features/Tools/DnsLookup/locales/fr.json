@@ -1,0 +1,27 @@
+{
+  "name": "Recherche DNS",
+  "description": "Interrogez les enregistrements A, AAAA, CNAME, MX, NS et TXT d’un domaine public.",
+  "serverNotice": "Le domaine saisi est envoyé à l’API HelpMeDev, qui interroge un résolveur DNS public. Les recherches ne sont pas conservées.",
+  "hostname": "Domaine",
+  "hostnamePlaceholder": "example.com",
+  "types": "Types d’enregistrement",
+  "submit": "Rechercher",
+  "submitting": "Recherche…",
+  "invalidHostname": "Saisissez un nom de domaine public, comme example.com.",
+  "typesRequired": "Sélectionnez au moins un type d’enregistrement.",
+  "empty": "Les résultats apparaîtront ici.",
+  "results": "Résultats de la recherche",
+  "resolvedIn": "Résolu en {{ms}} ms",
+  "cached": "servi depuis le cache",
+  "type": "Type",
+  "status": "Statut",
+  "value": "Valeur",
+  "priority": "priorité {{priority}}",
+  "statuses": {
+    "ok": "Trouvé",
+    "no_records": "Aucun enregistrement",
+    "not_found": "Introuvable",
+    "timeout": "Délai dépassé",
+    "failed": "Échec"
+  }
+}

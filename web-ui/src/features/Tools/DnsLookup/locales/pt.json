@@ -1,0 +1,27 @@
+{
+  "name": "Consulta DNS",
+  "description": "Consulte registros A, AAAA, CNAME, MX, NS e TXT de um domínio público.",
+  "serverNotice": "O domínio informado é enviado à API do HelpMeDev, que consulta um resolvedor DNS público. As consultas não são armazenadas.",
+  "hostname": "Domínio",
+  "hostnamePlaceholder": "example.com",
+  "types": "Tipos de registro",
+  "submit": "Consultar",
+  "submitting": "Consultando…",
+  "invalidHostname": "Informe um nome de domínio público, como example.com.",
+  "typesRequired": "Selecione pelo menos um tipo de registro.",
+  "empty": "Os resultados aparecerão aqui.",
+  "results": "Resultados da consulta",
+  "resolvedIn": "Resolvido em {{ms}} ms",
+  "cached": "servido do cache",
+  "type": "Tipo",
+  "status": "Status",
+  "value": "Valor",
+  "priority": "prioridade {{priority}}",
+  "statuses": {
+    "ok": "Encontrado",
+    "no_records": "Sem registros",
+    "not_found": "Não encontrado",
+    "timeout": "Tempo esgotado",
+    "failed": "Falhou"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "UUID Generator",
+  "description": "Generate random (v4) or time-ordered (v7) UUIDs in bulk.",
+  "version": "Version",
+  "v4": "v4 · random",
+  "v7": "v7 · time-ordered",
+  "count": "Quantity",
+  "uppercase": "Uppercase",
+  "hyphens": "Hyphens",
+  "generate": "Generate",
+  "results_one": "{{count}} UUID",
+  "results_other": "{{count}} UUIDs"
+}
