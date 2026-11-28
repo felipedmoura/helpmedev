@@ -1,0 +1,59 @@
+# Production overrides: immutable images, required secrets, restart policies.
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+# Generate secrets with: ./scripts/generate-secrets.sh >> .env
+
+x-api-prod: &api-prod
+  build:
+    context: ./api
+    target: production
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp
+    - /app/storage/framework/cache:uid=1000,gid=1000
+    - /app/storage/framework/views:uid=1000,gid=1000
+    - /app/storage/logs:uid=1000,gid=1000
+    - /app/bootstrap/cache:uid=1000,gid=1000
+    - /data/caddy:uid=1000,gid=1000
+    - /config/caddy:uid=1000,gid=1000
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?APP_KEY is required (see scripts/generate-secrets.sh)}
+    REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    NETKIT_TOKEN: ${NETKIT_TOKEN:?NETKIT_TOKEN is required}
+
+services:
+  web-ui:
+    build:
+      context: ./web-ui
+      target: production
+      args:
+        VITE_REPOSITORY_URL: ${VITE_REPOSITORY_URL:-}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+
+  api:
+    <<: *api-prod
+
+  worker:
+    <<: *api-prod
+
+  scheduler:
+    <<: *api-prod
+
+  netkit:
+    restart: unless-stopped
+    environment:
+      NETKIT_ENV: production
+      NETKIT_TOKEN: ${NETKIT_TOKEN:?NETKIT_TOKEN is required}
+
+  redis:
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}

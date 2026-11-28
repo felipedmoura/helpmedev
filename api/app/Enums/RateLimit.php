@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Enums;
+
+/**
+ * Named rate limiters registered in AppServiceProvider.
+ */
+enum RateLimit: string
+{
+    case Api = 'api';
+    case DnsLookup = 'dns-lookup';
+}

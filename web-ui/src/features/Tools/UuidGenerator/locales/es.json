@@ -1,0 +1,13 @@
+{
+  "name": "Generador de UUID",
+  "description": "Genera UUID aleatorios (v4) u ordenados por tiempo (v7) en lote.",
+  "version": "Versión",
+  "v4": "v4 · aleatorio",
+  "v7": "v7 · ordenado por tiempo",
+  "count": "Cantidad",
+  "uppercase": "Mayúsculas",
+  "hyphens": "Guiones",
+  "generate": "Generar",
+  "results_one": "{{count}} UUID",
+  "results_other": "{{count}} UUID"
+}

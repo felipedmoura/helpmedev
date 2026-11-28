@@ -1,0 +1,15 @@
+{
+  "name": "Base64 Encoder / Decoder",
+  "description": "Encode text to Base64 or decode it back, with UTF-8 and URL-safe support.",
+  "mode": "Mode",
+  "encode": "Encode",
+  "decode": "Decode",
+  "urlSafe": "URL-safe, no padding",
+  "swap": "Use output as input",
+  "input": "Input",
+  "output": "Output",
+  "placeholderEncode": "Type or paste text…",
+  "placeholderDecode": "Paste Base64…",
+  "invalid": "The input is not valid Base64.",
+  "invalidUtf8": "The decoded bytes are not valid UTF-8 text."
+}

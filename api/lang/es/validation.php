@@ -1,0 +1,18 @@
+<?php
+
+return [
+    'required' => 'El campo :attribute es obligatorio.',
+    'string' => 'El campo :attribute debe ser un texto.',
+    'array' => 'El campo :attribute debe ser una lista.',
+    'list' => 'El campo :attribute debe ser una lista.',
+    'distinct' => 'El campo :attribute tiene un valor duplicado.',
+    'enum' => 'El :attribute seleccionado no es válido.',
+    'max' => [
+        'array' => 'El campo :attribute no debe tener más de :max elementos.',
+        'string' => 'El campo :attribute no debe tener más de :max caracteres.',
+    ],
+    'min' => [
+        'array' => 'El campo :attribute debe tener al menos :min elementos.',
+    ],
+    'public_hostname' => 'El :attribute debe ser un nombre de dominio público, como example.com.',
+];

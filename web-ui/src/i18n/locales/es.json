@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "HelpMeDev",
+    "tagline": "Todo lo que los desarrolladores necesitan. En un solo lugar.",
+    "skipToContent": "Saltar al contenido",
+    "home": "Inicio de HelpMeDev"
+  },
+  "nav": {
+    "primary": "Navegación principal",
+    "categories": "Categorías",
+    "allTools": "Todas las herramientas",
+    "breadcrumb": "Ruta de navegación"
+  },
+  "search": {
+    "label": "Buscar herramientas",
+    "placeholder": "Buscar: json, uuid, dns…",
+    "clear": "Borrar búsqueda",
+    "results_one": "{{count}} herramienta",
+    "results_other": "{{count}} herramientas"
+  },
+  "home": {
+    "title": "Pequeñas herramientas para el trabajo diario.",
+    "lead": "Formatea, codifica, genera e inspecciona. Gratis, de código abierto y sin cuenta. Las herramientas marcadas como Local nunca envían tus datos.",
+    "emptyTitle": "Ninguna herramienta coincide con “{{query}}”",
+    "emptyBody": "Prueba un término más corto o explora una categoría."
+  },
+  "categories": {
+    "formatters": {
+      "name": "Formateadores",
+      "description": "Da formato y ordena texto estructurado."
+    },
+    "encoders": {
+      "name": "Codificadores",
+      "description": "Codifica y decodifica datos entre representaciones."
+    },
+    "generators": {
+      "name": "Generadores",
+      "description": "Crea identificadores y datos de prueba."
+    },
+    "network": {
+      "name": "Red",
+      "description": "Inspecciona la infraestructura pública de internet."
+    }
+  },
+  "processing": {
+    "client": {
+      "label": "Local",
+      "description": "Se ejecuta completamente en tu navegador. Tus datos nunca salen de este dispositivo."
+    },
+    "server": {
+      "label": "Servidor",
+      "description": "Tus datos se envían a la API de HelpMeDev para procesarlos. No se almacena nada."
+    }
+  },
+  "tool": {
+    "open": "Abrir {{name}}",
+    "tags": "Etiquetas",
+    "references": "Referencias",
+    "loading": "Cargando herramienta…",
+    "privacy": "A dónde van tus datos"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "locale": {
+    "label": "Idioma"
+  },
+  "actions": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "clear": "Borrar",
+    "retry": "Reintentar",
+    "backHome": "Volver a todas las herramientas"
+  },
+  "status": {
+    "label": "Estado de la API",
+    "up": "Todos los sistemas operativos",
+    "degraded": "Algunos servicios degradados",
+    "down": "API no disponible",
+    "unknown": "Comprobando la API…",
+    "unreachable": "API inaccesible",
+    "version": "API {{apiVersion}} · v{{version}}"
+  },
+  "errors": {
+    "title": "Algo salió mal",
+    "body": "Se produjo un error inesperado. Inténtalo de nuevo o recarga la página.",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundBody": "La página o herramienta que buscas no existe.",
+    "network": "No se pudo contactar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+    "rateLimited": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+    "unavailable": "Este servicio no está disponible temporalmente. Inténtalo más tarde.",
+    "generic": "La solicitud falló."
+  },
+  "footer": {
+    "license": "Código abierto bajo la licencia MIT.",
+    "privacy": "Sin cuentas. Sin rastreo.",
+    "source": "Código fuente"
+  }
+}

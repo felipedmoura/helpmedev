@@ -1,0 +1,15 @@
+# Documentation
+
+| Topic | Document |
+|---|---|
+| Architecture overview, components, request flows | [architecture/overview.md](architecture/overview.md) |
+| Repository structure | [architecture/structure.md](architecture/structure.md) |
+| Install and run with Docker | [guides/getting-started.md](guides/getting-started.md) |
+| Environment variables | [guides/configuration.md](guides/configuration.md) |
+| Add a new tool | [guides/adding-a-tool.md](guides/adding-a-tool.md) |
+| Testing strategy and commands | [guides/testing.md](guides/testing.md) |
+| Code conventions | [guides/conventions.md](guides/conventions.md) |
+| Public REST API (OpenAPI 3.1) | [api/openapi.yaml](api/openapi.yaml) |
+| netkit service | [../services/netkit/README.md](../services/netkit/README.md) |
+| Architecture decisions | [adr/](adr/README.md) |
+| Rules for AI agents and detailed layer patterns | [../AGENTS.md](../AGENTS.md), [ai/ARCHITECTURE.md](ai/ARCHITECTURE.md), [ai/CODE_STANDARDS.md](ai/CODE_STANDARDS.md) |

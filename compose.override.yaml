@@ -1,0 +1,48 @@
+# Development overrides (loaded automatically by `docker compose up`).
+# Source code is bind-mounted; dependencies install on first start.
+
+x-api-dev: &api-dev
+  build:
+    context: ./api
+    target: development
+  environment:
+    APP_ENV: local
+    APP_DEBUG: "true"
+    LOG_LEVEL: debug
+  volumes:
+    - ./api:/app
+  # Composer needs internet access when installing dependencies.
+  networks: [backend, services, edge]
+
+services:
+  web-ui:
+    build:
+      context: ./web-ui
+      target: development
+    environment:
+      VITE_API_PROXY_TARGET: http://api:8000
+    volumes:
+      - ./web-ui:/app
+      - web-ui-node-modules:/app/node_modules
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:5173/"]
+      interval: 10s
+      timeout: 3s
+      start_period: 180s
+      retries: 5
+
+  api:
+    <<: *api-dev
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  worker:
+    <<: *api-dev
+
+  scheduler:
+    <<: *api-dev
+
+volumes:
+  web-ui-node-modules:

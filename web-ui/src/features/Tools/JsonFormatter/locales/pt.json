@@ -1,0 +1,15 @@
+{
+  "name": "Formatador de JSON",
+  "description": "Formate, minifique e valide JSON. As chaves podem ser ordenadas; os números são mantidos exatamente como escritos.",
+  "input": "Entrada JSON",
+  "output": "Resultado",
+  "placeholder": "Cole o JSON aqui…",
+  "indent": "Indentação",
+  "indentSpaces": "{{count}} espaços",
+  "indentTab": "Tab",
+  "sortKeys": "Ordenar chaves",
+  "minify": "Minificar",
+  "invalid": "JSON inválido.",
+  "invalidAt": "JSON inválido na linha {{line}}, coluna {{column}}.",
+  "empty": "O JSON formatado aparece aqui."
+}

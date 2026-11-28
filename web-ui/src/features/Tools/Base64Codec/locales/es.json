@@ -1,0 +1,15 @@
+{
+  "name": "Codificador / Decodificador Base64",
+  "description": "Codifica texto en Base64 o decodifícalo, con soporte para UTF-8 y URL-safe.",
+  "mode": "Modo",
+  "encode": "Codificar",
+  "decode": "Decodificar",
+  "urlSafe": "URL-safe, sin relleno",
+  "swap": "Usar la salida como entrada",
+  "input": "Entrada",
+  "output": "Salida",
+  "placeholderEncode": "Escribe o pega un texto…",
+  "placeholderDecode": "Pega el Base64…",
+  "invalid": "La entrada no es Base64 válido.",
+  "invalidUtf8": "Los bytes decodificados no son texto UTF-8 válido."
+}

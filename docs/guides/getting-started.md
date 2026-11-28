@@ -1,0 +1,65 @@
+# Getting started
+
+Only **Docker** (Engine 24+ with Compose v2) is required. PHP, Composer, Node.js and Go run inside containers.
+
+## Development
+
+```bash
+git clone <repository-url> helpmedev && cd helpmedev
+docker compose up -d --build        # or: make up
+```
+
+The first start installs Composer and npm dependencies inside the containers (a few minutes).
+Follow progress with `docker compose logs -f api web-ui`.
+
+| URL | What |
+|---|---|
+| http://localhost:5173 | Web UI (Vite dev server, hot reload) |
+| http://localhost:8000/api/v1 | API (published in development only) |
+| http://localhost:8000/api/v1/health | Readiness (`degraded` for up to one minute after start, then `up`) |
+
+Source code is bind-mounted: edits to `api/` and `web-ui/` apply without rebuilding. Dependencies are
+reinstalled automatically when `composer.lock` or `package-lock.json` change (on container restart).
+
+Useful commands (`make help` lists all):
+
+```bash
+make ps            # service status and health
+make logs          # follow all logs (JSON lines)
+make test          # Pest + Vitest + go test
+make lint          # Pint, PHPStan, ESLint, Prettier, tsc, gofmt, go vet
+make e2e           # Playwright against the running stack
+make down          # stop
+docker compose exec api php artisan route:list
+docker compose exec web-ui npm run build
+```
+
+Ports can be changed with `WEB_PORT` and `API_PORT` (see [configuration.md](configuration.md)).
+
+## Production
+
+```bash
+cp .env.example .env
+./scripts/generate-secrets.sh >> .env     # APP_KEY, REDIS_PASSWORD, NETKIT_TOKEN
+docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait     # or: make prod-up
+```
+
+The site is served on http://localhost:8080 (`WEB_PORT`). Only `web-ui` is published; put a TLS-terminating
+reverse proxy or load balancer in front of it. Production differences:
+
+- Immutable images (code baked in, `composer install --no-dev`, optimized autoloader, cached config/routes/events).
+- Read-only root filesystems with tmpfs for runtime caches; `restart: unless-stopped`.
+- Secrets are mandatory: Compose refuses to start without them; netkit refuses tokens shorter than 32 chars.
+- `APP_DEBUG=false`, OPcache without timestamp validation, PHP request body limit 64 KB.
+
+Upgrading: `git pull && docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait`.
+No migrations exist (there is no database).
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| `api` unhealthy on first start | `docker compose logs api` — Composer may still be installing. |
+| Health stays `degraded` | `docker compose logs worker scheduler`; the queue heartbeat comes from them. |
+| DNS lookups return `service_unavailable` | `docker compose logs netkit`; the host must allow outbound DNS to `NETKIT_DNS_UPSTREAM`. |
+| Port already in use | Set `WEB_PORT` / `API_PORT` in `.env`. |

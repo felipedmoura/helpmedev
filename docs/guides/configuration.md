@@ -1,0 +1,56 @@
+# Configuration
+
+All configuration comes from environment variables. Compose reads them from the root `.env` file
+(optional in development, see [`.env.example`](../../.env.example)) and passes them to the services.
+
+## Compose / host
+
+| Variable | Default | Description |
+|---|---|---|
+| `WEB_PORT` | `5173` dev, `8080` prod | Host port of the web UI. |
+| `API_PORT` | `8000` | Host port of the API (development only). |
+
+## Secrets (required in production)
+
+| Variable | Used by | Description |
+|---|---|---|
+| `APP_KEY` | api | Laravel encryption key (`base64:` + 32 random bytes). Development generates an ephemeral one. |
+| `REDIS_PASSWORD` | api, redis | Enables `requirepass`. Optional in development. |
+| `NETKIT_TOKEN` | api, netkit | Shared secret sent as `X-Internal-Token`. ≥ 32 chars in production. |
+
+Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
+
+## API (`api/config/helpmedev.php`, `config/services.php`, `config/cors.php`)
+
+| Variable | Default | Description |
+|---|---|---|
+| `APP_URL` | `http://localhost:8080` | Public base URL. |
+| `LOG_LEVEL` | `info` (`debug` in dev) | Minimum log level (JSON on stderr). |
+| `RATE_LIMIT_API` | `120` | Requests per minute per IP, all API routes. |
+| `RATE_LIMIT_DNS_LOOKUP` | `20` | Requests per minute per IP for DNS lookups. |
+| `DNS_LOOKUP_CACHE_TTL` | `60` | Seconds identical lookups are served from cache. |
+| `HEALTH_HEARTBEAT_MAX_AGE` | `180` | Seconds after which a missing probe marks the queue as down. |
+| `NETKIT_URL` | `http://netkit:8080` | netkit base URL. |
+| `NETKIT_TIMEOUT` / `NETKIT_CONNECT_TIMEOUT` | `5` / `1` | Seconds. |
+| `CORS_ALLOWED_ORIGINS` | empty | Comma-separated origins for cross-origin API use. Empty = same-origin only. |
+| `HELPMEDEV_VERSION` | `0.1.0` | Reported by `GET /api/v1`. |
+| `HELPMEDEV_DOCUMENTATION_URL` | empty | Reported by `GET /api/v1`. |
+
+## netkit
+
+| Variable | Default | Description |
+|---|---|---|
+| `NETKIT_ENV` | `development` | `production` enforces the token. |
+| `NETKIT_ADDR` | `:8080` | Listen address. |
+| `NETKIT_DNS_UPSTREAM` | `1.1.1.1:53` | Resolver queried for every lookup (`host:port`). |
+| `NETKIT_LOOKUP_TIMEOUT` | `3s` | Deadline for a whole lookup (max 10s). |
+| `NETKIT_MAX_IN_FLIGHT` | `64` | Maximum concurrent upstream queries. |
+| `NETKIT_LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error`. |
+
+## Web UI (build time)
+
+| Variable | Default | Description |
+|---|---|---|
+| `VITE_API_URL` | `/api` | API base URL. Keep same-origin unless you also configure CORS. |
+| `VITE_REPOSITORY_URL` | empty | Shows a "Source code" link in the footer. |
+| `VITE_API_PROXY_TARGET` | `http://localhost:8000` | Dev server proxy target (`http://api:8000` in Compose). |

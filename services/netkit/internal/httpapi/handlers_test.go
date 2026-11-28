@@ -1,0 +1,152 @@
+package httpapi
+
+import (
+	"context"
+	"encoding/json"
+	"io"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+
+	"helpmedev/netkit/internal/dns"
+)
+
+type stubLookuper struct {
+	calls int
+	panic bool
+}
+
+func (s *stubLookuper) Lookup(_ context.Context, hostname string, types []dns.RecordType) (dns.Result, error) {
+	s.calls++
+	if s.panic {
+		panic("boom")
+	}
+
+	return dns.NewService(stubResolver{}, "1.1.1.1:53", time.Second, 1).Lookup(context.Background(), hostname, types)
+}
+
+type stubResolver struct{ dns.Resolver }
+
+func (stubResolver) LookupTXT(context.Context, string) ([]string, error) {
+	return []string{"hello"}, nil
+}
+
+func newTestHandler(lookuper DNSLookuper, token string) http.Handler {
+	return NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), lookuper, token)
+}
+
+func do(t *testing.T, handler http.Handler, method, path, body string, headers map[string]string) *httptest.ResponseRecorder {
+	t.Helper()
+
+	req := httptest.NewRequest(method, path, strings.NewReader(body))
+	for key, value := range headers {
+		req.Header.Set(key, value)
+	}
+
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+
+	return rec
+}
+
+func errorCode(t *testing.T, rec *httptest.ResponseRecorder) string {
+	t.Helper()
+
+	var body errorBody
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("invalid error body %q: %v", rec.Body.String(), err)
+	}
+
+	return body.Error.Code
+}
+
+func TestHealth(t *testing.T) {
+	rec := do(t, newTestHandler(&stubLookuper{}, "secret"), http.MethodGet, "/healthz", "", nil)
+
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"status":"up"`) {
+		t.Fatalf("unexpected health response %d %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestLookupSuccess(t *testing.T) {
+	handler := newTestHandler(&stubLookuper{}, "secret")
+	rec := do(t, handler, http.MethodPost, "/v1/dns/lookup", `{"hostname":"example.com","types":["TXT"]}`, map[string]string{
+		tokenHeader:     "secret",
+		requestIDHeader: "api-request-1234",
+	})
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d: %s", rec.Code, rec.Body.String())
+	}
+	if rec.Header().Get(requestIDHeader) != "api-request-1234" {
+		t.Fatalf("request id not propagated: %q", rec.Header().Get(requestIDHeader))
+	}
+
+	var result dns.Result
+	if err := json.Unmarshal(rec.Body.Bytes(), &result); err != nil {
+		t.Fatal(err)
+	}
+	if result.Hostname != "example.com" || result.Results[0].Status != dns.StatusOK || result.Results[0].Records[0].Value != "hello" {
+		t.Fatalf("unexpected result %+v", result)
+	}
+}
+
+func TestLookupRejections(t *testing.T) {
+	cases := map[string]struct {
+		body    string
+		token   string
+		status  int
+		code    string
+		reaches bool
+	}{
+		"missing token":    {`{"hostname":"example.com","types":["A"]}`, "", http.StatusUnauthorized, "unauthorized", false},
+		"wrong token":      {`{"hostname":"example.com","types":["A"]}`, "nope", http.StatusUnauthorized, "unauthorized", false},
+		"malformed json":   {`{"hostname":`, "secret", http.StatusBadRequest, "invalid_request", false},
+		"unknown field":    {`{"hostname":"example.com","types":["A"],"x":1}`, "secret", http.StatusBadRequest, "invalid_request", false},
+		"too large":        {`{"hostname":"` + strings.Repeat("a", MaxBodyBytes) + `"}`, "secret", http.StatusRequestEntityTooLarge, "payload_too_large", false},
+		"invalid host":     {`{"hostname":"redis","types":["A"]}`, "secret", http.StatusBadRequest, "invalid_hostname", true},
+		"invalid types":    {`{"hostname":"example.com","types":[]}`, "secret", http.StatusBadRequest, "invalid_types", true},
+		"unsupported type": {`{"hostname":"example.com","types":["PTR"]}`, "secret", http.StatusBadRequest, "invalid_types", true},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			lookuper := &stubLookuper{}
+			rec := do(t, newTestHandler(lookuper, "secret"), http.MethodPost, "/v1/dns/lookup", tc.body, map[string]string{tokenHeader: tc.token})
+
+			if rec.Code != tc.status || errorCode(t, rec) != tc.code {
+				t.Fatalf("got %d %s, want %d %s", rec.Code, rec.Body.String(), tc.status, tc.code)
+			}
+			if (lookuper.calls > 0) != tc.reaches {
+				t.Fatalf("lookup called %d times, expected reaches=%v", lookuper.calls, tc.reaches)
+			}
+		})
+	}
+}
+
+func TestTokenIsOptionalWhenUnset(t *testing.T) {
+	rec := do(t, newTestHandler(&stubLookuper{}, ""), http.MethodPost, "/v1/dns/lookup", `{"hostname":"example.com","types":["TXT"]}`, nil)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rec.Code)
+	}
+}
+
+func TestPanicsBecome500(t *testing.T) {
+	rec := do(t, newTestHandler(&stubLookuper{panic: true}, ""), http.MethodPost, "/v1/dns/lookup", `{"hostname":"example.com","types":["A"]}`, nil)
+
+	if rec.Code != http.StatusInternalServerError || errorCode(t, rec) != "internal_error" {
+		t.Fatalf("expected 500 internal_error, got %d %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestUnsafeRequestIDIsReplaced(t *testing.T) {
+	rec := do(t, newTestHandler(&stubLookuper{}, ""), http.MethodGet, "/healthz", "", map[string]string{requestIDHeader: "bad id"})
+
+	if id := rec.Header().Get(requestIDHeader); id == "bad id" || len(id) != 32 {
+		t.Fatalf("expected a generated id, got %q", id)
+	}
+}

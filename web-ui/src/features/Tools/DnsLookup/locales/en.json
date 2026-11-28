@@ -1,0 +1,27 @@
+{
+  "name": "DNS Lookup",
+  "description": "Query A, AAAA, CNAME, MX, NS and TXT records of a public domain.",
+  "serverNotice": "The domain you enter is sent to the HelpMeDev API, which queries a public DNS resolver. Lookups are not stored.",
+  "hostname": "Domain",
+  "hostnamePlaceholder": "example.com",
+  "types": "Record types",
+  "submit": "Look up",
+  "submitting": "Looking up…",
+  "invalidHostname": "Enter a public domain name, such as example.com.",
+  "typesRequired": "Select at least one record type.",
+  "empty": "Results will appear here.",
+  "results": "Lookup results",
+  "resolvedIn": "Resolved in {{ms}} ms",
+  "cached": "served from cache",
+  "type": "Type",
+  "status": "Status",
+  "value": "Value",
+  "priority": "priority {{priority}}",
+  "statuses": {
+    "ok": "Found",
+    "no_records": "No records",
+    "not_found": "Not found",
+    "timeout": "Timed out",
+    "failed": "Failed"
+  }
+}

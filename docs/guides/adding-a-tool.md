@@ -1,0 +1,114 @@
+# Adding a tool
+
+Most tools are frontend-only. You do not need to know the backend to add one.
+
+## 1. Decide where it runs
+
+Prefer **client-side** ([ADR 0003](../adr/0003-client-side-processing-by-default.md)). Use the server only when
+the browser cannot do the job (e.g. raw network access). Server tools need a justification in the PR.
+
+## 2. Create the tool folder (client-side example)
+
+```text
+web-ui/src/features/Tools/HashGenerator/
+├── manifest.ts          # metadata + lazy component + translations
+├── HashGenerator.tsx    # UI (default export)
+├── hash.ts              # pure logic, no React
+├── hash.test.ts         # unit tests for the logic
+└── locales/
+    ├── en.json          # source of truth for keys
+    ├── pt.json
+    ├── es.json
+    └── fr.json
+```
+
+`locales/en.json` must contain `name` and `description`, plus any UI strings:
+
+```json
+{ "name": "Hash Generator", "description": "Compute SHA-256 and other digests of text.", "input": "Text" }
+```
+
+`manifest.ts`:
+
+```ts
+import { lazy } from 'react';
+import { Hash } from 'lucide-react';
+
+import { ToolCategory } from '_enums/Tool/ToolCategory';
+import { ToolProcessing } from '_enums/Tool/ToolProcessing';
+import { defineTool } from '_features/Tools/types';
+
+import en from './locales/en.json';
+import es from './locales/es.json';
+import fr from './locales/fr.json';
+import pt from './locales/pt.json';
+
+export const hashGenerator = defineTool({
+  id: 'hash-generator',                 // unique, kebab-case; URL is /tools/hash-generator
+  category: ToolCategory.Generators,
+  icon: Hash,
+  tags: ['sha256', 'digest', 'checksum'], // language-neutral search keywords
+  processing: ToolProcessing.Client,
+  component: lazy(() => import('./HashGenerator')),
+  messages: { en, pt, es, fr },          // type-checked against en.json
+  references: [{ label: 'FIPS 180-4', url: 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final' }],
+});
+```
+
+The component uses the shared primitives and the tool's translations:
+
+```tsx
+import { useState } from 'react';
+
+import { useToolTranslation } from '_features/Tools/tool-context';
+import { ToolPane } from '_layout/tool';
+import { TextArea } from '_ui';
+
+export default function HashGenerator() {
+  const { t } = useToolTranslation();   // keys from this tool's locales/*.json
+  const [input, setInput] = useState('');
+
+  return (
+    <ToolPane title={t('input')}>
+      <TextArea aria-label={t('input')} value={input} onChange={(e) => setInput(e.target.value)} />
+    </ToolPane>
+  );
+}
+```
+
+## 3. Register it
+
+Add one line to `web-ui/src/features/Tools/registry.ts`:
+
+```ts
+export const tools: readonly ToolManifest[] = [jsonFormatter, base64Codec, uuidGenerator, hashGenerator, dnsLookup];
+```
+
+Routing, the catalog card, category pages, search and translation loading are automatic.
+
+A **new category** needs: a value in `src/enums/Tool/ToolCategory.ts` (with order and icon) and
+`categories.<value>.name/description` in all four `src/i18n/locales/*.json` files.
+
+## 4. Test
+
+- Unit-test the pure logic (`*.test.ts` next to it).
+- Add a component test when the tool has non-trivial interaction (see `JsonFormatter.test.tsx`).
+- The registry test automatically checks id format, category and translation parity.
+
+```bash
+make test-web && make lint-web
+```
+
+## Server-side tools
+
+When a tool needs the backend, also:
+
+1. **API** (`api/`): `Http/Requests/<Domain>/…Request` (validation), `Data/<Domain>/…` (data objects),
+   `Services/…Service` (use case, caching), `Http/Resources/<Domain>/…Resource` (contract),
+   a thin `Http/Controllers/…Controller`, a route in `routes/api/v1.php` with a named rate limiter
+   (`App\Enums\RateLimit` + `AppServiceProvider`), an audit event + listener (`LogAction` case; never log user
+   input), translations in `lang/{en,pt,es,fr}`, Pest feature tests, and the endpoint in `docs/api/openapi.yaml`.
+2. **Internal service** (only if PHP is not suitable): extend netkit or justify a new service with an ADR.
+3. **Web UI**: route tuple in `src/api/routes`, fetcher in `src/api/fetchers`, hook in `src/api/hooks`, types in
+   `src/types/{api,models}`, `processing: ToolProcessing.Server`, and a visible notice of what is sent.
+   Use `describeApiError()` for error messages. See `features/Tools/DnsLookup` for a complete example.

@@ -1,0 +1,42 @@
+name: Tool proposal
+description: Suggest a new tool for the catalog.
+labels: [tool-proposal]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: e.g. JWT Decoder
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Formatters, Encoders, Generators, Network, Other / new category]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What does it do and who needs it?
+    validations:
+      required: true
+  - type: dropdown
+    id: processing
+    attributes:
+      label: Can it run entirely in the browser?
+      description: Client-side tools are preferred for privacy. Server-side tools need a justification.
+      options: ["Yes", "No, it needs the server (explain below)", "Not sure"]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details, references, prior art
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to implement it (see docs/guides/adding-a-tool.md).

@@ -1,0 +1,37 @@
+{
+	admin off
+	auto_https off
+	frankenphp
+
+	servers {
+		trusted_proxies static private_ranges
+	}
+
+	log {
+		output stderr
+		format json
+		level WARN
+	}
+}
+
+:{$PORT:8000} {
+	root * /app/public
+	encode zstd gzip
+
+	# Public tool endpoints accept small JSON payloads only.
+	request_body {
+		max_size {$REQUEST_MAX_BODY_SIZE:64KB}
+	}
+
+	header {
+		-Server
+		-X-Powered-By
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Cross-Origin-Resource-Policy "same-site"
+		Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+	}
+
+	php_server
+}

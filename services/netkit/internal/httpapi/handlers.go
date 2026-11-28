@@ -1,0 +1,78 @@
+package httpapi
+
+import (
+	"encoding/json"
+	"errors"
+	"log/slog"
+	"net/http"
+
+	"helpmedev/netkit/internal/dns"
+)
+
+type handlers struct {
+	logger *slog.Logger
+	dns    DNSLookuper
+}
+
+type lookupRequest struct {
+	Hostname string           `json:"hostname"`
+	Types    []dns.RecordType `json:"types"`
+}
+
+func (h *handlers) health(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]string{"status": "up"})
+}
+
+func (h *handlers) lookupDNS(w http.ResponseWriter, r *http.Request) {
+	var req lookupRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		var tooLarge *http.MaxBytesError
+		if errors.As(err, &tooLarge) {
+			writeError(w, http.StatusRequestEntityTooLarge, "payload_too_large", "request body is too large")
+
+			return
+		}
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with hostname and types")
+
+		return
+	}
+
+	result, err := h.dns.Lookup(r.Context(), req.Hostname, req.Types)
+
+	switch {
+	case errors.Is(err, dns.ErrInvalidHostname):
+		writeError(w, http.StatusBadRequest, "invalid_hostname", err.Error())
+	case errors.Is(err, dns.ErrInvalidTypes):
+		writeError(w, http.StatusBadRequest, "invalid_types", err.Error())
+	case err != nil:
+		h.logger.ErrorContext(r.Context(), "dns lookup failed", "error", err)
+		writeError(w, http.StatusInternalServerError, "internal_error", "lookup failed")
+	default:
+		writeJSON(w, http.StatusOK, result)
+	}
+}
+
+type errorBody struct {
+	Error struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"error"`
+}
+
+func writeError(w http.ResponseWriter, status int, code, message string) {
+	var body errorBody
+	body.Error.Code = code
+	body.Error.Message = message
+	writeJSON(w, status, body)
+}
+
+func writeJSON(w http.ResponseWriter, status int, body any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(body)
+}

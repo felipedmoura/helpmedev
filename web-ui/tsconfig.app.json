@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "_app/*": ["./app/*"],
+      "_api": ["./src/api"],
+      "_api/*": ["./src/api/*"],
+      "_ui": ["./src/components/ui"],
+      "_ui/*": ["./src/components/ui/*"],
+      "_layout/*": ["./src/components/layout/*"],
+      "_config": ["./src/config"],
+      "_enums/*": ["./src/enums/*"],
+      "_features/*": ["./src/features/*"],
+      "_hooks/*": ["./src/hooks/*"],
+      "_i18n": ["./src/i18n"],
+      "_models/*": ["./src/types/models/*"],
+      "_state/*": ["./src/state/*"],
+      "_types/*": ["./src/types/*"],
+      "_test/*": ["./test/*"],
+      "_utils/*": ["./src/utils/*"]
+    }
+  },
+  "include": ["app", "src", "test"]
+}

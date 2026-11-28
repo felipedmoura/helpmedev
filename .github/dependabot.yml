@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /api
+    schedule: { interval: weekly }
+    groups:
+      laravel: { patterns: ["laravel/*", "pestphp/*", "larastan/*"] }
+  - package-ecosystem: npm
+    directory: /web-ui
+    schedule: { interval: weekly }
+    groups:
+      react: { patterns: ["react", "react-dom", "@types/react*", "react-router"] }
+      tooling: { patterns: ["eslint*", "@eslint/*", "typescript*", "prettier*", "vite*", "vitest", "@vitejs/*"] }
+  - package-ecosystem: gomod
+    directory: /services/netkit
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directories: [/api, /web-ui, /services/netkit]
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

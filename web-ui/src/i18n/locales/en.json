@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "HelpMeDev",
+    "tagline": "Everything developers need. In one place.",
+    "skipToContent": "Skip to content",
+    "home": "HelpMeDev home"
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "categories": "Categories",
+    "allTools": "All tools",
+    "breadcrumb": "Breadcrumb"
+  },
+  "search": {
+    "label": "Search tools",
+    "placeholder": "Search: json, uuid, dns…",
+    "clear": "Clear search",
+    "results_one": "{{count}} tool",
+    "results_other": "{{count}} tools"
+  },
+  "home": {
+    "title": "Small tools for everyday dev work.",
+    "lead": "Format, encode, generate and inspect. Free, open source and without an account. Tools marked Local never send your input anywhere.",
+    "emptyTitle": "No tool matches “{{query}}”",
+    "emptyBody": "Try a shorter term or browse a category."
+  },
+  "categories": {
+    "formatters": {
+      "name": "Formatters",
+      "description": "Pretty-print and tidy structured text."
+    },
+    "encoders": {
+      "name": "Encoders",
+      "description": "Encode and decode data between representations."
+    },
+    "generators": {
+      "name": "Generators",
+      "description": "Create identifiers and test data."
+    },
+    "network": {
+      "name": "Network",
+      "description": "Inspect public internet infrastructure."
+    }
+  },
+  "processing": {
+    "client": {
+      "label": "Local",
+      "description": "Runs entirely in your browser. Your input never leaves this device."
+    },
+    "server": {
+      "label": "Server",
+      "description": "Your input is sent to the HelpMeDev API to be processed. Nothing is stored."
+    }
+  },
+  "tool": {
+    "open": "Open {{name}}",
+    "tags": "Tags",
+    "references": "References",
+    "loading": "Loading tool…",
+    "privacy": "Where your data goes"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "locale": {
+    "label": "Language"
+  },
+  "actions": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "clear": "Clear",
+    "retry": "Try again",
+    "backHome": "Back to all tools"
+  },
+  "status": {
+    "label": "API status",
+    "up": "All systems operational",
+    "degraded": "Some services degraded",
+    "down": "API unavailable",
+    "unknown": "Checking API…",
+    "unreachable": "API unreachable",
+    "version": "API {{apiVersion}} · v{{version}}"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "body": "An unexpected error occurred. Try again or reload the page.",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page or tool you are looking for does not exist.",
+    "network": "Could not reach the server. Check your connection and try again.",
+    "rateLimited": "Too many requests. Wait a moment and try again.",
+    "unavailable": "This service is temporarily unavailable. Try again later.",
+    "generic": "The request failed."
+  },
+  "footer": {
+    "license": "Open source under the MIT license.",
+    "privacy": "No accounts. No tracking.",
+    "source": "Source code"
+  }
+}

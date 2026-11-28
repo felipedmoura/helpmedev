@@ -1,0 +1,35 @@
+# 0008. Frontend stack and conventions
+
+- Status: Accepted
+- Date: 2026-11-28
+
+## Context
+
+The UI is a public, anonymous, mostly client-side tool catalog. It must be fast, accessible, translatable in
+four languages and easy to extend by contributors who only know React.
+
+## Decision
+
+- **React + TypeScript (strict) + Vite**, single-page app served by nginx in production. No SSR: there is no
+  per-user data and pages are cheap to render client-side.
+- **Tailwind CSS v4** with design tokens declared as CSS variables (`src/theme/index.css`); light/dark follow the
+  OS unless the user picks one. Fonts are self-hosted (Fontsource) — no third-party requests.
+- **Own UI primitives** in `src/components/ui` (Button, Paper, Field, Badge…), re-exported from `_ui`. Features
+  compose primitives instead of styling raw elements ad hoc. No component library: the needed surface is small
+  and a library would dominate the bundle and the look.
+- **React Router** (data router) with thin route modules in `app/` and UI in `src/features/`.
+- **API layer in three steps**: `api/routes` (path tuples, also used as query keys) → `api/fetchers`
+  (pure functions over a small `fetch` client) → `api/hooks` (TanStack Query). Features never call `fetch`.
+  `fetch` replaces axios: one less dependency, native `AbortSignal` timeouts.
+- **State**: server state in TanStack Query, UI preferences in a small React context persisted to
+  `localStorage`, form state in react-hook-form with zod schemas. No global state library is needed yet.
+- **i18n**: i18next; shared strings in `src/i18n/locales/*.json`, tool strings next to each tool.
+  `Accept-Language` is sent with every API call so server messages match the UI language.
+- **Path aliases** (`_api`, `_ui`, `_features`, …) instead of deep relative imports (enforced by ESLint).
+- **Quality gates**: ESLint (typescript-eslint strict type-checked), Prettier, `tsc -b`, Vitest + Testing
+  Library, Playwright for end-to-end.
+
+## Consequences
+
+- TypeScript stays on the 6.0 line until typescript-eslint supports 7.x.
+- Contributors write plain React components; the registry handles routing and translation wiring.

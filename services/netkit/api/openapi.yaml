@@ -1,0 +1,134 @@
+openapi: 3.1.0
+info:
+  title: netkit (internal)
+  version: 1.0.0
+  description: |
+    Internal network-tooling service used by the HelpMeDev API. Not exposed
+    publicly: it is reachable only on the internal Docker network.
+
+    When `NETKIT_TOKEN` is configured, `/v1/*` endpoints require the
+    `X-Internal-Token` header. `X-Request-Id` is echoed back (or generated)
+    for log correlation.
+servers:
+  - url: http://netkit:8080
+paths:
+  /healthz:
+    get:
+      summary: Liveness probe
+      security: []
+      responses:
+        "200":
+          description: The process is serving requests.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, const: up }
+  /v1/dns/lookup:
+    post:
+      summary: Resolve DNS records for a public hostname
+      description: |
+        Types are resolved concurrently against the configured upstream
+        resolver (never the container resolver) and returned in canonical
+        order (A, AAAA, CNAME, MX, NS, TXT). The whole lookup is bounded by
+        `NETKIT_LOOKUP_TIMEOUT`; per-type failures are reported in `status`
+        instead of failing the request.
+      security:
+        - internalToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [hostname, types]
+              properties:
+                hostname:
+                  type: string
+                  maxLength: 253
+                  description: Lowercase ASCII FQDN (IDNs in punycode). Reserved and internal suffixes are rejected.
+                  examples: [example.com]
+                types:
+                  type: array
+                  minItems: 1
+                  maxItems: 6
+                  uniqueItems: true
+                  items: { $ref: "#/components/schemas/RecordType" }
+      responses:
+        "200":
+          description: Lookup completed (individual types may have failed).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LookupResult" }
+        "400":
+          description: "`invalid_request`, `invalid_hostname` or `invalid_types`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401":
+          description: "`unauthorized`: missing or invalid internal token."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "413":
+          description: "`payload_too_large`: body exceeds 4 KiB."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "500":
+          description: "`internal_error`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  securitySchemes:
+    internalToken:
+      type: apiKey
+      in: header
+      name: X-Internal-Token
+  schemas:
+    RecordType:
+      type: string
+      enum: [A, AAAA, CNAME, MX, NS, TXT]
+    LookupResult:
+      type: object
+      required: [hostname, resolver, duration_ms, results]
+      properties:
+        hostname: { type: string }
+        resolver: { type: string, description: Upstream resolver as host:port. }
+        duration_ms: { type: integer, minimum: 0 }
+        results:
+          type: array
+          items:
+            type: object
+            required: [type, status, records]
+            properties:
+              type: { $ref: "#/components/schemas/RecordType" }
+              status:
+                type: string
+                enum: [ok, no_records, not_found, timeout, failed]
+                description: |
+                  `ok` records found; `no_records` the name exists but has no record of this type;
+                  `not_found` the resolver reported no such host/record; `timeout` the deadline
+                  was reached; `failed` any other resolver error.
+              records:
+                type: array
+                items:
+                  type: object
+                  required: [value]
+                  properties:
+                    value: { type: string }
+                    priority: { type: integer, description: MX preference. Omitted for other types. }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }

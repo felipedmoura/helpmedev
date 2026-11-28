@@ -1,0 +1,15 @@
+{
+  "name": "Formateur JSON",
+  "description": "Indentez, minifiez et validez du JSON. Les clés peuvent être triées ; les nombres restent exactement tels qu’écrits.",
+  "input": "Entrée JSON",
+  "output": "Résultat",
+  "placeholder": "Collez le JSON ici…",
+  "indent": "Indentation",
+  "indentSpaces": "{{count}} espaces",
+  "indentTab": "Tabulation",
+  "sortKeys": "Trier les clés",
+  "minify": "Minifier",
+  "invalid": "JSON invalide.",
+  "invalidAt": "JSON invalide à la ligne {{line}}, colonne {{column}}.",
+  "empty": "Le JSON formaté apparaît ici."
+}

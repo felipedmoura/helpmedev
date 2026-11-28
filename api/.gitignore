@@ -1,0 +1,7 @@
+/.phpunit.cache
+/vendor
+/storage/*.key
+.env
+!.env.testing
+.env.backup
+.phpunit.result.cache
