@@ -1,4 +1,4 @@
-import { useId, type ComponentProps, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react';
 
 import { useFlashOnChange } from '_hooks/ui/useFlashOnChange';
 import { cx } from '_utils/cx';
@@ -14,14 +14,37 @@ export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cx(controlStyles, 'h-10 px-3', className)} {...props} />;
 }
 
-/** `className` replaces the default min-height: equal-specificity Tailwind utilities cannot override each other. */
-export function TextArea({ className = 'min-h-64', ...props }: ComponentProps<'textarea'>) {
+/**
+ * `className` replaces the default min-height: equal-specificity Tailwind utilities cannot override each other.
+ * Read-only textareas (outputs) grow with their content instead of showing a scrollbar; the min-height is kept.
+ */
+export function TextArea({ className = 'min-h-64', ref, ...props }: ComponentProps<'textarea'>) {
   const flash = useFlashOnChange(props.readOnly ? String(props.value ?? '') : '');
+  const element = useRef<HTMLTextAreaElement | null>(null);
+  const grow = props.readOnly === true;
+
+  useLayoutEffect(() => {
+    const textarea = element.current;
+
+    if (grow && textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = `${String(textarea.scrollHeight)}px`;
+    }
+  }, [grow, props.value]);
 
   return (
     <textarea
+      ref={(node) => {
+        element.current = node;
+
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref) {
+          ref.current = node;
+        }
+      }}
       spellCheck={false}
-      className={cx(controlStyles, 'resize-y p-3 leading-relaxed', flash, className)}
+      className={cx(controlStyles, 'resize-y p-3 leading-relaxed', grow && 'overflow-y-hidden', flash, className)}
       {...props}
     />
   );
