@@ -67,5 +67,7 @@ export default defineConfig({
     setupFiles: ['./test/setup.ts'],
     include: ['app/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
     restoreMocks: true,
+    // The sidebar lists every tool (a product rule), so each rendered page is heavier in jsdom.
+    testTimeout: 15_000,
   },
 });

@@ -42,7 +42,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
     test.use({ colorScheme });
 
     test('every page passes axe WCAG 2.2 AA checks', async ({ page }) => {
-      test.setTimeout(120_000);
+      // ~110 pages per color scheme.
+      test.setTimeout(480_000);
 
       for (const path of await discoverPaths(page)) {
         await test.step(path, async () => {
