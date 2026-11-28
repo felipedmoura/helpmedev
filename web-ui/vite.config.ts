@@ -41,6 +41,25 @@ export default defineConfig({
   build: {
     sourcemap: false,
     target: 'es2023',
+    rolldownOptions: {
+      output: {
+        // Stable vendor chunks: cached across deploys and downloaded in parallel with app code.
+        // Libraries only used by lazily loaded tools (forms, zod) stay in those tools' chunks.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 30 },
+            { name: 'router', test: /node_modules[\\/]react-router[\\/]/, priority: 20 },
+            { name: 'query', test: /node_modules[\\/]@tanstack[\\/]/, priority: 20 },
+            {
+              name: 'i18n',
+              test: /node_modules[\\/](i18next|react-i18next|i18next-browser-languagedetector)[\\/]/,
+              priority: 20,
+            },
+            { name: 'icons', test: /node_modules[\\/]lucide-react[\\/]/, priority: 20 },
+          ],
+        },
+      },
+    },
   },
   test: {
     globals: true,

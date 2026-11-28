@@ -27,7 +27,10 @@ four languages and easy to extend by contributors who only know React.
   `Accept-Language` is sent with every API call so server messages match the UI language.
 - **Path aliases** (`_api`, `_ui`, `_features`, …) instead of deep relative imports (enforced by ESLint).
 - **Quality gates**: ESLint (typescript-eslint strict type-checked), Prettier, `tsc -b`, Vitest + Testing
-  Library, Playwright for end-to-end.
+  Library, Playwright for end-to-end, axe-core for WCAG 2.2 AA on every page in both themes.
+- **Bundle splitting**: every tool is a lazy chunk; stable vendors (react, router, query, i18n, icons) are
+  split into named chunks (`build.rolldownOptions.output.codeSplitting`) so app releases do not invalidate
+  them. Libraries used by a single lazy tool (forms, zod) stay in that tool's chunk.
 
 ## Consequences
 

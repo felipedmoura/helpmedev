@@ -110,8 +110,9 @@ export default function RegexTester() {
                 <mark
                   key={index}
                   className={cx(
-                    'text-on-accent rounded-[2px] px-px',
-                    segment.match % 2 === 0 ? 'bg-accent' : 'bg-accent/70',
+                    'bg-accent text-on-accent rounded-[2px] px-px',
+                    // Adjacent matches are told apart by an underline, not a lighter (low-contrast) fill.
+                    segment.match % 2 === 1 && 'decoration-on-accent underline decoration-2 underline-offset-2',
                   )}
                 >
                   {segment.text}

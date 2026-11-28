@@ -8,7 +8,8 @@
 | Web unit + component | Vitest 5, Testing Library, jsdom | `web-ui/**/*.test.ts(x)` | `make test-web` |
 | Web static checks | ESLint (strict type-checked), Prettier, `tsc -b` | `web-ui/eslint.config.js` | `make lint-web` |
 | netkit | `go test` (+ `-race` in CI), `go vet`, `gofmt`, govulncheck (CI) | `services/netkit/**/_test.go` | `make test-netkit` |
-| End-to-end | Playwright (Chromium) against the real stack | `web-ui/e2e` | `make e2e` |
+| End-to-end | Playwright (Chromium) against the real stack | `web-ui/e2e/smoke.spec.ts` | `make e2e` |
+| Accessibility | axe-core (WCAG 2.0–2.2 A/AA) via Playwright, light + dark | `web-ui/e2e/a11y.spec.ts` | `make e2e` |
 
 ## What is covered
 
@@ -23,7 +24,10 @@
 - **netkit**: config validation, hostname validation, concurrent lookup ordering, error classification, timeouts,
   HTTP handler contract (auth, body limits, unknown fields, panics).
 - **E2E**: health indicator, search → local tool, DNS lookup through nginx → API → netkit → real DNS,
-  language persistence, 404 page.
+  language persistence, 404 page, regex evaluation in a Web Worker including the timeout for runaway patterns.
+- **Accessibility**: every page (home, search, categories and every tool, discovered from the home page so new
+  tools are covered automatically, plus 404) must have zero axe violations for WCAG 2.2 AA in both color schemes.
+  Automated checks find only part of the issues; keyboard and screen-reader checks remain part of review.
 
 ## Conventions
 
