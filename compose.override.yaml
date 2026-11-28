@@ -12,7 +12,7 @@ x-api-dev: &api-dev
   volumes:
     - ./api:/app
   # Composer needs internet access when installing dependencies.
-  networks: [backend, services, edge]
+  networks: [backend, services, telemetry, edge]
 
 services:
   web-ui:
@@ -53,6 +53,12 @@ services:
       POSTGRES_HOST_AUTH_METHOD: trust
     volumes:
       - ./infra/postgres/init-dev:/docker-entrypoint-initdb.d:ro
+
+  jaeger:
+    # The UI needs a published port, which internal networks cannot provide.
+    networks: [telemetry, edge]
+    ports:
+      - "${JAEGER_UI_PORT:-16686}:16686"
 
 volumes:
   web-ui-node-modules:

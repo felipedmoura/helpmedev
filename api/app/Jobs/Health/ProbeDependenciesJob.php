@@ -4,6 +4,7 @@ namespace App\Jobs\Health;
 
 use App\Enums\Queue;
 use App\Services\HealthService;
+use App\Telemetry\Tracing;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -28,8 +29,10 @@ final class ProbeDependenciesJob implements ShouldBeUnique, ShouldQueue
         $this->onQueue(Queue::Default->value);
     }
 
-    public function handle(HealthService $service): void
+    public function handle(HealthService $service, Tracing $tracing): void
     {
-        $service->probe();
+        $tracing->inSpan('health.probe', static function () use ($service): void {
+            $service->probe();
+        });
     }
 }

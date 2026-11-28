@@ -13,7 +13,9 @@
         "php": "^8.5",
         "ext-pdo_pgsql": "*",
         "ext-redis": "*",
-        "laravel/framework": "^13.17"
+        "laravel/framework": "^13.17",
+        "open-telemetry/exporter-otlp": "^1.6",
+        "open-telemetry/sdk": "^1.18"
     },
     "require-dev": {
         "larastan/larastan": "^3.15",

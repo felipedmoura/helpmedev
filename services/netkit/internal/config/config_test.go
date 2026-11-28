@@ -22,6 +22,9 @@ func TestLoadDefaults(t *testing.T) {
 	if cfg.Production() {
 		t.Fatal("default environment must be development")
 	}
+	if cfg.Telemetry != (Telemetry{Enabled: false, Endpoint: "http://jaeger:4318", SampleRatio: 1}) {
+		t.Fatalf("unexpected telemetry defaults: %+v", cfg.Telemetry)
+	}
 }
 
 func TestLoadRejectsInvalidValues(t *testing.T) {
@@ -34,6 +37,9 @@ func TestLoadRejectsInvalidValues(t *testing.T) {
 		"timeout too long":         {"NETKIT_LOOKUP_TIMEOUT": "1m"},
 		"zero in flight":           {"NETKIT_MAX_IN_FLIGHT": "0"},
 		"bad log level":            {"NETKIT_LOG_LEVEL": "loud"},
+		"bad telemetry flag":       {"OTEL_ENABLED": "maybe"},
+		"ratio out of range":       {"OTEL_TRACES_SAMPLER_RATIO": "1.5"},
+		"relative endpoint":        {"OTEL_ENABLED": "true", "OTEL_EXPORTER_OTLP_ENDPOINT": "jaeger:4318"},
 	}
 
 	for name, values := range cases {

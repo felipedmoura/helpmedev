@@ -11,6 +11,10 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
 )
 
 // RecordType is a supported DNS record type.
@@ -135,6 +139,24 @@ func (s *Service) Lookup(ctx context.Context, hostname string, types []RecordTyp
 }
 
 func (s *Service) resolve(ctx context.Context, hostname string, recordType RecordType) TypeResult {
+	// The queried hostname is user data and is deliberately not recorded.
+	ctx, span := otel.Tracer("helpmedev/netkit/dns").Start(ctx, "dns.resolve "+string(recordType))
+	defer span.End()
+
+	result := s.resolveType(ctx, hostname, recordType)
+	span.SetAttributes(
+		attribute.String("dns.record_type", string(result.Type)),
+		attribute.String("dns.status", string(result.Status)),
+		attribute.Int("dns.records", len(result.Records)),
+	)
+	if result.Status == StatusFailed || result.Status == StatusTimeout {
+		span.SetStatus(codes.Error, string(result.Status))
+	}
+
+	return result
+}
+
+func (s *Service) resolveType(ctx context.Context, hostname string, recordType RecordType) TypeResult {
 	select {
 	case s.slots <- struct{}{}:
 		defer func() { <-s.slots }()

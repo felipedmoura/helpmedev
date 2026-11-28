@@ -2,7 +2,9 @@
 #   docker compose -f compose.yaml -f compose.prod.yaml up -d --build
 # Generate secrets with: ./scripts/generate-secrets.sh >> .env
 
+# Production images get their own tag so dev and prod builds never reuse each other.
 x-api-prod: &api-prod
+  image: helpmedev-api:prod
   build:
     context: ./api
     target: production
@@ -26,6 +28,7 @@ x-api-prod: &api-prod
 
 services:
   web-ui:
+    image: helpmedev-web-ui:prod
     build:
       context: ./web-ui
       target: production
@@ -60,6 +63,7 @@ services:
       - postgres-data-prod:/var/lib/postgresql
 
   netkit:
+    image: helpmedev-netkit:prod
     restart: unless-stopped
     environment:
       NETKIT_ENV: production

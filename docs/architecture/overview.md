@@ -44,6 +44,7 @@ flowchart LR
 | `redis` | Redis 8 (no persistence) | Cache, queue, rate-limit counters, health results. | No |
 | `postgres` | PostgreSQL 18 | Curated Resources/Discover catalog ([ADR 0010](../adr/0010-postgresql-for-the-curated-catalog.md)). | No |
 | `migrate` | same image as `api`, one-shot | Runs migrations and `resources:sync` before the API starts. | No |
+| `jaeger` | Jaeger 2 (profile `observability`) | Trace storage and UI for OpenTelemetry ([ADR 0011](../adr/0011-opentelemetry-tracing.md)). | UI in development only |
 
 There is **no authentication** and **no user data is stored**. PostgreSQL holds only curated content versioned in
 Git ([ADR 0010](../adr/0010-postgresql-for-the-curated-catalog.md)).
@@ -69,6 +70,10 @@ locally. No API call involves the input. The footer still polls `GET /api/v1/hea
 `SearchRequest` → `SearchData` → `ExternalResourceService::search()` (scopes from `ExternalResourceBuilder`) →
 paginated `ExternalResourceResource` collection, localized by `Accept-Language`. Content changes only through
 `api/database/data/resources.json` and `php artisan resources:sync` (run by the `migrate` service).
+
+**Tracing (opt-in).** With `OTEL_ENABLED=true`, the API opens a server span per request (continuing an incoming
+`traceparent`), a client span per netkit call (propagating `traceparent`), and netkit a server span plus one span
+per resolved record type. Spans carry the request id but no user input; see ADR 0011.
 
 **Health.** `scheduler` → `ProbeDependenciesJob` on the queue → `worker` pings netkit, stores results and a
 heartbeat in Redis → `GET /api/v1/health` reads them ([ADR 0009](../adr/0009-observability-and-health.md)).

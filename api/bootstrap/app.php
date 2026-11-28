@@ -5,6 +5,7 @@ use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\LogRequest;
 use App\Http\Middleware\ReturnJson;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\TraceRequest;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Global so that unmatched routes (404/405) also get a request id, a locale and a log line.
         $middleware->prepend([
             AssignRequestId::class,
+            TraceRequest::class,
             LogRequest::class,
             SetLocale::class,
         ]);

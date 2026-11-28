@@ -20,6 +20,7 @@ import (
 	"helpmedev/netkit/internal/config"
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/httpapi"
+	"helpmedev/netkit/internal/telemetry"
 )
 
 func main() {
@@ -41,6 +42,18 @@ func run() error {
 
 	logger := slog.New(slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{Level: cfg.LogLevel})).With("service", "netkit")
 
+	shutdownTelemetry, err := telemetry.Setup(context.Background(), cfg.Telemetry, cfg.Env)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := shutdownTelemetry(ctx); err != nil {
+			logger.Warn("telemetry shutdown failed", "error", err)
+		}
+	}()
+
 	if cfg.Token == "" {
 		logger.Warn("NETKIT_TOKEN is empty: the lookup endpoint relies on network isolation only")
 	}
@@ -54,7 +67,7 @@ func run() error {
 
 	errs := make(chan error, 1)
 	go func() {
-		logger.Info("listening", "addr", cfg.Addr, "env", cfg.Env, "dns_upstream", cfg.DNSUpstream)
+		logger.Info("listening", "addr", cfg.Addr, "env", cfg.Env, "dns_upstream", cfg.DNSUpstream, "tracing", cfg.Telemetry.Enabled)
 		errs <- server.ListenAndServe()
 	}()
 

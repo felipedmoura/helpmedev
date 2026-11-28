@@ -3,7 +3,7 @@
 Internal Go service for network tooling. Today: concurrent DNS lookups. It is reachable only from the API on
 the internal Docker network ([ADR 0005](../../docs/adr/0005-go-netkit-service.md)).
 
-- Language: Go 1.27, standard library only (no third-party modules).
+- Language: Go 1.27, standard library plus the official OpenTelemetry modules (tracing, opt-in).
 - Contract: [api/openapi.yaml](api/openapi.yaml).
 - Image: static binary on `distroless/static:nonroot`, read-only root filesystem.
 
@@ -51,6 +51,19 @@ Errors: `{"error": {"code": "...", "message": "..."}}` with `invalid_request`, `
 
 JSON logs on stderr (`log/slog`), one line per request (method, path, status, duration, `request_id`; never
 request bodies). `X-Request-Id` is reused from the API when safe, otherwise generated.
+
+## Tracing
+
+With `OTEL_ENABLED=true`, requests to `/v1/*` get a server span (`otelhttp`) that continues the API's
+`traceparent` and carries `helpmedev.request_id`; each record type gets a `dns.resolve <TYPE>` child span with
+`dns.record_type`, `dns.status` and `dns.records`. The queried hostname is never recorded. `/healthz` is not traced.
+Exported over OTLP/HTTP to `OTEL_EXPORTER_OTLP_ENDPOINT` (default `http://jaeger:4318`).
+
+| Variable | Default | Description |
+|---|---|---|
+| `OTEL_ENABLED` | `false` | Enable tracing. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://jaeger:4318` | Collector base URL. |
+| `OTEL_TRACES_SAMPLER_RATIO` | `1` | Parent-based sampling ratio for new traces. |
 
 ## Development
 

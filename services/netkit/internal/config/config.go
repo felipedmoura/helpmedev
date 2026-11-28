@@ -6,8 +6,10 @@ import (
 	"fmt"
 	"log/slog"
 	"net"
+	"net/url"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -20,6 +22,14 @@ type Config struct {
 	LookupTimeout time.Duration
 	MaxInFlight   int
 	LogLevel      slog.Level
+	Telemetry     Telemetry
+}
+
+// Telemetry configures OpenTelemetry tracing (disabled by default).
+type Telemetry struct {
+	Enabled     bool
+	Endpoint    string
+	SampleRatio float64
 }
 
 // Production reports whether the service runs with production safeguards.
@@ -47,6 +57,13 @@ func Load(getenv func(string) string) (Config, error) {
 	if err = cfg.LogLevel.UnmarshalText([]byte(withDefault(getenv("NETKIT_LOG_LEVEL"), "info"))); err != nil {
 		return Config{}, fmt.Errorf("NETKIT_LOG_LEVEL: %w", err)
 	}
+	if cfg.Telemetry.Enabled, err = strconv.ParseBool(withDefault(getenv("OTEL_ENABLED"), "false")); err != nil {
+		return Config{}, fmt.Errorf("OTEL_ENABLED: %w", err)
+	}
+	if cfg.Telemetry.SampleRatio, err = strconv.ParseFloat(withDefault(getenv("OTEL_TRACES_SAMPLER_RATIO"), "1"), 64); err != nil {
+		return Config{}, fmt.Errorf("OTEL_TRACES_SAMPLER_RATIO: %w", err)
+	}
+	cfg.Telemetry.Endpoint = strings.TrimRight(withDefault(getenv("OTEL_EXPORTER_OTLP_ENDPOINT"), "http://jaeger:4318"), "/")
 
 	if err = cfg.validate(); err != nil {
 		return Config{}, err
@@ -75,6 +92,14 @@ func (c Config) validate() error {
 	}
 	if c.MaxInFlight < 1 {
 		return errors.New("NETKIT_MAX_IN_FLIGHT must be at least 1")
+	}
+	if c.Telemetry.SampleRatio < 0 || c.Telemetry.SampleRatio > 1 {
+		return errors.New("OTEL_TRACES_SAMPLER_RATIO must be within [0, 1]")
+	}
+	if c.Telemetry.Enabled {
+		if endpoint, err := url.Parse(c.Telemetry.Endpoint); err != nil || endpoint.Scheme == "" || endpoint.Host == "" {
+			return fmt.Errorf("OTEL_EXPORTER_OTLP_ENDPOINT must be an absolute URL, got %q", c.Telemetry.Endpoint)
+		}
 	}
 
 	return nil

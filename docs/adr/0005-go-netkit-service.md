@@ -11,7 +11,8 @@ tools (HTTP header inspection, TLS certificate checks, WHOIS) share these needs.
 
 ## Decision
 
-- Create `services/netkit`, a Go service using only the standard library (`net`, `net/http`, `log/slog`).
+- Create `services/netkit`, a Go service built on the standard library (`net`, `net/http`, `log/slog`); the only
+  third-party modules are the official OpenTelemetry ones ([ADR 0011](0011-opentelemetry-tracing.md)).
 - It resolves against a configured upstream (`NETKIT_DNS_UPSTREAM`, default `1.1.1.1:53`) instead of the
   container resolver, validates hostnames itself (defense in depth), bounds concurrent upstream queries and
   enforces an overall deadline per lookup.

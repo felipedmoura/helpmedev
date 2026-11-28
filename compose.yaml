@@ -7,6 +7,7 @@
 #   backend  - internal: web-ui -> api, api/worker/scheduler -> redis, postgres
 #   services - internal: api/worker -> netkit
 #   egress   - outbound internet for netkit's upstream DNS queries only
+#   telemetry - internal: api/worker/netkit -> jaeger (only used with --profile observability)
 
 name: helpmedev
 
@@ -44,6 +45,9 @@ x-api-env: &api-env
   HEALTH_HEARTBEAT_MAX_AGE: ${HEALTH_HEARTBEAT_MAX_AGE:-180}
   NETKIT_TIMEOUT: ${NETKIT_TIMEOUT:-5}
   NETKIT_CONNECT_TIMEOUT: ${NETKIT_CONNECT_TIMEOUT:-1}
+  OTEL_ENABLED: ${OTEL_ENABLED:-false}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://jaeger:4318}
+  OTEL_TRACES_SAMPLER_RATIO: ${OTEL_TRACES_SAMPLER_RATIO:-1}
 
 x-api-service: &api-service
   <<: *hardening
@@ -51,7 +55,7 @@ x-api-service: &api-service
     context: ./api
   environment:
     <<: *api-env
-  networks: [backend, services]
+  networks: [backend, services, telemetry]
   depends_on:
     redis:
       condition: service_healthy
@@ -127,7 +131,10 @@ services:
       NETKIT_LOG_LEVEL: ${NETKIT_LOG_LEVEL:-info}
       NETKIT_LOOKUP_TIMEOUT: ${NETKIT_LOOKUP_TIMEOUT:-3s}
       NETKIT_MAX_IN_FLIGHT: ${NETKIT_MAX_IN_FLIGHT:-64}
-    networks: [services, egress]
+      OTEL_ENABLED: ${OTEL_ENABLED:-false}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://jaeger:4318}
+      OTEL_TRACES_SAMPLER_RATIO: ${OTEL_TRACES_SAMPLER_RATIO:-1}
+    networks: [services, egress, telemetry]
 
   postgres:
     <<: *hardening
@@ -166,6 +173,19 @@ services:
       timeout: 3s
       retries: 10
 
+  # Trace storage + UI. Opt-in: OTEL_ENABLED=true docker compose --profile observability up -d
+  # (or `make observability`). Receives OTLP/HTTP on 4318; UI on 16686 (published in development).
+  jaeger:
+    <<: *hardening
+    profiles: [observability]
+    image: jaegertracing/jaeger:2.23.0
+    networks: [telemetry]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:16686/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
   # Browser tests against the running stack: docker compose --profile e2e run --rm e2e
   e2e:
     profiles: [e2e]
@@ -192,4 +212,6 @@ networks:
   backend:
     internal: true
   services:
+    internal: true
+  telemetry:
     internal: true

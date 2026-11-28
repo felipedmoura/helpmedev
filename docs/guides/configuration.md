@@ -38,6 +38,16 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `HELPMEDEV_VERSION` | `0.1.0` | Reported by `GET /api/v1`. |
 | `HELPMEDEV_DOCUMENTATION_URL` | empty | Reported by `GET /api/v1`. |
 
+## Tracing (API and netkit)
+
+| Variable | Default | Description |
+|---|---|---|
+| `OTEL_ENABLED` | `false` | Enables OpenTelemetry tracing ([ADR 0011](../adr/0011-opentelemetry-tracing.md)). `make observability` sets it. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://jaeger:4318` | OTLP/HTTP collector base URL (`/v1/traces` is appended). |
+| `OTEL_TRACES_SAMPLER_RATIO` | `1` | Fraction of new traces recorded (parent-based). |
+| `OTEL_EXPORTER_OTLP_TIMEOUT` | `2` | API export timeout in seconds. |
+| `JAEGER_UI_PORT` | `16686` | Host port of the Jaeger UI (development, `observability` profile). |
+
 ## netkit
 
 | Variable | Default | Description |

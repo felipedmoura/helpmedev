@@ -29,6 +29,12 @@
   tools are covered automatically, plus 404) must have zero axe violations for WCAG 2.2 AA in both color schemes.
   Automated checks find only part of the issues; keyboard and screen-reader checks remain part of review.
 
+## Tracing
+
+API tests replace the tracer provider with an in-memory exporter (`tests/Feature/Telemetry`) and assert span
+names, kinds, parent/child links, W3C propagation to netkit, the request id attribute and the absence of user
+data. netkit uses `tracetest.SpanRecorder` (`internal/httpapi/tracing_test.go`).
+
 ## Database
 
 Feature tests that touch the database use `RefreshDatabase` against a real PostgreSQL database named

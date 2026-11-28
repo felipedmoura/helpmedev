@@ -7,7 +7,11 @@ import (
 	"net/http"
 	"time"
 
+	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
+	"go.opentelemetry.io/otel/trace"
+
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/telemetry"
 )
 
 // MaxBodyBytes bounds request bodies; a lookup request is a few hundred bytes.
@@ -23,8 +27,9 @@ func NewHandler(logger *slog.Logger, lookuper DNSLookuper, token string) http.Ha
 	h := &handlers{logger: logger, dns: lookuper}
 
 	mux := http.NewServeMux()
+	// Liveness probes are not traced: they would drown real traffic.
 	mux.HandleFunc("GET /healthz", h.health)
-	mux.Handle("POST /v1/dns/lookup", requireToken(token, http.HandlerFunc(h.lookupDNS)))
+	mux.Handle("POST /v1/dns/lookup", traced("POST /v1/dns/lookup", requireToken(token, http.HandlerFunc(h.lookupDNS))))
 
 	return requestID(accessLog(logger, recoverPanics(logger, mux)))
 }
@@ -40,4 +45,15 @@ func NewServer(addr string, handler http.Handler) *http.Server {
 		IdleTimeout:       60 * time.Second,
 		MaxHeaderBytes:    8 << 10,
 	}
+}
+
+// traced wraps a route in a server span that continues the caller's W3C trace and
+// carries the API request id. Only method, route and status are recorded.
+func traced(route string, next http.Handler) http.Handler {
+	annotate := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		trace.SpanFromContext(r.Context()).SetAttributes(telemetry.AttributeRequestID.String(RequestIDFrom(r.Context())))
+		next.ServeHTTP(w, r)
+	})
+
+	return otelhttp.NewHandler(annotate, route, otelhttp.WithSpanNameFormatter(func(string, *http.Request) string { return route }))
 }

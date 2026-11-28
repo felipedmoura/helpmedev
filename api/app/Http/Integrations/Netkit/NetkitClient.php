@@ -6,12 +6,18 @@ use App\Data\Dns\LookupData;
 use App\Enums\Dns\DnsRecordType;
 use App\Exceptions\Netkit\NetkitUnavailableException;
 use App\Http\Middleware\AssignRequestId;
+use App\Telemetry\Tracing;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use OpenTelemetry\API\Trace\SpanInterface;
+use OpenTelemetry\API\Trace\SpanKind;
+use OpenTelemetry\API\Trace\StatusCode;
+use OpenTelemetry\SemConv\Attributes\HttpAttributes;
+use OpenTelemetry\SemConv\Attributes\ServerAttributes;
 
 /**
  * HTTP client for the internal netkit service.
@@ -22,6 +28,10 @@ use Illuminate\Support\Facades\Log;
 final class NetkitClient
 {
     public const string TOKEN_HEADER = 'X-Internal-Token';
+
+    public function __construct(
+        private readonly Tracing $tracing,
+    ) {}
 
     /**
      * @return array<array-key, mixed> Raw lookup payload.
@@ -67,21 +77,32 @@ final class NetkitClient
      */
     private function send(string $operation, callable $call): Response
     {
-        try {
-            $response = $call($this->request());
-        } catch (ConnectionException $e) {
-            Log::warning('netkit.unreachable', ['operation' => $operation, 'reason' => $e->getMessage()]);
+        return $this->tracing->inSpan(
+            name: "netkit {$operation}",
+            kind: SpanKind::KIND_CLIENT,
+            attributes: [ServerAttributes::SERVER_ADDRESS => (string) parse_url((string) config('services.netkit.url'), PHP_URL_HOST)],
+            callback: function (SpanInterface $span) use ($operation, $call): Response {
+                try {
+                    // Headers are built inside the span so `traceparent` points at it.
+                    $response = $call($this->request());
+                } catch (ConnectionException $e) {
+                    Log::warning('netkit.unreachable', ['operation' => $operation, 'reason' => $e->getMessage()]);
 
-            throw new NetkitUnavailableException($e);
-        }
+                    throw new NetkitUnavailableException($e);
+                }
 
-        if ($response->failed()) {
-            Log::warning('netkit.request_failed', ['operation' => $operation, 'status' => $response->status()]);
+                $span->setAttribute(HttpAttributes::HTTP_RESPONSE_STATUS_CODE, $response->status());
 
-            throw new NetkitUnavailableException($response->toException());
-        }
+                if ($response->failed()) {
+                    $span->setStatus(StatusCode::STATUS_ERROR);
+                    Log::warning('netkit.request_failed', ['operation' => $operation, 'status' => $response->status()]);
 
-        return $response;
+                    throw new NetkitUnavailableException($response->toException());
+                }
+
+                return $response;
+            },
+        );
     }
 
     private function request(): PendingRequest
@@ -89,7 +110,10 @@ final class NetkitClient
         /** @var array{url: string, token: string|null, timeout: float, connect_timeout: float} $config */
         $config = config('services.netkit');
 
-        $headers = [AssignRequestId::HEADER => (string) Context::get('request_id', '')];
+        $headers = [
+            AssignRequestId::HEADER => (string) Context::get('request_id', ''),
+            ...$this->tracing->propagationHeaders(),
+        ];
 
         if ($config['token']) {
             $headers[self::TOKEN_HEADER] = $config['token'];

@@ -39,6 +39,16 @@ docker compose exec web-ui npm run build
 
 Ports can be changed with `WEB_PORT` and `API_PORT` (see [configuration.md](configuration.md)).
 
+### Tracing
+
+```bash
+make observability        # OTEL_ENABLED=true + Jaeger; UI at http://localhost:16686
+```
+
+Search for service `helpmedev-api` or `netkit`. A DNS lookup shows one trace spanning both services; the API's
+`X-Request-Id` is on the server spans (`helpmedev.request_id`) and the trace id is in the API's JSON logs
+(`extra.trace_id`). Run `make up` again to switch tracing off.
+
 ## Production
 
 ```bash

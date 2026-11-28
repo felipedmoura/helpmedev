@@ -19,13 +19,13 @@ type stubLookuper struct {
 	panic bool
 }
 
-func (s *stubLookuper) Lookup(_ context.Context, hostname string, types []dns.RecordType) (dns.Result, error) {
+func (s *stubLookuper) Lookup(ctx context.Context, hostname string, types []dns.RecordType) (dns.Result, error) {
 	s.calls++
 	if s.panic {
 		panic("boom")
 	}
 
-	return dns.NewService(stubResolver{}, "1.1.1.1:53", time.Second, 1).Lookup(context.Background(), hostname, types)
+	return dns.NewService(stubResolver{}, "1.1.1.1:53", time.Second, 1).Lookup(ctx, hostname, types)
 }
 
 type stubResolver struct{ dns.Resolver }

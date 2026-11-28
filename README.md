@@ -64,6 +64,7 @@ Details: [architecture overview](docs/architecture/overview.md) · [repository s
 | All tests (Pest, Vitest, go test) | `make test` |
 | Static analysis and formatting | `make lint` |
 | End-to-end (Playwright) | `make e2e` |
+| Tracing with Jaeger UI (OpenTelemetry) | `make observability` |
 | Everything CI runs | `make check` |
 
 Guides: [getting started](docs/guides/getting-started.md) · [configuration](docs/guides/configuration.md) ·

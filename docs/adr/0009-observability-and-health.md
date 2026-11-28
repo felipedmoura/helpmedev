@@ -24,5 +24,6 @@ without logging user data. Health checks must not become an amplification vector
 
 ## Consequences
 
-- No remote error tracking or metrics backend yet; adding OpenTelemetry later can reuse the request id.
+- No remote error tracking or metrics backend yet. Tracing was added in [ADR 0011](0011-opentelemetry-tracing.md),
+  reusing the request id.
 - Up to one minute after start-up, readiness reports `degraded` until the first probe completes.

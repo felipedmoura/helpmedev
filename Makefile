@@ -5,7 +5,7 @@ API          := $(COMPOSE) exec api
 WEB          := $(COMPOSE) exec web-ui
 GO           := docker run --rm -u $(shell id -u):$(shell id -g) -e GOCACHE=/tmp/gocache -e GOPATH=/tmp/gopath -v $(CURDIR)/services/netkit:/src -w /src golang:1.27-alpine
 
-.PHONY: help up down logs ps prod-up prod-down secrets \
+.PHONY: help up down observability logs ps prod-up prod-down secrets \
         test test-api test-web test-netkit lint lint-api lint-web lint-netkit format e2e check
 
 help: ## List targets
@@ -15,7 +15,10 @@ up: ## Start the development stack
 	$(COMPOSE) up -d --build
 
 down: ## Stop the development stack
-	$(COMPOSE) down
+	$(COMPOSE) --profile observability down
+
+observability: ## Start the development stack with tracing + Jaeger UI (http://localhost:16686)
+	OTEL_ENABLED=true $(COMPOSE) --profile observability up -d --build
 
 logs: ## Follow logs of every service
 	$(COMPOSE) logs -f
