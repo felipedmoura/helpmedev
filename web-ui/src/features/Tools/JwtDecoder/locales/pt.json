@@ -1,0 +1,26 @@
+{
+  "name": "Decodificador de JWT",
+  "description": "Decodifique o cabeçalho e o payload de um JSON Web Token e verifique a expiração. A assinatura não é validada.",
+  "token": "Token",
+  "placeholder": "Cole um JWT (cabeçalho.payload.assinatura)…",
+  "notVerified": "A decodificação acontece no seu navegador. A assinatura não é validada: nunca confie no conteúdo de um token sem validá-lo no servidor.",
+  "header": "Cabeçalho",
+  "payload": "Payload",
+  "timeClaims": "Claims de tempo",
+  "algNone": "Token sem assinatura: qualquer um pode forjá-lo.",
+  "claims": {
+    "exp": "expira em",
+    "nbf": "válido a partir de",
+    "iat": "emitido em"
+  },
+  "status": {
+    "valid": "Dentro da validade",
+    "expired": "Expirado",
+    "notYetValid": "Ainda não válido"
+  },
+  "invalid": {
+    "format": "Um JWT tem três partes separadas por pontos.",
+    "header": "O cabeçalho não é um JSON válido em Base64URL.",
+    "payload": "O payload não é um JSON válido em Base64URL."
+  }
+}

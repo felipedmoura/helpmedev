@@ -1,0 +1,26 @@
+{
+  "name": "Décodeur JWT",
+  "description": "Décodez l’en-tête et la charge utile d’un JSON Web Token et vérifiez son expiration. La signature n’est pas vérifiée.",
+  "token": "Jeton",
+  "placeholder": "Collez un JWT (en-tête.charge.signature)…",
+  "notVerified": "Le décodage a lieu dans votre navigateur. La signature n’est pas vérifiée : ne faites jamais confiance au contenu d’un jeton sans le valider côté serveur.",
+  "header": "En-tête",
+  "payload": "Charge utile",
+  "timeClaims": "Claims temporels",
+  "algNone": "Jeton non signé : n’importe qui peut le falsifier.",
+  "claims": {
+    "exp": "expire",
+    "nbf": "pas avant",
+    "iat": "émis"
+  },
+  "status": {
+    "valid": "Dans sa période de validité",
+    "expired": "Expiré",
+    "notYetValid": "Pas encore valide"
+  },
+  "invalid": {
+    "format": "Un JWT comporte trois parties séparées par des points.",
+    "header": "L’en-tête n’est pas un JSON valide encodé en Base64URL.",
+    "payload": "La charge utile n’est pas un JSON valide encodé en Base64URL."
+  }
+}

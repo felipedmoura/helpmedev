@@ -1,0 +1,25 @@
+{
+  "name": "Codificador / Decodificador de URL",
+  "description": "Codifique ou decodifique URLs e valores de query com percent-encoding e inspecione as partes e parâmetros de uma URL.",
+  "mode": "Modo",
+  "encode": "Codificar",
+  "decode": "Decodificar",
+  "scope": "Codificar como",
+  "scopeComponent": "Componente (valor de query, segmento)",
+  "scopeUri": "URL completa (mantém / ? # & =)",
+  "plusAsSpace": "Tratar + como espaço",
+  "input": "Entrada",
+  "output": "Saída",
+  "placeholder": "Digite ou cole um texto ou uma URL…",
+  "invalid": "A entrada contém uma sequência percent-encoded inválida.",
+  "breakdown": "Partes da URL",
+  "parts": {
+    "protocol": "Protocolo",
+    "username": "Usuário",
+    "host": "Host",
+    "port": "Porta",
+    "pathname": "Caminho",
+    "search": "Query",
+    "hash": "Fragmento"
+  }
+}

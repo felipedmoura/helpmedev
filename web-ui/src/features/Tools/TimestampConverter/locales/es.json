@@ -1,0 +1,24 @@
+{
+  "name": "Conversor de Timestamp",
+  "description": "Convierte timestamps Unix (segundos o milisegundos) y fechas entre ISO 8601, UTC y tu hora local.",
+  "input": "Timestamp o fecha",
+  "hint": "Segundos Unix, milisegundos o una fecha como 2024-02-29T12:00:00Z.",
+  "invalid": "No es un timestamp o fecha reconocible.",
+  "now": "Ahora",
+  "currentUnix": "Hora Unix actual",
+  "timeZone": "Zona horaria",
+  "results": "Conversiones",
+  "detected": {
+    "seconds": "Leído como segundos Unix.",
+    "milliseconds": "Leído como milisegundos Unix.",
+    "date": "Leído como fecha."
+  },
+  "views": {
+    "seconds": "Unix (segundos)",
+    "milliseconds": "Unix (milisegundos)",
+    "iso": "ISO 8601 (UTC)",
+    "rfc7231": "Fecha HTTP (UTC)",
+    "local": "Hora local",
+    "relative": "Relativo"
+  }
+}

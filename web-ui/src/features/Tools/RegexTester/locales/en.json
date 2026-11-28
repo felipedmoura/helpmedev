@@ -1,0 +1,25 @@
+{
+  "name": "Regex Tester",
+  "description": "Test JavaScript regular expressions with live highlighting, capture groups and replacement preview.",
+  "pattern": "Pattern",
+  "flags": "Flags",
+  "text": "Test text",
+  "highlighted": "Highlighted matches",
+  "matches_one": "{{count}} match",
+  "matches_other": "{{count}} matches",
+  "truncated": "showing the first 1000",
+  "replace": "Replace",
+  "replacement": "Replacement",
+  "replacementPlaceholder": "e.g. $<user> at $2 (optional)",
+  "replaced": "Result after replacement",
+  "invalid": "Invalid regular expression:",
+  "timeout": "The pattern took longer than {{ms}} ms and was stopped (possible catastrophic backtracking).",
+  "flag": {
+    "g": "global: find all matches",
+    "i": "ignore case",
+    "m": "multiline: ^ and $ match at line breaks",
+    "s": "dotAll: . matches line breaks",
+    "u": "unicode",
+    "y": "sticky: match from lastIndex only"
+  }
+}

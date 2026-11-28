@@ -5,15 +5,30 @@ import type { ToolCategory } from '_enums/Tool/ToolCategory';
 import { toolCategories } from '_enums/Tool/ToolCategory';
 import { base64Codec } from '_features/Tools/Base64Codec/manifest';
 import { dnsLookup } from '_features/Tools/DnsLookup/manifest';
+import { hashGenerator } from '_features/Tools/HashGenerator/manifest';
 import { jsonFormatter } from '_features/Tools/JsonFormatter/manifest';
+import { jwtDecoder } from '_features/Tools/JwtDecoder/manifest';
+import { regexTester } from '_features/Tools/RegexTester/manifest';
+import { timestampConverter } from '_features/Tools/TimestampConverter/manifest';
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
+import { urlCodec } from '_features/Tools/UrlCodec/manifest';
 import { uuidGenerator } from '_features/Tools/UuidGenerator/manifest';
 
 /**
  * Registered tools, in display order within their category.
  * To add a tool: create its folder with a manifest and add it here.
  */
-export const tools: readonly ToolManifest[] = [jsonFormatter, base64Codec, uuidGenerator, dnsLookup];
+export const tools: readonly ToolManifest[] = [
+  jsonFormatter,
+  base64Codec,
+  urlCodec,
+  uuidGenerator,
+  timestampConverter,
+  regexTester,
+  jwtDecoder,
+  hashGenerator,
+  dnsLookup,
+];
 
 export function findTool(id: string | undefined): ToolManifest | undefined {
   return tools.find((tool) => tool.id === id);

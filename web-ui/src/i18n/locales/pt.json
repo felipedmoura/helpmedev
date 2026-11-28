@@ -37,6 +37,18 @@
       "name": "Geradores",
       "description": "Crie identificadores e dados de teste."
     },
+    "converters": {
+      "name": "Conversores",
+      "description": "Converta valores entre formatos e unidades."
+    },
+    "text": {
+      "name": "Texto",
+      "description": "Busque, combine e transforme textos."
+    },
+    "security": {
+      "name": "Segurança",
+      "description": "Inspecione tokens e calcule resumos criptográficos."
+    },
     "network": {
       "name": "Rede",
       "description": "Inspecione a infraestrutura pública da internet."

@@ -1,0 +1,26 @@
+{
+  "name": "Decodificador de JWT",
+  "description": "Decodifica la cabecera y el payload de un JSON Web Token y comprueba su expiración. La firma no se verifica.",
+  "token": "Token",
+  "placeholder": "Pega un JWT (cabecera.payload.firma)…",
+  "notVerified": "La decodificación ocurre en tu navegador. La firma no se verifica: nunca confíes en el contenido de un token sin validarlo en el servidor.",
+  "header": "Cabecera",
+  "payload": "Payload",
+  "timeClaims": "Claims de tiempo",
+  "algNone": "Token sin firmar: cualquiera puede falsificarlo.",
+  "claims": {
+    "exp": "expira",
+    "nbf": "no antes de",
+    "iat": "emitido"
+  },
+  "status": {
+    "valid": "Dentro de su validez",
+    "expired": "Expirado",
+    "notYetValid": "Aún no válido"
+  },
+  "invalid": {
+    "format": "Un JWT tiene tres partes separadas por puntos.",
+    "header": "La cabecera no es un JSON válido en Base64URL.",
+    "payload": "El payload no es un JSON válido en Base64URL."
+  }
+}

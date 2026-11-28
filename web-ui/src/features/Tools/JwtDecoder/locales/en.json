@@ -1,0 +1,26 @@
+{
+  "name": "JWT Decoder",
+  "description": "Decode a JSON Web Token's header and payload, and check its expiry. The signature is not verified.",
+  "token": "Token",
+  "placeholder": "Paste a JWT (header.payload.signature)…",
+  "notVerified": "Decoding happens in your browser. The signature is not verified: never trust a token's contents without validating it on the server.",
+  "header": "Header",
+  "payload": "Payload",
+  "timeClaims": "Time claims",
+  "algNone": "Unsigned token: anyone can forge it.",
+  "claims": {
+    "exp": "expires",
+    "nbf": "not before",
+    "iat": "issued at"
+  },
+  "status": {
+    "valid": "Within validity",
+    "expired": "Expired",
+    "notYetValid": "Not yet valid"
+  },
+  "invalid": {
+    "format": "A JWT has three dot-separated parts.",
+    "header": "The header is not valid Base64URL-encoded JSON.",
+    "payload": "The payload is not valid Base64URL-encoded JSON."
+  }
+}

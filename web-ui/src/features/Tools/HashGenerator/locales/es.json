@@ -1,0 +1,15 @@
+{
+  "name": "Generador de Hash",
+  "description": "Calcula resúmenes MD5, SHA-1, SHA-256, SHA-384 y SHA-512 o HMAC de un texto.",
+  "input": "Texto",
+  "placeholder": "Escribe o pega un texto…",
+  "encoding": "Salida",
+  "hexLower": "Hex (minúsculas)",
+  "hexUpper": "Hex (mayúsculas)",
+  "hmacKey": "Clave HMAC (opcional)",
+  "hmacHint": "Con una clave se calcula el HMAC en lugar del resumen simple.",
+  "results": "Resúmenes",
+  "unavailable": "No disponible para HMAC",
+  "weakNotice": "MD5 y SHA-1 no son seguros para fines de seguridad; úsalos solo como checksum.",
+  "insecureContext": "Tu navegador solo permite calcular hashes en páginas seguras (HTTPS o localhost)."
+}

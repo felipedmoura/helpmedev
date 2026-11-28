@@ -2,11 +2,10 @@ import { useMemo, useState } from 'react';
 import { ArrowDownUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { decodeBase64, encodeBase64 } from '_features/Tools/Base64Codec/base64';
+import { decodeBase64, encodeBase64 } from '_utils/base64';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
-import { Button, Checkbox, CopyButton, Fieldset, TextArea } from '_ui';
-import { cx } from '_utils/cx';
+import { Button, Checkbox, CopyButton, Fieldset, SegmentedControl, TextArea } from '_ui';
 
 type Mode = 'encode' | 'decode';
 
@@ -41,25 +40,15 @@ export default function Base64Codec() {
     <div className="flex flex-col gap-5">
       <ToolToolbar>
         <Fieldset legend={t('mode')}>
-          <div role="radiogroup" className="border-line-strong inline-flex rounded-sm border-[1.5px] p-0.5">
-            {(['encode', 'decode'] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={mode === value}
-                onClick={() => {
-                  setMode(value);
-                }}
-                className={cx(
-                  'h-8 cursor-pointer rounded-[1px] px-3 font-mono text-sm font-medium transition-colors',
-                  mode === value ? 'bg-ink text-paper' : 'text-ink-muted hover:text-ink',
-                )}
-              >
-                {t(value)}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label={t('mode')}
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: 'encode', label: t('encode') },
+              { value: 'decode', label: t('decode') },
+            ]}
+          />
         </Fieldset>
         {mode === 'encode' && (
           <Checkbox

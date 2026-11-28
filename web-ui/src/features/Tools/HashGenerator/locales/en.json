@@ -1,0 +1,15 @@
+{
+  "name": "Hash Generator",
+  "description": "Compute MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests or HMACs of text.",
+  "input": "Text",
+  "placeholder": "Type or paste text…",
+  "encoding": "Output",
+  "hexLower": "Hex (lowercase)",
+  "hexUpper": "Hex (uppercase)",
+  "hmacKey": "HMAC key (optional)",
+  "hmacHint": "With a key, HMAC is computed instead of a plain digest.",
+  "results": "Digests",
+  "unavailable": "Not available for HMAC",
+  "weakNotice": "MD5 and SHA-1 are broken for security purposes; use them only for checksums.",
+  "insecureContext": "Your browser only allows hashing on secure pages (HTTPS or localhost)."
+}

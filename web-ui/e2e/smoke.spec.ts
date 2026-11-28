@@ -46,3 +46,15 @@ test('serves a not-found page for unknown tools', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 });
+
+test('evaluates regular expressions in a worker and stops runaway patterns', async ({ page }) => {
+  await page.goto('/tools/regex-tester');
+
+  await expect(page.getByText('2 matches')).toBeVisible();
+
+  await page.getByRole('textbox', { name: 'Pattern' }).fill('^(a+)+$');
+  await page.getByRole('textbox', { name: 'Test text' }).fill(`${'a'.repeat(40)}!`);
+
+  await expect(page.getByRole('alert')).toContainText('was stopped', { timeout: 5_000 });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Regex Tester');
+});

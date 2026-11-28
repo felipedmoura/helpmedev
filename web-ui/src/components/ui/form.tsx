@@ -9,14 +9,9 @@ export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cx(control, 'h-10 px-3', className)} {...props} />;
 }
 
-export function TextArea({ className, ...props }: ComponentProps<'textarea'>) {
-  return (
-    <textarea
-      spellCheck={false}
-      className={cx(control, 'min-h-64 resize-y p-3 leading-relaxed', className)}
-      {...props}
-    />
-  );
+/** `className` replaces the default min-height: equal-specificity Tailwind utilities cannot override each other. */
+export function TextArea({ className = 'min-h-64', ...props }: ComponentProps<'textarea'>) {
+  return <textarea spellCheck={false} className={cx(control, 'resize-y p-3 leading-relaxed', className)} {...props} />;
 }
 
 export function Select({ className, ...props }: ComponentProps<'select'>) {

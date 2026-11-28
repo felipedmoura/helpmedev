@@ -1,0 +1,25 @@
+{
+  "name": "Encodeur / Décodeur d’URL",
+  "description": "Encodez ou décodez des URL et des valeurs de requête (percent-encoding) et inspectez les parties et paramètres d’une URL.",
+  "mode": "Mode",
+  "encode": "Encoder",
+  "decode": "Décoder",
+  "scope": "Encoder comme",
+  "scopeComponent": "Composant (valeur de requête, segment)",
+  "scopeUri": "URL complète (conserve / ? # & =)",
+  "plusAsSpace": "Traiter + comme un espace",
+  "input": "Entrée",
+  "output": "Sortie",
+  "placeholder": "Saisissez ou collez du texte ou une URL…",
+  "invalid": "L’entrée contient une séquence percent-encoded invalide.",
+  "breakdown": "Décomposition de l’URL",
+  "parts": {
+    "protocol": "Protocole",
+    "username": "Utilisateur",
+    "host": "Hôte",
+    "port": "Port",
+    "pathname": "Chemin",
+    "search": "Requête",
+    "hash": "Fragment"
+  }
+}

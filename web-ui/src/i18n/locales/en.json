@@ -37,6 +37,18 @@
       "name": "Generators",
       "description": "Create identifiers and test data."
     },
+    "converters": {
+      "name": "Converters",
+      "description": "Convert values between formats and units."
+    },
+    "text": {
+      "name": "Text",
+      "description": "Search, match and transform text."
+    },
+    "security": {
+      "name": "Security",
+      "description": "Inspect tokens and compute digests."
+    },
     "network": {
       "name": "Network",
       "description": "Inspect public internet infrastructure."

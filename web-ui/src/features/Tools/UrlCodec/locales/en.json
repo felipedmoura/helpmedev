@@ -1,0 +1,25 @@
+{
+  "name": "URL Encoder / Decoder",
+  "description": "Percent-encode or decode URLs and query values, and inspect a URL's parts and parameters.",
+  "mode": "Mode",
+  "encode": "Encode",
+  "decode": "Decode",
+  "scope": "Encode as",
+  "scopeComponent": "Component (query value, path segment)",
+  "scopeUri": "Full URL (keep / ? # & =)",
+  "plusAsSpace": "Treat + as space",
+  "input": "Input",
+  "output": "Output",
+  "placeholder": "Type or paste text or a URL…",
+  "invalid": "The input contains an invalid percent-encoded sequence.",
+  "breakdown": "URL breakdown",
+  "parts": {
+    "protocol": "Protocol",
+    "username": "User",
+    "host": "Host",
+    "port": "Port",
+    "pathname": "Path",
+    "search": "Query",
+    "hash": "Fragment"
+  }
+}

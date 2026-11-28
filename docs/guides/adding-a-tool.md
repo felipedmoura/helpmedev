@@ -10,11 +10,11 @@ the browser cannot do the job (e.g. raw network access). Server tools need a jus
 ## 2. Create the tool folder (client-side example)
 
 ```text
-web-ui/src/features/Tools/HashGenerator/
+web-ui/src/features/Tools/CaseConverter/
 ├── manifest.ts          # metadata + lazy component + translations
-├── HashGenerator.tsx    # UI (default export)
-├── hash.ts              # pure logic, no React
-├── hash.test.ts         # unit tests for the logic
+├── CaseConverter.tsx    # UI (default export)
+├── case.ts              # pure logic, no React
+├── case.test.ts         # unit tests for the logic
 └── locales/
     ├── en.json          # source of truth for keys
     ├── pt.json
@@ -25,14 +25,14 @@ web-ui/src/features/Tools/HashGenerator/
 `locales/en.json` must contain `name` and `description`, plus any UI strings:
 
 ```json
-{ "name": "Hash Generator", "description": "Compute SHA-256 and other digests of text.", "input": "Text" }
+{ "name": "Case Converter", "description": "Convert text between camelCase, snake_case and more.", "input": "Text" }
 ```
 
 `manifest.ts`:
 
 ```ts
 import { lazy } from 'react';
-import { Hash } from 'lucide-react';
+import { CaseSensitive } from 'lucide-react';
 
 import { ToolCategory } from '_enums/Tool/ToolCategory';
 import { ToolProcessing } from '_enums/Tool/ToolProcessing';
@@ -43,15 +43,14 @@ import es from './locales/es.json';
 import fr from './locales/fr.json';
 import pt from './locales/pt.json';
 
-export const hashGenerator = defineTool({
-  id: 'hash-generator',                 // unique, kebab-case; URL is /tools/hash-generator
-  category: ToolCategory.Generators,
-  icon: Hash,
-  tags: ['sha256', 'digest', 'checksum'], // language-neutral search keywords
+export const caseConverter = defineTool({
+  id: 'case-converter',                 // unique, kebab-case; URL is /tools/case-converter
+  category: ToolCategory.Text,
+  icon: CaseSensitive,
+  tags: ['camelcase', 'snake_case', 'kebab-case'], // language-neutral search keywords
   processing: ToolProcessing.Client,
-  component: lazy(() => import('./HashGenerator')),
+  component: lazy(() => import('./CaseConverter')),
   messages: { en, pt, es, fr },          // type-checked against en.json
-  references: [{ label: 'FIPS 180-4', url: 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final' }],
 });
 ```
 
@@ -64,7 +63,7 @@ import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane } from '_layout/tool';
 import { TextArea } from '_ui';
 
-export default function HashGenerator() {
+export default function CaseConverter() {
   const { t } = useToolTranslation();   // keys from this tool's locales/*.json
   const [input, setInput] = useState('');
 
@@ -81,7 +80,12 @@ export default function HashGenerator() {
 Add one line to `web-ui/src/features/Tools/registry.ts`:
 
 ```ts
-export const tools: readonly ToolManifest[] = [jsonFormatter, base64Codec, uuidGenerator, hashGenerator, dnsLookup];
+export const tools: readonly ToolManifest[] = [
+  jsonFormatter,
+  // …
+  caseConverter,
+  dnsLookup,
+];
 ```
 
 Routing, the catalog card, category pages, search and translation loading are automatic.

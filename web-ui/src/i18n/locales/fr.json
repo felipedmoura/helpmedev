@@ -37,6 +37,18 @@
       "name": "Générateurs",
       "description": "Créez des identifiants et des données de test."
     },
+    "converters": {
+      "name": "Convertisseurs",
+      "description": "Convertissez des valeurs entre formats et unités."
+    },
+    "text": {
+      "name": "Texte",
+      "description": "Recherchez, correspondez et transformez du texte."
+    },
+    "security": {
+      "name": "Sécurité",
+      "description": "Inspectez des jetons et calculez des empreintes."
+    },
     "network": {
       "name": "Réseau",
       "description": "Inspectez l’infrastructure publique d’internet."

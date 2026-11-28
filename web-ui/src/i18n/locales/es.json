@@ -37,6 +37,18 @@
       "name": "Generadores",
       "description": "Crea identificadores y datos de prueba."
     },
+    "converters": {
+      "name": "Conversores",
+      "description": "Convierte valores entre formatos y unidades."
+    },
+    "text": {
+      "name": "Texto",
+      "description": "Busca, encuentra coincidencias y transforma texto."
+    },
+    "security": {
+      "name": "Seguridad",
+      "description": "Inspecciona tokens y calcula resúmenes criptográficos."
+    },
     "network": {
       "name": "Red",
       "description": "Inspecciona la infraestructura pública de internet."

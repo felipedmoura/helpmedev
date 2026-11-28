@@ -1,0 +1,25 @@
+{
+  "name": "Testeur de regex",
+  "description": "Testez des expressions régulières JavaScript avec surlignage en direct, groupes de capture et aperçu du remplacement.",
+  "pattern": "Motif",
+  "flags": "Drapeaux",
+  "text": "Texte de test",
+  "highlighted": "Correspondances surlignées",
+  "matches_one": "{{count}} correspondance",
+  "matches_other": "{{count}} correspondances",
+  "truncated": "affichage des 1000 premières",
+  "replace": "Remplacer",
+  "replacement": "Remplacement",
+  "replacementPlaceholder": "ex. : $<user> chez $2 (facultatif)",
+  "replaced": "Résultat après remplacement",
+  "invalid": "Expression régulière invalide :",
+  "timeout": "Le motif a pris plus de {{ms}} ms et a été arrêté (backtracking catastrophique possible).",
+  "flag": {
+    "g": "global : toutes les correspondances",
+    "i": "ignorer la casse",
+    "m": "multiline : ^ et $ aux sauts de ligne",
+    "s": "dotAll : . correspond aux sauts de ligne",
+    "u": "unicode",
+    "y": "sticky : uniquement à partir de lastIndex"
+  }
+}

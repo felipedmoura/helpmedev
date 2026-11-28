@@ -1,0 +1,25 @@
+{
+  "name": "Probador de Regex",
+  "description": "Prueba expresiones regulares de JavaScript con resaltado en vivo, grupos de captura y vista previa de reemplazo.",
+  "pattern": "Patrón",
+  "flags": "Flags",
+  "text": "Texto de prueba",
+  "highlighted": "Coincidencias resaltadas",
+  "matches_one": "{{count}} coincidencia",
+  "matches_other": "{{count}} coincidencias",
+  "truncated": "mostrando las primeras 1000",
+  "replace": "Reemplazar",
+  "replacement": "Reemplazo",
+  "replacementPlaceholder": "p. ej.: $<user> en $2 (opcional)",
+  "replaced": "Resultado tras el reemplazo",
+  "invalid": "Expresión regular no válida:",
+  "timeout": "El patrón tardó más de {{ms}} ms y se detuvo (posible backtracking catastrófico).",
+  "flag": {
+    "g": "global: busca todas las coincidencias",
+    "i": "ignora mayúsculas/minúsculas",
+    "m": "multiline: ^ y $ coinciden en saltos de línea",
+    "s": "dotAll: . coincide con saltos de línea",
+    "u": "unicode",
+    "y": "sticky: solo desde lastIndex"
+  }
+}

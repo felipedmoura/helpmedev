@@ -1,4 +1,4 @@
-import { decodeBase64, encodeBase64 } from '_features/Tools/Base64Codec/base64';
+import { decodeBase64, encodeBase64 } from '_utils/base64';
 
 describe('encodeBase64', () => {
   it('encodes UTF-8 text', () => {

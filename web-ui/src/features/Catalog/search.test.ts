@@ -16,7 +16,8 @@ describe('searchTools', () => {
   });
 
   it('matches localized names ignoring case and accents', () => {
-    expect(ids('CODIFICADOR')).toEqual(['base64']);
+    expect(ids('CODIFICADOR')).toEqual(['base64', 'url-encoder', 'jwt-decoder']);
+    expect(ids('decodificador jwt')).toEqual(['jwt-decoder']);
     expect(ids('formatador')).toEqual(['json-formatter']);
   });
 

@@ -4,5 +4,6 @@ export * from './copy-button';
 export * from './form';
 export * from './if';
 export * from './paper';
+export * from './segmented';
 export * from './spinner';
 export * from './typography';

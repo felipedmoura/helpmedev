@@ -1,0 +1,25 @@
+{
+  "name": "Testador de Regex",
+  "description": "Teste expressões regulares JavaScript com destaque em tempo real, grupos de captura e prévia de substituição.",
+  "pattern": "Padrão",
+  "flags": "Flags",
+  "text": "Texto de teste",
+  "highlighted": "Correspondências destacadas",
+  "matches_one": "{{count}} correspondência",
+  "matches_other": "{{count}} correspondências",
+  "truncated": "mostrando as primeiras 1000",
+  "replace": "Substituir",
+  "replacement": "Substituição",
+  "replacementPlaceholder": "ex.: $<user> em $2 (opcional)",
+  "replaced": "Resultado após a substituição",
+  "invalid": "Expressão regular inválida:",
+  "timeout": "O padrão levou mais de {{ms}} ms e foi interrompido (possível backtracking catastrófico).",
+  "flag": {
+    "g": "global: encontra todas as ocorrências",
+    "i": "ignora maiúsculas/minúsculas",
+    "m": "multiline: ^ e $ casam em quebras de linha",
+    "s": "dotAll: . casa quebras de linha",
+    "u": "unicode",
+    "y": "sticky: casa apenas a partir de lastIndex"
+  }
+}

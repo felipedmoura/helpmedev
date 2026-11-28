@@ -1,0 +1,15 @@
+{
+  "name": "Générateur de hash",
+  "description": "Calculez des empreintes MD5, SHA-1, SHA-256, SHA-384 et SHA-512 ou des HMAC d’un texte.",
+  "input": "Texte",
+  "placeholder": "Saisissez ou collez du texte…",
+  "encoding": "Sortie",
+  "hexLower": "Hex (minuscules)",
+  "hexUpper": "Hex (majuscules)",
+  "hmacKey": "Clé HMAC (facultative)",
+  "hmacHint": "Avec une clé, un HMAC est calculé au lieu d’une simple empreinte.",
+  "results": "Empreintes",
+  "unavailable": "Indisponible en HMAC",
+  "weakNotice": "MD5 et SHA-1 sont cassés pour la sécurité ; utilisez-les uniquement comme somme de contrôle.",
+  "insecureContext": "Votre navigateur n’autorise le hachage que sur des pages sécurisées (HTTPS ou localhost)."
+}
