@@ -21,7 +21,7 @@ export function Alert({
   return (
     <div
       role={tone === 'danger' ? 'alert' : undefined}
-      className={cx('flex items-start gap-2.5 rounded-sm px-3 py-2.5 text-sm', box, className)}
+      className={cx('animate-pop-in flex items-start gap-2.5 rounded-sm px-3 py-2.5 text-sm', box, className)}
       {...props}
     >
       <Icon aria-hidden className={cx('mt-0.5 size-4 shrink-0', iconClass)} />

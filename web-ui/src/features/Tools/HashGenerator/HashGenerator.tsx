@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -11,7 +11,7 @@ import {
 } from '_features/Tools/HashGenerator/hash';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolToolbar } from '_layout/tool';
-import { Button, CopyButton, Field, Input, Select, TextArea } from '_ui';
+import { Button, CopyButton, Field, Input, Output, Select, TextArea } from '_ui';
 
 type Digests = Partial<Record<HashAlgorithm, string | null>>;
 
@@ -122,13 +122,14 @@ export default function HashGenerator() {
       </ToolPane>
 
       <section aria-label={t('results')} className="bg-paper-raised rounded-md">
-        {hashAlgorithms.map((algorithm) => {
+        {hashAlgorithms.map((algorithm, rowIndex) => {
           const digest = digests[algorithm];
 
           return (
             <div
               key={algorithm}
-              className="border-line flex flex-col gap-1 border-t px-3 py-2.5 first:border-t-0 sm:flex-row sm:items-center sm:gap-4"
+              style={{ '--i': rowIndex } as CSSProperties}
+              className="reveal border-line flex flex-col gap-1 border-t px-3 py-2.5 first:border-t-0 sm:flex-row sm:items-center sm:gap-4"
             >
               <span className="w-28 shrink-0 font-mono text-sm font-semibold">
                 {hmacKey ? `HMAC-${algorithm}` : algorithm}
@@ -136,9 +137,9 @@ export default function HashGenerator() {
               {digest === null ? (
                 <span className="text-ink-muted flex-1 text-sm">{t('unavailable')}</span>
               ) : (
-                <output aria-label={algorithm} className="flex-1 font-mono text-sm break-all">
+                <Output aria-label={algorithm} className="flex-1">
                   {digest ?? ''}
-                </output>
+                </Output>
               )}
               <CopyButton value={digest ?? ''} variant="ghost" className="self-start sm:self-auto" />
             </div>

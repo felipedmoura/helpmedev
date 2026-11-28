@@ -7,8 +7,8 @@ const focusable =
   'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 const placements = {
-  top: 'items-start justify-center px-4 pt-[12vh]',
-  left: 'items-stretch justify-start',
+  top: { container: 'items-start justify-center px-4 pt-[12vh]', panel: 'animate-pop-in' },
+  left: { container: 'items-stretch justify-start', panel: 'animate-slide-in-left' },
 } as const;
 
 /**
@@ -71,9 +71,15 @@ export function Overlay({
   };
 
   return createPortal(
-    <div className={cx('fixed inset-0 z-50 flex', placements[placement])} onKeyDown={onKeyDown}>
-      <div aria-hidden className="absolute inset-0 bg-black/45" onClick={onClose} />
-      <div ref={panel} role="dialog" aria-modal="true" aria-label={label} className="relative flex max-w-full">
+    <div className={cx('fixed inset-0 z-50 flex', placements[placement].container)} onKeyDown={onKeyDown}>
+      <div aria-hidden className="animate-fade-in absolute inset-0 bg-black/45 backdrop-blur-[2px]" onClick={onClose} />
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        className={cx('relative flex max-w-full', placements[placement].panel)}
+      >
         {children}
       </div>
     </div>,

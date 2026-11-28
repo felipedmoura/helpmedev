@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { parseTimestamp, timestampViews, type TimestampViews } from '_features/Tools/TimestampConverter/timestamp';
 import { ToolToolbar } from '_layout/tool';
-import { Button, CopyButton, Field, Input } from '_ui';
+import { Button, CopyButton, Field, Input, Output } from '_ui';
 
 const ROWS: (keyof TimestampViews)[] = ['seconds', 'milliseconds', 'iso', 'rfc7231', 'local', 'relative'];
 
@@ -77,15 +77,16 @@ export default function TimestampConverter() {
 
       {views && (
         <section aria-label={t('results')} className="bg-paper-raised rounded-md">
-          {ROWS.map((row) => (
+          {ROWS.map((row, rowIndex) => (
             <div
               key={row}
-              className="border-line flex flex-col gap-1 border-t px-3 py-2.5 first:border-t-0 sm:flex-row sm:items-center sm:gap-4"
+              style={{ '--i': rowIndex } as CSSProperties}
+              className="reveal border-line flex flex-col gap-1 border-t px-3 py-2.5 first:border-t-0 sm:flex-row sm:items-center sm:gap-4"
             >
               <span className="text-ink-muted w-44 shrink-0 font-mono text-xs font-medium">{t(`views.${row}`)}</span>
-              <output aria-label={t(`views.${row}`)} className="flex-1 font-mono text-sm break-all">
+              <Output aria-label={t(`views.${row}`)} className="flex-1">
                 {views[row]}
-              </output>
+              </Output>
               <CopyButton value={views[row]} variant="ghost" className="self-start sm:self-auto" />
             </div>
           ))}

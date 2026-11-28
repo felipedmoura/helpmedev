@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Search } from 'lucide-react';
@@ -117,8 +118,12 @@ function LookupResults({ result }: { result: DnsLookupResult }) {
             </tr>
           </thead>
           <tbody>
-            {result.results.map((typeResult) => (
-              <tr key={typeResult.type} className="border-line border-t align-top">
+            {result.results.map((typeResult, rowIndex) => (
+              <tr
+                key={typeResult.type}
+                style={{ '--i': rowIndex } as CSSProperties}
+                className="reveal border-line hover:bg-paper-sunken/60 border-t align-top transition-colors"
+              >
                 <th scope="row" className="px-3 py-2.5 font-mono font-semibold">
                   {typeResult.type}
                 </th>

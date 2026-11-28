@@ -8,8 +8,8 @@ export function LoadingState({ label }: { label: string }) {
     <div className="flex flex-col gap-4 py-2" aria-busy="true">
       <Spinner label={label} className="text-ink-muted font-mono text-sm" />
       <div aria-hidden className="grid gap-4 lg:grid-cols-2">
-        <div className="bg-paper-sunken h-64 animate-pulse rounded-md" />
-        <div className="bg-paper-sunken h-64 animate-pulse rounded-md" />
+        <div className="skeleton h-64 rounded-md" />
+        <div className="skeleton h-64 rounded-md" />
       </div>
     </div>
   );
@@ -28,7 +28,7 @@ export function MessageState({
   action?: ReactNode;
 }) {
   return (
-    <div className="bg-paper-raised flex flex-col items-start gap-3 rounded-md p-6 sm:p-8">
+    <div className="bg-paper-raised animate-pop-in flex flex-col items-start gap-3 rounded-md p-6 sm:p-8">
       {code && <span className="text-accent-ink font-mono text-sm font-semibold">{code}</span>}
       <Heading level={2}>{title}</Heading>
       {body && (

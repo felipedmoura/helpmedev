@@ -3,7 +3,8 @@ import type { ComponentProps } from 'react';
 import { cx } from '_utils/cx';
 
 const variants = {
-  primary: 'bg-accent text-on-accent hover:brightness-95 active:brightness-90',
+  primary:
+    'bg-accent text-on-accent hover:shadow-[0_8px_20px_-8px_var(--accent)] hover:-translate-y-px hover:brightness-105 active:translate-y-0 active:brightness-95',
   secondary: 'bg-paper-sunken text-ink hover:bg-line',
   ghost: 'text-ink-muted hover:text-ink hover:bg-paper-sunken',
 } as const;
@@ -24,7 +25,7 @@ export function Button({ variant = 'secondary', size = 'md', className, type = '
     <button
       type={type}
       className={cx(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm font-mono font-medium whitespace-nowrap transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm font-mono font-medium whitespace-nowrap transition-[background-color,color,transform,box-shadow,filter] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
         variants[variant],
         sizes[size],
         className,

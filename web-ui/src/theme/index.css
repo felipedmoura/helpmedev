@@ -130,11 +130,92 @@
   }
 }
 
+/* Motion. Every animation is short and purposeful; reduced-motion collapses them (see bottom). */
+@theme {
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 160ms ease-out both;
+  --animate-pop-in: pop-in 200ms var(--ease-snap) both;
+  --animate-slide-in-left: slide-in-left 240ms var(--ease-snap) both;
+  --animate-page: page-in 300ms var(--ease-snap) both;
+  --animate-flash-a: flash-a 800ms ease-out;
+  --animate-flash-b: flash-b 800ms ease-out;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-wiggle: wiggle 450ms ease-in-out;
+  --animate-pop: pop 260ms var(--ease-snap);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+    }
+  }
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  /* Two identical keyframes let a value change restart the animation by swapping class names. */
+  @keyframes flash-a {
+    from {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+  }
+  @keyframes flash-b {
+    from {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes wiggle {
+    25% {
+      transform: rotate(-18deg);
+    }
+    60% {
+      transform: rotate(12deg);
+    }
+  }
+  @keyframes pop {
+    50% {
+      transform: scale(1.25);
+    }
+  }
+}
+
 @layer components {
   /* Staggered entrance; --i is the item index. */
   .reveal {
     animation: reveal 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  /* Placeholder block for content that is still loading. */
+  .skeleton {
+    background-image: linear-gradient(90deg, var(--paper-sunken) 30%, var(--line) 50%, var(--paper-sunken) 70%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
   }
 }
 

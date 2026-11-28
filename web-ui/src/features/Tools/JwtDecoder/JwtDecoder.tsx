@@ -89,7 +89,10 @@ export default function JwtDecoder() {
               <span className="text-ink-muted font-mono text-xs font-medium">{t('timeClaims')}</span>
               <dl className="bg-paper-raised grid grid-cols-[auto_1fr] rounded-md text-sm">
                 {result.timeClaims.map(({ claim, seconds }) => (
-                  <div key={claim} className="border-line col-span-2 grid grid-cols-subgrid border-t first:border-t-0">
+                  <div
+                    key={claim}
+                    className="animate-fade-in border-line col-span-2 grid grid-cols-subgrid border-t first:border-t-0"
+                  >
                     <dt className="px-3 py-2 font-mono font-semibold">
                       {claim} <span className="text-ink-muted font-normal">· {t(`claims.${claim}`)}</span>
                     </dt>

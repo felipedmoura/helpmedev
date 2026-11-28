@@ -38,14 +38,29 @@ export function SegmentedControl<Value extends string>({
     }
   };
 
+  const index = Math.max(
+    options.findIndex((option) => option.value === value),
+    0,
+  );
+
   return (
     <div
       ref={group}
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className="bg-paper-sunken inline-flex rounded-sm p-0.5"
+      style={{ gridTemplateColumns: `repeat(${String(options.length)}, minmax(0, 1fr))` }}
+      className="bg-paper-sunken relative inline-grid rounded-sm p-0.5"
     >
+      {/* The thumb slides between equal-width cells: pure CSS, no measuring. */}
+      <span
+        aria-hidden
+        style={{
+          width: `calc((100% - 4px) / ${String(options.length)})`,
+          transform: `translateX(${String(index * 100)}%)`,
+        }}
+        className="bg-paper-raised absolute top-0.5 bottom-0.5 left-0.5 rounded-[4px] shadow-sm transition-transform duration-300 ease-(--ease-snap)"
+      />
       {options.map((option) => (
         <button
           key={option.value}
@@ -57,8 +72,8 @@ export function SegmentedControl<Value extends string>({
             onChange(option.value);
           }}
           className={cx(
-            'h-8 cursor-pointer rounded-[4px] px-3 font-mono text-sm font-medium transition-colors',
-            value === option.value ? 'bg-paper-raised text-ink' : 'text-ink-muted hover:text-ink',
+            'relative h-8 cursor-pointer rounded-[4px] px-3 font-mono text-sm font-medium transition-colors duration-200',
+            value === option.value ? 'text-ink' : 'text-ink-muted hover:text-ink',
           )}
         >
           {option.label}

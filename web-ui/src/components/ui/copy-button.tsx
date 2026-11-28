@@ -10,7 +10,11 @@ export function CopyButton({ value, ...props }: Omit<ButtonProps, 'onClick' | 'c
 
   return (
     <Button size="sm" disabled={!value} onClick={() => void copy(value)} aria-live="polite" {...props}>
-      {copied ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
+      {copied ? (
+        <Check aria-hidden className="animate-pop text-ok size-3.5" />
+      ) : (
+        <Copy aria-hidden className="size-3.5" />
+      )}
       {copied ? t('actions.copied') : t('actions.copy')}
     </Button>
   );

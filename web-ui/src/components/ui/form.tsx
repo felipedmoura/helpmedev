@@ -1,9 +1,15 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 
+import { useFlashOnChange } from '_hooks/ui/useFlashOnChange';
 import { cx } from '_utils/cx';
 
+/**
+ * Shared look of text-like controls: a warm "editor" surface, an accent caret and a soft glow on focus.
+ * Read-only controls (outputs) switch to a sunken surface with an accent bar, so results look different from inputs.
+ */
 const control =
-  'bg-paper-raised text-ink border-line-strong placeholder:text-ink-subtle w-full rounded-sm border font-mono text-sm transition-colors focus-visible:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger';
+  'bg-paper-raised text-ink border-line-strong caret-accent placeholder:text-ink-subtle hover:border-ink-subtle w-full rounded-sm border font-mono text-sm transition-[border-color,box-shadow,background-color] duration-200 focus-visible:border-accent focus-visible:ring-accent/25 focus-visible:ring-4 focus-visible:outline-none aria-invalid:border-danger aria-invalid:ring-danger/20 aria-invalid:ring-4 read-only:bg-paper-sunken read-only:border-l-accent read-only:border-l-2 read-only:cursor-default';
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cx(control, 'h-10 px-3', className)} {...props} />;
@@ -11,19 +17,76 @@ export function Input({ className, ...props }: ComponentProps<'input'>) {
 
 /** `className` replaces the default min-height: equal-specificity Tailwind utilities cannot override each other. */
 export function TextArea({ className = 'min-h-64', ...props }: ComponentProps<'textarea'>) {
-  return <textarea spellCheck={false} className={cx(control, 'resize-y p-3 leading-relaxed', className)} {...props} />;
+  const flash = useFlashOnChange(props.readOnly ? String(props.value ?? '') : '');
+
+  return (
+    <textarea spellCheck={false} className={cx(control, 'resize-y p-3 leading-relaxed', flash, className)} {...props} />
+  );
 }
 
-export function Select({ className, ...props }: ComponentProps<'select'>) {
-  return <select className={cx(control, 'h-10 cursor-pointer px-2', className)} {...props} />;
+/** Native select (keeps keyboard, mobile pickers and screen readers) with a custom chevron that flips while focused. */
+export function Select({ className, children, ...props }: ComponentProps<'select'>) {
+  return (
+    <span className="group relative block w-full">
+      <select className={cx(control, 'h-10 cursor-pointer appearance-none pr-9 pl-3', className)} {...props}>
+        {children}
+      </select>
+      <ChevronDown
+        aria-hidden
+        className="text-ink-muted group-focus-within:text-accent-ink pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 transition-[transform,color] duration-200 group-focus-within:rotate-180"
+      />
+    </span>
+  );
 }
 
+/** Native checkbox drawn as a rounded box; the check is stroked in when selected. */
 export function Checkbox({ label, className, ...props }: Omit<ComponentProps<'input'>, 'type'> & { label: ReactNode }) {
   return (
-    <label className={cx('inline-flex cursor-pointer items-center gap-2 font-mono text-sm select-none', className)}>
-      <input type="checkbox" className="accent-accent size-4 cursor-pointer" {...props} />
+    <label
+      className={cx(
+        'text-ink-muted hover:text-ink has-[:checked]:text-ink inline-flex cursor-pointer items-center gap-2.5 font-mono text-sm transition-colors select-none',
+        className,
+      )}
+    >
+      <span className="has-[:checked]:animate-pop relative inline-grid size-[18px] shrink-0 place-items-center has-[:checked]:[&_path]:[stroke-dashoffset:0]">
+        <input
+          type="checkbox"
+          className="border-line-strong bg-paper-raised checked:border-accent checked:bg-accent hover:border-ink-subtle focus-visible:ring-accent/25 size-[18px] cursor-pointer appearance-none rounded-[5px] border transition-[background-color,border-color,transform] duration-150 focus-visible:ring-4 focus-visible:outline-none active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"
+          {...props}
+        />
+        <svg viewBox="0 0 16 16" aria-hidden className="text-on-accent pointer-events-none absolute size-3">
+          <path
+            d="M3.5 8.5l3 3 6-7"
+            pathLength="1"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="transition-[stroke-dashoffset] duration-200 ease-out [stroke-dasharray:1] [stroke-dashoffset:1]"
+          />
+        </svg>
+      </span>
       {label}
     </label>
+  );
+}
+
+/** Computed result shown inline (digests, converted values). Flashes when the value changes. */
+export function Output({ className, children, ...props }: ComponentProps<'output'>) {
+  const flash = useFlashOnChange(typeof children === 'string' ? children : '');
+
+  return (
+    <output
+      className={cx(
+        'bg-paper-sunken border-l-accent rounded-sm border border-l-2 border-transparent px-2.5 py-1.5 font-mono text-sm break-all',
+        flash,
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </output>
   );
 }
 

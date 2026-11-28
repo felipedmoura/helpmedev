@@ -18,6 +18,10 @@ four languages and easy to extend by contributors who only know React.
   signal colour (orange) for primary actions, focus and the brand mark. Structure comes from surface tone and
   spacing, not borders or shadows; only floating layers (command palette, drawer) get a shadow. Text colours
   are `ink` / `ink-muted` / `ink-subtle`, all AA on the surfaces they are used on (checked by axe).
+- **Motion**: short, purposeful animations defined once in `src/theme/index.css` (`animate-pop-in`, `animate-page`,
+  `animate-flash-*`, `skeleton`…): page and overlay entrances, tile hover, a sliding segmented-control thumb,
+  a stroked checkbox tick, and a flash on outputs when their value changes. `prefers-reduced-motion` collapses
+  all of them. Prefer CSS transitions over JavaScript animation.
 - **Shell**: a left sidebar (icon rail when collapsed, drawer below `lg`) with a fixed structure plus the
   adaptive Pinned/Recent lists (ADR 0010), and a command palette (Ctrl/⌘+K, or `/` outside text fields).
 - **Own UI primitives** in `src/components/ui` (Button, Paper, Field, Badge, Alert, Kbd…), re-exported from `_ui`. Features

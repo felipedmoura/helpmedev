@@ -25,7 +25,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
         aria-hidden
         className="bg-ink text-paper group-hover:bg-accent group-hover:text-on-accent flex size-8 items-center justify-center rounded-sm font-mono text-sm font-semibold transition-colors"
       >
-        ›_
+        ›<span className="group-hover:animate-blink">_</span>
       </span>
       {!compact && (
         <span className="text-lg font-extrabold tracking-[-0.03em]">
@@ -40,11 +40,13 @@ const itemClass =
   (collapsed: boolean, highlight: boolean) =>
   ({ isActive }: { isActive: boolean }) =>
     cx(
-      'flex h-7 items-center gap-2.5 rounded-sm text-sm transition-colors',
+      'group relative flex h-7 items-center gap-2.5 rounded-sm text-sm transition-[background-color,color,transform] duration-200',
+      'before:bg-accent before:absolute before:top-1.5 before:bottom-1.5 before:left-0 before:w-0.5 before:origin-center before:scale-y-0 before:rounded-full before:transition-transform before:duration-300',
       collapsed ? 'justify-center' : 'px-2',
       isActive && highlight
-        ? 'bg-accent-soft text-accent-ink font-medium'
+        ? 'bg-accent-soft text-accent-ink before:scale-y-100 font-medium'
         : 'text-ink-muted hover:bg-paper-sunken hover:text-ink',
+      !collapsed && 'hover:translate-x-0.5',
     );
 
 function NavItem({
@@ -65,7 +67,7 @@ function NavItem({
 }) {
   return (
     <NavLink to={to} end={end} title={collapsed ? label : undefined} className={itemClass(collapsed, highlight)}>
-      <Icon aria-hidden className="size-4 shrink-0" />
+      <Icon aria-hidden className="size-4 shrink-0 transition-transform duration-200 group-hover:scale-110" />
       <span className={collapsed ? 'sr-only' : 'truncate'}>{label}</span>
     </NavLink>
   );

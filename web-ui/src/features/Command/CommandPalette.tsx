@@ -257,13 +257,15 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
                         run(item);
                       }}
                       className={cx(
-                        'flex h-9 cursor-pointer items-center gap-3 rounded-sm px-2 text-sm',
+                        'flex h-9 cursor-pointer items-center gap-3 rounded-sm px-2 text-sm transition-colors duration-100',
                         current === activeIndex ? 'bg-accent-soft text-accent-ink' : 'text-ink',
                       )}
                     >
                       <Icon aria-hidden className="size-4 shrink-0" />
                       <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                      {current === activeIndex && <CornerDownLeft aria-hidden className="size-3.5 shrink-0" />}
+                      {current === activeIndex && (
+                        <CornerDownLeft aria-hidden className="animate-fade-in size-3.5 shrink-0" />
+                      )}
                     </li>
                   );
                 })}

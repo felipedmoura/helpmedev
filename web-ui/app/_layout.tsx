@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Outlet, ScrollRestoration } from 'react-router';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 
 import { CommandPaletteProvider } from '_features/Command/CommandPalette';
 import { Footer } from '_layout/Footer';
@@ -10,6 +10,7 @@ import { Sidebar } from '_layout/Sidebar';
 
 export function RootLayout({ children }: { children?: ReactNode }) {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
 
   return (
     <CommandPaletteProvider>
@@ -24,7 +25,11 @@ export function RootLayout({ children }: { children?: ReactNode }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <Header />
           <main id="main" className="flex-1">
-            <Container>{children ?? <Outlet />}</Container>
+            <Container>
+              <div key={pathname} className="animate-page">
+                {children ?? <Outlet />}
+              </div>
+            </Container>
           </main>
           <Footer />
         </div>

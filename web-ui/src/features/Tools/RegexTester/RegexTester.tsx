@@ -110,7 +110,7 @@ export default function RegexTester() {
                 <mark
                   key={index}
                   className={cx(
-                    'bg-accent text-on-accent rounded-[2px] px-px',
+                    'bg-accent text-on-accent animate-fade-in rounded-[2px] px-px',
                     // Adjacent matches are told apart by an underline, not a lighter (low-contrast) fill.
                     segment.match % 2 === 1 && 'decoration-on-accent underline decoration-2 underline-offset-2',
                   )}
@@ -126,7 +126,7 @@ export default function RegexTester() {
               {result.matches.slice(0, 100).map((match, index) => (
                 <li
                   key={`${String(match.index)}-${String(index)}`}
-                  className="border-line flex flex-col gap-1 border-t px-3 py-2 first:border-t-0"
+                  className="animate-fade-in border-line flex flex-col gap-1 border-t px-3 py-2 first:border-t-0"
                 >
                   <span>
                     <span className="text-ink-muted">

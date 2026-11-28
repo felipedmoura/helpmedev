@@ -24,7 +24,7 @@ export function ThemeToggle() {
       aria-label={`${t('theme.label')}: ${t(`theme.${theme}`)}`}
       title={`${t('theme.label')}: ${t(`theme.${theme}`)}`}
     >
-      <Icon aria-hidden className="size-4" />
+      <Icon key={theme} aria-hidden className="animate-pop-in size-4" />
     </Button>
   );
 }

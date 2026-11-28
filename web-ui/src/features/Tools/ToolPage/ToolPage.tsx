@@ -63,7 +63,11 @@ export function ToolPage({ tool }: { tool: ToolManifest }) {
                     togglePin(tool.id);
                   }}
                 >
-                  <PinIcon aria-hidden className="size-3.5" />
+                  <PinIcon
+                    key={String(pinned)}
+                    aria-hidden
+                    className={pinned ? 'animate-wiggle text-accent-ink size-3.5' : 'size-3.5'}
+                  />
                   {t(pinned ? 'tool.pinned' : 'tool.pin')}
                 </Button>
               </div>
