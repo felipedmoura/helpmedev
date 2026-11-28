@@ -1,0 +1,52 @@
+# Contributing to HelpMeDev
+
+Thanks for helping! This guide covers the workflow; technical details live in [docs/](docs/README.md).
+
+## Ways to contribute
+
+- **Add a tool** — the most valuable contribution. Open a *Tool proposal* issue first to agree on scope, then
+  follow [docs/guides/adding-a-tool.md](docs/guides/adding-a-tool.md). Most tools only touch `web-ui/`.
+- **Fix a bug** — open (or pick) a *Bug report* issue and reference it in your PR.
+- **Translations** — every UI string exists in `en`, `pt`, `es`, `fr`; improvements by native speakers are welcome.
+- **Docs** — anything unclear is a bug.
+
+## Workflow
+
+1. Fork and create a branch from `development`: `feat/hash-generator`, `fix/json-error-position`.
+2. Start the stack: `docker compose up -d --build` (only Docker is required).
+3. Make focused changes with tests.
+4. Run `make check` (lint + unit/integration tests + E2E). CI runs the same.
+5. Open a pull request against `development` and fill in the template.
+
+## Commit messages
+
+[Conventional Commits](https://www.conventionalcommits.org/), in English:
+
+```text
+feat(tools): add hash generator
+fix(api): return 503 when netkit times out
+docs(adr): record decision on persistence
+test(web-ui): cover base64 url-safe decoding
+refactor(api): extract dns cache key builder
+chore(deps): bump vite
+```
+
+Scopes: `api`, `web-ui`, `netkit`, `tools`, `infra`, `ci`, `docs`, `adr`, `deps`.
+Do not add AI co-author trailers.
+
+## Requirements for every PR
+
+- Tests for new behavior; existing tests are never weakened to make code pass.
+- UI strings translated in all four locales (parity tests enforce it).
+- No secrets, personal data or real tokens in code, fixtures or screenshots.
+- Client-side processing unless the server is truly needed ([ADR 0003](docs/adr/0003-client-side-processing-by-default.md)).
+- No new dependency without a short justification in the PR description (maintenance, size, license).
+- Structural changes come with an ADR ([docs/adr](docs/adr/README.md)).
+
+## Review
+
+Maintainers review for correctness, security, privacy, accessibility and consistency with the
+[conventions](docs/guides/conventions.md). Expect suggestions; small PRs get merged faster.
+
+By contributing you agree that your contributions are licensed under the [MIT License](LICENSE) and you follow
+the [Code of Conduct](CODE_OF_CONDUCT.md).

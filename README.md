@@ -1,0 +1,67 @@
+# HelpMeDev
+
+Free, open-source developer tools that run in your browser. No sign-up, no tracking.
+
+HelpMeDev gathers small utilities developers reach for every day — formatters, encoders, generators and
+network tools — behind one fast, accessible, multilingual interface (English, Português, Español, Français).
+Tools process your input **locally** whenever possible; the few that need a server say so explicitly.
+
+## Tools
+
+| Tool | Category | Runs |
+|---|---|---|
+| JSON Formatter — pretty-print, minify, sort keys, exact numbers, error positions | Formatters | Browser |
+| Base64 Encoder / Decoder — UTF-8, URL-safe alphabet | Encoders | Browser |
+| UUID Generator — v4 and time-ordered v7, bulk | Generators | Browser |
+| DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
+
+## Quick start
+
+Requires Docker with Compose v2.
+
+```bash
+docker compose up -d --build
+```
+
+Open http://localhost:5173 (web UI) — the API answers on http://localhost:8000/api/v1.
+`make help` lists shortcuts for tests, linting and E2E.
+
+Production: see [docs/guides/getting-started.md](docs/guides/getting-started.md#production).
+
+## Architecture
+
+```text
+browser → web-ui (React SPA, nginx) → api (Laravel) → netkit (Go, internal)
+                                          ↘ redis (cache, queue, rate limits)
+```
+
+- **web-ui** — React 19 + TypeScript + Vite + Tailwind 4. Tool registry, client-side processing, i18n.
+- **api** — PHP 8.5 + Laravel 13 (FrankenPHP). Versioned REST API, validation, rate limiting, localization.
+- **netkit** — Go 1.27, standard library only. Concurrent DNS resolution with strict timeouts.
+- **redis** — cache, queue and rate-limit counters (no persistence). There is no database and no authentication.
+
+Details: [architecture overview](docs/architecture/overview.md) · [repository structure](docs/architecture/structure.md) ·
+[decisions (ADRs)](docs/adr/README.md) · [REST API (OpenAPI)](docs/api/openapi.yaml).
+
+## Development
+
+| Task | Command |
+|---|---|
+| Start / stop | `make up` / `make down` |
+| All tests (Pest, Vitest, go test) | `make test` |
+| Static analysis and formatting | `make lint` |
+| End-to-end (Playwright) | `make e2e` |
+| Everything CI runs | `make check` |
+
+Guides: [getting started](docs/guides/getting-started.md) · [configuration](docs/guides/configuration.md) ·
+[adding a tool](docs/guides/adding-a-tool.md) · [testing](docs/guides/testing.md) ·
+[conventions](docs/guides/conventions.md).
+
+## Contributing
+
+Contributions are welcome — new tools especially. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
