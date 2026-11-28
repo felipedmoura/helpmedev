@@ -1,9 +1,10 @@
-import { Home, PanelLeftClose, PanelLeftOpen, Search, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronRight, Home, PanelLeftClose, PanelLeftOpen, Search, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 
 import { ResourceSectionInfo, resourceSections } from '_enums/ExternalResource/ResourceSection';
-import { ToolCategoryInfo } from '_enums/Tool/ToolCategory';
+import { ToolCategoryGroups, ToolCategoryInfo, toolCategoryGroups, type ToolCategory } from '_enums/Tool/ToolCategory';
 import { shortcutLabel } from '_features/Command/palette-context';
 import { usePalette } from '_features/Command/palette-context';
 import { LocaleSwitcher } from '_features/Common/LocaleSwitcher';
@@ -168,6 +169,13 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
   const { t } = useTranslation();
   const { clearHistory } = useUsage();
   const lists = useToolLists({ recent: 3 });
+  const { pathname } = useLocation();
+  // Categories the user opened or closed by hand; otherwise only the one holding the current page is open.
+  const [expanded, setExpanded] = useState<Partial<Record<ToolCategory, boolean>>>({});
+  const activeCategory = categoriesInUse.find(
+    (category) =>
+      pathname === categoryPath(category) || toolsInCategory(category).some((tool) => pathname === toolPath(tool.id)),
+  );
   const pinnedIds = new Set(lists.pinned.map((tool) => tool.id));
   const recent = lists.recent.filter((tool) => !pinnedIds.has(tool.id));
 
@@ -211,35 +219,106 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
         </NavSection>
       )}
 
-      {categoriesInUse.map((category) => {
-        const name = t(`categories.${category}.name`);
-        const Icon = ToolCategoryInfo[category].icon;
+      {toolCategoryGroups.map((group) => {
+        const members = categoriesInUse.filter((category) => ToolCategoryGroups[group].includes(category));
+
+        if (members.length === 0) {
+          return null;
+        }
 
         return (
-          <section key={category} aria-label={name} className="flex flex-col gap-0.5">
-            {!collapsed && (
-              <div className="flex h-5 items-center px-2">
-                <Link
-                  to={categoryPath(category)}
-                  className="text-ink-subtle hover:text-ink font-mono text-[11px] font-medium"
-                >
-                  {name}
-                </Link>
+          <div key={group} role="group" aria-label={t(`nav.groups.${group}`)} className="flex flex-col gap-1">
+            {collapsed ? (
+              <hr className="border-line mx-2" />
+            ) : (
+              <div className="px-2">
+                <Eyebrow>{t(`nav.groups.${group}`)}</Eyebrow>
               </div>
             )}
-            <ul className="flex flex-col gap-0.5">
-              {collapsed && (
-                <li aria-hidden className="text-ink-subtle flex h-5 items-center justify-center">
-                  <Icon className="size-3" />
-                </li>
-              )}
-              {toolsInCategory(category).map((tool) => (
-                <li key={tool.id}>
-                  <ToolNavItem tool={tool} collapsed={collapsed} />
-                </li>
-              ))}
-            </ul>
-          </section>
+            {members.map((category) => {
+              const name = t(`categories.${category}.name`);
+              const Icon = ToolCategoryInfo[category].icon;
+              const categoryTools = toolsInCategory(category);
+              const open = (expanded[category] ?? category === activeCategory) && !collapsed;
+
+              // The icon rail has no room for lists: one icon per category opens its page.
+              if (collapsed) {
+                return (
+                  <ul key={category}>
+                    <li>
+                      <NavItem to={categoryPath(category)} icon={Icon} label={name} collapsed />
+                    </li>
+                  </ul>
+                );
+              }
+
+              return (
+                <section key={category} aria-label={name} className="flex flex-col gap-0.5">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={`nav-${category}`}
+                    onClick={() => {
+                      setExpanded((current) => {
+                        if (open) {
+                          return { ...current, [category]: false };
+                        }
+
+                        // Categories of the same section may stay open together; opening one from another section closes the rest.
+                        const siblings = ToolCategoryGroups[group];
+                        const closed = Object.fromEntries(
+                          categoriesInUse.filter((other) => !siblings.includes(other)).map((other) => [other, false]),
+                        );
+
+                        return { ...current, ...closed, [category]: true };
+                      });
+                    }}
+                    className="text-ink-muted hover:bg-paper-sunken hover:text-ink focus-visible:ring-accent/40 group flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-sm px-2 text-sm font-medium transition-colors focus-visible:ring-4 focus-visible:outline-none"
+                  >
+                    <Icon aria-hidden className="size-4 shrink-0" />
+                    <span className="flex-1 truncate text-left">{name}</span>
+                    <span className="text-ink-subtle font-mono text-[11px]">{categoryTools.length}</span>
+                    <ChevronRight
+                      aria-hidden
+                      className={cx(
+                        'text-ink-subtle size-3.5 shrink-0 transition-transform duration-200',
+                        open && 'rotate-90',
+                      )}
+                    />
+                  </button>
+                  {/* Always mounted so the height can animate (0fr → 1fr); closed content is inert and hidden from assistive tech. */}
+                  <div
+                    aria-hidden={!open}
+                    inert={!open}
+                    className={cx(
+                      'grid transition-[grid-template-rows,opacity] duration-300 ease-(--ease-snap) motion-reduce:transition-none',
+                      open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+                    )}
+                  >
+                    <ul
+                      id={`nav-${category}`}
+                      className="border-line ml-4 flex min-h-0 flex-col gap-0.5 overflow-hidden border-l pl-1.5"
+                    >
+                      <li>
+                        <NavLink
+                          to={categoryPath(category)}
+                          end
+                          className="text-ink-subtle hover:text-ink flex h-7 items-center px-2 font-mono text-[11px] hover:underline"
+                        >
+                          {t('nav.viewAll')}
+                        </NavLink>
+                      </li>
+                      {categoryTools.map((tool) => (
+                        <li key={tool.id}>
+                          <ToolNavItem tool={tool} collapsed={false} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              );
+            })}
+          </div>
         );
       })}
 
@@ -270,14 +349,14 @@ export function Sidebar() {
     <aside
       className={cx(
         'bg-paper-raised sticky top-0 z-30 hidden h-dvh shrink-0 flex-col gap-4 px-3 py-4 transition-[width] lg:flex',
-        sidebarCollapsed ? 'w-16' : 'w-64',
+        sidebarCollapsed ? 'w-16' : 'w-80',
       )}
     >
       <div className={cx('flex items-center', sidebarCollapsed ? 'justify-center' : 'px-1')}>
         <Brand compact={sidebarCollapsed} />
       </div>
       <SearchTrigger collapsed={sidebarCollapsed} />
-      <div className="-mx-1 flex-1 overflow-y-auto px-1">
+      <div className="scroll-clean -mx-1 flex-1 overflow-y-auto px-1">
         <SidebarNav collapsed={sidebarCollapsed} />
       </div>
       <div className={cx('flex items-center gap-1', sidebarCollapsed ? 'flex-col' : 'justify-between')}>

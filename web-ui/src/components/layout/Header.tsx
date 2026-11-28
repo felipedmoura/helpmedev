@@ -54,7 +54,7 @@ export function Header() {
                 <X aria-hidden className="size-4" />
               </Button>
             </div>
-            <div className="-mx-1 flex-1 overflow-y-auto px-1">
+            <div className="scroll-clean -mx-1 flex-1 overflow-y-auto px-1">
               <SidebarNav />
             </div>
             <div className="flex items-center justify-between">

@@ -89,12 +89,30 @@ describe('navigation and personalization', () => {
     mockApi(() => undefined);
   });
 
-  it('keeps every tool one click away from any page', () => {
+  it('opens the current category and expands others on demand', async () => {
+    const user = userEvent.setup();
     renderApp('/categories/network');
 
-    for (const name of [/JSON Formatter/, /Base64/, /UUID Generator/, /DNS Lookup/, /JWT/, /Regex/]) {
+    expect(sidebar().getByRole('link', { name: /DNS Lookup/ })).toBeInTheDocument();
+    expect(sidebar().queryByRole('link', { name: /JSON Formatter/ })).not.toBeInTheDocument();
+
+    const formatters = sidebar().getByRole('button', { name: /Formatters/ });
+    expect(formatters).toHaveAttribute('aria-expanded', 'false');
+    await user.click(formatters);
+    expect(formatters).toHaveAttribute('aria-expanded', 'true');
+    for (const name of [/JSON Formatter/]) {
       expect(sidebar().getByRole('link', { name })).toBeInTheDocument();
     }
+    await user.click(sidebar().getByRole('button', { name: /Encoders/ }));
+    expect(formatters).toHaveAttribute('aria-expanded', 'true');
+
+    // Opening a category from another section closes the ones of this section.
+    await user.click(sidebar().getByRole('button', { name: /Generators/ }));
+    expect(formatters).toHaveAttribute('aria-expanded', 'false');
+    expect(sidebar().getByRole('button', { name: /Encoders/ })).toHaveAttribute('aria-expanded', 'false');
+    expect(sidebar().getByRole('button', { name: /Network/ })).toHaveAttribute('aria-expanded', 'false');
+    expect(sidebar().getByRole('button', { name: /Generators/ })).toHaveAttribute('aria-expanded', 'true');
+    expect(sidebar().queryByRole('link', { name: /JSON Formatter/ })).not.toBeInTheDocument();
     expect(sidebar().getByRole('link', { name: 'Resources' })).toHaveAttribute('href', '/resources');
   });
 
@@ -103,7 +121,7 @@ describe('navigation and personalization', () => {
 
     const recent = await screen.findByRole('region', { name: 'Recent' });
     expect(within(recent).getByRole('link', { name: /UUID Generator/ })).toBeInTheDocument();
-    expect(sidebar().getByRole('link', { name: /JSON Formatter/ })).toBeInTheDocument();
+    expect(sidebar().getByRole('button', { name: /Generators/ })).toHaveAttribute('aria-expanded', 'true');
 
     expect(Object.keys(parseUsage(localStorage.getItem('helpmedev.usage.v1')).tools)).toEqual(['uuid-generator']);
   });
@@ -218,6 +236,7 @@ describe('mobile menu', () => {
 
     await user.click(screen.getByRole('button', { name: 'Menu' }));
     const dialog = screen.getByRole('dialog', { name: 'Menu' });
+    await user.click(within(dialog).getByRole('button', { name: /Network/ }));
     expect(within(dialog).getByRole('link', { name: /DNS Lookup/ })).toBeInTheDocument();
 
     await user.keyboard('{Escape}');

@@ -217,10 +217,33 @@
 }
 
 @layer components {
-  /* Staggered entrance; --i is the item index. */
+  /* Staggered entrance; --i is the item index. The stagger is capped so long lists never wait seconds to appear. */
   .reveal {
     animation: reveal 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 45ms);
+    animation-delay: calc(min(var(--i, 0), 10) * 45ms);
+  }
+
+  /* Slim, quiet scrollbar: a thin thumb that only darkens on hover. */
+  .scroll-clean {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .scroll-clean:hover {
+    scrollbar-color: var(--line-strong, var(--ink-subtle)) transparent;
+  }
+
+  .scroll-clean::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scroll-clean::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 999px;
+  }
+
+  .scroll-clean:hover::-webkit-scrollbar-thumb {
+    background: var(--line-strong, var(--ink-subtle));
   }
 
   /* Placeholder block for content that is still loading. */
