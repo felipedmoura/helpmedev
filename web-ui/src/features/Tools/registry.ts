@@ -15,6 +15,7 @@ import { urlCodec } from '_features/Tools/UrlCodec/manifest';
 import { uuidGenerator } from '_features/Tools/UuidGenerator/manifest';
 import { documentTools } from '_features/Tools/Documents/manifests';
 import { identityTools } from '_features/Tools/Identity/manifests';
+import { geometryTools, mathTools } from '_features/Tools/Math/manifests';
 
 /**
  * Registered tools, in display order within their category.
@@ -31,6 +32,8 @@ export const tools: readonly ToolManifest[] = [
   hashGenerator,
   ...documentTools,
   ...identityTools,
+  ...mathTools,
+  ...geometryTools,
   dnsLookup,
 ];
 
