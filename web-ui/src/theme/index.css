@@ -142,6 +142,8 @@
   --animate-shimmer: shimmer 1.4s linear infinite;
   --animate-blink: blink 1s steps(1) infinite;
   --animate-wiggle: wiggle 450ms ease-in-out;
+  --animate-wave: wave 520ms ease-in-out both;
+  --animate-glow: glow 2.4s ease-in-out infinite;
   --animate-pop: pop 260ms var(--ease-snap);
 
   @keyframes fade-in {
@@ -195,6 +197,16 @@
     }
     60% {
       transform: rotate(12deg);
+    }
+  }
+  @keyframes wave {
+    40% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes glow {
+    50% {
+      box-shadow: 0 0 0 5px var(--accent-soft);
     }
   }
   @keyframes pop {

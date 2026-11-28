@@ -16,20 +16,46 @@ import { useToolLists, useUsage } from '_state/usage-context';
 import { Button, Eyebrow, Kbd } from '_ui';
 import { cx } from '_utils/cx';
 
+/** Wordmark letters (ASCII), so each one can join the hover wave; the accent letters keep their colour. */
+const wordmark = [
+  ...['h', 'e', 'l', 'p'].map((char) => ({ char, accent: false })),
+  ...['m', 'e'].map((char) => ({ char, accent: true })),
+  ...['d', 'e', 'v'].map((char) => ({ char, accent: false })),
+];
+
+/**
+ * Logo: the `›_` prompt blinks on its own, and on hover the tile tilts and glows, the chevron
+ * slides forward and the wordmark does a letter-by-letter wave.
+ */
 export function Brand({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation();
 
   return (
-    <Link to={homePath} aria-label={t('app.home')} className="group flex shrink-0 items-center gap-2">
+    <Link
+      to={homePath}
+      aria-label={t('app.home')}
+      className="group animate-pop-in flex shrink-0 items-center gap-2 active:scale-95"
+    >
       <span
         aria-hidden
-        className="bg-ink text-paper group-hover:bg-accent group-hover:text-on-accent flex size-8 items-center justify-center rounded-sm font-mono text-sm font-semibold transition-colors"
+        className="bg-ink text-paper group-hover:bg-accent group-hover:text-on-accent flex size-8 items-center justify-center rounded-sm font-mono text-sm font-semibold transition-[background-color,color,transform,box-shadow] duration-300 ease-(--ease-snap) group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-[0_0_0_4px_var(--accent-soft)]"
       >
-        ›<span className="group-hover:animate-blink">_</span>
+        <span className="inline-block transition-transform duration-300 ease-(--ease-snap) group-hover:translate-x-0.5">
+          ›
+        </span>
+        <span className="animate-blink">_</span>
       </span>
       {!compact && (
-        <span className="text-lg font-extrabold tracking-[-0.03em]">
-          help<span className="text-accent-ink">me</span>dev
+        <span aria-hidden className="text-lg font-extrabold tracking-[-0.03em]">
+          {wordmark.map(({ char, accent }, index) => (
+            <span
+              key={index}
+              style={{ animationDelay: `${String(index * 45)}ms` }}
+              className={cx('group-hover:animate-wave inline-block', accent && 'text-accent-ink')}
+            >
+              {char}
+            </span>
+          ))}
         </span>
       )}
     </Link>
@@ -243,7 +269,7 @@ export function Sidebar() {
   return (
     <aside
       className={cx(
-        'bg-paper-raised sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 px-3 py-4 transition-[width] lg:flex',
+        'bg-paper-raised sticky top-0 z-30 hidden h-dvh shrink-0 flex-col gap-4 px-3 py-4 transition-[width] lg:flex',
         sidebarCollapsed ? 'w-16' : 'w-64',
       )}
     >
