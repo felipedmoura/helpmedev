@@ -38,14 +38,13 @@ export default function JsonFormatter() {
               {...props}
               value={indent}
               disabled={minify}
-              onChange={(e) => {
-                setIndent(e.target.value as JsonIndent);
-              }}
-            >
-              <option value="2">{t('indentSpaces', { count: 2 })}</option>
-              <option value="4">{t('indentSpaces', { count: 4 })}</option>
-              <option value="tab">{t('indentTab')}</option>
-            </Select>
+              onValueChange={setIndent}
+              options={[
+                { value: '2', label: t('indentSpaces', { count: 2 }) },
+                { value: '4', label: t('indentSpaces', { count: 4 }) },
+                { value: 'tab', label: t('indentTab') },
+              ]}
+            />
           )}
         </Field>
         <Checkbox

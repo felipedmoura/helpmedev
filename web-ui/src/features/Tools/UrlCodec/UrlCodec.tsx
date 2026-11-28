@@ -51,13 +51,12 @@ export default function UrlCodec() {
               <Select
                 {...props}
                 value={encodeMode}
-                onChange={(e) => {
-                  setEncodeMode(e.target.value as UrlEncodeMode);
-                }}
-              >
-                <option value="component">{t('scopeComponent')}</option>
-                <option value="uri">{t('scopeUri')}</option>
-              </Select>
+                onValueChange={setEncodeMode}
+                options={[
+                  { value: 'component', label: t('scopeComponent') },
+                  { value: 'uri', label: t('scopeUri') },
+                ]}
+              />
             )}
           </Field>
         ) : (

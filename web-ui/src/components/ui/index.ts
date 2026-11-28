@@ -8,5 +8,6 @@ export * from './if';
 export * from './kbd';
 export * from './paper';
 export * from './segmented';
+export * from './select';
 export * from './spinner';
 export * from './typography';

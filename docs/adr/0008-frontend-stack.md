@@ -20,7 +20,7 @@ four languages and easy to extend by contributors who only know React.
   are `ink` / `ink-muted` / `ink-subtle`, all AA on the surfaces they are used on (checked by axe).
 - **Motion**: short, purposeful animations defined once in `src/theme/index.css` (`animate-pop-in`, `animate-page`,
   `animate-flash-*`, `skeleton`…): page and overlay entrances, tile hover, a sliding segmented-control thumb,
-  a stroked checkbox tick, and a flash on outputs when their value changes. `prefers-reduced-motion` collapses
+  a stroked checkbox tick, a custom select list (native popups cannot be themed), and a flash on outputs when their value changes. `prefers-reduced-motion` collapses
   all of them. Prefer CSS transitions over JavaScript animation.
 - **Shell**: a left sidebar (icon rail when collapsed, drawer below `lg`) with a fixed structure plus the
   adaptive Pinned/Recent lists (ADR 0010), and a command palette (Ctrl/⌘+K, or `/` outside text fields).

@@ -55,7 +55,8 @@ describe('catalog', () => {
     const user = userEvent.setup();
     renderApp('/');
 
-    await user.selectOptions(screen.getByLabelText('Language'), 'pt');
+    await user.click(screen.getByRole('combobox', { name: 'Language' }));
+    await user.click(screen.getByRole('option', { name: 'Português' }));
 
     expect(screen.getByRole('heading', { level: 2, name: 'Formatadores' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('pt');

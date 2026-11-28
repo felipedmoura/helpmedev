@@ -1,5 +1,4 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
-import { ChevronDown } from 'lucide-react';
 
 import { useFlashOnChange } from '_hooks/ui/useFlashOnChange';
 import { cx } from '_utils/cx';
@@ -8,11 +7,11 @@ import { cx } from '_utils/cx';
  * Shared look of text-like controls: a warm "editor" surface, an accent caret and a soft glow on focus.
  * Read-only controls (outputs) switch to a sunken surface with an accent bar, so results look different from inputs.
  */
-const control =
+export const controlStyles =
   'bg-paper-raised text-ink border-line-strong caret-accent placeholder:text-ink-subtle hover:border-ink-subtle w-full rounded-sm border font-mono text-sm transition-[border-color,box-shadow,background-color] duration-200 focus-visible:border-accent focus-visible:ring-accent/25 focus-visible:ring-4 focus-visible:outline-none aria-invalid:border-danger aria-invalid:ring-danger/20 aria-invalid:ring-4 read-only:bg-paper-sunken read-only:border-l-accent read-only:border-l-2 read-only:cursor-default';
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
-  return <input className={cx(control, 'h-10 px-3', className)} {...props} />;
+  return <input className={cx(controlStyles, 'h-10 px-3', className)} {...props} />;
 }
 
 /** `className` replaces the default min-height: equal-specificity Tailwind utilities cannot override each other. */
@@ -20,22 +19,11 @@ export function TextArea({ className = 'min-h-64', ...props }: ComponentProps<'t
   const flash = useFlashOnChange(props.readOnly ? String(props.value ?? '') : '');
 
   return (
-    <textarea spellCheck={false} className={cx(control, 'resize-y p-3 leading-relaxed', flash, className)} {...props} />
-  );
-}
-
-/** Native select (keeps keyboard, mobile pickers and screen readers) with a custom chevron that flips while focused. */
-export function Select({ className, children, ...props }: ComponentProps<'select'>) {
-  return (
-    <span className="group relative block w-full">
-      <select className={cx(control, 'h-10 cursor-pointer appearance-none pr-9 pl-3', className)} {...props}>
-        {children}
-      </select>
-      <ChevronDown
-        aria-hidden
-        className="text-ink-muted group-focus-within:text-accent-ink pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 transition-[transform,color] duration-200 group-focus-within:rotate-180"
-      />
-    </span>
+    <textarea
+      spellCheck={false}
+      className={cx(controlStyles, 'resize-y p-3 leading-relaxed', flash, className)}
+      {...props}
+    />
   );
 }
 

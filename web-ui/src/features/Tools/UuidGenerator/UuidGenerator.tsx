@@ -27,15 +27,15 @@ export default function UuidGenerator() {
             <Select
               {...props}
               value={version}
-              onChange={(e) => {
-                const value = e.target.value as UuidVersion;
+              onValueChange={(value) => {
                 setVersion(value);
                 regenerate({ version: value });
               }}
-            >
-              <option value="v4">{t('v4')}</option>
-              <option value="v7">{t('v7')}</option>
-            </Select>
+              options={[
+                { value: 'v4', label: t('v4') },
+                { value: 'v7', label: t('v7') },
+              ]}
+            />
           )}
         </Field>
         <Field label={t('count')}>

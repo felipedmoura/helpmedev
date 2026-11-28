@@ -37,7 +37,8 @@ test('resolves DNS records through the API', async ({ page }) => {
 test('remembers the selected language', async ({ page }) => {
   await page.goto('/');
 
-  await page.getByLabel('Language').selectOption('fr');
+  await page.getByRole('combobox', { name: 'Language' }).click();
+  await page.getByRole('option', { name: 'Français' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Formateurs' })).toBeVisible();
 
   await page.reload();
@@ -72,6 +73,7 @@ test('browses the curated catalog served from PostgreSQL', async ({ page }) => {
   await expect(page.getByRole('link', { name: /JSONPlaceholder/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Laravel/ })).toHaveCount(0);
 
-  await page.getByLabel('Language').selectOption('pt');
+  await page.getByRole('combobox', { name: 'Language' }).click();
+  await page.getByRole('option', { name: 'Português' }).click();
   await expect(page.getByText('API REST falsa e gratuita para testes e protótipos.')).toBeVisible();
 });

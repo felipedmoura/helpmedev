@@ -69,14 +69,13 @@ export default function HashGenerator() {
             <Select
               {...props}
               value={encoding}
-              onChange={(e) => {
-                setEncoding(e.target.value as DigestEncoding);
-              }}
-            >
-              <option value="hex">{t('hexLower')}</option>
-              <option value="HEX">{t('hexUpper')}</option>
-              <option value="base64">Base64</option>
-            </Select>
+              onValueChange={setEncoding}
+              options={[
+                { value: 'hex', label: t('hexLower') },
+                { value: 'HEX', label: t('hexUpper') },
+                { value: 'base64', label: 'Base64' },
+              ]}
+            />
           )}
         </Field>
         <div className="min-w-56 flex-1">

@@ -29,7 +29,9 @@ The binding rules are in [AGENTS.md](../../AGENTS.md), [ai/ARCHITECTURE.md](../a
 - Use `_ui` primitives for controls, typography, surfaces and notices (`Alert`); Tailwind utilities for layout.
   Do not add borders, shadows or hard-coded colours: use the design tokens (`bg-paper-raised`,
   `bg-paper-sunken`, `text-ink-muted`, `bg-accent-soft`…) from `src/theme/index.css`.
-- Form controls keep native elements (`Select`, `Checkbox`, `Input`, `TextArea`) and are styled in `_ui`; show a
+- `Checkbox`, `Input` and `TextArea` keep native elements styled in `_ui`. `Select` is a custom listbox (ARIA
+  select-only combobox) because the native popup cannot be styled: pass `options` and `onValueChange`, never
+  `<option>` children. Show a
   computed value with `Output` or a read-only `TextArea` so it gets the result styling and change flash.
   Reuse the `animate-*` / `reveal` utilities for motion instead of ad-hoc keyframes.
 - Anything that adapts to the user (pins, recents) reads from `_state/usage-context` and stays local (ADR 0010).
