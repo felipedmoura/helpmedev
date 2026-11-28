@@ -5,62 +5,76 @@
 @import '@fontsource/ibm-plex-mono/600.css';
 
 /*
- * Design tokens. Light is "drafting paper", dark is "graphite". The theme follows
- * the OS unless the user forces one (html.light / html.dark, see state/preferences).
+ * Design tokens. "Workbench": quiet neutral surfaces, one signal color (orange).
+ * Structure comes from surface tone and spacing, not from lines. Light is "stone",
+ * dark is "graphite". The theme follows the OS unless the user forces one
+ * (html.light / html.dark, see state/preferences).
  */
 :root {
-  --paper: #f4f1ea;
-  --paper-raised: #fbf9f4;
-  --paper-sunken: #ebe6db;
-  --ink: #1b1a17;
-  --ink-muted: #5f5b52;
-  --line: #d6cfbf;
-  --line-strong: #1b1a17;
+  --paper: #f6f5f2;
+  --paper-raised: #ffffff;
+  --paper-sunken: #edebe6;
+  --ink: #1c1b19;
+  --ink-muted: #5c5950;
+  --ink-subtle: #69655c;
+  --line: #e3e0d8;
+  --line-strong: #8f8b80;
   --accent: #ff5b1f;
   --accent-ink: #b23c0a;
-  --on-accent: #1b1a17;
-  --ok: #2f7d4f;
-  --warn: #9a6700;
+  --accent-soft: #fde9df;
+  --on-accent: #1c1b19;
+  --ok: #216640;
+  --ok-soft: #e1f1e7;
+  --warn: #8f5f00;
+  --warn-soft: #f8ecd0;
   --danger: #b3261e;
-  --grid: rgb(27 26 23 / 0.055);
+  --danger-soft: #fae3e1;
   color-scheme: light;
 }
 
 /* Dark tokens are declared twice: once for an explicit choice, once for the OS preference. */
 :root.dark {
-  --paper: #121211;
-  --paper-raised: #1b1b19;
-  --paper-sunken: #0c0c0b;
-  --ink: #ece7dc;
-  --ink-muted: #a39e92;
-  --line: #33312c;
-  --line-strong: #ece7dc;
+  --paper: #111113;
+  --paper-raised: #1a1a1d;
+  --paper-sunken: #0b0b0d;
+  --ink: #ececf0;
+  --ink-muted: #a4a3ab;
+  --ink-subtle: #8c8b93;
+  --line: #2a2a2f;
+  --line-strong: #6c6b74;
   --accent: #ff6a2b;
   --accent-ink: #ff8a55;
-  --on-accent: #121211;
+  --accent-soft: #35211a;
+  --on-accent: #111113;
   --ok: #5fbf85;
+  --ok-soft: #17291f;
   --warn: #e3b341;
+  --warn-soft: #2e2512;
   --danger: #ff7b72;
-  --grid: rgb(236 231 220 / 0.045);
+  --danger-soft: #331b1a;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --paper: #121211;
-    --paper-raised: #1b1b19;
-    --paper-sunken: #0c0c0b;
-    --ink: #ece7dc;
-    --ink-muted: #a39e92;
-    --line: #33312c;
-    --line-strong: #ece7dc;
+    --paper: #111113;
+    --paper-raised: #1a1a1d;
+    --paper-sunken: #0b0b0d;
+    --ink: #ececf0;
+    --ink-muted: #a4a3ab;
+    --ink-subtle: #8c8b93;
+    --line: #2a2a2f;
+    --line-strong: #6c6b74;
     --accent: #ff6a2b;
     --accent-ink: #ff8a55;
-    --on-accent: #121211;
+    --accent-soft: #35211a;
+    --on-accent: #111113;
     --ok: #5fbf85;
+    --ok-soft: #17291f;
     --warn: #e3b341;
+    --warn-soft: #2e2512;
     --danger: #ff7b72;
-    --grid: rgb(236 231 220 / 0.045);
+    --danger-soft: #331b1a;
     color-scheme: dark;
   }
 }
@@ -71,20 +85,28 @@
   --color-paper-sunken: var(--paper-sunken);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
 
   --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --shadow-tag: 3px 3px 0 0 var(--line-strong);
-  --shadow-tag-hover: 5px 5px 0 0 var(--accent);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Only floating layers (command palette, drawers) get a shadow. */
+  --shadow-pop: 0 16px 48px -12px rgb(0 0 0 / 0.35), 0 0 0 1px var(--line);
 }
 
 @layer base {
@@ -93,10 +115,7 @@
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 24px 24px;
+    @apply bg-paper text-ink font-sans text-[15px] antialiased;
     min-height: 100dvh;
   }
 

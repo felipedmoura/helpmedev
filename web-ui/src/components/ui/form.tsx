@@ -3,7 +3,7 @@ import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cx } from '_utils/cx';
 
 const control =
-  'bg-paper text-ink border-line-strong placeholder:text-ink-muted/70 w-full rounded-sm border-[1.5px] font-mono text-sm transition-colors focus-visible:outline-none focus-visible:border-accent aria-invalid:border-danger';
+  'bg-paper-raised text-ink border-line-strong placeholder:text-ink-subtle w-full rounded-sm border font-mono text-sm transition-colors focus-visible:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 aria-invalid:border-danger';
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cx(control, 'h-10 px-3', className)} {...props} />;
@@ -49,7 +49,7 @@ export function Field({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-ink-muted font-mono text-xs font-medium tracking-wider uppercase">
+      <label htmlFor={id} className="text-ink-muted font-mono text-xs font-medium">
         {label}
       </label>
       {children({ id, 'aria-describedby': describedBy, ...(error ? { 'aria-invalid': true } : {}) })}
@@ -79,7 +79,7 @@ export function Fieldset({
 }) {
   return (
     <fieldset className={cx('flex flex-col gap-2', className)}>
-      <legend className="text-ink-muted mb-1.5 font-mono text-xs font-medium tracking-wider uppercase">{legend}</legend>
+      <legend className="text-ink-muted mb-1.5 font-mono text-xs font-medium">{legend}</legend>
       {children}
     </fieldset>
   );

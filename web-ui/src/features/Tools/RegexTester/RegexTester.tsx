@@ -101,7 +101,7 @@ export default function RegexTester() {
         >
           <pre
             aria-label={t('highlighted')}
-            className="bg-paper border-line-strong max-h-72 overflow-auto rounded-sm border-[1.5px] p-3 font-mono text-sm leading-relaxed break-words whitespace-pre-wrap"
+            className="bg-paper-sunken max-h-72 overflow-auto rounded-md p-3 font-mono text-sm leading-relaxed break-words whitespace-pre-wrap"
           >
             {segments.map((segment, index) =>
               segment.match === null ? (
@@ -122,7 +122,7 @@ export default function RegexTester() {
           </pre>
 
           {result.matches.length > 0 && (
-            <ol className="border-line-strong max-h-72 overflow-auto rounded-sm border-[1.5px] font-mono text-sm">
+            <ol className="bg-paper-raised max-h-72 overflow-auto rounded-md font-mono text-sm">
               {result.matches.slice(0, 100).map((match, index) => (
                 <li
                   key={`${String(match.index)}-${String(index)}`}

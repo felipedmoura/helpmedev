@@ -66,15 +66,13 @@ export function ResourceDirectory({ section }: { section: ResourceSection }) {
   };
 
   return (
-    <div className="flex flex-col gap-8 py-10 sm:py-14">
+    <div className="flex flex-col gap-6 py-8 sm:py-12">
       <header className="flex flex-col gap-3">
         <Eyebrow className="flex items-center gap-1.5">
           <Icon aria-hidden className="text-accent-ink size-3.5" />
           {t(`resources.sections.${section}.eyebrow`)}
         </Eyebrow>
-        <Heading level={1} className="sm:text-5xl">
-          {t(`resources.sections.${section}.name`)}
-        </Heading>
+        <Heading level={1}>{t(`resources.sections.${section}.name`)}</Heading>
         <Text muted className="max-w-2xl">
           {t(`resources.sections.${section}.description`)}
         </Text>
@@ -176,7 +174,7 @@ export function ResourceDirectory({ section }: { section: ResourceSection }) {
           <MessageState title={t('resources.emptyTitle')} body={t('resources.emptyBody')} />
         ) : (
           <>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {resources.map((resource) => (
                 <ResourceCard
                   key={resource.slug}

@@ -121,7 +121,7 @@ export default function HashGenerator() {
         />
       </ToolPane>
 
-      <section aria-label={t('results')} className="border-line-strong rounded-sm border-[1.5px]">
+      <section aria-label={t('results')} className="bg-paper-raised rounded-md">
         {hashAlgorithms.map((algorithm) => {
           const digest = digests[algorithm];
 

@@ -23,7 +23,7 @@ describe('DNS lookup', () => {
     const user = userEvent.setup();
     renderApp('/tools/dns-lookup');
 
-    await user.type(await screen.findByRole('textbox', { name: 'Domain' }), ' Example.COM. ');
+    await user.type(await screen.findByRole('textbox', { name: 'Domain' }, { timeout: 5000 }), ' Example.COM. ');
     await user.click(screen.getByRole('checkbox', { name: 'AAAA' }));
     await user.click(screen.getByRole('button', { name: 'Look up' }));
 

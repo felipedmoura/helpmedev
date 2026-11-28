@@ -2,12 +2,7 @@ import type { ComponentProps } from 'react';
 
 import { cx } from '_utils/cx';
 
-/** Bordered surface. `raised` adds the offset "tag" shadow. */
+/** Tone-based surface. No border: separation comes from the contrast with the page. */
 export function Paper({ raised = false, className, ...props }: ComponentProps<'section'> & { raised?: boolean }) {
-  return (
-    <section
-      className={cx('bg-paper-raised border-line-strong rounded-sm border-[1.5px]', raised && 'shadow-tag', className)}
-      {...props}
-    />
-  );
+  return <section className={cx('rounded-md', raised ? 'bg-paper-raised' : 'bg-paper-sunken', className)} {...props} />;
 }

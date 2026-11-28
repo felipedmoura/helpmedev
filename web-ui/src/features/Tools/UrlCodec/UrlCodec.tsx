@@ -111,10 +111,8 @@ export default function UrlCodec() {
 
       {parts && (
         <section aria-label={t('breakdown')} className="flex flex-col gap-2">
-          <span className="text-ink-muted font-mono text-xs font-medium tracking-wider uppercase">
-            {t('breakdown')}
-          </span>
-          <div className="border-line-strong overflow-x-auto rounded-sm border-[1.5px]">
+          <span className="text-ink-muted font-mono text-xs font-medium">{t('breakdown')}</span>
+          <div className="bg-paper-raised overflow-x-auto rounded-md">
             <table className="w-full border-collapse text-left font-mono text-sm">
               <tbody>
                 {(['protocol', 'username', 'host', 'port', 'pathname', 'search', 'hash'] as const)

@@ -8,12 +8,12 @@ export function ResourceCard({ resource, onTag }: { resource: ExternalResource; 
   const { t } = useTranslation();
 
   return (
-    <li className="bg-paper-raised border-line flex h-full flex-col gap-3 rounded-md border p-4">
+    <li className="bg-paper-raised flex h-full flex-col gap-3 rounded-md p-4">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="muted">{t(`resources.kinds.${resource.kind}`)}</Badge>
         {resource.featured && <Badge tone="accent">{t('resources.featured')}</Badge>}
       </div>
-      <h3 className="text-lg leading-tight font-bold tracking-tight">
+      <h3 className="leading-tight font-semibold tracking-tight">
         <a
           href={resource.url}
           target="_blank"

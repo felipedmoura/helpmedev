@@ -2,10 +2,11 @@ import type { ComponentProps } from 'react';
 
 import { cx } from '_utils/cx';
 
+/** Fixed scale: h1 display 32, h2 title 20, h3 subtitle 16. */
 const headingSizes = {
-  1: 'text-4xl sm:text-6xl font-extrabold tracking-[-0.035em] leading-[0.95]',
-  2: 'text-2xl sm:text-3xl font-bold tracking-[-0.02em]',
-  3: 'text-lg font-semibold tracking-tight',
+  1: 'text-[1.75rem] leading-9 font-bold tracking-[-0.025em] sm:text-[2rem]',
+  2: 'text-xl leading-7 font-semibold tracking-[-0.015em]',
+  3: 'text-base leading-6 font-semibold tracking-tight',
 } as const;
 
 export function Heading({ level, className, ...props }: ComponentProps<'h1'> & { level: 1 | 2 | 3 }) {
@@ -20,14 +21,9 @@ export function Text({ muted = false, className, ...props }: ComponentProps<'p'>
   );
 }
 
-/** Small uppercase monospace label ("eyebrow"). */
+/** Small monospace label for section titles in dense areas (sidebar, aside). */
 export function Eyebrow({ className, ...props }: ComponentProps<'span'>) {
-  return (
-    <span
-      className={cx('text-ink-muted font-mono text-[11px] font-medium tracking-[0.14em] uppercase', className)}
-      {...props}
-    />
-  );
+  return <span className={cx('text-ink-subtle font-mono text-[11px] font-medium', className)} {...props} />;
 }
 
 export function Code({ className, ...props }: ComponentProps<'code'>) {

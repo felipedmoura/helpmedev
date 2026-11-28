@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Search, ShieldAlert } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { ApiError } from '_api/client';
@@ -12,7 +12,7 @@ import { lookupSchema, type LookupFormInput, type LookupFormOutput } from '_feat
 import { useToolTranslation } from '_features/Tools/tool-context';
 import type { DnsLookupResult } from '_models/Dns';
 import { ToolToolbar } from '_layout/tool';
-import { Badge, Button, Checkbox, CopyButton, Field, Fieldset, Input, Spinner } from '_ui';
+import { Alert, Badge, Button, Checkbox, CopyButton, Field, Fieldset, Input, Spinner } from '_ui';
 import { describeApiError } from '_utils/api-errors';
 
 const defaultValues: LookupFormInput = { hostname: '', types: [DnsRecordType.A, DnsRecordType.AAAA, DnsRecordType.MX] };
@@ -40,10 +40,7 @@ export default function DnsLookup() {
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="border-accent bg-paper text-ink-muted flex gap-2 border-l-4 px-3 py-2 text-sm">
-        <ShieldAlert aria-hidden className="text-accent-ink mt-0.5 size-4 shrink-0" />
-        {t('serverNotice')}
-      </p>
+      <Alert>{t('serverNotice')}</Alert>
 
       <form onSubmit={(e) => void onSubmit(e)} noValidate className="flex flex-col gap-5">
         <ToolToolbar className="items-start">
@@ -84,11 +81,7 @@ export default function DnsLookup() {
         </Fieldset>
       </form>
 
-      {requestError && (
-        <p role="alert" className="border-danger text-danger rounded-sm border-[1.5px] px-3 py-2 text-sm font-medium">
-          {requestError}
-        </p>
-      )}
+      {requestError && <Alert tone="danger">{requestError}</Alert>}
 
       {lookup.data ? <LookupResults result={lookup.data} /> : <p className="text-ink-muted text-sm">{t('empty')}</p>}
     </div>
@@ -108,9 +101,9 @@ function LookupResults({ result }: { result: DnsLookupResult }) {
         </span>
       </div>
 
-      <div className="border-line-strong overflow-x-auto rounded-sm border-[1.5px]">
+      <div className="bg-paper-raised overflow-x-auto rounded-md">
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-paper-sunken text-ink-muted font-mono text-[11px] tracking-wider uppercase">
+          <thead className="bg-paper-sunken text-ink-muted font-mono text-xs">
             <tr>
               <th scope="col" className="w-20 px-3 py-2">
                 {t('type')}

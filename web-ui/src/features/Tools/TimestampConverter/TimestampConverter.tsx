@@ -76,15 +76,13 @@ export default function TimestampConverter() {
       </p>
 
       {views && (
-        <section aria-label={t('results')} className="border-line-strong rounded-sm border-[1.5px]">
+        <section aria-label={t('results')} className="bg-paper-raised rounded-md">
           {ROWS.map((row) => (
             <div
               key={row}
               className="border-line flex flex-col gap-1 border-t px-3 py-2.5 first:border-t-0 sm:flex-row sm:items-center sm:gap-4"
             >
-              <span className="text-ink-muted w-44 shrink-0 font-mono text-xs font-medium tracking-wider uppercase">
-                {t(`views.${row}`)}
-              </span>
+              <span className="text-ink-muted w-44 shrink-0 font-mono text-xs font-medium">{t(`views.${row}`)}</span>
               <output aria-label={t(`views.${row}`)} className="flex-1 font-mono text-sm break-all">
                 {views[row]}
               </output>

@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { decodeJwt, tokenStatus, type ClaimStatus } from '_features/Tools/JwtDecoder/jwt';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes } from '_layout/tool';
-import { Badge, type BadgeTone, Button, CopyButton, TextArea } from '_ui';
+import { Alert, Badge, type BadgeTone, Button, CopyButton, TextArea } from '_ui';
 
 const SAMPLE =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjo0MTAyNDQ0ODAwfQ.c2FtcGxlLXNpZ25hdHVyZS1ub3QtYS1zZWNyZXQ';
@@ -30,10 +29,7 @@ export default function JwtDecoder() {
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="border-accent bg-paper text-ink-muted flex gap-2 border-l-4 px-3 py-2 text-sm">
-        <ShieldAlert aria-hidden className="text-accent-ink mt-0.5 size-4 shrink-0" />
-        {t('notVerified')}
-      </p>
+      <Alert tone="warn">{t('notVerified')}</Alert>
 
       <ToolPane
         title={t('token')}
@@ -90,10 +86,8 @@ export default function JwtDecoder() {
 
           {result.timeClaims.length > 0 && (
             <section aria-label={t('timeClaims')} className="flex flex-col gap-2">
-              <span className="text-ink-muted font-mono text-xs font-medium tracking-wider uppercase">
-                {t('timeClaims')}
-              </span>
-              <dl className="border-line-strong grid grid-cols-[auto_1fr] rounded-sm border-[1.5px] text-sm">
+              <span className="text-ink-muted font-mono text-xs font-medium">{t('timeClaims')}</span>
+              <dl className="bg-paper-raised grid grid-cols-[auto_1fr] rounded-md text-sm">
                 {result.timeClaims.map(({ claim, seconds }) => (
                   <div key={claim} className="border-line col-span-2 grid grid-cols-subgrid border-t first:border-t-0">
                     <dt className="px-3 py-2 font-mono font-semibold">

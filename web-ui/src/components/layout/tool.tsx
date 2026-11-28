@@ -2,25 +2,22 @@ import type { ReactNode } from 'react';
 
 import { cx } from '_utils/cx';
 
-/** Row of tool controls (options + actions). */
+/** Row of tool controls (options + actions). Spacing, not a rule, separates it from the panes. */
 export function ToolToolbar({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cx('border-line flex flex-wrap items-end gap-x-5 gap-y-3 border-b pb-4', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cx('flex flex-wrap items-end gap-x-5 gap-y-3', className)}>{children}</div>;
 }
 
 /** Input / output panes, side by side on wide screens. */
 export function ToolPanes({ children }: { children: ReactNode }) {
-  return <div className="grid gap-5 lg:grid-cols-2">{children}</div>;
+  return <div className="grid gap-4 lg:grid-cols-2">{children}</div>;
 }
 
+/** The editor-like surface of a tool: a quiet header strip with title and actions above the content. */
 export function ToolPane({ title, actions, children }: { title: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className="flex min-h-8 items-center justify-between gap-2">
-        <span className="text-ink-muted font-mono text-xs font-medium tracking-wider uppercase">{title}</span>
+        <span className="text-ink-muted font-mono text-xs font-medium">{title}</span>
         {actions && <div className="flex items-center gap-1.5">{actions}</div>}
       </div>
       {children}
