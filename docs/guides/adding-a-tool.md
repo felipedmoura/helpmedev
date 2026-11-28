@@ -54,7 +54,9 @@ export const caseConverter = defineTool({
 });
 ```
 
-The component uses the shared primitives and the tool's translations:
+The component uses the shared primitives and the tool's translations. The tool page already provides the
+header, the Local/Server indicator, the Pin button and the sidebar entry, so the component renders only the
+tool itself (`ToolToolbar`, `ToolPanes`/`ToolPane`, `Alert` for notices):
 
 ```tsx
 import { useState } from 'react';

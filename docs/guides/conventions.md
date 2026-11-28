@@ -26,7 +26,10 @@ The binding rules are in [AGENTS.md](../../AGENTS.md), [ai/ARCHITECTURE.md](../a
 - Import through aliases (`_api`, `_ui`, `_layout`, `_features`, `_enums`, `_models`, `_types`, `_hooks`,
   `_utils`, `_state`, `_config`, `_i18n`); deep relative imports are rejected by ESLint.
 - Features never call `fetch` directly: `api/routes` → `api/fetchers` → `api/hooks`.
-- Use `_ui` primitives for controls, typography and surfaces; Tailwind utilities for layout.
+- Use `_ui` primitives for controls, typography, surfaces and notices (`Alert`); Tailwind utilities for layout.
+  Do not add borders, shadows or hard-coded colours: use the design tokens (`bg-paper-raised`,
+  `bg-paper-sunken`, `text-ink-muted`, `bg-accent-soft`…) from `src/theme/index.css`.
+- Anything that adapts to the user (pins, recents) reads from `_state/usage-context` and stays local (ADR 0010).
 - Components: `PascalCase.tsx`; hooks: `useX.ts`; non-component modules: `kebab-case.ts`.
 - Pure logic lives in plain `.ts` modules with unit tests; components stay thin.
 - Accessibility: every control has a label, errors use `role="alert"`, keyboard navigation works.

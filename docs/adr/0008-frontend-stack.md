@@ -14,15 +14,21 @@ four languages and easy to extend by contributors who only know React.
   per-user data and pages are cheap to render client-side.
 - **Tailwind CSS v4** with design tokens declared as CSS variables (`src/theme/index.css`); light/dark follow the
   OS unless the user picks one. Fonts are self-hosted (Fontsource) — no third-party requests.
-- **Own UI primitives** in `src/components/ui` (Button, Paper, Field, Badge…), re-exported from `_ui`. Features
+- **Visual language ("Workbench")**: quiet neutral surfaces (stone in light, graphite in dark) and a single
+  signal colour (orange) for primary actions, focus and the brand mark. Structure comes from surface tone and
+  spacing, not borders or shadows; only floating layers (command palette, drawer) get a shadow. Text colours
+  are `ink` / `ink-muted` / `ink-subtle`, all AA on the surfaces they are used on (checked by axe).
+- **Shell**: a left sidebar (icon rail when collapsed, drawer below `lg`) with a fixed structure plus the
+  adaptive Pinned/Recent lists (ADR 0010), and a command palette (Ctrl/⌘+K, or `/` outside text fields).
+- **Own UI primitives** in `src/components/ui` (Button, Paper, Field, Badge, Alert, Kbd…), re-exported from `_ui`. Features
   compose primitives instead of styling raw elements ad hoc. No component library: the needed surface is small
   and a library would dominate the bundle and the look.
 - **React Router** (data router) with thin route modules in `app/` and UI in `src/features/`.
 - **API layer in three steps**: `api/routes` (path tuples, also used as query keys) → `api/fetchers`
   (pure functions over a small `fetch` client) → `api/hooks` (TanStack Query). Features never call `fetch`.
   `fetch` replaces axios: one less dependency, native `AbortSignal` timeouts.
-- **State**: server state in TanStack Query, UI preferences in a small React context persisted to
-  `localStorage`, form state in react-hook-form with zod schemas. No global state library is needed yet.
+- **State**: server state in TanStack Query, UI preferences and local usage data (ADR 0010) in small React
+  contexts persisted to `localStorage`, form state in react-hook-form with zod schemas. No global state library is needed yet.
 - **i18n**: i18next; shared strings in `src/i18n/locales/*.json`, tool strings next to each tool.
   `Accept-Language` is sent with every API call so server messages match the UI language.
 - **Path aliases** (`_api`, `_ui`, `_features`, …) instead of deep relative imports (enforced by ESLint).
