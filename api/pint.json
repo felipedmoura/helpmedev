@@ -1,0 +1,11 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "declare_strict_types": false,
+        "final_class": false,
+        "not_operator_with_successor_space": false,
+        "phpdoc_align": {
+            "align": "left"
+        }
+    }
+}

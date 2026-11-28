@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Providers;
+
+use App\Enums\RateLimit;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\ServiceProvider;
+
+final class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        $this->bootRateLimiters();
+    }
+
+    /**
+     * Anonymous API: limits are keyed by client IP (resolved through trusted proxies).
+     */
+    private function bootRateLimiters(): void
+    {
+        RateLimiter::for(RateLimit::Api->value, static fn (Request $request): Limit => Limit::perMinute(
+            (int) config('helpmedev.rate_limits.api'),
+        )->by((string) $request->ip()));
+
+        RateLimiter::for(RateLimit::DnsLookup->value, static fn (Request $request): Limit => Limit::perMinute(
+            (int) config('helpmedev.rate_limits.dns_lookup'),
+        )->by((string) $request->ip()));
+    }
+}
