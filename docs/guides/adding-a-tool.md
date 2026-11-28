@@ -77,6 +77,39 @@ export default function CaseConverter() {
 }
 ```
 
+## Shortcut: kit tools
+
+Generators, validators, text transforms and calculators do not need their own UI. Put the pure function in the
+matching domain folder (`Documents/`, `Strings/`, `Math/`…), configure a kit component in that domain's
+`components.tsx` and describe the tool in `manifests.ts` ([ADR 0012](../adr/0012-data-driven-tool-kit.md)):
+
+```tsx
+// components.tsx
+export function CpfGenerator() {
+  return (
+    <ListGenerator
+      options={[{ kind: 'checkbox', key: 'formatted', label: 'formatted', default: true }]}
+      generate={(values, count) => times(count, () => generateCpf({ formatted: asBoolean(values.formatted) }))}
+    />
+  );
+}
+
+// manifests.ts
+export const cpfGenerator = defineKitTool({
+  id: 'cpf-generator',
+  category: ToolCategory.Generators,
+  icon: User,
+  tags: ['cpf', 'generator'],
+  name: fourLocales('CPF Generator', 'Gerador de CPF', 'Generador de CPF', 'Générateur de CPF'),
+  description: fourLocales('…', '…', '…', '…'),
+  component: load('CpfGenerator'),
+});
+```
+
+Option labels are translation keys; shared ones (`generate`, `count`, `formatted`, `valid`…) come from
+`Kit/messages.ts`, tool-specific ones go in `extra`. Then add the manifest to the domain list that `registry.ts`
+spreads.
+
 ## 3. Register it
 
 Add one line to `web-ui/src/features/Tools/registry.ts`:

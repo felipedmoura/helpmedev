@@ -18,5 +18,6 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0010](0010-local-usage-personalization.md) | Local-only usage personalization (pins, recents, most used) | Accepted |
 | [0010](0010-postgresql-for-the-curated-catalog.md) | PostgreSQL for the curated Resources/Discover catalog | Accepted |
 | [0011](0011-opentelemetry-tracing.md) | Distributed tracing with OpenTelemetry | Accepted |
+| [0012](0012-data-driven-tool-kit.md) | Data-driven tool kit for the bulk of the catalog | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

@@ -21,6 +21,13 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | JWT Decoder — header, payload, exp/nbf status (no signature verification) | Security | Browser |
 | Hash Generator — MD5, SHA-1/256/384/512, HMAC | Security | Browser |
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
+| Brazilian document generators — CPF, CNPJ (incl. alphanumeric), RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration (26 UFs), civil certificates, CEP, bank accounts, cards | Generators | Browser |
+| Test-data generators — people, companies, resumes, names, nicknames, vehicles, license plates, passwords, random numbers, number draw, Lorem Ipsum, images, fancy letters | Generators | Browser |
+| Validators — CPF, CNPJ, RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration, certificates, bank accounts, credit cards (Luhn + brand) | Validators | Browser |
+| Text functions — sort, counters, word occurrences, text to HTML, cut, split, character info, reverse, case, number in words, remove accents, `\n` replace, spell checker, custom letters, symbols | Text | Browser |
+| Math — online calculator, percentage, rule of three, remainder, GCD, LCM, factorization, Roman numerals | Math | Browser |
+| Geometry — areas of 13 plane shapes (circle, square, rectangle, triangle, polygons, rhombus, trapezoid, ellipse, annulus, sector…) | Geometry | Browser |
+| Dates — days between dates, add and subtract days/weeks/months/years | Dates | Browser |
 
 Plus **Resources** (curated documentation and references) and **Discover** (libraries, frameworks, public APIs and
 projects), searchable and filterable, with content maintained in Git.

@@ -37,7 +37,8 @@
 │   │   │   ├── Catalog/          Home, search, category pages, tool cards
 │   │   │   ├── Resources/        Resources/Discover directory pages
 │   │   │   ├── Common/           Theme toggle, language switcher, API status
-│   │   │   └── Tools/            registry.ts, types.ts, ToolPage/ and one folder per tool
+│   │   │   └── Tools/            registry.ts, types.ts, ToolPage/, one folder per custom tool,
+│   │   │                         Kit/ (generic components) and domain folders (Documents, Identity, Strings, Math, Dates, Misc)
 │   │   ├── hooks/{app,ui}/       Navigation helpers, clipboard, document title
 │   │   ├── i18n/                 i18next setup + shared locale files
 │   │   ├── state/                UI preferences (theme)
