@@ -29,6 +29,12 @@
   tools are covered automatically, plus 404) must have zero axe violations for WCAG 2.2 AA in both color schemes.
   Automated checks find only part of the issues; keyboard and screen-reader checks remain part of review.
 
+## Database
+
+Feature tests that touch the database use `RefreshDatabase` against a real PostgreSQL database named
+`helpmedev_testing` (created by `infra/postgres/init-dev` in the development stack, and by a service container
+in CI). Run them through the stack (`make test-api`) so the database is reachable.
+
 ## Conventions
 
 - Tests are deterministic: no real network in unit/feature tests; E2E is the only suite hitting real DNS.

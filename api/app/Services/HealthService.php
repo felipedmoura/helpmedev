@@ -13,6 +13,7 @@ use App\Http\Integrations\Netkit\NetkitClient;
 use App\Jobs\Health\ProbeDependenciesJob;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -29,11 +30,13 @@ final class HealthService
     public function __construct(
         private readonly NetkitClient $netkit,
         private readonly Cache $cache,
+        private readonly DatabaseManager $database,
     ) {}
 
     public function report(): HealthReport
     {
         try {
+            $database = DependencyHealth::fromCache(Dependency::Database, $this->cache->get($this->dependencyKey(Dependency::Database)));
             $netkit = DependencyHealth::fromCache(Dependency::Netkit, $this->cache->get($this->dependencyKey(Dependency::Netkit)));
             $heartbeat = $this->cache->get(CacheKey::HealthHeartbeat->key());
         } catch (Throwable $e) {
@@ -41,6 +44,7 @@ final class HealthService
 
             return HealthReport::fromDependencies([
                 new DependencyHealth(Dependency::Cache, HealthStatus::Down),
+                new DependencyHealth(Dependency::Database, HealthStatus::Unknown),
                 new DependencyHealth(Dependency::Netkit, HealthStatus::Unknown),
                 new DependencyHealth(Dependency::Queue, HealthStatus::Unknown),
             ]);
@@ -48,6 +52,7 @@ final class HealthService
 
         return HealthReport::fromDependencies([
             new DependencyHealth(Dependency::Cache, HealthStatus::Up),
+            $database,
             $netkit,
             $this->queueHealth($heartbeat),
         ]);
@@ -60,6 +65,7 @@ final class HealthService
     {
         $now = CarbonImmutable::now();
 
+        $this->setDependencyHealth($this->probeDatabase($now));
         $this->setDependencyHealth($this->probeNetkit($now));
 
         $this->cache->forever(CacheKey::HealthHeartbeat->key(), $now->toIso8601String());
@@ -81,6 +87,21 @@ final class HealthService
         }
 
         return $health;
+    }
+
+    private function probeDatabase(CarbonImmutable $now): DependencyHealth
+    {
+        $startedAt = hrtime(true);
+
+        try {
+            $this->database->connection()->select('select 1');
+        } catch (Throwable $e) {
+            Log::warning('database.unreachable', ['reason' => $e->getMessage()]);
+
+            return new DependencyHealth(Dependency::Database, HealthStatus::Down, checkedAt: $now);
+        }
+
+        return new DependencyHealth(Dependency::Database, HealthStatus::Up, (int) round((hrtime(true) - $startedAt) / 1e6), $now);
     }
 
     private function probeNetkit(CarbonImmutable $now): DependencyHealth

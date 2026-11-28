@@ -6,6 +6,8 @@ Thanks for helping! This guide covers the workflow; technical details live in [d
 
 - **Add a tool** — the most valuable contribution. Open a *Tool proposal* issue first to agree on scope, then
   follow [docs/guides/adding-a-tool.md](docs/guides/adding-a-tool.md). Most tools only touch `web-ui/`.
+- **Suggest a resource** — add a link to Resources/Discover by editing `api/database/data/resources.json`
+  ([guide](docs/guides/adding-a-resource.md)).
 - **Fix a bug** — open (or pick) a *Bug report* issue and reference it in your PR.
 - **Translations** — every UI string exists in `en`, `pt`, `es`, `fr`; improvements by native speakers are welcome.
 - **Docs** — anything unclear is a bug.

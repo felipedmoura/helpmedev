@@ -9,7 +9,7 @@ ARG GID=1000
 
 # The binary ships with cap_net_bind_service; we listen on 8000, so drop it to
 # run under `cap_drop: ALL` + `no-new-privileges`.
-RUN install-php-extensions intl opcache pcntl redis \
+RUN install-php-extensions intl opcache pcntl pdo_pgsql redis \
     && apk add --no-cache --virtual .setcap libcap \
     && setcap -r /usr/local/bin/frankenphp \
     && apk del .setcap \

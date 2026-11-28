@@ -110,5 +110,46 @@
     "license": "Open source under the MIT license.",
     "privacy": "No accounts. No tracking.",
     "source": "Source code"
+  },
+  "resources": {
+    "sections": {
+      "resources": {
+        "name": "Resources",
+        "eyebrow": "Learn and look things up",
+        "description": "Curated documentation, references and learning material, picked for developers."
+      },
+      "discover": {
+        "name": "Discover",
+        "eyebrow": "Libraries, APIs and projects",
+        "description": "Open-source libraries, frameworks, public APIs and projects worth knowing."
+      }
+    },
+    "kinds": {
+      "documentation": "Documentation",
+      "reference": "Reference",
+      "learning": "Learning",
+      "tool": "Tool",
+      "library": "Library",
+      "framework": "Framework",
+      "api": "API",
+      "project": "Project"
+    },
+    "filters": "Filters",
+    "kind": "Type",
+    "tags": "Tags",
+    "allKinds": "All",
+    "searchLabel": "Search the catalog",
+    "searchPlaceholder": "Search by name, topic or tag…",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "loading": "Loading…",
+    "loadMore": "Load more",
+    "clearFilters": "Clear filters",
+    "emptyTitle": "Nothing found",
+    "emptyBody": "Try another term or remove a filter.",
+    "featured": "Featured",
+    "repository": "Repository",
+    "license": "License",
+    "opensInNewTab": "opens in a new tab"
   }
 }

@@ -110,5 +110,46 @@
     "license": "Open source sob a licença MIT.",
     "privacy": "Sem contas. Sem rastreamento.",
     "source": "Código-fonte"
+  },
+  "resources": {
+    "sections": {
+      "resources": {
+        "name": "Recursos",
+        "eyebrow": "Aprenda e consulte",
+        "description": "Documentações, referências e materiais de estudo selecionados para desenvolvedores."
+      },
+      "discover": {
+        "name": "Descobrir",
+        "eyebrow": "Bibliotecas, APIs e projetos",
+        "description": "Bibliotecas, frameworks, APIs públicas e projetos open source que valem a pena conhecer."
+      }
+    },
+    "kinds": {
+      "documentation": "Documentação",
+      "reference": "Referência",
+      "learning": "Aprendizado",
+      "tool": "Ferramenta",
+      "library": "Biblioteca",
+      "framework": "Framework",
+      "api": "API",
+      "project": "Projeto"
+    },
+    "filters": "Filtros",
+    "kind": "Tipo",
+    "tags": "Tags",
+    "allKinds": "Todos",
+    "searchLabel": "Buscar no catálogo",
+    "searchPlaceholder": "Busque por nome, assunto ou tag…",
+    "results_one": "{{count}} resultado",
+    "results_other": "{{count}} resultados",
+    "loading": "Carregando…",
+    "loadMore": "Carregar mais",
+    "clearFilters": "Limpar filtros",
+    "emptyTitle": "Nada encontrado",
+    "emptyBody": "Tente outro termo ou remova um filtro.",
+    "featured": "Destaque",
+    "repository": "Repositório",
+    "license": "Licença",
+    "opensInNewTab": "abre em uma nova aba"
   }
 }

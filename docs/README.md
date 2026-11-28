@@ -7,6 +7,7 @@
 | Install and run with Docker | [guides/getting-started.md](guides/getting-started.md) |
 | Environment variables | [guides/configuration.md](guides/configuration.md) |
 | Add a new tool | [guides/adding-a-tool.md](guides/adding-a-tool.md) |
+| Add a link to Resources / Discover | [guides/adding-a-resource.md](guides/adding-a-resource.md) |
 | Testing strategy and commands | [guides/testing.md](guides/testing.md) |
 | Code conventions | [guides/conventions.md](guides/conventions.md) |
 | Public REST API (OpenAPI 3.1) | [api/openapi.yaml](api/openapi.yaml) |

@@ -34,6 +34,22 @@ interface RequestOptions {
   signal?: AbortSignal;
   /** Non-2xx statuses whose body is still a valid payload (e.g. 503 from /health). */
   acceptStatuses?: number[];
+  /** Query string parameters; undefined and empty values are omitted. */
+  query?: Record<string, string | number | undefined>;
+}
+
+function buildUrl(path: readonly string[], query: RequestOptions['query']): string {
+  const params = new URLSearchParams();
+
+  for (const [key, value] of Object.entries(query ?? {})) {
+    if (value !== undefined && value !== '') {
+      params.set(key, String(value));
+    }
+  }
+
+  const search = params.toString();
+
+  return `${apiUrl}/${path.join('/')}${search ? `?${search}` : ''}`;
 }
 
 function isErrorRes(value: unknown): value is ErrorRes {
@@ -41,13 +57,13 @@ function isErrorRes(value: unknown): value is ErrorRes {
 }
 
 export async function request<T>(path: readonly string[], options: RequestOptions = {}): Promise<T> {
-  const { method = 'GET', body, signal, acceptStatuses = [] } = options;
+  const { method = 'GET', body, signal, acceptStatuses = [], query } = options;
   const signals = [AbortSignal.timeout(apiTimeoutMs), ...(signal ? [signal] : [])];
 
   let response: Response;
 
   try {
-    response = await fetch(`${apiUrl}/${path.join('/')}`, {
+    response = await fetch(buildUrl(path, query), {
       method,
       headers: {
         Accept: 'application/json',

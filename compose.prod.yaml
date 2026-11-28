@@ -22,6 +22,7 @@ x-api-prod: &api-prod
     APP_KEY: ${APP_KEY:?APP_KEY is required (see scripts/generate-secrets.sh)}
     REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
     NETKIT_TOKEN: ${NETKIT_TOKEN:?NETKIT_TOKEN is required}
+    DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
 
 services:
   web-ui:
@@ -46,6 +47,18 @@ services:
   scheduler:
     <<: *api-prod
 
+  migrate:
+    <<: *api-prod
+    restart: "no"
+
+  postgres:
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    # Separate from the development volume, which is initialized with trust authentication.
+    volumes:
+      - postgres-data-prod:/var/lib/postgresql
+
   netkit:
     restart: unless-stopped
     environment:
@@ -57,3 +70,6 @@ services:
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
       REDISCLI_AUTH: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+
+volumes:
+  postgres-data-prod:

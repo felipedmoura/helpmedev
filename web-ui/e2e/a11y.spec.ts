@@ -23,12 +23,15 @@ async function expectNoViolations(page: Page) {
 
 async function discoverPaths(page: Page): Promise<string[]> {
   await page.goto('/');
+  // The dev server may reload once after optimizing dependencies; wait until the page is stable.
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('link', { name: /JSON Formatter/ }).waitFor();
 
   const hrefs = await page
     .locator('a[href^="/tools/"], a[href^="/categories/"]')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
 
-  return ['/', '/?q=zzzz', '/does-not-exist', ...new Set(hrefs)];
+  return ['/', '/?q=zzzz', '/does-not-exist', '/resources', '/discover', ...new Set(hrefs)];
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {

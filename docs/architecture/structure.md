@@ -4,6 +4,8 @@
 .
 ├── api/                         Laravel API (PHP 8.5, Laravel 13)
 │   ├── app/
+│   │   ├── Builders/             Custom Eloquent builders (query scopes)
+│   │   ├── Console/Commands/     Artisan commands (resources:sync)
 │   │   ├── Data/<Domain>/        Immutable data objects between layers
 │   │   ├── Enums/                Centralized enums (ErrorCode, Locale, CacheKey, RateLimit, Log/LogAction, …)
 │   │   ├── Events/<Domain>/      Domain events
@@ -16,9 +18,11 @@
 │   │   │   └── Resources/        JSON contracts per domain
 │   │   ├── Jobs/<Domain>/        Queued jobs
 │   │   ├── Listeners/Logs/       Audit listeners (one per domain)
+│   │   ├── Models/               Eloquent models
 │   │   ├── Rules/                Custom validation rules
 │   │   └── Services/             Use cases
 │   ├── config/helpmedev.php      App-specific settings (rate limits, cache TTLs, health)
+│   ├── database/                 migrations/, factories/, data/resources.json (curated catalog)
 │   ├── lang/{en,pt,es,fr}/       Server-side translations
 │   ├── routes/api/               index.php → v1.php (versioned)
 │   ├── tests/{Feature,Unit}/     Pest
@@ -31,6 +35,7 @@
 │   │   ├── enums/                Mirrors of API enums + UI enums
 │   │   ├── features/
 │   │   │   ├── Catalog/          Home, search, category pages, tool cards
+│   │   │   ├── Resources/        Resources/Discover directory pages
 │   │   │   ├── Common/           Theme toggle, language switcher, API status
 │   │   │   └── Tools/            registry.ts, types.ts, ToolPage/ and one folder per tool
 │   │   ├── hooks/{app,ui}/       Navigation helpers, clipboard, document title
@@ -43,7 +48,7 @@
 │   └── docker/                   nginx config, dev entrypoint
 ├── services/
 │   └── netkit/                   Go network service (cmd/, internal/, api/openapi.yaml)
-├── infra/redis/                  Redis start script
+├── infra/                        Redis start script, Postgres dev init (testing database)
 ├── docs/                         Architecture, guides, ADRs, API contract
 ├── scripts/                      Helper scripts (secrets)
 ├── compose.yaml                  Base services and networks

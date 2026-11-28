@@ -1,6 +1,6 @@
 # 0006. No relational database yet; Redis for cache, queue and rate limits
 
-- Status: Accepted
+- Status: Partially superseded by [0010](0010-postgresql-for-the-curated-catalog.md) (Redis decisions still apply)
 - Date: 2026-11-28
 
 ## Context

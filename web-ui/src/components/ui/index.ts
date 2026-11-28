@@ -1,5 +1,6 @@
 export * from './badge';
 export * from './button';
+export * from './chip';
 export * from './copy-button';
 export * from './form';
 export * from './if';

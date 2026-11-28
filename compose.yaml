@@ -4,7 +4,7 @@
 #
 # Networks:
 #   edge     - published entrypoint (web-ui only)
-#   backend  - internal: web-ui -> api, api/worker/scheduler -> redis
+#   backend  - internal: web-ui -> api, api/worker/scheduler -> redis, postgres
 #   services - internal: api/worker -> netkit
 #   egress   - outbound internet for netkit's upstream DNS queries only
 
@@ -26,6 +26,12 @@ x-api-env: &api-env
   QUEUE_CONNECTION: redis
   QUEUE_FAILED_DRIVER: "null"
   REDIS_HOST: redis
+  DB_CONNECTION: pgsql
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_DATABASE: helpmedev
+  DB_USERNAME: helpmedev
+  DB_PASSWORD: ${DB_PASSWORD:-}
   REDIS_PASSWORD: ${REDIS_PASSWORD:-}
   NETKIT_URL: http://netkit:8080
   NETKIT_TOKEN: ${NETKIT_TOKEN:-}
@@ -51,6 +57,8 @@ x-api-service: &api-service
       condition: service_healthy
     netkit:
       condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
 
 services:
   web-ui:
@@ -64,6 +72,21 @@ services:
 
   api:
     <<: *api-service
+
+  # One-shot: applies migrations and syncs the curated catalog (database/data/resources.json),
+  # then exits. Everything else that uses the database starts after it succeeded.
+  migrate:
+    <<: *api-service
+    command: ["sh", "-c", "php artisan migrate --force --isolated && php artisan resources:sync"]
+    networks: [backend]
+    restart: "no"
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
   worker:
     <<: *api-service
@@ -106,6 +129,24 @@ services:
       NETKIT_MAX_IN_FLIGHT: ${NETKIT_MAX_IN_FLIGHT:-64}
     networks: [services, egress]
 
+  postgres:
+    <<: *hardening
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: helpmedev
+      POSTGRES_USER: helpmedev
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-}
+    # The entrypoint initializes the data directory and drops to the postgres user.
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "helpmedev", "-d", "helpmedev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   redis:
     <<: *hardening
     image: redis:8-alpine
@@ -142,6 +183,7 @@ services:
     ipc: host
 
 volumes:
+  postgres-data:
   e2e-node-modules:
 
 networks:

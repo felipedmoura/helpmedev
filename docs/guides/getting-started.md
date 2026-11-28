@@ -9,7 +9,8 @@ git clone <repository-url> helpmedev && cd helpmedev
 docker compose up -d --build        # or: make up
 ```
 
-The first start installs Composer and npm dependencies inside the containers (a few minutes).
+The first start installs Composer and npm dependencies inside the containers (a few minutes). The one-shot
+`migrate` service then applies migrations and syncs the curated catalog before the API starts.
 Follow progress with `docker compose logs -f api web-ui`.
 
 | URL | What |
@@ -31,6 +32,8 @@ make lint          # Pint, PHPStan, ESLint, Prettier, tsc, gofmt, go vet
 make e2e           # Playwright against the running stack
 make down          # stop
 docker compose exec api php artisan route:list
+docker compose exec api php artisan resources:sync     # after editing api/database/data/resources.json
+docker compose exec postgres psql -U helpmedev          # database shell (development)
 docker compose exec web-ui npm run build
 ```
 
@@ -53,13 +56,14 @@ reverse proxy or load balancer in front of it. Production differences:
 - `APP_DEBUG=false`, OPcache without timestamp validation, PHP request body limit 64 KB.
 
 Upgrading: `git pull && docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait`.
-No migrations exist (there is no database).
+Migrations and the catalog sync run automatically through the `migrate` service.
 
 ## Troubleshooting
 
 | Symptom | Check |
 |---|---|
 | `api` unhealthy on first start | `docker compose logs api` — Composer may still be installing. |
+| `api` never starts | `docker compose logs migrate` — a migration or catalog validation error stops the stack on purpose. |
 | Health stays `degraded` | `docker compose logs worker scheduler`; the queue heartbeat comes from them. |
 | DNS lookups return `service_unavailable` | `docker compose logs netkit`; the host must allow outbound DNS to `NETKIT_DNS_UPSTREAM`. |
 | Port already in use | Set `WEB_PORT` / `API_PORT` in `.env`. |

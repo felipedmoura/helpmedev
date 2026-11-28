@@ -4,7 +4,9 @@ import { NotFound } from '_app/+not-found';
 import { RouteError } from '_app/_catch';
 import { RootLayout } from '_app/_layout';
 import { CategoryRoute } from '_app/categories/[categoryId]';
+import { DiscoverRoute } from '_app/discover';
 import { HomeRoute } from '_app/index';
+import { ResourcesRoute } from '_app/resources';
 import { ToolRoute } from '_app/tools/[toolId]';
 
 /** Route table. Route modules stay thin; UI lives in src/features. */
@@ -16,6 +18,8 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomeRoute /> },
       { path: 'categories/:categoryId', element: <CategoryRoute /> },
       { path: 'tools/:toolId', element: <ToolRoute /> },
+      { path: 'resources', element: <ResourcesRoute /> },
+      { path: 'discover', element: <DiscoverRoute /> },
       { path: '*', element: <NotFound /> },
     ],
   },

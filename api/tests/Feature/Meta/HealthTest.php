@@ -5,6 +5,7 @@ use App\Events\Health\DependencyStatusChanged;
 use App\Jobs\Health\ProbeDependenciesJob;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 
@@ -15,7 +16,8 @@ it('reports degraded before the first probe ran', function () {
         ->assertJsonPath('data.status', 'degraded')
         ->assertJsonPath('data.dependencies.0', ['name' => 'cache', 'status' => 'up', 'latency_ms' => null, 'checked_at' => null])
         ->assertJsonPath('data.dependencies.1.status', 'unknown')
-        ->assertJsonPath('data.dependencies.2.status', 'unknown');
+        ->assertJsonPath('data.dependencies.2.status', 'unknown')
+        ->assertJsonPath('data.dependencies.3.status', 'unknown');
 });
 
 it('reports up once the probe job succeeded', function () {
@@ -26,10 +28,12 @@ it('reports up once the probe job succeeded', function () {
     $this->getJson('/api/v1/health')
         ->assertOk()
         ->assertJsonPath('data.status', 'up')
-        ->assertJsonPath('data.dependencies.1.name', 'netkit')
+        ->assertJsonPath('data.dependencies.1.name', 'database')
         ->assertJsonPath('data.dependencies.1.status', 'up')
-        ->assertJsonPath('data.dependencies.2.name', 'queue')
-        ->assertJsonPath('data.dependencies.2.status', 'up');
+        ->assertJsonPath('data.dependencies.2.name', 'netkit')
+        ->assertJsonPath('data.dependencies.2.status', 'up')
+        ->assertJsonPath('data.dependencies.3.name', 'queue')
+        ->assertJsonPath('data.dependencies.3.status', 'up');
 });
 
 it('reports degraded when netkit is unreachable', function () {
@@ -40,7 +44,7 @@ it('reports degraded when netkit is unreachable', function () {
     $this->getJson('/api/v1/health')
         ->assertOk()
         ->assertJsonPath('data.status', 'degraded')
-        ->assertJsonPath('data.dependencies.1.status', 'down');
+        ->assertJsonPath('data.dependencies.2.status', 'down');
 });
 
 it('reports the queue as down when the heartbeat is stale', function () {
@@ -52,7 +56,7 @@ it('reports the queue as down when the heartbeat is stale', function () {
     $this->getJson('/api/v1/health')
         ->assertOk()
         ->assertJsonPath('data.status', 'degraded')
-        ->assertJsonPath('data.dependencies.2.status', 'down');
+        ->assertJsonPath('data.dependencies.3.status', 'down');
 });
 
 it('answers 503 when the cache is unavailable', function () {
@@ -66,6 +70,19 @@ it('answers 503 when the cache is unavailable', function () {
         ->assertJsonPath('data.dependencies.0.status', 'down');
 });
 
+it('reports degraded when the database is unreachable', function () {
+    fakeNetkit();
+    config(['database.connections.pgsql.host' => 'unreachable.invalid', 'database.connections.pgsql.connect_timeout' => 1]);
+    DB::purge('pgsql');
+
+    ProbeDependenciesJob::dispatchSync();
+
+    $this->getJson('/api/v1/health')
+        ->assertOk()
+        ->assertJsonPath('data.status', 'degraded')
+        ->assertJsonPath('data.dependencies.1.status', 'down');
+});
+
 it('dispatches a status change event only when the status changes', function () {
     Event::fake([DependencyStatusChanged::class]);
     fakeNetkit();
@@ -73,7 +90,7 @@ it('dispatches a status change event only when the status changes', function () 
     ProbeDependenciesJob::dispatchSync();
     ProbeDependenciesJob::dispatchSync();
 
-    Event::assertDispatchedTimes(DependencyStatusChanged::class, 1);
-    Event::assertDispatched(fn (DependencyStatusChanged $event) => $event->old->value === 'unknown' && $event->new->value === 'up');
+    Event::assertDispatchedTimes(DependencyStatusChanged::class, 2);
+    Event::assertDispatched(fn (DependencyStatusChanged $event) => $event->dependency->value === 'netkit' && $event->old->value === 'unknown' && $event->new->value === 'up');
     expect(Cache::get(CacheKey::HealthHeartbeat->key()))->toBeString();
 });

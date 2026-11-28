@@ -2,6 +2,7 @@
 
 use App\Enums\RateLimit;
 use App\Http\Controllers\DnsController;
+use App\Http\Controllers\ExternalResourceController;
 use App\Http\Controllers\MetaController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,6 +12,13 @@ use Illuminate\Support\Facades\Route;
     Route::controller(MetaController::class)->group(static function () {
         Route::get('', 'show');
         Route::get('health', 'health');
+    });
+
+    // Catalog //
+
+    Route::prefix('resources')->controller(ExternalResourceController::class)->group(static function () {
+        Route::get('', 'search');
+        Route::get('facets', 'facets');
     });
 
     // Tools //

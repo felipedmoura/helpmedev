@@ -6,12 +6,15 @@ return [
     'array' => 'The :attribute field must be a list.',
     'list' => 'The :attribute field must be a list.',
     'distinct' => 'The :attribute field has a duplicate value.',
+    'integer' => 'The :attribute field must be an integer.',
     'enum' => 'The selected :attribute is invalid.',
     'max' => [
+        'numeric' => 'The :attribute field must not be greater than :max.',
         'array' => 'The :attribute field must not have more than :max items.',
         'string' => 'The :attribute field must not be greater than :max characters.',
     ],
     'min' => [
+        'numeric' => 'The :attribute field must be at least :min.',
         'array' => 'The :attribute field must have at least :min items.',
     ],
     'public_hostname' => 'The :attribute must be a public domain name, such as example.com.',

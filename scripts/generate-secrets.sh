@@ -14,3 +14,4 @@ random_token() {
 echo "APP_KEY=base64:$(random_base64 32)"
 echo "REDIS_PASSWORD=$(random_token)"
 echo "NETKIT_TOKEN=$(random_token)"
+echo "DB_PASSWORD=$(random_token)"

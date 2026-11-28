@@ -11,9 +11,10 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0003](0003-client-side-processing-by-default.md) | Tools process data in the browser by default | Accepted |
 | [0004](0004-typed-explicit-tool-registry.md) | Typed, explicit tool registry instead of plugins | Accepted |
 | [0005](0005-go-netkit-service.md) | A Go service for network tooling; no Java/Python yet | Accepted |
-| [0006](0006-no-relational-database-yet.md) | No relational database yet; Redis for cache, queue and rate limits | Accepted |
+| [0006](0006-no-relational-database-yet.md) | No relational database yet; Redis for cache, queue and rate limits | Partially superseded by 0010 |
 | [0007](0007-backend-conventions.md) | Backend layering and conventions | Accepted |
 | [0008](0008-frontend-stack.md) | Frontend stack and conventions | Accepted |
 | [0009](0009-observability-and-health.md) | Structured logs, request ids and an asynchronous health probe | Accepted |
+| [0010](0010-postgresql-for-the-curated-catalog.md) | PostgreSQL for the curated Resources/Discover catalog | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

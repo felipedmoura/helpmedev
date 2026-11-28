@@ -56,6 +56,80 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/HealthEnvelope" }
+  /resources:
+    get:
+      summary: Search the curated catalog
+      description: |
+        Curated external links (see ADR 0010). Ordered by `featured` then name.
+        `description` is localized by `Accept-Language` with an English fallback.
+      operationId: searchResources
+      parameters:
+        - { name: section, in: query, schema: { type: string, enum: [resources, discover] } }
+        - { name: kind, in: query, schema: { $ref: "#/components/schemas/ResourceKind" } }
+        - { name: tag, in: query, schema: { type: string, maxLength: 40 }, description: Case-insensitive exact tag. }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 }, description: Matches name, localized/English description and tags. }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, maximum: 1000, default: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 48, default: 24 } }
+      responses:
+        "200":
+          description: One page of results.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, links, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ExternalResource" }
+                  links: { type: object }
+                  meta:
+                    type: object
+                    required: [current_page, last_page, per_page, total]
+                    properties:
+                      current_page: { type: integer }
+                      last_page: { type: integer }
+                      per_page: { type: integer }
+                      total: { type: integer }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /resources/facets:
+    get:
+      summary: Filter options with counts
+      operationId: showResourceFacets
+      parameters:
+        - { name: section, in: query, schema: { type: string, enum: [resources, discover] } }
+      responses:
+        "200":
+          description: Kinds with at least one entry and the most used tags (up to 24).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [kinds, tags]
+                    properties:
+                      kinds:
+                        type: array
+                        items:
+                          type: object
+                          required: [kind, section, count]
+                          properties:
+                            kind: { $ref: "#/components/schemas/ResourceKind" }
+                            section: { type: string, enum: [resources, discover] }
+                            count: { type: integer }
+                      tags:
+                        type: array
+                        items:
+                          type: object
+                          required: [tag, count]
+                          properties:
+                            tag: { type: string }
+                            count: { type: integer }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
   /tools/dns/lookup:
     post:
       summary: Resolve DNS records of a public domain
@@ -168,10 +242,28 @@ components:
                 type: object
                 required: [name, status, latency_ms, checked_at]
                 properties:
-                  name: { type: string, enum: [cache, netkit, queue] }
+                  name: { type: string, enum: [cache, database, netkit, queue] }
                   status: { $ref: "#/components/schemas/HealthStatus" }
                   latency_ms: { type: [integer, "null"] }
                   checked_at: { type: [string, "null"], format: date-time }
+    ResourceKind:
+      type: string
+      description: "`documentation`, `reference`, `learning`, `tool` belong to the Resources section; the others to Discover."
+      enum: [documentation, reference, learning, tool, library, framework, api, project]
+    ExternalResource:
+      type: object
+      required: [slug, kind, section, name, url, description, tags, repository_url, license, featured]
+      properties:
+        slug: { type: string }
+        kind: { $ref: "#/components/schemas/ResourceKind" }
+        section: { type: string, enum: [resources, discover] }
+        name: { type: string }
+        url: { type: string, format: uri }
+        description: { type: string }
+        tags: { type: array, items: { type: string } }
+        repository_url: { type: [string, "null"], format: uri }
+        license: { type: [string, "null"], description: SPDX identifier. }
+        featured: { type: boolean }
     DnsRecordType:
       type: string
       enum: [A, AAAA, CNAME, MX, NS, TXT]

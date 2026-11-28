@@ -6,12 +6,15 @@ return [
     'array' => 'El campo :attribute debe ser una lista.',
     'list' => 'El campo :attribute debe ser una lista.',
     'distinct' => 'El campo :attribute tiene un valor duplicado.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
     'enum' => 'El :attribute seleccionado no es válido.',
     'max' => [
+        'numeric' => 'El campo :attribute no debe ser mayor que :max.',
         'array' => 'El campo :attribute no debe tener más de :max elementos.',
         'string' => 'El campo :attribute no debe tener más de :max caracteres.',
     ],
     'min' => [
+        'numeric' => 'El campo :attribute debe ser al menos :min.',
         'array' => 'El campo :attribute debe tener al menos :min elementos.',
     ],
     'public_hostname' => 'El :attribute debe ser un nombre de dominio público, como example.com.',

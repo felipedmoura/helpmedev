@@ -17,6 +17,7 @@ All configuration comes from environment variables. Compose reads them from the 
 | `APP_KEY` | api | Laravel encryption key (`base64:` + 32 random bytes). Development generates an ephemeral one. |
 | `REDIS_PASSWORD` | api, redis | Enables `requirepass`. Optional in development. |
 | `NETKIT_TOKEN` | api, netkit | Shared secret sent as `X-Internal-Token`. ≥ 32 chars in production. |
+| `DB_PASSWORD` | api, postgres | PostgreSQL password. Development uses `trust` auth on the internal network instead. |
 
 Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 
@@ -30,6 +31,7 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `RATE_LIMIT_DNS_LOOKUP` | `20` | Requests per minute per IP for DNS lookups. |
 | `DNS_LOOKUP_CACHE_TTL` | `60` | Seconds identical lookups are served from cache. |
 | `HEALTH_HEARTBEAT_MAX_AGE` | `180` | Seconds after which a missing probe marks the queue as down. |
+| `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` | `postgres` / `helpmedev` / `helpmedev` | Set by Compose. |
 | `NETKIT_URL` | `http://netkit:8080` | netkit base URL. |
 | `NETKIT_TIMEOUT` / `NETKIT_CONNECT_TIMEOUT` | `5` / `1` | Seconds. |
 | `CORS_ALLOWED_ORIGINS` | empty | Comma-separated origins for cross-origin API use. Empty = same-origin only. |

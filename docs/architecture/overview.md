@@ -8,6 +8,8 @@ flowchart LR
     browser([Browser]) -->|"HTTPS :8080"| web["web-ui<br/>nginx + React SPA"]
     web -->|"/api/* proxy<br/>X-Request-Id"| api["api<br/>Laravel / FrankenPHP"]
     api -->|cache, rate limits, queue| redis[(redis)]
+    api -->|curated catalog| postgres[(postgres)]
+    migrate["migrate<br/>(one-shot)"] -->|migrations + catalog sync| postgres
     worker["worker<br/>queue:work"] --> redis
     scheduler["scheduler<br/>schedule:work"] --> redis
     api -->|"HTTP/JSON + token"| netkit["netkit<br/>Go"]
@@ -22,6 +24,8 @@ flowchart LR
       worker
       scheduler
       redis
+      postgres
+      migrate
     end
     subgraph services [services network, internal]
       netkit
@@ -38,8 +42,11 @@ flowchart LR
 | `scheduler` | same image as `api` | Dispatches scheduled jobs every minute. | No |
 | `netkit` | Go 1.27, stdlib only | Network tooling: concurrent DNS resolution against a fixed upstream with timeouts. | No (internal network) |
 | `redis` | Redis 8 (no persistence) | Cache, queue, rate-limit counters, health results. | No |
+| `postgres` | PostgreSQL 18 | Curated Resources/Discover catalog ([ADR 0010](../adr/0010-postgresql-for-the-curated-catalog.md)). | No |
+| `migrate` | same image as `api`, one-shot | Runs migrations and `resources:sync` before the API starts. | No |
 
-There is **no database** and **no authentication** by design ([ADR 0006](../adr/0006-no-relational-database-yet.md)).
+There is **no authentication** and **no user data is stored**. PostgreSQL holds only curated content versioned in
+Git ([ADR 0010](../adr/0010-postgresql-for-the-curated-catalog.md)).
 
 ## Request flows
 
@@ -57,6 +64,11 @@ locally. No API call involves the input. The footer still polls `GET /api/v1/hea
 6. `DnsLookupPerformed` is dispatched (types, cached flag, duration — never the hostname) and audited.
 7. `LookupResultResource` returns the JSON with `Cache-Control: no-store`.
 8. Failures map to the error envelope: 422 validation, 429 rate limit, 503 netkit unavailable.
+
+**Catalog (Resources / Discover).** `GET /api/v1/resources` with section, kind, tag, `q` and page parameters →
+`SearchRequest` → `SearchData` → `ExternalResourceService::search()` (scopes from `ExternalResourceBuilder`) →
+paginated `ExternalResourceResource` collection, localized by `Accept-Language`. Content changes only through
+`api/database/data/resources.json` and `php artisan resources:sync` (run by the `migrate` service).
 
 **Health.** `scheduler` → `ProbeDependenciesJob` on the queue → `worker` pings netkit, stores results and a
 heartbeat in Redis → `GET /api/v1/health` reads them ([ADR 0009](../adr/0009-observability-and-health.md)).

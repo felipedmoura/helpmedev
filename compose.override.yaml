@@ -44,5 +44,15 @@ services:
   scheduler:
     <<: *api-dev
 
+  migrate:
+    <<: *api-dev
+
+  postgres:
+    environment:
+      # Development only: no password, reachable only on the internal backend network.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - ./infra/postgres/init-dev:/docker-entrypoint-initdb.d:ro
+
 volumes:
   web-ui-node-modules:

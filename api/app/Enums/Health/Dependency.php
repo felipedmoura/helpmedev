@@ -8,6 +8,7 @@ namespace App\Enums\Health;
 enum Dependency: string
 {
     case Cache = 'cache';
+    case Database = 'database';
     case Netkit = 'netkit';
     case Queue = 'queue';
 

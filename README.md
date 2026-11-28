@@ -22,6 +22,9 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | Hash Generator — MD5, SHA-1/256/384/512, HMAC | Security | Browser |
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
 
+Plus **Resources** (curated documentation and references) and **Discover** (libraries, frameworks, public APIs and
+projects), searchable and filterable, with content maintained in Git.
+
 ## Quick start
 
 Requires Docker with Compose v2.
@@ -40,12 +43,15 @@ Production: see [docs/guides/getting-started.md](docs/guides/getting-started.md#
 ```text
 browser → web-ui (React SPA, nginx) → api (Laravel) → netkit (Go, internal)
                                           ↘ redis (cache, queue, rate limits)
+                                          ↘ postgres (curated catalog)
 ```
 
 - **web-ui** — React 19 + TypeScript + Vite + Tailwind 4. Tool registry, client-side processing, i18n.
 - **api** — PHP 8.5 + Laravel 13 (FrankenPHP). Versioned REST API, validation, rate limiting, localization.
 - **netkit** — Go 1.27, standard library only. Concurrent DNS resolution with strict timeouts.
-- **redis** — cache, queue and rate-limit counters (no persistence). There is no database and no authentication.
+- **redis** — cache, queue and rate-limit counters (no persistence).
+- **postgres** — curated Resources/Discover catalog, synced from `api/database/data/resources.json`.
+  There is no authentication and no user data is stored.
 
 Details: [architecture overview](docs/architecture/overview.md) · [repository structure](docs/architecture/structure.md) ·
 [decisions (ADRs)](docs/adr/README.md) · [REST API (OpenAPI)](docs/api/openapi.yaml).

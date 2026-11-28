@@ -58,3 +58,17 @@ test('evaluates regular expressions in a worker and stops runaway patterns', asy
   await expect(page.getByRole('alert')).toContainText('was stopped', { timeout: 5_000 });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Regex Tester');
 });
+
+test('browses the curated catalog served from PostgreSQL', async ({ page }) => {
+  await page.goto('/discover');
+
+  await expect(page.getByRole('link', { name: /^Laravel/ })).toBeVisible();
+
+  await page.getByRole('button', { name: /^API/ }).click();
+  await expect(page).toHaveURL(/kind=api/);
+  await expect(page.getByRole('link', { name: /JSONPlaceholder/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Laravel/ })).toHaveCount(0);
+
+  await page.getByLabel('Language').selectOption('pt');
+  await expect(page.getByText('API REST falsa e gratuita para testes e protótipos.')).toBeVisible();
+});

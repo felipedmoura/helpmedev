@@ -1,0 +1,414 @@
+[
+  {
+    "slug": "mdn-web-docs",
+    "kind": "documentation",
+    "name": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/",
+    "description": {
+      "en": "The reference for web platform technologies: HTML, CSS, JavaScript and Web APIs.",
+      "pt": "A referência das tecnologias da web: HTML, CSS, JavaScript e Web APIs.",
+      "es": "La referencia de las tecnologías web: HTML, CSS, JavaScript y Web APIs.",
+      "fr": "La référence des technologies du web : HTML, CSS, JavaScript et API Web."
+    },
+    "tags": [
+      "web",
+      "html",
+      "css",
+      "javascript"
+    ],
+    "repository_url": "https://github.com/mdn/content",
+    "license": "CC-BY-SA-2.5",
+    "featured": true
+  },
+  {
+    "slug": "php-manual",
+    "kind": "documentation",
+    "name": "PHP Manual",
+    "url": "https://www.php.net/manual/en/",
+    "description": {
+      "en": "Official PHP language and standard library documentation.",
+      "pt": "Documentação oficial da linguagem PHP e da sua biblioteca padrão.",
+      "es": "Documentación oficial del lenguaje PHP y su biblioteca estándar.",
+      "fr": "Documentation officielle du langage PHP et de sa bibliothèque standard."
+    },
+    "tags": [
+      "php"
+    ],
+    "repository_url": "https://github.com/php/doc-en"
+  },
+  {
+    "slug": "laravel-docs",
+    "kind": "documentation",
+    "name": "Laravel Documentation",
+    "url": "https://laravel.com/docs",
+    "description": {
+      "en": "Guides and API reference for the Laravel PHP framework.",
+      "pt": "Guias e referência de API do framework PHP Laravel.",
+      "es": "Guías y referencia de API del framework PHP Laravel.",
+      "fr": "Guides et référence d’API du framework PHP Laravel."
+    },
+    "tags": [
+      "php",
+      "laravel"
+    ],
+    "repository_url": "https://github.com/laravel/docs",
+    "license": "MIT"
+  },
+  {
+    "slug": "react-docs",
+    "kind": "documentation",
+    "name": "React Documentation",
+    "url": "https://react.dev/",
+    "description": {
+      "en": "Official React docs with an interactive tutorial and API reference.",
+      "pt": "Documentação oficial do React com tutorial interativo e referência de API.",
+      "es": "Documentación oficial de React con tutorial interactivo y referencia de API.",
+      "fr": "Documentation officielle de React avec tutoriel interactif et référence d’API."
+    },
+    "tags": [
+      "javascript",
+      "typescript",
+      "react"
+    ],
+    "repository_url": "https://github.com/reactjs/react.dev",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "slug": "go-docs",
+    "kind": "documentation",
+    "name": "Go Documentation",
+    "url": "https://go.dev/doc/",
+    "description": {
+      "en": "Tutorials, the language specification and standard library docs for Go.",
+      "pt": "Tutoriais, especificação da linguagem e documentação da biblioteca padrão do Go.",
+      "es": "Tutoriales, especificación del lenguaje y documentación de la biblioteca estándar de Go.",
+      "fr": "Tutoriels, spécification du langage et documentation de la bibliothèque standard de Go."
+    },
+    "tags": [
+      "go"
+    ]
+  },
+  {
+    "slug": "rfc-editor",
+    "kind": "reference",
+    "name": "RFC Editor",
+    "url": "https://www.rfc-editor.org/",
+    "description": {
+      "en": "The official source of Internet standards (RFCs): HTTP, DNS, TLS, JSON and more.",
+      "pt": "A fonte oficial dos padrões da Internet (RFCs): HTTP, DNS, TLS, JSON e outros.",
+      "es": "La fuente oficial de los estándares de Internet (RFC): HTTP, DNS, TLS, JSON y más.",
+      "fr": "La source officielle des standards d’Internet (RFC) : HTTP, DNS, TLS, JSON et plus."
+    },
+    "tags": [
+      "standards",
+      "http",
+      "dns",
+      "networking"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "owasp-cheat-sheets",
+    "kind": "reference",
+    "name": "OWASP Cheat Sheet Series",
+    "url": "https://cheatsheetseries.owasp.org/",
+    "description": {
+      "en": "Concise, practical guidance on application security topics.",
+      "pt": "Orientações práticas e objetivas sobre segurança de aplicações.",
+      "es": "Guías prácticas y concisas sobre seguridad de aplicaciones.",
+      "fr": "Conseils pratiques et concis sur la sécurité des applications."
+    },
+    "tags": [
+      "security",
+      "owasp",
+      "web"
+    ],
+    "repository_url": "https://github.com/OWASP/CheatSheetSeries",
+    "license": "CC-BY-SA-4.0"
+  },
+  {
+    "slug": "can-i-use",
+    "kind": "reference",
+    "name": "Can I use",
+    "url": "https://caniuse.com/",
+    "description": {
+      "en": "Browser support tables for HTML, CSS, JavaScript and Web API features.",
+      "pt": "Tabelas de suporte dos navegadores para recursos de HTML, CSS, JavaScript e Web APIs.",
+      "es": "Tablas de compatibilidad de navegadores para HTML, CSS, JavaScript y Web APIs.",
+      "fr": "Tableaux de compatibilité des navigateurs pour HTML, CSS, JavaScript et les API Web."
+    },
+    "tags": [
+      "web",
+      "css",
+      "javascript",
+      "browsers"
+    ],
+    "repository_url": "https://github.com/Fyrd/caniuse",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "slug": "twelve-factor-app",
+    "kind": "learning",
+    "name": "The Twelve-Factor App",
+    "url": "https://12factor.net/",
+    "description": {
+      "en": "A methodology for building portable, scalable software-as-a-service apps.",
+      "pt": "Uma metodologia para construir aplicações SaaS portáveis e escaláveis.",
+      "es": "Una metodología para construir aplicaciones SaaS portables y escalables.",
+      "fr": "Une méthodologie pour construire des applications SaaS portables et évolutives."
+    },
+    "tags": [
+      "architecture",
+      "devops",
+      "cloud"
+    ],
+    "repository_url": "https://github.com/twelve-factor/twelve-factor",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "slug": "crontab-guru",
+    "kind": "tool",
+    "name": "crontab guru",
+    "url": "https://crontab.guru/",
+    "description": {
+      "en": "Editor that explains cron schedule expressions in plain English.",
+      "pt": "Editor que explica expressões de agendamento cron em linguagem simples.",
+      "es": "Editor que explica expresiones de programación cron en lenguaje sencillo.",
+      "fr": "Éditeur qui explique les expressions de planification cron en langage clair."
+    },
+    "tags": [
+      "cron",
+      "linux",
+      "devops"
+    ]
+  },
+  {
+    "slug": "laravel",
+    "kind": "framework",
+    "name": "Laravel",
+    "url": "https://laravel.com/",
+    "description": {
+      "en": "PHP web framework with expressive syntax, queues, events and a rich ecosystem.",
+      "pt": "Framework web PHP com sintaxe expressiva, filas, eventos e um ecossistema rico.",
+      "es": "Framework web PHP con sintaxis expresiva, colas, eventos y un ecosistema amplio.",
+      "fr": "Framework web PHP à la syntaxe expressive, avec files, événements et un riche écosystème."
+    },
+    "tags": [
+      "php",
+      "laravel",
+      "backend"
+    ],
+    "repository_url": "https://github.com/laravel/framework",
+    "license": "MIT",
+    "featured": true
+  },
+  {
+    "slug": "vite",
+    "kind": "framework",
+    "name": "Vite",
+    "url": "https://vite.dev/",
+    "description": {
+      "en": "Fast frontend build tool and dev server with instant hot module replacement.",
+      "pt": "Ferramenta de build e servidor de desenvolvimento frontend rápido, com hot reload instantâneo.",
+      "es": "Herramienta de build y servidor de desarrollo frontend rápido, con recarga en caliente instantánea.",
+      "fr": "Outil de build et serveur de développement frontend rapide, avec rechargement à chaud instantané."
+    },
+    "tags": [
+      "javascript",
+      "typescript",
+      "build",
+      "frontend"
+    ],
+    "repository_url": "https://github.com/vitejs/vite",
+    "license": "MIT"
+  },
+  {
+    "slug": "tanstack-query",
+    "kind": "library",
+    "name": "TanStack Query",
+    "url": "https://tanstack.com/query",
+    "description": {
+      "en": "Async state management for fetching, caching and synchronizing server data.",
+      "pt": "Gerenciamento de estado assíncrono para buscar, cachear e sincronizar dados do servidor.",
+      "es": "Gestión de estado asíncrono para obtener, cachear y sincronizar datos del servidor.",
+      "fr": "Gestion d’état asynchrone pour récupérer, mettre en cache et synchroniser les données serveur."
+    },
+    "tags": [
+      "javascript",
+      "typescript",
+      "react",
+      "data-fetching"
+    ],
+    "repository_url": "https://github.com/TanStack/query",
+    "license": "MIT"
+  },
+  {
+    "slug": "zod",
+    "kind": "library",
+    "name": "Zod",
+    "url": "https://zod.dev/",
+    "description": {
+      "en": "TypeScript-first schema validation with static type inference.",
+      "pt": "Validação de schemas com foco em TypeScript e inferência de tipos estática.",
+      "es": "Validación de esquemas pensada para TypeScript con inferencia de tipos estática.",
+      "fr": "Validation de schémas pensée pour TypeScript, avec inférence de types statique."
+    },
+    "tags": [
+      "typescript",
+      "validation"
+    ],
+    "repository_url": "https://github.com/colinhacks/zod",
+    "license": "MIT"
+  },
+  {
+    "slug": "pest",
+    "kind": "library",
+    "name": "Pest",
+    "url": "https://pestphp.com/",
+    "description": {
+      "en": "Elegant PHP testing framework built on top of PHPUnit.",
+      "pt": "Framework de testes PHP elegante construído sobre o PHPUnit.",
+      "es": "Framework de pruebas PHP elegante construido sobre PHPUnit.",
+      "fr": "Framework de test PHP élégant construit sur PHPUnit."
+    },
+    "tags": [
+      "php",
+      "testing"
+    ],
+    "repository_url": "https://github.com/pestphp/pest",
+    "license": "MIT"
+  },
+  {
+    "slug": "larastan",
+    "kind": "library",
+    "name": "Larastan",
+    "url": "https://github.com/larastan/larastan",
+    "description": {
+      "en": "PHPStan extension that understands Laravel, for finding bugs without running code.",
+      "pt": "Extensão do PHPStan que entende o Laravel, para achar bugs sem executar o código.",
+      "es": "Extensión de PHPStan que entiende Laravel, para encontrar errores sin ejecutar el código.",
+      "fr": "Extension PHPStan qui comprend Laravel, pour trouver des bugs sans exécuter le code."
+    },
+    "tags": [
+      "php",
+      "laravel",
+      "static-analysis"
+    ],
+    "repository_url": "https://github.com/larastan/larastan",
+    "license": "MIT"
+  },
+  {
+    "slug": "frankenphp",
+    "kind": "project",
+    "name": "FrankenPHP",
+    "url": "https://frankenphp.dev/",
+    "description": {
+      "en": "Modern PHP application server built on Caddy, with worker mode and HTTP/3.",
+      "pt": "Servidor de aplicações PHP moderno construído sobre o Caddy, com modo worker e HTTP/3.",
+      "es": "Servidor de aplicaciones PHP moderno construido sobre Caddy, con modo worker y HTTP/3.",
+      "fr": "Serveur d’applications PHP moderne basé sur Caddy, avec mode worker et HTTP/3."
+    },
+    "tags": [
+      "php",
+      "server",
+      "caddy"
+    ],
+    "repository_url": "https://github.com/php/frankenphp",
+    "license": "MIT"
+  },
+  {
+    "slug": "caddy",
+    "kind": "project",
+    "name": "Caddy",
+    "url": "https://caddyserver.com/",
+    "description": {
+      "en": "Web server and reverse proxy with automatic HTTPS.",
+      "pt": "Servidor web e proxy reverso com HTTPS automático.",
+      "es": "Servidor web y proxy inverso con HTTPS automático.",
+      "fr": "Serveur web et proxy inverse avec HTTPS automatique."
+    },
+    "tags": [
+      "go",
+      "server",
+      "https"
+    ],
+    "repository_url": "https://github.com/caddyserver/caddy",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "public-apis",
+    "kind": "project",
+    "name": "Public APIs",
+    "url": "https://github.com/public-apis/public-apis",
+    "description": {
+      "en": "A community-curated list of free APIs for software and web development.",
+      "pt": "Uma lista mantida pela comunidade de APIs gratuitas para desenvolvimento.",
+      "es": "Una lista mantenida por la comunidad de APIs gratuitas para desarrollo.",
+      "fr": "Une liste d’API gratuites maintenue par la communauté."
+    },
+    "tags": [
+      "api",
+      "directory"
+    ],
+    "repository_url": "https://github.com/public-apis/public-apis",
+    "license": "MIT",
+    "featured": true
+  },
+  {
+    "slug": "jsonplaceholder",
+    "kind": "api",
+    "name": "JSONPlaceholder",
+    "url": "https://jsonplaceholder.typicode.com/",
+    "description": {
+      "en": "Free fake REST API for testing and prototyping.",
+      "pt": "API REST falsa e gratuita para testes e protótipos.",
+      "es": "API REST falsa y gratuita para pruebas y prototipos.",
+      "fr": "API REST factice et gratuite pour tester et prototyper."
+    },
+    "tags": [
+      "rest",
+      "testing",
+      "mock"
+    ],
+    "repository_url": "https://github.com/typicode/jsonplaceholder",
+    "license": "MIT"
+  },
+  {
+    "slug": "pokeapi",
+    "kind": "api",
+    "name": "PokéAPI",
+    "url": "https://pokeapi.co/",
+    "description": {
+      "en": "Free RESTful and GraphQL API with Pokémon data, great for learning and demos.",
+      "pt": "API REST e GraphQL gratuita com dados de Pokémon, ótima para estudos e demos.",
+      "es": "API REST y GraphQL gratuita con datos de Pokémon, ideal para aprender y hacer demos.",
+      "fr": "API REST et GraphQL gratuite avec des données Pokémon, idéale pour apprendre et faire des démos."
+    },
+    "tags": [
+      "rest",
+      "graphql",
+      "learning"
+    ],
+    "repository_url": "https://github.com/PokeAPI/pokeapi",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "slug": "open-meteo",
+    "kind": "api",
+    "name": "Open-Meteo",
+    "url": "https://open-meteo.com/",
+    "description": {
+      "en": "Open-source weather API with forecasts and historical data, no API key required.",
+      "pt": "API de clima open source com previsões e dados históricos, sem chave de API.",
+      "es": "API meteorológica de código abierto con pronósticos y datos históricos, sin clave de API.",
+      "fr": "API météo open source avec prévisions et données historiques, sans clé d’API."
+    },
+    "tags": [
+      "rest",
+      "weather",
+      "open-data"
+    ],
+    "repository_url": "https://github.com/open-meteo/open-meteo",
+    "license": "AGPL-3.0"
+  }
+]

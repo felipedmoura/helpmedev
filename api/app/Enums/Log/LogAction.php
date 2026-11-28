@@ -9,6 +9,10 @@ enum LogAction: string
 {
     case Dns_LookupPerformed = 'dns.lookup_performed';
 
+    case ExternalResource_Created = 'external_resource.created';
+    case ExternalResource_Updated = 'external_resource.updated';
+    case ExternalResource_Deleted = 'external_resource.deleted';
+
     case Health_DependencyStatusChanged = 'health.dependency_status_changed';
 
     case Queue_JobFailed = 'queue.job_failed';

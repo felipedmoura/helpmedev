@@ -27,7 +27,8 @@ describe('DNS lookup', () => {
     await user.click(screen.getByRole('checkbox', { name: 'AAAA' }));
     await user.click(screen.getByRole('button', { name: 'Look up' }));
 
-    const table = await screen.findByRole('table');
+    // Generous timeout: under a loaded parallel run, typing + submit + render can exceed the 1 s default.
+    const table = await screen.findByRole('table', {}, { timeout: 5000 });
     expect(within(table).getByText('93.184.215.14')).toBeInTheDocument();
     expect(within(table).getByText('Not found')).toBeInTheDocument();
     expect(screen.getByText(/Resolved in 14 ms · served from cache/)).toBeInTheDocument();

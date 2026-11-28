@@ -4,4 +4,10 @@ return [
     'hostname' => 'nom d\'hôte',
     'types' => 'types d\'enregistrement',
     'type' => 'type d\'enregistrement',
+    'section' => 'section',
+    'kind' => 'type',
+    'tag' => 'tag',
+    'q' => 'terme de recherche',
+    'page' => 'page',
+    'per_page' => 'taille de page',
 ];
