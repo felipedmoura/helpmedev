@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "HelpMeDev",
-    "tagline": "Herramientas para desarrolladores que se ejecutan en tu navegador.",
+    "tagline": "Todo lo que los desarrolladores necesitan. En un solo lugar.",
     "skipToContent": "Saltar al contenido",
     "home": "Inicio de HelpMeDev"
   },
@@ -19,7 +19,6 @@
     "results_other": "{{count}} herramientas"
   },
   "home": {
-    "eyebrow": "Caja de herramientas de código abierto",
     "title": "Pequeñas herramientas para el trabajo diario.",
     "lead": "Formatea, codifica, genera e inspecciona. Gratis, de código abierto y sin cuenta. Las herramientas marcadas como Local nunca envían tus datos.",
     "emptyTitle": "Ninguna herramienta coincide con “{{query}}”",

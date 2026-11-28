@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "HelpMeDev",
-    "tagline": "Des outils pour développeurs qui tournent dans votre navigateur.",
+    "tagline": "Tout ce dont les développeurs ont besoin. Au même endroit.",
     "skipToContent": "Aller au contenu",
     "home": "Accueil HelpMeDev"
   },
@@ -19,7 +19,6 @@
     "results_other": "{{count}} outils"
   },
   "home": {
-    "eyebrow": "Boîte à outils open source",
     "title": "De petits outils pour le quotidien des devs.",
     "lead": "Formatez, encodez, générez et inspectez. Gratuit, open source et sans compte. Les outils marqués Local n’envoient jamais vos données.",
     "emptyTitle": "Aucun outil ne correspond à « {{query}} »",

@@ -22,7 +22,7 @@ export function Home() {
       <section className="reveal grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div className="flex flex-col gap-5">
           <Eyebrow>
-            <span className="text-accent-ink">›_</span> {t('home.eyebrow')}
+            <span className="text-accent-ink">›_</span> {t('app.tagline')}
           </Eyebrow>
           <Heading level={1}>{t('home.title')}</Heading>
         </div>

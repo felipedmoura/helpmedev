@@ -1,5 +1,7 @@
 # HelpMeDev
 
+**Everything developers need. In one place.**
+
 Free, open-source developer tools that run in your browser. No sign-up, no tracking.
 
 HelpMeDev gathers small utilities developers reach for every day — formatters, encoders, generators and

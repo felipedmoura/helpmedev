@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "HelpMeDev",
-    "tagline": "Ferramentas para desenvolvedores que rodam no seu navegador.",
+    "tagline": "Tudo o que desenvolvedores precisam. Em um só lugar.",
     "skipToContent": "Pular para o conteúdo",
     "home": "Início do HelpMeDev"
   },
@@ -19,7 +19,6 @@
     "results_other": "{{count}} ferramentas"
   },
   "home": {
-    "eyebrow": "Caixa de ferramentas open source",
     "title": "Pequenas ferramentas para o dia a dia do dev.",
     "lead": "Formate, codifique, gere e inspecione. Gratuito, open source e sem cadastro. Ferramentas marcadas como Local nunca enviam seus dados.",
     "emptyTitle": "Nenhuma ferramenta corresponde a “{{query}}”",

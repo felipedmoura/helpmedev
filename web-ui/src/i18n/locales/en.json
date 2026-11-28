@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "HelpMeDev",
-    "tagline": "Developer tools that run in your browser.",
+    "tagline": "Everything developers need. In one place.",
     "skipToContent": "Skip to content",
     "home": "HelpMeDev home"
   },
@@ -19,7 +19,6 @@
     "results_other": "{{count}} tools"
   },
   "home": {
-    "eyebrow": "Open-source toolbox",
     "title": "Small tools for everyday dev work.",
     "lead": "Format, encode, generate and inspect. Free, open source and without an account. Tools marked Local never send your input anywhere.",
     "emptyTitle": "No tool matches “{{query}}”",
