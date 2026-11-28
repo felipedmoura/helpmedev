@@ -12,7 +12,7 @@ export function CategoryOverview({ category }: { category: ToolCategory }) {
   useDocumentTitle(t(`categories.${category}.name`));
 
   return (
-    <div className="flex flex-col gap-8 py-10 sm:py-14">
+    <div className="flex flex-col gap-6 py-8 sm:py-12">
       <CategoryHeading category={category} level={1} />
       <ToolGrid tools={toolsInCategory(category)} />
     </div>

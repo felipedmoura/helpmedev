@@ -17,13 +17,12 @@ export function ThemeToggle() {
   return (
     <Button
       variant="ghost"
-      size="sm"
+      size="icon"
       onClick={() => {
         setTheme(next);
       }}
       aria-label={`${t('theme.label')}: ${t(`theme.${theme}`)}`}
       title={`${t('theme.label')}: ${t(`theme.${theme}`)}`}
-      className="size-9 px-0"
     >
       <Icon aria-hidden className="size-4" />
     </Button>

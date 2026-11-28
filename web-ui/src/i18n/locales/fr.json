@@ -9,7 +9,15 @@
     "primary": "Navigation principale",
     "categories": "Catégories",
     "allTools": "Tous les outils",
-    "breadcrumb": "Fil d’Ariane"
+    "breadcrumb": "Fil d’Ariane",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "collapse": "Réduire la barre latérale",
+    "expand": "Développer la barre latérale",
+    "pinned": "Épinglés",
+    "recent": "Récents",
+    "clearHistory": "Effacer",
+    "explore": "Explorer"
   },
   "search": {
     "label": "Rechercher des outils",
@@ -20,9 +28,10 @@
   },
   "home": {
     "title": "De petits outils pour le quotidien des devs.",
-    "lead": "Formatez, encodez, générez et inspectez. Gratuit, open source et sans compte. Les outils marqués Local n’envoient jamais vos données.",
+    "lead": "Formatez, encodez, générez et inspectez. Gratuit, open source et sans compte. Tout s’exécute dans votre navigateur, sauf les outils marqués Serveur.",
     "emptyTitle": "Aucun outil ne correspond à « {{query}} »",
-    "emptyBody": "Essayez un terme plus court ou parcourez une catégorie."
+    "emptyBody": "Essayez un terme plus court ou parcourez une catégorie.",
+    "shortcuts": "Vos raccourcis"
   },
   "categories": {
     "formatters": {
@@ -69,7 +78,9 @@
     "tags": "Tags",
     "references": "Références",
     "loading": "Chargement de l’outil…",
-    "privacy": "Où vont vos données"
+    "pin": "Épingler",
+    "pinned": "Épinglé",
+    "about": "À propos de cet outil"
   },
   "theme": {
     "label": "Thème",
@@ -151,5 +162,28 @@
     "repository": "Dépôt",
     "license": "Licence",
     "opensInNewTab": "s’ouvre dans un nouvel onglet"
+  },
+  "palette": {
+    "trigger": "Rechercher",
+    "label": "Palette de commandes",
+    "placeholder": "Rechercher des outils et des actions…",
+    "empty": "Aucun résultat pour « {{query}} »",
+    "groups": {
+      "tools": "Outils",
+      "frequent": "Les plus utilisés",
+      "go": "Aller à",
+      "actions": "Actions"
+    },
+    "actions": {
+      "theme": "Passer au thème {{theme}}",
+      "language": "Passer en {{language}}",
+      "pin": "Épingler {{name}} à la barre latérale",
+      "unpin": "Désépingler {{name}}",
+      "clearHistory": "Effacer l’historique des récents et des plus utilisés"
+    },
+    "hint": {
+      "navigate": "naviguer",
+      "open": "ouvrir"
+    }
   }
 }

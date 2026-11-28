@@ -25,7 +25,7 @@ async function discoverPaths(page: Page): Promise<string[]> {
   await page.goto('/');
   // The dev server may reload once after optimizing dependencies; wait until the page is stable.
   await page.waitForLoadState('networkidle');
-  await page.getByRole('link', { name: /JSON Formatter/ }).waitFor();
+  await page.getByRole('main').getByRole('link', { name: /JSON Formatter/ }).waitFor();
 
   const hrefs = await page
     .locator('a[href^="/tools/"], a[href^="/categories/"]')

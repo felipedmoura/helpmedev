@@ -9,8 +9,8 @@ export function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="border-line-strong mt-auto border-t-[1.5px]">
-      <Container className="text-ink-muted flex flex-col gap-3 py-6 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
+    <footer className="mt-auto">
+      <Container className="text-ink-subtle flex flex-col gap-3 py-8 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>{t('footer.license')}</span>
           <span>{t('footer.privacy')}</span>

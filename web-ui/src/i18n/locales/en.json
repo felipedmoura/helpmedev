@@ -9,7 +9,15 @@
     "primary": "Main navigation",
     "categories": "Categories",
     "allTools": "All tools",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "pinned": "Pinned",
+    "recent": "Recent",
+    "clearHistory": "Clear",
+    "explore": "Explore"
   },
   "search": {
     "label": "Search tools",
@@ -20,9 +28,10 @@
   },
   "home": {
     "title": "Small tools for everyday dev work.",
-    "lead": "Format, encode, generate and inspect. Free, open source and without an account. Tools marked Local never send your input anywhere.",
+    "lead": "Format, encode, generate and inspect. Free, open source, no account. Everything runs in your browser unless a tool is marked Server.",
     "emptyTitle": "No tool matches “{{query}}”",
-    "emptyBody": "Try a shorter term or browse a category."
+    "emptyBody": "Try a shorter term or browse a category.",
+    "shortcuts": "Your shortcuts"
   },
   "categories": {
     "formatters": {
@@ -69,7 +78,9 @@
     "tags": "Tags",
     "references": "References",
     "loading": "Loading tool…",
-    "privacy": "Where your data goes"
+    "pin": "Pin",
+    "pinned": "Pinned",
+    "about": "About this tool"
   },
   "theme": {
     "label": "Theme",
@@ -151,5 +162,28 @@
     "repository": "Repository",
     "license": "License",
     "opensInNewTab": "opens in a new tab"
+  },
+  "palette": {
+    "trigger": "Search",
+    "label": "Command palette",
+    "placeholder": "Search tools and actions…",
+    "empty": "No results for “{{query}}”",
+    "groups": {
+      "tools": "Tools",
+      "frequent": "Most used",
+      "go": "Go to",
+      "actions": "Actions"
+    },
+    "actions": {
+      "theme": "Switch theme to {{theme}}",
+      "language": "Switch language to {{language}}",
+      "pin": "Pin {{name}} to the sidebar",
+      "unpin": "Unpin {{name}}",
+      "clearHistory": "Clear recent and most-used history"
+    },
+    "hint": {
+      "navigate": "navigate",
+      "open": "open"
+    }
   }
 }

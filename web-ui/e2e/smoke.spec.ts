@@ -11,7 +11,7 @@ test('finds and runs a local tool', async ({ page }) => {
   await page.goto('/');
 
   await page.getByRole('searchbox', { name: 'Search tools' }).fill('json');
-  await page.getByRole('link', { name: /JSON Formatter/ }).click();
+  await page.getByRole('main').getByRole('link', { name: /JSON Formatter/ }).click();
 
   await expect(page).toHaveURL(/\/tools\/json-formatter$/);
   await page.getByRole('textbox', { name: 'JSON input' }).fill('{"b":2,"a":1}');

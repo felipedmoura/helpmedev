@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { Theme } from '_enums/Theme';
-import { applyTheme, PreferencesContext, readStoredTheme, themeStorageKey } from '_state/preferences-context';
+import {
+  applyTheme,
+  PreferencesContext,
+  readStoredSidebarCollapsed,
+  readStoredTheme,
+  sidebarStorageKey,
+  themeStorageKey,
+} from '_state/preferences-context';
 
 /**
  * UI preferences persisted in localStorage (never sent to the server).
@@ -9,6 +16,7 @@ import { applyTheme, PreferencesContext, readStoredTheme, themeStorageKey } from
  */
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState(readStoredTheme);
+  const [sidebarCollapsed, setSidebarCollapsedState] = useState(readStoredSidebarCollapsed);
 
   useEffect(() => {
     applyTheme(theme);
@@ -19,7 +27,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     setThemeState(next);
   }, []);
 
-  const value = useMemo(() => ({ theme, setTheme }), [theme, setTheme]);
+  const setSidebarCollapsed = useCallback((collapsed: boolean) => {
+    localStorage.setItem(sidebarStorageKey, collapsed ? 'collapsed' : 'expanded');
+    setSidebarCollapsedState(collapsed);
+  }, []);
+
+  const value = useMemo(
+    () => ({ theme, setTheme, sidebarCollapsed, setSidebarCollapsed }),
+    [theme, setTheme, sidebarCollapsed, setSidebarCollapsed],
+  );
 
   return <PreferencesContext value={value}>{children}</PreferencesContext>;
 }

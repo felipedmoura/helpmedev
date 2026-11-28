@@ -9,7 +9,15 @@
     "primary": "Navegação principal",
     "categories": "Categorias",
     "allTools": "Todas as ferramentas",
-    "breadcrumb": "Trilha de navegação"
+    "breadcrumb": "Trilha de navegação",
+    "menu": "Menu",
+    "closeMenu": "Fechar menu",
+    "collapse": "Recolher barra lateral",
+    "expand": "Expandir barra lateral",
+    "pinned": "Fixadas",
+    "recent": "Recentes",
+    "clearHistory": "Limpar",
+    "explore": "Explorar"
   },
   "search": {
     "label": "Buscar ferramentas",
@@ -20,9 +28,10 @@
   },
   "home": {
     "title": "Pequenas ferramentas para o dia a dia do dev.",
-    "lead": "Formate, codifique, gere e inspecione. Gratuito, open source e sem cadastro. Ferramentas marcadas como Local nunca enviam seus dados.",
+    "lead": "Formate, codifique, gere e inspecione. Gratuito, open source e sem cadastro. Tudo roda no seu navegador, a menos que a ferramenta esteja marcada como Servidor.",
     "emptyTitle": "Nenhuma ferramenta corresponde a “{{query}}”",
-    "emptyBody": "Tente um termo mais curto ou navegue por uma categoria."
+    "emptyBody": "Tente um termo mais curto ou navegue por uma categoria.",
+    "shortcuts": "Seus atalhos"
   },
   "categories": {
     "formatters": {
@@ -69,7 +78,9 @@
     "tags": "Tags",
     "references": "Referências",
     "loading": "Carregando ferramenta…",
-    "privacy": "Para onde vão seus dados"
+    "pin": "Fixar",
+    "pinned": "Fixada",
+    "about": "Sobre esta ferramenta"
   },
   "theme": {
     "label": "Tema",
@@ -151,5 +162,28 @@
     "repository": "Repositório",
     "license": "Licença",
     "opensInNewTab": "abre em uma nova aba"
+  },
+  "palette": {
+    "trigger": "Buscar",
+    "label": "Paleta de comandos",
+    "placeholder": "Buscar ferramentas e ações…",
+    "empty": "Nenhum resultado para “{{query}}”",
+    "groups": {
+      "tools": "Ferramentas",
+      "frequent": "Mais usadas",
+      "go": "Ir para",
+      "actions": "Ações"
+    },
+    "actions": {
+      "theme": "Mudar tema para {{theme}}",
+      "language": "Mudar idioma para {{language}}",
+      "pin": "Fixar {{name}} na barra lateral",
+      "unpin": "Desafixar {{name}}",
+      "clearHistory": "Limpar histórico de recentes e mais usadas"
+    },
+    "hint": {
+      "navigate": "navegar",
+      "open": "abrir"
+    }
   }
 }
