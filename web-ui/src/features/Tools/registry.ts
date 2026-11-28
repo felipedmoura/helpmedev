@@ -16,6 +16,8 @@ import { uuidGenerator } from '_features/Tools/UuidGenerator/manifest';
 import { documentTools } from '_features/Tools/Documents/manifests';
 import { identityTools } from '_features/Tools/Identity/manifests';
 import { geometryTools, mathTools } from '_features/Tools/Math/manifests';
+import { miscTools } from '_features/Tools/Misc/manifests';
+import { stringTools } from '_features/Tools/Strings/manifests';
 
 /**
  * Registered tools, in display order within their category.
@@ -32,6 +34,8 @@ export const tools: readonly ToolManifest[] = [
   hashGenerator,
   ...documentTools,
   ...identityTools,
+  ...miscTools,
+  ...stringTools,
   ...mathTools,
   ...geometryTools,
   dnsLookup,
