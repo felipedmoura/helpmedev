@@ -1,4 +1,17 @@
-import { ArrowLeftRight, Binary, Braces, Network, ShieldCheck, Sparkles, Type, type LucideIcon } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  BadgeCheck,
+  Binary,
+  Braces,
+  Calculator,
+  CalendarDays,
+  Network,
+  Shapes,
+  ShieldCheck,
+  Sparkles,
+  Type,
+  type LucideIcon,
+} from 'lucide-react';
 
 /**
  * Catalog sections. Add a category only together with its first tool, and add
@@ -12,6 +25,10 @@ export enum ToolCategory {
   Text = 'text',
   Security = 'security',
   Network = 'network',
+  Validators = 'validators',
+  Math = 'math',
+  Geometry = 'geometry',
+  DateTime = 'datetime',
 }
 
 export const ToolCategoryInfo: Record<ToolCategory, { order: number; icon: LucideIcon }> = {
@@ -21,8 +38,38 @@ export const ToolCategoryInfo: Record<ToolCategory, { order: number; icon: Lucid
   [ToolCategory.Converters]: { order: 4, icon: ArrowLeftRight },
   [ToolCategory.Text]: { order: 5, icon: Type },
   [ToolCategory.Security]: { order: 6, icon: ShieldCheck },
-  [ToolCategory.Network]: { order: 7, icon: Network },
+  [ToolCategory.Validators]: { order: 7, icon: BadgeCheck },
+  [ToolCategory.Math]: { order: 8, icon: Calculator },
+  [ToolCategory.Geometry]: { order: 9, icon: Shapes },
+  [ToolCategory.DateTime]: { order: 10, icon: CalendarDays },
+  [ToolCategory.Network]: { order: 11, icon: Network },
 };
+
+/** Sidebar sections that group related categories. */
+export enum ToolCategoryGroup {
+  Developer = 'developer',
+  TestData = 'testData',
+  TextAndNumbers = 'textAndNumbers',
+}
+
+export const ToolCategoryGroups: Record<ToolCategoryGroup, readonly ToolCategory[]> = {
+  [ToolCategoryGroup.Developer]: [
+    ToolCategory.Formatters,
+    ToolCategory.Encoders,
+    ToolCategory.Converters,
+    ToolCategory.Security,
+    ToolCategory.Network,
+  ],
+  [ToolCategoryGroup.TestData]: [ToolCategory.Generators, ToolCategory.Validators],
+  [ToolCategoryGroup.TextAndNumbers]: [
+    ToolCategory.Text,
+    ToolCategory.Math,
+    ToolCategory.Geometry,
+    ToolCategory.DateTime,
+  ],
+};
+
+export const toolCategoryGroups = Object.values(ToolCategoryGroup);
 
 export const toolCategories = Object.values(ToolCategory).sort(
   (a, b) => ToolCategoryInfo[a].order - ToolCategoryInfo[b].order,

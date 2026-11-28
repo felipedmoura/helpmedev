@@ -17,7 +17,13 @@
     "pinned": "Pinned",
     "recent": "Recent",
     "clearHistory": "Clear",
-    "explore": "Explore"
+    "explore": "Explore",
+    "viewAll": "View all",
+    "groups": {
+      "developer": "Developer",
+      "testData": "Test data",
+      "textAndNumbers": "Text & numbers"
+    }
   },
   "search": {
     "label": "Search tools",
@@ -61,6 +67,22 @@
     "network": {
       "name": "Network",
       "description": "Inspect public internet infrastructure."
+    },
+    "validators": {
+      "name": "Validators",
+      "description": "Check documents, cards and accounts."
+    },
+    "math": {
+      "name": "Math",
+      "description": "Calculators, factors, percentages and conversions."
+    },
+    "geometry": {
+      "name": "Geometry",
+      "description": "Areas and perimeters of plane shapes."
+    },
+    "datetime": {
+      "name": "Dates",
+      "description": "Count and shift calendar dates."
     }
   },
   "processing": {

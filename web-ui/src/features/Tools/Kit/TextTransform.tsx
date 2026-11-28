@@ -1,0 +1,77 @@
+import { useState } from 'react';
+import type { TFunction } from 'i18next';
+
+import { OptionControls } from '_features/Tools/Kit/options';
+import { defaultValues, type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { useToolTranslation } from '_features/Tools/tool-context';
+import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
+import { Alert, Button, CopyButton, TextArea } from '_ui';
+
+export type TransformResult = string | { error: string };
+
+export interface TextTransformProps {
+  options?: readonly OptionDef[];
+  transform: (input: string, values: OptionValues, t: TFunction) => TransformResult;
+  /** Pre-filled input so the tool shows something useful on first load. */
+  sample?: string;
+  /** Translation keys overriding the default "Input" / "Output" pane titles. */
+  inputLabel?: string;
+  outputLabel?: string;
+}
+
+/** Input pane → live transformed output pane. */
+export function TextTransform({
+  options = [],
+  transform,
+  sample = '',
+  inputLabel = 'input',
+  outputLabel = 'output',
+}: TextTransformProps) {
+  const { t } = useToolTranslation();
+  const [values, setValues] = useState<OptionValues>(() => defaultValues(options));
+  const [input, setInput] = useState(sample);
+  const result = transform(input, values, t);
+  const output = typeof result === 'string' ? result : '';
+  const inputTitle = t(inputLabel);
+  const outputTitle = t(outputLabel);
+
+  return (
+    <div className="flex flex-col gap-5">
+      {options.length > 0 && (
+        <ToolToolbar>
+          <OptionControls options={options} values={values} onChange={setValues} t={t} />
+        </ToolToolbar>
+      )}
+
+      <ToolPanes>
+        <ToolPane
+          title={inputTitle}
+          actions={
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setInput('');
+              }}
+            >
+              {t('clear')}
+            </Button>
+          }
+        >
+          <TextArea
+            aria-label={inputTitle}
+            value={input}
+            className="min-h-64"
+            onChange={(event) => {
+              setInput(event.target.value);
+            }}
+          />
+        </ToolPane>
+        <ToolPane title={outputTitle} actions={<CopyButton value={output} />}>
+          <TextArea aria-label={outputTitle} value={output} readOnly className="min-h-64" />
+          {typeof result !== 'string' && <Alert tone="danger">{result.error}</Alert>}
+        </ToolPane>
+      </ToolPanes>
+    </div>
+  );
+}

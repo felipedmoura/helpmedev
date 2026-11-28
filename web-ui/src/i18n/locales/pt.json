@@ -17,7 +17,13 @@
     "pinned": "Fixadas",
     "recent": "Recentes",
     "clearHistory": "Limpar",
-    "explore": "Explorar"
+    "explore": "Explorar",
+    "viewAll": "Ver todas",
+    "groups": {
+      "developer": "Desenvolvimento",
+      "testData": "Dados de teste",
+      "textAndNumbers": "Texto e números"
+    }
   },
   "search": {
     "label": "Buscar ferramentas",
@@ -61,6 +67,22 @@
     "network": {
       "name": "Rede",
       "description": "Inspecione a infraestrutura pública da internet."
+    },
+    "validators": {
+      "name": "Validadores",
+      "description": "Confira documentos, cartões e contas."
+    },
+    "math": {
+      "name": "Matemática",
+      "description": "Calculadoras, fatores, porcentagens e conversões."
+    },
+    "geometry": {
+      "name": "Geometria",
+      "description": "Áreas e perímetros de figuras planas."
+    },
+    "datetime": {
+      "name": "Datas",
+      "description": "Conte e some dias em datas."
     }
   },
   "processing": {

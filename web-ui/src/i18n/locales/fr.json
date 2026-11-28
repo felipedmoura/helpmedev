@@ -17,7 +17,13 @@
     "pinned": "Épinglés",
     "recent": "Récents",
     "clearHistory": "Effacer",
-    "explore": "Explorer"
+    "explore": "Explorer",
+    "viewAll": "Tout voir",
+    "groups": {
+      "developer": "Développement",
+      "testData": "Données de test",
+      "textAndNumbers": "Texte et nombres"
+    }
   },
   "search": {
     "label": "Rechercher des outils",
@@ -61,6 +67,22 @@
     "network": {
       "name": "Réseau",
       "description": "Inspectez l’infrastructure publique d’internet."
+    },
+    "validators": {
+      "name": "Validateurs",
+      "description": "Vérifiez documents, cartes et comptes."
+    },
+    "math": {
+      "name": "Mathématiques",
+      "description": "Calculatrices, facteurs, pourcentages et conversions."
+    },
+    "geometry": {
+      "name": "Géométrie",
+      "description": "Aires et périmètres de figures planes."
+    },
+    "datetime": {
+      "name": "Dates",
+      "description": "Comptez et décalez des dates."
     }
   },
   "processing": {
