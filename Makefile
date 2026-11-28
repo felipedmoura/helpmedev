@@ -1,0 +1,68 @@
+# Developer shortcuts. Everything runs in containers; only Docker is required.
+COMPOSE      := docker compose
+COMPOSE_PROD := docker compose -f compose.yaml -f compose.prod.yaml
+API          := $(COMPOSE) exec api
+WEB          := $(COMPOSE) exec web-ui
+GO           := docker run --rm -u $(shell id -u):$(shell id -g) -e GOCACHE=/tmp/gocache -e GOPATH=/tmp/gopath -v $(CURDIR)/services/netkit:/src -w /src golang:1.27-alpine
+
+.PHONY: help up down logs ps prod-up prod-down secrets \
+        test test-api test-web test-netkit lint lint-api lint-web lint-netkit format e2e check
+
+help: ## List targets
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
+
+up: ## Start the development stack
+	$(COMPOSE) up -d --build
+
+down: ## Stop the development stack
+	$(COMPOSE) down
+
+logs: ## Follow logs of every service
+	$(COMPOSE) logs -f
+
+ps: ## Show service status
+	$(COMPOSE) ps
+
+prod-up: ## Start the production stack (requires secrets in .env)
+	$(COMPOSE_PROD) up -d --build
+
+prod-down: ## Stop the production stack
+	$(COMPOSE_PROD) down
+
+secrets: ## Print fresh production secrets
+	@./scripts/generate-secrets.sh
+
+test: test-api test-web test-netkit ## Run every unit/integration test suite
+
+test-api: ## Pest (API)
+	$(API) composer test
+
+test-web: ## Vitest (web UI)
+	$(WEB) npm test
+
+test-netkit: ## go test (netkit)
+	$(GO) go test -count=1 ./...
+
+lint: lint-api lint-web lint-netkit ## Static analysis and formatting checks
+
+lint-api: ## Pint + PHPStan
+	$(API) composer lint
+	$(API) composer analyse
+
+lint-web: ## ESLint + Prettier + tsc
+	$(WEB) npm run lint
+	$(WEB) npm run format:check
+	$(WEB) npm run typecheck
+
+lint-netkit: ## gofmt + go vet
+	$(GO) sh -c 'test -z "$$(gofmt -l .)" && go vet ./...'
+
+format: ## Apply formatters
+	$(API) composer format
+	$(WEB) npm run format
+	$(GO) gofmt -w .
+
+e2e: ## Playwright against the running dev stack
+	$(COMPOSE) --profile e2e run --rm e2e
+
+check: lint test e2e ## Everything CI runs

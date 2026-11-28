@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Security issues must not be reported here. See SECURITY.md.
+  - type: input
+    id: tool
+    attributes:
+      label: Affected page or tool
+      placeholder: e.g. /tools/json-formatter
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Do not paste sensitive data; use a minimal sample instead.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / OS
+      placeholder: e.g. Firefox 140 on Ubuntu 24.04
+  - type: input
+    id: request-id
+    attributes:
+      label: Request id (if an API error was shown)
+      description: Value of the X-Request-Id response header or the request_id field.

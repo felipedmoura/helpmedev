@@ -1,0 +1,153 @@
+# Base definition shared by every environment.
+#   Development (default): docker compose up -d --build     (adds compose.override.yaml)
+#   Production:            docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+#
+# Networks:
+#   edge     - published entrypoint (web-ui only)
+#   backend  - internal: web-ui -> api, api/worker/scheduler -> redis
+#   services - internal: api/worker -> netkit
+#   egress   - outbound internet for netkit's upstream DNS queries only
+
+name: helpmedev
+
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+x-api-env: &api-env
+  APP_NAME: HelpMeDev
+  APP_KEY: ${APP_KEY:-}
+  APP_URL: ${APP_URL:-http://localhost:8080}
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  CACHE_STORE: redis
+  QUEUE_CONNECTION: redis
+  QUEUE_FAILED_DRIVER: "null"
+  REDIS_HOST: redis
+  REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+  NETKIT_URL: http://netkit:8080
+  NETKIT_TOKEN: ${NETKIT_TOKEN:-}
+  CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+  HELPMEDEV_DOCUMENTATION_URL: ${HELPMEDEV_DOCUMENTATION_URL:-}
+  HELPMEDEV_VERSION: ${HELPMEDEV_VERSION:-0.1.0}
+  RATE_LIMIT_API: ${RATE_LIMIT_API:-120}
+  RATE_LIMIT_DNS_LOOKUP: ${RATE_LIMIT_DNS_LOOKUP:-20}
+  DNS_LOOKUP_CACHE_TTL: ${DNS_LOOKUP_CACHE_TTL:-60}
+  HEALTH_HEARTBEAT_MAX_AGE: ${HEALTH_HEARTBEAT_MAX_AGE:-180}
+  NETKIT_TIMEOUT: ${NETKIT_TIMEOUT:-5}
+  NETKIT_CONNECT_TIMEOUT: ${NETKIT_CONNECT_TIMEOUT:-1}
+
+x-api-service: &api-service
+  <<: *hardening
+  build:
+    context: ./api
+  environment:
+    <<: *api-env
+  networks: [backend, services]
+  depends_on:
+    redis:
+      condition: service_healthy
+    netkit:
+      condition: service_healthy
+
+services:
+  web-ui:
+    <<: *hardening
+    build:
+      context: ./web-ui
+    networks: [edge, backend]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    <<: *api-service
+
+  worker:
+    <<: *api-service
+    command: ["php", "artisan", "queue:work", "redis", "--queue=default", "--sleep=1", "--tries=1", "--max-time=3600"]
+    # Process check only; end-to-end liveness is the queue heartbeat in GET /api/v1/health.
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "artisan queue:work"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      api:
+        condition: service_healthy
+
+  scheduler:
+    <<: *api-service
+    command: ["php", "artisan", "schedule:work"]
+    # Only dispatches jobs; it never talks to netkit.
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "artisan schedule:work"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      api:
+        condition: service_healthy
+
+  netkit:
+    <<: *hardening
+    build:
+      context: ./services/netkit
+    read_only: true
+    environment:
+      NETKIT_ENV: ${NETKIT_ENV:-development}
+      NETKIT_TOKEN: ${NETKIT_TOKEN:-}
+      NETKIT_DNS_UPSTREAM: ${NETKIT_DNS_UPSTREAM:-1.1.1.1:53}
+      NETKIT_LOG_LEVEL: ${NETKIT_LOG_LEVEL:-info}
+      NETKIT_LOOKUP_TIMEOUT: ${NETKIT_LOOKUP_TIMEOUT:-3s}
+      NETKIT_MAX_IN_FLIGHT: ${NETKIT_MAX_IN_FLIGHT:-64}
+    networks: [services, egress]
+
+  redis:
+    <<: *hardening
+    image: redis:8-alpine
+    # Cache, rate limits and short-lived jobs only: nothing needs to survive a restart.
+    # The password is optional in development and enforced by compose.prod.yaml.
+    entrypoint: ["/bin/sh", "/usr/local/etc/redis/start.sh"]
+    volumes:
+      - ./infra/redis/start.sh:/usr/local/etc/redis/start.sh:ro
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-}
+    cap_add: [SETUID, SETGID]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Browser tests against the running stack: docker compose --profile e2e run --rm e2e
+  e2e:
+    profiles: [e2e]
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    working_dir: /app
+    command: ["sh", "-c", "npm ci --no-audit --no-fund --ignore-scripts && npx playwright test --config e2e/playwright.config.ts"]
+    environment:
+      CI: ${CI:-}
+      E2E_BASE_URL: ${E2E_BASE_URL:-http://web-ui:5173}
+      npm_config_cache: /tmp/npm
+    volumes:
+      - ./web-ui:/app
+      - e2e-node-modules:/app/node_modules
+    networks: [edge]
+    ipc: host
+
+volumes:
+  e2e-node-modules:
+
+networks:
+  edge: {}
+  egress: {}
+  backend:
+    internal: true
+  services:
+    internal: true
