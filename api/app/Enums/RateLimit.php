@@ -13,4 +13,5 @@ enum RateLimit: string
     case DomainRdap = 'domain-rdap';
     case BrLookup = 'br-lookup';
     case RoadmapVote = 'roadmap-vote';
+    case Mcp = 'mcp';
 }

@@ -21,6 +21,8 @@ enum LogAction: string
 
     case Health_DependencyStatusChanged = 'health.dependency_status_changed';
 
+    case Mcp_ToolCalled = 'mcp.tool_called';
+
     case Queue_JobFailed = 'queue.job_failed';
 
     case Roadmap_Synced = 'roadmap.synced';

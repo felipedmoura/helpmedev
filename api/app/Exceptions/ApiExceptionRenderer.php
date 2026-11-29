@@ -3,6 +3,8 @@
 namespace App\Exceptions;
 
 use App\Enums\ErrorCode;
+use App\Enums\Mcp\JsonRpcError;
+use App\Exceptions\Mcp\McpProtocolException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Exceptions\PostTooLargeException;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
@@ -29,6 +31,19 @@ final class ApiExceptionRenderer
     {
         if (!$request->is('api/*')) {
             return null;
+        }
+
+        if ($e instanceof McpProtocolException) {
+            return new JsonResponse($e->toArray(), $e->status(), $e->headers);
+        }
+
+        // The MCP endpoint answers in JSON-RPC even when the framework rejects the request.
+        if ($request->routeIs('mcp') && $e instanceof ThrottleRequestsException) {
+            /** @var array<string, string> $headers */
+            $headers = $e->getHeaders();
+            $error = new McpProtocolException(JsonRpcError::RateLimited, headers: $headers);
+
+            return new JsonResponse($error->toArray(), $error->status(), $error->headers);
         }
 
         return match (true) {

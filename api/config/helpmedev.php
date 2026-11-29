@@ -19,6 +19,13 @@ return [
         'domain_rdap' => (int) env('RATE_LIMIT_DOMAIN_RDAP', 10),
         'br_lookup' => (int) env('RATE_LIMIT_BR_LOOKUP', 20),
         'roadmap_vote' => (int) env('RATE_LIMIT_ROADMAP_VOTE', 30),
+        // Every JSON-RPC message to the MCP endpoint; tool calls also count against their tool's own limit.
+        'mcp' => (int) env('RATE_LIMIT_MCP', 120),
+    ],
+
+    'mcp' => [
+        // Empty: public endpoint, like the REST API. Set it on private deployments to require `Authorization: Bearer`.
+        'token' => env('MCP_TOKEN') ?: null,
     ],
 
     'dns' => [

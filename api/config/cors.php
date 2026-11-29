@@ -19,7 +19,8 @@ return [
 
     'allowed_origins_patterns' => [],
 
-    'allowed_headers' => ['Accept', 'Accept-Language', 'Content-Type', 'X-Request-Id'],
+    // MCP clients add the protocol version, routing headers and, on private deployments, a bearer token.
+    'allowed_headers' => ['Accept', 'Accept-Language', 'Content-Type', 'X-Request-Id', 'Authorization', 'MCP-Protocol-Version', 'Mcp-Method', 'Mcp-Name'],
 
     'exposed_headers' => ['X-Request-Id', 'Retry-After', 'X-RateLimit-Limit', 'X-RateLimit-Remaining'],
 
