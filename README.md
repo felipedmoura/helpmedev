@@ -38,6 +38,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | Text functions — sort, counters, word occurrences, text to HTML, cut, split, character info, reverse, case, number in words, remove accents, `\n` replace, spell checker, custom letters, symbols | Text | Browser |
 | Math — online calculator, percentage, rule of three, remainder, GCD, LCM, factorization, Roman numerals | Math | Browser |
 | Geometry — areas of 13 plane shapes (circle, square, rectangle, triangle, polygons, rhombus, trapezoid, ellipse, annulus, sector…) | Geometry | Browser |
+| Time zone converter — one moment in many zones, offsets, daylight-saving time and day changes | Dates | Browser |
 | Dates — days between dates, add and subtract days/weeks/months/years | Dates | Browser |
 
 Plus **Resources** (curated documentation and references) and **Discover** (libraries, frameworks, public APIs and
