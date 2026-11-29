@@ -13,7 +13,8 @@ use Illuminate\Contracts\Validation\ValidationRule;
  */
 final class PublicHostname implements ValidationRule
 {
-    private const string LABEL = '(?!-)[a-z0-9-]{1,63}(?<!-)';
+    /** Host labels, or service labels with one leading underscore (_dmarc, _domainkey) used by email authentication. */
+    private const string LABEL = '(?:(?!-)[a-z0-9-]{1,63}(?<!-)|_[a-z0-9](?:[a-z0-9-]{0,60}[a-z0-9])?)';
 
     private const string TLD = '(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})';
 

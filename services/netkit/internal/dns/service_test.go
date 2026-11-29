@@ -144,10 +144,11 @@ func TestLookupRejectsInvalidInput(t *testing.T) {
 }
 
 func TestValidHostname(t *testing.T) {
-	valid := []string{"example.com", "sub.domain.example.org", "a-b.co", "xn--bcher-kva.de", "xn--p1ai.xn--p1ai"}
+	valid := []string{"example.com", "sub.domain.example.org", "a-b.co", "xn--bcher-kva.de", "xn--p1ai.xn--p1ai",
+		"_dmarc.example.org", "google._domainkey.example.org"}
 	invalid := []string{
 		"redis", "localhost", "nas.local", "api.internal", "1.0.0.127.in-addr.arpa", "192.168.0.1", "::1",
-		"-bad.com", "bad-.com", "bad..com", "my_host.com", "Example.com", strings.Repeat("a", 64) + ".com",
+		"-bad.com", "bad-.com", "bad..com", "my_host.com", "host_.example.org", "__dmarc.example.org", "_.example.org", "example._com", "Example.com", strings.Repeat("a", 64) + ".com",
 		strings.Repeat("a.", 127) + "com", "https://example.com", "example.com:443", "example.123",
 	}
 

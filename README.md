@@ -23,6 +23,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | Developer converters — YAML ⇄ JSON, CSV ⇄ JSON, JSON → TypeScript/Zod/Go/PHP/Python types, escape/unescape (HTML, JS, JSON, regex, SQL, shell…), XML and SQL formatters, identifier case and slugs | Converters, Formatters, Encoders, Text | Browser |
 | Developer utilities — text diff (with JSON key sorting and patch output), JSONPath tester, cron explainer with next runs, color converter with WCAG contrast, number base and data size converters, chmod and CIDR/subnet calculators, ULID, NanoID and KSUID generators | Text, Formatters, Converters, Network, Generators | Browser |
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
+| Email authentication check — SPF, DMARC and DKIM records read through the DNS API and explained in plain language | Network | Server (API → netkit) |
 | Brazilian document generators — CPF, CNPJ (incl. alphanumeric), RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration (26 UFs), civil certificates, CEP, bank accounts, cards | Generators | Browser |
 | QR code generator (SVG/PNG), TOTP/2FA code generator with otpauth URI and QR, business days, add business days and Brazilian national holidays (Easter-based) | Generators, Security, Dates | Browser |
 | Pix BR Code generator and decoder (CRC16), boleto validator (bank and utility), NF-e/CT-e access key validator and generator, CNS (SUS card) validator and generator | Generators, Validators | Browser |

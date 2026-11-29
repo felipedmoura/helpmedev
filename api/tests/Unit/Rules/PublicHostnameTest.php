@@ -11,6 +11,8 @@ it('accepts public hostnames', function (string $hostname) {
     'xn--bcher-kva.de',
     'deep.'.str_repeat('a', 63).'.io',
     'xn--p1ai.xn--p1ai',
+    'dmarc service label' => '_dmarc.example.org',
+    'dkim selector' => 'google._domainkey.example.org',
 ]);
 
 it('rejects non-public or malformed hostnames', function (string $hostname) {
@@ -27,6 +29,10 @@ it('rejects non-public or malformed hostnames', function (string $hostname) {
     'trailing hyphen' => 'bad-.com',
     'empty label' => 'bad..com',
     'underscore' => 'my_host.com',
+    'trailing underscore' => 'host_.example.org',
+    'double underscore' => '__dmarc.example.org',
+    'lone underscore' => '_.example.org',
+    'underscore tld' => 'example._com',
     'uppercase' => 'Example.com',
     'label too long' => str_repeat('a', 64).'.com',
     'too long' => str_repeat('a.', 127).'com',
