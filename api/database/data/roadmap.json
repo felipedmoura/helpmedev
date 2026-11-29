@@ -495,7 +495,7 @@
   },
   {
     "slug": "pix-qr",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "QR code for Pix copy and paste",
       "pt": "QR code do Pix copia e cola",
@@ -512,7 +512,8 @@
       "brazil"
     ],
     "issue_url": null,
-    "position": 10
+    "position": 0,
+    "shipped_on": "2026-11-29"
   },
   {
     "slug": "invisible-chars",

@@ -1,7 +1,6 @@
 import { ListGenerator } from '_features/Tools/Kit/ListGenerator';
 import { asBoolean, asString, type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
 import { times } from '_features/Tools/Kit/random';
-import { Calculator } from '_features/Tools/Kit/Calculator';
 import { TextTransform } from '_features/Tools/Kit/TextTransform';
 import { Validator } from '_features/Tools/Kit/Validator';
 
@@ -321,39 +320,6 @@ export function StateRegistrationValidator() {
 }
 
 /* ------------------------------------------------------------------ Pix, boleto, fiscal key, CNS */
-
-export function PixGenerator() {
-  return (
-    <Calculator
-      fields={[
-        { kind: 'text', key: 'key', label: 'pixKey', default: '', placeholder: 'email, CPF/CNPJ, phone or random key' },
-        { kind: 'text', key: 'name', label: 'receiverName', default: 'Maria Silva' },
-        { kind: 'text', key: 'city', label: 'city', default: 'Sao Paulo' },
-        { kind: 'decimal', key: 'amount', label: 'amountOptional', default: '', placeholder: '0,00' },
-        { kind: 'text', key: 'txid', label: 'txid', default: '', placeholder: '***' },
-        { kind: 'text', key: 'message', label: 'message', default: '' },
-      ]}
-      compute={(values, t) => {
-        if (asString(values.key).trim() === '') {
-          return null;
-        }
-
-        const result = buildPix({
-          key: asString(values.key),
-          name: asString(values.name),
-          city: asString(values.city),
-          amount: asString(values.amount),
-          txid: asString(values.txid),
-          message: asString(values.message),
-        });
-
-        return result.ok
-          ? { rows: [{ label: t('brCode'), value: result.code }], notes: [t('staticNote')] }
-          : { error: t(`error_${result.error}`) };
-      }}
-    />
-  );
-}
 
 const flatten = (nodes: TlvNode[], depth = 0): string[] =>
   nodes.flatMap((node) => [

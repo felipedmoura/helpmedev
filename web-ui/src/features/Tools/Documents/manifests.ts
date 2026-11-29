@@ -489,6 +489,10 @@ export const pixGenerator = defineKitTool({
   extra: fourLocales(
     {
       pixKey: 'Pix key',
+      qrCode: 'QR code',
+      qrAlt: 'QR code of the Pix payment',
+      qrHint: 'Scan it with any banking app. Check the receiver and amount before paying.',
+      fillValues: 'Enter a Pix key to build the code.',
       receiverName: 'Receiver name',
       city: 'City',
       amountOptional: 'Amount (optional)',
@@ -506,6 +510,10 @@ export const pixGenerator = defineKitTool({
     },
     {
       pixKey: 'Chave Pix',
+      qrCode: 'QR code',
+      qrAlt: 'QR code do pagamento Pix',
+      qrHint: 'Escaneie com qualquer app de banco. Confira recebedor e valor antes de pagar.',
+      fillValues: 'Informe uma chave Pix para montar o código.',
       receiverName: 'Nome do recebedor',
       city: 'Cidade',
       amountOptional: 'Valor (opcional)',
@@ -523,6 +531,10 @@ export const pixGenerator = defineKitTool({
     },
     {
       pixKey: 'Clave Pix',
+      qrCode: 'Código QR',
+      qrAlt: 'Código QR del pago Pix',
+      qrHint: 'Escanéalo con cualquier app bancaria. Comprueba receptor e importe antes de pagar.',
+      fillValues: 'Introduce una clave Pix para crear el código.',
       receiverName: 'Nombre del receptor',
       city: 'Ciudad',
       amountOptional: 'Importe (opcional)',
@@ -540,6 +552,10 @@ export const pixGenerator = defineKitTool({
     },
     {
       pixKey: 'Clé Pix',
+      qrCode: 'QR code',
+      qrAlt: 'QR code du paiement Pix',
+      qrHint: 'Scannez-le avec n’importe quelle appli bancaire. Vérifiez bénéficiaire et montant avant de payer.',
+      fillValues: 'Saisissez une clé Pix pour générer le code.',
       receiverName: 'Nom du bénéficiaire',
       city: 'Ville',
       amountOptional: 'Montant (facultatif)',
@@ -557,7 +573,7 @@ export const pixGenerator = defineKitTool({
     },
   ),
   references: [{ label: 'Manual do BR Code (Bacen)', url: 'https://www.bcb.gov.br/estabilidadefinanceira/pix' }],
-  component: load('PixGenerator'),
+  component: lazyNamed(() => import('./PixGenerator'), 'PixGenerator'),
 });
 
 export const pixDecoder = defineKitTool({
