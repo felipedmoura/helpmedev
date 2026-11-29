@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 
 /** Guards ADR 0003: client-side tools never call the API (beyond the footer health poll) or any third party. */
 test('client-side tools make no data requests', async ({ page, baseURL }) => {
-  test.setTimeout(240_000);
+  // The dev server compiles each tool's chunk on first visit, so a full sweep is slow.
+  test.setTimeout(900_000);
 
   const origin = new URL(baseURL ?? 'http://localhost:5173').origin;
   const offenders: string[] = [];
