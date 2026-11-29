@@ -6,6 +6,7 @@ export const inputToolIds: readonly string[] = [
   'json-formatter',
   'jwt-decoder',
   'base64',
+  'decode-anything',
   'url-encoder',
   'hash-generator',
   'timestamp-converter',

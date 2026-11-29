@@ -158,3 +158,19 @@ describe('redactor', () => {
     );
   });
 });
+
+describe('decode anything', () => {
+  it('shows the layers of the sample and the decoded JSON', async () => {
+    const { DecompressionStream: NodeDecompressionStream } = await import('node:stream/web');
+    vi.stubGlobal('DecompressionStream', NodeDecompressionStream);
+    renderApp('/tools/decode-anything');
+
+    const layers = await screen.findByRole('list', { name: 'Layers found' });
+    expect(layers).toHaveTextContent('Base64');
+    expect(layers).toHaveTextContent('gzip');
+    expect(layers).toHaveTextContent('JSON');
+    expect((await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Decoded' })).value).toContain(
+      '"tool": "helpmedev"',
+    );
+  });
+});

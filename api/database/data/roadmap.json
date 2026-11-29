@@ -628,7 +628,7 @@
   },
   {
     "slug": "magic-decode",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "Decode anything",
       "pt": "Decodificar qualquer coisa",
@@ -645,7 +645,8 @@
       "developer"
     ],
     "issue_url": null,
-    "position": 16
+    "position": 0,
+    "shipped_on": "2026-11-29"
   },
   {
     "slug": "json-schema",

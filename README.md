@@ -14,6 +14,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 |---|---|---|
 | JSON Formatter — pretty-print, minify, sort keys, exact numbers, error positions | Formatters | Browser |
 | Base64 Encoder / Decoder — UTF-8, URL-safe alphabet | Encoders | Browser |
+| Decode anything — peels Base64, hex, URL encoding, gzip/zlib, JWT and JSON layers automatically | Encoders | Browser |
 | URL Encoder / Decoder — component or full URL, query breakdown | Encoders | Browser |
 | UUID Generator — v4 and time-ordered v7, bulk | Generators | Browser |
 | Timestamp Converter — Unix s/ms, ISO 8601, HTTP date, local and relative time | Converters | Browser |

@@ -99,8 +99,11 @@ export function detectTools(raw: string): string[] {
   if (/%[0-9A-Fa-f]{2}/.test(text) || /^https?:\/\//i.test(text)) {
     add('url-encoder');
   }
+  if (/^H4sI|^eJ[wxy]|^(0x)?(1f8b|789c)/i.test(text) || /^(%[0-9A-Fa-f]{2}){6,}/.test(text)) {
+    add('decode-anything');
+  }
   if (/^[A-Za-z0-9+/_-]{16,}={0,2}$/.test(text) && !/^[a-f0-9]+$/i.test(text) && !/^\d+$/.test(text)) {
-    add('base64');
+    add('base64', 'decode-anything');
   }
   if (/^[\w.-]+:\s.+$/m.test(text) && text.includes('\n') && !/^[{[<]/.test(text)) {
     add('yaml-json');
