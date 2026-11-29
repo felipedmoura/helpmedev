@@ -85,6 +85,9 @@ export function detectTools(raw: string): string[] {
   if (/^[{[]/.test(text)) {
     try {
       JSON.parse(text);
+      if (/^\{\s*"log"\s*:/.test(text)) {
+        add('har-analyzer');
+      }
       add('json-formatter', 'json-to-types', 'jsonpath', 'json-schema', 'yaml-json');
     } catch {
       // Not JSON: leave it to the other detectors.

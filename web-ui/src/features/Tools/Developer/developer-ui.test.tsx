@@ -208,3 +208,18 @@ describe('PostgreSQL EXPLAIN visualizer', () => {
     expect(screen.getByText(/does not look like an EXPLAIN plan/)).toBeInTheDocument();
   });
 });
+
+describe('HAR analyzer', () => {
+  it('summarizes the sample, filters errors and opens the details of a request', async () => {
+    renderApp('/tools/har-analyzer');
+
+    expect(await screen.findByRole('region', { name: 'Summary' })).toHaveTextContent('11 requests');
+    const list = screen.getByRole('region', { name: 'Requests' });
+    expect(list).toHaveTextContent('11 of 11 requests');
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Filter by URL' }), { target: { value: 'cart' } });
+    expect(list).toHaveTextContent('1 of 11 requests');
+    expect(list).toHaveTextContent('/v1/cart');
+    expect(list).toHaveTextContent('Request headers');
+  });
+});

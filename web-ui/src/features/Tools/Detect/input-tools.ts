@@ -14,6 +14,7 @@ export const inputToolIds: readonly string[] = [
   'csv-json',
   'json-to-types',
   'json-schema',
+  'har-analyzer',
   'jsonpath',
   'escape-text',
   'invisible-characters',
