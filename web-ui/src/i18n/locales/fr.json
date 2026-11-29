@@ -229,13 +229,14 @@
     "title": "Confidentialité et vos données",
     "summary": "Pas de compte, pas d’analytique, pas de requête vers des tiers. Presque tout s’exécute dans votre navigateur, et cette page liste le peu qui est conservé ou envoyé.",
     "localTitle": "Ce qui reste dans votre navigateur",
-    "localBody": "Le texte saisi dans un outil local est traité dans votre navigateur et n’est jamais conservé. L’application ne mémorise que quelques préférences dans le stockage de ce navigateur :",
+    "localBody": "Le texte saisi dans un outil local est traité dans votre navigateur. Il n’est conservé que si vous activez l’historique des saisies (désactivé par défaut, enregistré uniquement ici). L’application mémorise quelques préférences dans le stockage de ce navigateur :",
     "keys": {
       "usage": "Les outils ouverts (compteurs par jour, 30 jours) et vos outils épinglés.",
       "favorites": "Les ressources du catalogue que vous avez mises en favori.",
       "theme": "Thème clair, sombre ou du système.",
       "sidebar": "Si la barre latérale est repliée.",
-      "language": "La langue choisie."
+      "language": "La langue choisie.",
+      "history": "Vos saisies récentes par outil, seulement si vous avez activé l’historique (désactivé par défaut)."
     },
     "clear": "Effacer les données conservées",
     "cleared": "Données conservées supprimées de ce navigateur.",
@@ -245,6 +246,20 @@
     "linksBody": "« Copier le lien » place les options (et, seulement si vous choisissez « avec la saisie », votre texte) après le # de l’adresse. Les navigateurs n’envoient jamais cette partie à un serveur. Quiconque reçoit un tel lien peut lire son contenu.",
     "verifyTitle": "Vérifiez par vous-même",
     "verifyBody": "Ouvrez le panneau réseau du navigateur en utilisant un outil local : aucune requête ne transporte vos données. Le code est ouvert, et un test automatisé visite chaque outil local et échoue à la moindre requête vers l’API ou un tiers. Après la première visite, l’application fonctionne aussi hors ligne.",
-    "noThirdParties": "Les polices sont hébergées par nous et rien n’est chargé depuis un CDN."
+    "noThirdParties": "Les polices sont hébergées par nous et rien n’est chargé depuis un CDN.",
+    "historyTitle": "Historique des saisies",
+    "historyToggle": "Mémoriser mes saisies récentes sur cet appareil",
+    "historyOn": "Historique activé : vos saisies récentes sont enregistrées dans ce navigateur, en clair.",
+    "historyOff": "Historique désactivé."
+  },
+  "history": {
+    "title": "Historique",
+    "off": "L’historique est désactivé. Activez-le pour conserver vos saisies récentes dans cet outil.",
+    "turnOn": "Activer",
+    "turnOff": "Désactiver et supprimer",
+    "clear": "Effacer l’historique de cet outil",
+    "empty": "Rien d’enregistré pour l’instant. Les saisies sont enregistrées quand vous arrêtez de taper.",
+    "restore": "Utiliser cette saisie",
+    "warning": "Enregistré uniquement dans ce navigateur, en clair. À éviter sur un ordinateur partagé."
   }
 }

@@ -15,7 +15,7 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0007](0007-backend-conventions.md) | Backend layering and conventions | Accepted |
 | [0008](0008-frontend-stack.md) | Frontend stack and conventions | Accepted |
 | [0009](0009-observability-and-health.md) | Structured logs, request ids and an asynchronous health probe | Accepted |
-| [0010](0010-local-usage-personalization.md) | Local-only usage personalization (pins, recents, most used) | Accepted |
+| [0010](0010-local-usage-personalization.md) | Local-only usage personalization (pins, recents, most used) | Accepted; amended by 0019 |
 | [0010](0010-postgresql-for-the-curated-catalog.md) | PostgreSQL for the curated Resources/Discover catalog | Accepted |
 | [0011](0011-opentelemetry-tracing.md) | Distributed tracing with OpenTelemetry | Accepted |
 | [0012](0012-data-driven-tool-kit.md) | Data-driven tool kit for the bulk of the catalog | Accepted |
@@ -25,5 +25,6 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0016](0016-smart-paste-and-tool-handoff.md) | Smart paste and tool-to-tool handoff | Accepted |
 | [0017](0017-ssrf-guarded-outbound-inspection.md) | Outbound web inspection is confined to the public internet | Accepted |
 | [0018](0018-core-package-and-cli.md) | A publishable core package and a CLI built from the app's own logic | Accepted |
+| [0019](0019-opt-in-input-history.md) | Opt-in input history, stored only in this browser | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

@@ -229,13 +229,14 @@
     "title": "Privacy and your data",
     "summary": "No accounts, no analytics, no third-party requests. Almost everything runs in your browser, and this page lists the little that is stored or sent.",
     "localTitle": "What stays in your browser",
-    "localBody": "Text you type into a local tool is processed in your browser and never stored. The app only remembers a few preferences in this browser's storage:",
+    "localBody": "Text you type into a local tool is processed in your browser. It is not stored unless you turn on input history (off by default, saved only in this browser). The app remembers a few preferences in this browser's storage:",
     "keys": {
       "usage": "Which tools you opened (counts per day, 30 days) and your pinned tools.",
       "favorites": "Catalog resources you starred.",
       "theme": "Light, dark or system theme.",
       "sidebar": "Whether the sidebar is collapsed.",
-      "language": "Your chosen language."
+      "language": "Your chosen language.",
+      "history": "Your recent inputs per tool, only if you turned input history on (off by default)."
     },
     "clear": "Clear stored data",
     "cleared": "Stored data removed from this browser.",
@@ -245,6 +246,20 @@
     "linksBody": "“Copy link” puts options (and, only if you choose “with input”, your text) after the # of the address. Browsers never send that part to any server. Anyone who receives such a link can read what is in it.",
     "verifyTitle": "Check it yourself",
     "verifyBody": "Open your browser's network panel while using a local tool: no request carries your data. The code is open source, and an automated test visits every local tool and fails on any API call or third-party request. After the first visit the app also works offline.",
-    "noThirdParties": "Fonts are self-hosted and nothing is loaded from a CDN."
+    "noThirdParties": "Fonts are self-hosted and nothing is loaded from a CDN.",
+    "historyTitle": "Input history",
+    "historyToggle": "Remember my recent inputs on this device",
+    "historyOn": "History is on: your recent inputs are saved in this browser, in plain text.",
+    "historyOff": "History is off."
+  },
+  "history": {
+    "title": "History",
+    "off": "History is off. Turn it on to keep your recent inputs for this tool.",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off and delete",
+    "clear": "Clear this tool's history",
+    "empty": "Nothing saved yet. Inputs you type are saved after you stop typing.",
+    "restore": "Use this input",
+    "warning": "Saved only in this browser, in plain text. Do not use on shared computers."
   }
 }

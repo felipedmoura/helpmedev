@@ -229,13 +229,14 @@
     "title": "Privacidad y tus datos",
     "summary": "Sin cuentas, sin analítica, sin peticiones a terceros. Casi todo se ejecuta en tu navegador, y esta página enumera lo poco que se guarda o se envía.",
     "localTitle": "Lo que se queda en tu navegador",
-    "localBody": "El texto que escribes en una herramienta local se procesa en tu navegador y nunca se guarda. La app solo recuerda algunas preferencias en el almacenamiento de este navegador:",
+    "localBody": "El texto que escribes en una herramienta local se procesa en tu navegador. No se guarda a menos que actives el historial de entradas (desactivado por defecto, solo en este navegador). La app recuerda algunas preferencias en el almacenamiento de este navegador:",
     "keys": {
       "usage": "Qué herramientas abriste (conteo por día, 30 días) y las que fijaste.",
       "favorites": "Recursos del catálogo que marcaste como favoritos.",
       "theme": "Tema claro, oscuro o del sistema.",
       "sidebar": "Si la barra lateral está plegada.",
-      "language": "El idioma elegido."
+      "language": "El idioma elegido.",
+      "history": "Tus entradas recientes por herramienta, solo si activaste el historial (desactivado por defecto)."
     },
     "clear": "Borrar datos guardados",
     "cleared": "Datos guardados eliminados de este navegador.",
@@ -245,6 +246,20 @@
     "linksBody": "“Copiar enlace” coloca las opciones (y, solo si eliges “con la entrada”, tu texto) tras el # de la dirección. Los navegadores nunca envían esa parte a ningún servidor. Quien reciba un enlace así puede leer lo que contiene.",
     "verifyTitle": "Compruébalo tú mismo",
     "verifyBody": "Abre el panel de red del navegador al usar una herramienta local: ninguna petición lleva tus datos. El código es abierto, y una prueba automática visita todas las herramientas locales y falla ante cualquier llamada a la API o a terceros. Tras la primera visita la app también funciona sin conexión.",
-    "noThirdParties": "Las fuentes están alojadas por nosotros y no se carga nada desde un CDN."
+    "noThirdParties": "Las fuentes están alojadas por nosotros y no se carga nada desde un CDN.",
+    "historyTitle": "Historial de entradas",
+    "historyToggle": "Recordar mis entradas recientes en este dispositivo",
+    "historyOn": "Historial activado: tus entradas recientes se guardan en este navegador, en texto plano.",
+    "historyOff": "Historial desactivado."
+  },
+  "history": {
+    "title": "Historial",
+    "off": "El historial está desactivado. Actívalo para guardar tus entradas recientes en esta herramienta.",
+    "turnOn": "Activar",
+    "turnOff": "Desactivar y borrar",
+    "clear": "Borrar el historial de esta herramienta",
+    "empty": "Aún no hay nada guardado. Las entradas se guardan cuando dejas de escribir.",
+    "restore": "Usar esta entrada",
+    "warning": "Se guarda solo en este navegador, en texto plano. No lo uses en ordenadores compartidos."
   }
 }

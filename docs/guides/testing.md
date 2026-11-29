@@ -22,6 +22,8 @@
   `preventStrayRequests()`.
 - **Pure logic with published test vectors**: RFC 6238 TOTP, RFC 1321 MD5, RFC 4231 HMAC, CRC16 of the BR Code,
   FEBRABAN boleto digits (fixtures built by an independent implementation), Easter dates, CIDR and IPv6 compression.
+- **Input history**: limits (entries per tool, tools, size), duplicates, hostile storage contents, credential tools,
+  opt-in/opt-out deleting data, and the privacy page toggle (`state/history.test.ts`, `Kit/history.test.tsx`).
 - **Web**: tool logic (JSON formatting incl. big numbers and error positions, Base64 incl. UTF-8 and URL-safe,
   UUID v4/v7 bit layout), search, API client error mapping, registry invariants, locale parity, and full-app
   rendering tests (routing, search, language and theme switching, DNS tool against a mocked API).

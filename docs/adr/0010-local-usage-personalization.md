@@ -1,6 +1,6 @@
 # 0010. Local-only usage personalization
 
-- Status: Accepted
+- Status: Accepted; amended by [0019](0019-opt-in-input-history.md) (an opt-in, off-by-default input history)
 - Date: 2026-11-28
 
 ## Context

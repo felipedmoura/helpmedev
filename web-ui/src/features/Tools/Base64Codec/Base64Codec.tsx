@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { decodeBase64, encodeBase64 } from '_utils/base64';
 import { useInitialInput } from '_hooks/app/useInitialInput';
+import { HistoryMenu } from '_features/Tools/Kit/HistoryMenu';
 import { SendTo } from '_features/Tools/Kit/SendTo';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
@@ -72,16 +73,19 @@ export default function Base64Codec() {
         <ToolPane
           title={t('input')}
           actions={
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                setInput('');
-              }}
-              disabled={!input}
-            >
-              {tc('actions.clear')}
-            </Button>
+            <>
+              <HistoryMenu value={input} onRestore={setInput} />
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  setInput('');
+                }}
+                disabled={!input}
+              >
+                {tc('actions.clear')}
+              </Button>
+            </>
           }
         >
           <TextArea

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useInitialInput } from '_hooks/app/useInitialInput';
+import { HistoryMenu } from '_features/Tools/Kit/HistoryMenu';
 import { SendTo } from '_features/Tools/Kit/SendTo';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { decodeUrl, encodeUrl, parseUrl, type UrlEncodeMode } from '_features/Tools/UrlCodec/url';
@@ -78,16 +79,19 @@ export default function UrlCodec() {
         <ToolPane
           title={t('input')}
           actions={
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                setInput('');
-              }}
-              disabled={!input}
-            >
-              {tc('actions.clear')}
-            </Button>
+            <>
+              <HistoryMenu value={input} onRestore={setInput} />
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  setInput('');
+                }}
+                disabled={!input}
+              >
+                {tc('actions.clear')}
+              </Button>
+            </>
           }
         >
           <TextArea

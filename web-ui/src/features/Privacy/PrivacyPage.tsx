@@ -4,13 +4,15 @@ import { useTranslation } from 'react-i18next';
 
 import { useDocumentTitle } from '_hooks/app/useDocumentTitle';
 import { Container } from '_layout/page';
-import { Alert, Button, Eyebrow, Heading, Text } from '_ui';
+import { useHistory } from '_state/useHistory';
+import { Alert, Button, Checkbox, Eyebrow, Heading, Text } from '_ui';
 
 import { clearLocalData, localStorageKeys } from './privacy-data';
 
 export function PrivacyPage() {
   const { t } = useTranslation();
   const [cleared, setCleared] = useState(false);
+  const history = useHistory();
 
   useDocumentTitle(t('privacy.title'));
 
@@ -51,6 +53,22 @@ export function PrivacyPage() {
             {cleared && t('privacy.cleared')}
           </span>
         </div>
+      </section>
+
+      <section aria-labelledby="privacy-history" className="flex max-w-3xl flex-col gap-3">
+        <Heading level={2} id="privacy-history">
+          {t('privacy.historyTitle')}
+        </Heading>
+        <Checkbox
+          label={t('privacy.historyToggle')}
+          checked={history.enabled}
+          onChange={(event) => {
+            history.setEnabled(event.target.checked);
+          }}
+        />
+        <Text muted className="text-sm">
+          {history.enabled ? t('privacy.historyOn') : t('privacy.historyOff')}
+        </Text>
       </section>
 
       <section aria-labelledby="privacy-server" className="flex max-w-3xl flex-col gap-3">

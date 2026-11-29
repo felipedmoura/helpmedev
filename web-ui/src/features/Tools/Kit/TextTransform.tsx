@@ -7,6 +7,7 @@ import { SendTo } from '_features/Tools/Kit/SendTo';
 import { ShareLink } from '_features/Tools/Kit/ShareLink';
 import { useSharedState } from '_features/Tools/Kit/useSharedState';
 import { useCopyShortcut } from '_hooks/ui/useShortcut';
+import { HistoryMenu } from '_features/Tools/Kit/HistoryMenu';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
 import { Alert, Button, CopyButton, TextArea } from '_ui';
@@ -55,6 +56,7 @@ export function TextTransform({
           title={inputTitle}
           actions={
             <>
+              <HistoryMenu value={input} onRestore={setInput} />
               {sample !== '' && (
                 <Button
                   size="sm"

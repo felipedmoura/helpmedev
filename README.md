@@ -47,6 +47,8 @@ projects), searchable and filterable, with content maintained in Git.
 - **Smart paste and handoff.** Paste a JWT, JSON, cron, Pix code… into the command palette (`Ctrl/⌘ K`) and it offers the
   right tool; outputs have a "Send to…" menu ([ADR 0016](docs/adr/0016-smart-paste-and-tool-handoff.md)).
 - **Files.** Drop or open text files into inputs; hash files up to 128 MB.
+- **Optional history.** Off by default: turn it on to keep your recent inputs per tool, saved only in this browser and
+  never for credential tools ([ADR 0019](docs/adr/0019-opt-in-input-history.md)).
 - **Works offline** after the first visit, and is installable ([ADR 0015](docs/adr/0015-offline-first-service-worker.md)).
 - **Shortcuts.** `Ctrl/⌘ Enter` regenerates, `Ctrl/⌘ Shift C` copies the result, `/` or `Ctrl/⌘ K` opens search.
 - **Privacy you can check.** The [privacy page](web-ui/src/features/Privacy/PrivacyPage.tsx) (`/privacy`) lists what is

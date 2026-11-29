@@ -39,7 +39,7 @@ The binding rules are in [AGENTS.md](../../AGENTS.md), [ai/ARCHITECTURE.md](../a
   (reserved for `_n` quantity and `_i` input, ADR 0013). Text a tool should accept from smart paste is read with
   `useInitialInput()` and listed in `Detect/input-tools.ts` (ADR 0016).
 - Anything that stores data in the browser must be listed in `features/Privacy/privacy-data.ts`, so the privacy page
-  shows it and can clear it.
+  shows it and can clear it. Tool input is stored only by the opt-in history (ADR 0019), never for credential tools.
 - Components: `PascalCase.tsx`; hooks: `useX.ts`; non-component modules: `kebab-case.ts`.
 - Pure logic lives in plain `.ts` modules with unit tests; components stay thin.
 - Accessibility: every control has a label, errors use `role="alert"`, keyboard navigation works.

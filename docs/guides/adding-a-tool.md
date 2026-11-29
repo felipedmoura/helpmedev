@@ -147,6 +147,9 @@ make test-web && make lint-web
 - **Handoff** ([ADR 0016](../adr/0016-smart-paste-and-tool-handoff.md)): to receive text from smart paste and the
   "Send to…" menu, add the tool id to `Detect/input-tools.ts`, and call `useInitialInput()` if the tool does not
   use the kit. To be recognized by smart paste, add a rule to `Detect/detect.ts` with a test.
+- **History** ([ADR 0019](../adr/0019-opt-in-input-history.md)): render `<HistoryMenu value={input} onRestore={setInput} />` in the
+  input pane (kit transforms and validators already do). If the input can be a credential, add the tool id to
+  `historyExcludedTools` in `state/history.ts`.
 - **Offline** ([ADR 0015](../adr/0015-offline-first-service-worker.md)) and **SEO**
   ([ADR 0014](../adr/0014-build-time-seo-prerender.md)) need nothing: chunks are precached and every tool gets a
   prerendered page from its manifest (write a good English `name` and `description`).

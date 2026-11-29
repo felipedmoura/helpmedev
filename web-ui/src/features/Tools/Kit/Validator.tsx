@@ -6,6 +6,7 @@ import { OptionControls } from '_features/Tools/Kit/options';
 import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
 import { ShareLink } from '_features/Tools/Kit/ShareLink';
 import { useSharedState } from '_features/Tools/Kit/useSharedState';
+import { HistoryMenu } from '_features/Tools/Kit/HistoryMenu';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolToolbar } from '_layout/tool';
 import { Badge, Button, Text, TextArea } from '_ui';
@@ -63,15 +64,18 @@ export function Validator({ options = [], validate, sample, placeholder }: Valid
         <ToolPane
           title={t('input')}
           actions={
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                setInput('');
-              }}
-            >
-              {t('clear')}
-            </Button>
+            <>
+              <HistoryMenu value={input} onRestore={setInput} />
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  setInput('');
+                }}
+              >
+                {t('clear')}
+              </Button>
+            </>
           }
         >
           <TextArea

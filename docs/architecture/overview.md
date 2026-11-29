@@ -104,6 +104,8 @@ heartbeat in Redis → `GET /api/v1/health` reads them ([ADR 0009](../adr/0009-o
   ports 80/443/8080/8443, with bounded time, headers and bodies ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)).
 - Containers run as non-root with `cap_drop: ALL`, `no-new-privileges` and, in production, read-only root
   filesystems.
+- Tool input is stored only if the user turns on the opt-in input history (off by default, this browser only, bounded,
+  never for credential tools; [ADR 0019](../adr/0019-opt-in-input-history.md)).
 - Local-first: tools marked `Client` never call the API; `web-ui/e2e/privacy.spec.ts` enforces it. Shared links keep
   state in the URL fragment, which is never sent to a server ([ADR 0013](../adr/0013-shareable-tool-state-in-the-url-fragment.md)).
 - Browser: strict CSP (`default-src 'self'`, no inline scripts), `X-Frame-Options: DENY`,
