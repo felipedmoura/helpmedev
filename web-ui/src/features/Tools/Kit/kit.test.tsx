@@ -177,3 +177,30 @@ describe('file input', () => {
     expect(await screen.findByText('Matches SHA-256')).toBeInTheDocument();
   });
 });
+
+describe('shortcuts and examples', () => {
+  it('regenerates with Ctrl+Enter', async () => {
+    const user = userEvent.setup();
+    renderApp('/tools/cpf-generator');
+
+    const output = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: '5 results' });
+    const before = output.value;
+    await user.keyboard('{Control>}{Enter}{/Control}');
+
+    expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: '5 results' }).value).not.toBe(before);
+  });
+
+  it('restores the example text after clearing', async () => {
+    const user = userEvent.setup();
+    renderApp('/tools/remove-accents');
+
+    const input = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Input' });
+    const example = input.value;
+    const main = within(screen.getByRole('main'));
+    await user.click(main.getByRole('button', { name: 'Clear' }));
+    expect(input.value).toBe('');
+
+    await user.click(main.getByRole('button', { name: 'Use example' }));
+    expect(input.value).toBe(example);
+  });
+});

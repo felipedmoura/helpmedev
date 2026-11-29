@@ -6,6 +6,7 @@ import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-va
 import { SendTo } from '_features/Tools/Kit/SendTo';
 import { ShareLink } from '_features/Tools/Kit/ShareLink';
 import { useSharedState } from '_features/Tools/Kit/useSharedState';
+import { useCopyShortcut } from '_hooks/ui/useShortcut';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
 import { Alert, Button, CopyButton, TextArea } from '_ui';
@@ -36,6 +37,7 @@ export function TextTransform({
   const [input, setInput] = useState(shared.input ?? sample);
   const result = transform(input, values, t);
   const output = typeof result === 'string' ? result : '';
+  useCopyShortcut(output);
   const inputTitle = t(inputLabel);
   const outputTitle = t(outputLabel);
 
@@ -52,15 +54,29 @@ export function TextTransform({
         <ToolPane
           title={inputTitle}
           actions={
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                setInput('');
-              }}
-            >
-              {t('clear')}
-            </Button>
+            <>
+              {sample !== '' && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  disabled={input === sample}
+                  onClick={() => {
+                    setInput(sample);
+                  }}
+                >
+                  {t('useExample')}
+                </Button>
+              )}
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  setInput('');
+                }}
+              >
+                {t('clear')}
+              </Button>
+            </>
           }
         >
           <TextArea

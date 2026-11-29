@@ -6,6 +6,7 @@ import { OptionControls } from '_features/Tools/Kit/options';
 import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
 import { ShareLink } from '_features/Tools/Kit/ShareLink';
 import { useSharedState } from '_features/Tools/Kit/useSharedState';
+import { useCopyShortcut, useShortcut } from '_hooks/ui/useShortcut';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolToolbar } from '_layout/tool';
 import { Button, CopyButton, Field, Heading, Input, Paper } from '_ui';
@@ -36,6 +37,10 @@ export function RecordGenerator({ options = [], generate, defaultCount = 3, maxC
     setRecords(generate(nextValues, Math.min(Math.max(1, Math.floor(nextCount) || 1), maxCount), t));
   };
   const all = records.map(toText).join('\n\n');
+  useShortcut({ key: 'Enter' }, () => {
+    run();
+  });
+  useCopyShortcut(all);
 
   return (
     <div className="flex flex-col gap-5">
@@ -72,6 +77,8 @@ export function RecordGenerator({ options = [], generate, defaultCount = 3, maxC
           <CopyButton value={all} />
           <Button
             variant="primary"
+            aria-keyshortcuts="Control+Enter Meta+Enter"
+            title="Ctrl+Enter"
             onClick={() => {
               run();
             }}

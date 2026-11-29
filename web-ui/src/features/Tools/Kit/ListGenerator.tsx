@@ -5,6 +5,7 @@ import { OptionControls } from '_features/Tools/Kit/options';
 import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
 import { ShareLink } from '_features/Tools/Kit/ShareLink';
 import { useSharedState } from '_features/Tools/Kit/useSharedState';
+import { useCopyShortcut, useShortcut } from '_hooks/ui/useShortcut';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolToolbar } from '_layout/tool';
 import { Alert, Button, CopyButton, Field, Input, TextArea } from '_ui';
@@ -44,6 +45,10 @@ export function ListGenerator({
   };
   const lines = Array.isArray(result) ? result : [];
   const output = lines.join('\n');
+  useShortcut({ key: 'Enter' }, () => {
+    run();
+  });
+  useCopyShortcut(output);
   const title = titleKey ? t(titleKey) : t('results', { count: lines.length });
 
   return (
@@ -82,6 +87,8 @@ export function ListGenerator({
           <ShareLink options={options} values={values} count={singleResult ? undefined : count} />
           <Button
             variant="primary"
+            aria-keyshortcuts="Control+Enter Meta+Enter"
+            title="Ctrl+Enter"
             onClick={() => {
               run();
             }}
