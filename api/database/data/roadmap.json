@@ -539,7 +539,7 @@
   },
   {
     "slug": "semver-calculator",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "Semver range calculator",
       "pt": "Calculadora de semver",
@@ -556,7 +556,8 @@
       "developer"
     ],
     "issue_url": null,
-    "position": 12
+    "position": 0,
+    "shipped_on": "2026-11-29"
   },
   {
     "slug": "docker-compose-converter",

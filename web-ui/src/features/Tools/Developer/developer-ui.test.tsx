@@ -121,3 +121,14 @@ describe('http, curl, csp and bcrypt tools', () => {
     expect(await screen.findByText('The password does not match.')).toBeInTheDocument();
   });
 });
+
+describe('semver calculator', () => {
+  it('lists matching versions and the highest one', async () => {
+    renderApp('/tools/semver-calculator#range=%5E1.2.0');
+
+    const output = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Result' });
+    expect(output.value).toContain('Means: >=1.2.0 <2.0.0');
+    expect(output.value).toContain('Highest match: 1.9.3');
+    expect(output.value).toContain('✗ 2.0.0');
+  });
+});

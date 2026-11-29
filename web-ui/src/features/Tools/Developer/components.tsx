@@ -7,6 +7,7 @@ import { convertIdentifiers, identifierStyles, slugify, type IdentifierStyle } f
 import { formatSql, formatXml, sqlDialects, type SqlDialect } from './markup';
 import { analyzeCsp } from './csp';
 import { curlTargets, parseCurl, renderCurl, type CurlTarget } from './curl';
+import { analyze, type Dialect } from './semver';
 import { jsonToTypes, type TypeTarget } from './types';
 
 const toResult = (result: ConvertResult): TransformResult => (result.ok ? result.output : { error: result.error });
@@ -298,6 +299,61 @@ export function CspAnalyzer() {
           '',
           t('directives'),
           ...analysis.directives.map(([name, sources]) => `  ${name}: ${sources.join(' ') || '—'}`),
+        ].join('\n');
+      }}
+    />
+  );
+}
+
+export function SemverCalculator() {
+  return (
+    <TextTransform
+      sample={'1.1.0\n1.2.0\n1.4.2\n1.9.3\n2.0.0-beta.1\n2.0.0\n2.3.1'}
+      inputLabel="versions"
+      outputLabel="result"
+      options={[
+        {
+          kind: 'text',
+          key: 'range',
+          label: 'range',
+          default: '^1.2.0 || ^2.1',
+          placeholder: '^1.2.3, ~2.0, >=1.0 <2',
+        },
+        {
+          kind: 'select',
+          key: 'dialect',
+          label: 'dialect',
+          default: 'npm',
+          choices: [
+            { value: 'npm', text: 'npm / yarn / pnpm' },
+            { value: 'composer', text: 'Composer' },
+          ],
+        },
+        { kind: 'checkbox', key: 'pre', label: 'includePrerelease', default: false },
+      ]}
+      transform={(input, values, t) => {
+        if (!asString(values.range).trim()) {
+          return '';
+        }
+
+        const result = analyze(
+          asString(values.range),
+          input.split(/\r?\n/),
+          asString(values.dialect) as Dialect,
+          asBoolean(values.pre),
+        );
+
+        if ('error' in result) {
+          return { error: t('invalidRange', { part: result.error }) };
+        }
+
+        return [
+          `${t('meaning')}: ${result.range}`,
+          `${t('highest')}: ${result.highest ?? t('none')}`,
+          '',
+          ...result.matching.map((version) => `✓ ${version}`),
+          ...result.failing.map((version) => `✗ ${version}`),
+          ...result.invalid.map((version) => `? ${version} (${t('notAVersion')})`),
         ].join('\n');
       }}
     />
