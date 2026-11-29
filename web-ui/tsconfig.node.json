@@ -13,5 +13,5 @@
     "strict": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["vite.config.ts", "eslint.config.js", "e2e"]
+  "include": ["vite.config.ts", "build", "eslint.config.js", "e2e"]
 }

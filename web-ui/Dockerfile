@@ -20,6 +20,9 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 ARG VITE_REPOSITORY_URL=""
 ENV VITE_REPOSITORY_URL=${VITE_REPOSITORY_URL}
+# Public origin (https://example.org): enables canonical links and sitemap.xml in the build.
+ARG VITE_SITE_URL=""
+ENV VITE_SITE_URL=${VITE_SITE_URL}
 RUN npm run build
 
 # ---------------------------------------------------------------- production

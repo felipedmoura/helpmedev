@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 
 import { ToolProcessing } from '_enums/Tool/ToolProcessing';
 import { tools } from '_features/Tools/registry';
@@ -38,11 +39,13 @@ describe('every client-side tool', () => {
       try {
         const Tool = tool.component;
         const { container } = render(
-          <ToolProvider tool={tool}>
-            <Suspense fallback={null}>
-              <Tool />
-            </Suspense>
-          </ToolProvider>,
+          <MemoryRouter>
+            <ToolProvider tool={tool}>
+              <Suspense fallback={null}>
+                <Tool />
+              </Suspense>
+            </ToolProvider>
+          </MemoryRouter>,
         );
 
         await waitFor(() => {

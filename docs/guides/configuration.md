@@ -65,4 +65,5 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 |---|---|---|
 | `VITE_API_URL` | `/api` | API base URL. Keep same-origin unless you also configure CORS. |
 | `VITE_REPOSITORY_URL` | empty | Shows a "Source code" link in the footer. |
+| `VITE_SITE_URL` | empty | Public origin (e.g. `https://helpmedev.example`). Enables canonical links and `sitemap.xml` in the build (ADR 0014). |
 | `VITE_API_PROXY_TARGET` | `http://localhost:8000` | Dev server proxy target (`http://api:8000` in Compose). |

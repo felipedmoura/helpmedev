@@ -20,5 +20,6 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0011](0011-opentelemetry-tracing.md) | Distributed tracing with OpenTelemetry | Accepted |
 | [0012](0012-data-driven-tool-kit.md) | Data-driven tool kit for the bulk of the catalog | Accepted |
 | [0013](0013-shareable-tool-state-in-the-url-fragment.md) | Shareable tool state lives in the URL fragment | Accepted |
+| [0014](0014-build-time-seo-prerender.md) | Build-time SEO pass instead of server-side rendering | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

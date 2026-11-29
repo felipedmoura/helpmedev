@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
+import { prerender } from './build/prerender';
+
 const dir = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 // Keep in sync with "paths" in tsconfig.app.json.
@@ -25,7 +27,7 @@ const alias = {
 };
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), prerender({ alias, siteUrl: process.env.VITE_SITE_URL })],
   resolve: { alias },
   server: {
     host: '0.0.0.0',
@@ -65,7 +67,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./test/setup.ts'],
-    include: ['app/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
+    include: ['app/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}', 'build/**/*.test.ts'],
     restoreMocks: true,
     // The sidebar lists every tool (a product rule), so each rendered page is heavier in jsdom.
     testTimeout: 15_000,
