@@ -12,6 +12,7 @@ import (
 
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/telemetry"
+	"helpmedev/netkit/internal/webinspect"
 )
 
 // MaxBodyBytes bounds request bodies; a lookup request is a few hundred bytes.
@@ -22,14 +23,23 @@ type DNSLookuper interface {
 	Lookup(ctx context.Context, hostname string, types []dns.RecordType) (dns.Result, error)
 }
 
-// NewHandler wires routes and middleware.
-func NewHandler(logger *slog.Logger, lookuper DNSLookuper, token string) http.Handler {
-	h := &handlers{logger: logger, dns: lookuper}
+// WebInspector is implemented by *webinspect.Service.
+type WebInspector interface {
+	Inspect(ctx context.Context, rawURL string) (webinspect.Result, error)
+}
+
+// NewHandler wires routes and middleware. inspector may be nil, which leaves the web inspection route unregistered.
+func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspector, token string) http.Handler {
+	h := &handlers{logger: logger, dns: lookuper, web: inspector}
 
 	mux := http.NewServeMux()
 	// Liveness probes are not traced: they would drown real traffic.
 	mux.HandleFunc("GET /healthz", h.health)
 	mux.Handle("POST /v1/dns/lookup", traced("POST /v1/dns/lookup", requireToken(token, http.HandlerFunc(h.lookupDNS))))
+
+	if inspector != nil {
+		mux.Handle("POST /v1/web/inspect", traced("POST /v1/web/inspect", requireToken(token, http.HandlerFunc(h.inspectWeb))))
+	}
 
 	return requestID(accessLog(logger, recoverPanics(logger, mux)))
 }

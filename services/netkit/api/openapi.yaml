@@ -83,6 +83,41 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  /v1/web/inspect:
+    post:
+      summary: Fetch a public URL and report redirects, headers and TLS
+      description: |
+        Issues GET requests without downloading bodies and follows up to 5 redirects manually, so every hop is
+        re-validated. The hostname is resolved by netkit and the connection goes only to a public address (loopback,
+        private, link-local, CGNAT, multicast, NAT64/6to4 and documentation ranges are refused), which also defeats
+        DNS rebinding. Only ports 80, 443, 8080 and 8443 are allowed; IP literals, credentials and internal suffixes
+        are rejected. Fetch failures are reported per hop in `error`. The whole inspection is bounded to 12 seconds.
+      security:
+        - internalToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [url]
+              properties:
+                url: { type: string, maxLength: 2048, examples: ["https://example.com"] }
+      responses:
+        "200":
+          description: Inspection completed; see the public API schema `WebInspectResult` (same JSON).
+        "400":
+          description: "`invalid_request` or `invalid_url`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401":
+          description: "`unauthorized`: missing or invalid internal token."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
 components:
   securitySchemes:
     internalToken:

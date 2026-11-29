@@ -3,6 +3,7 @@
 namespace App\Http\Integrations\Netkit;
 
 use App\Data\Dns\LookupData;
+use App\Data\Web\InspectData;
 use App\Enums\Dns\DnsRecordType;
 use App\Exceptions\Netkit\NetkitUnavailableException;
 use App\Http\Middleware\AssignRequestId;
@@ -57,6 +58,30 @@ final class NetkitClient
     }
 
     /**
+     * @return array<array-key, mixed> Raw inspection payload.
+     *
+     * @throws NetkitUnavailableException
+     */
+    public function inspectWeb(InspectData $data): array
+    {
+        $response = $this->send(
+            'web.inspect',
+            fn (PendingRequest $request): Response => $request->post('/v1/web/inspect', ['url' => $data->url]),
+            timeout: (float) config('services.netkit.inspect_timeout'),
+        );
+
+        $payload = $response->json();
+
+        if (!is_array($payload)) {
+            Log::warning('netkit.invalid_payload', ['operation' => 'web.inspect']);
+
+            throw new NetkitUnavailableException;
+        }
+
+        return $payload;
+    }
+
+    /**
      * @return int Round-trip latency in milliseconds.
      *
      * @throws NetkitUnavailableException
@@ -75,16 +100,16 @@ final class NetkitClient
      *
      * @throws NetkitUnavailableException
      */
-    private function send(string $operation, callable $call): Response
+    private function send(string $operation, callable $call, ?float $timeout = null): Response
     {
         return $this->tracing->inSpan(
             name: "netkit {$operation}",
             kind: SpanKind::KIND_CLIENT,
             attributes: [ServerAttributes::SERVER_ADDRESS => (string) parse_url((string) config('services.netkit.url'), PHP_URL_HOST)],
-            callback: function (SpanInterface $span) use ($operation, $call): Response {
+            callback: function (SpanInterface $span) use ($operation, $call, $timeout): Response {
                 try {
                     // Headers are built inside the span so `traceparent` points at it.
-                    $response = $call($this->request());
+                    $response = $call($this->request($timeout));
                 } catch (ConnectionException $e) {
                     Log::warning('netkit.unreachable', ['operation' => $operation, 'reason' => $e->getMessage()]);
 
@@ -105,7 +130,7 @@ final class NetkitClient
         );
     }
 
-    private function request(): PendingRequest
+    private function request(?float $timeout = null): PendingRequest
     {
         /** @var array{url: string, token: string|null, timeout: float, connect_timeout: float} $config */
         $config = config('services.netkit');
@@ -122,7 +147,7 @@ final class NetkitClient
         return Http::baseUrl($config['url'])
             ->acceptJson()
             ->asJson()
-            ->timeout($config['timeout'])
+            ->timeout($timeout ?? $config['timeout'])
             ->connectTimeout($config['connect_timeout'])
             ->withHeaders($headers);
     }

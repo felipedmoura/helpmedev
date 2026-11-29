@@ -15,6 +15,7 @@ return [
     'rate_limits' => [
         'api' => (int) env('RATE_LIMIT_API', 120),
         'dns_lookup' => (int) env('RATE_LIMIT_DNS_LOOKUP', 20),
+        'web_inspect' => (int) env('RATE_LIMIT_WEB_INSPECT', 10),
     ],
 
     'dns' => [

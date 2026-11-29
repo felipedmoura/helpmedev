@@ -23,5 +23,6 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0014](0014-build-time-seo-prerender.md) | Build-time SEO pass instead of server-side rendering | Accepted |
 | [0015](0015-offline-first-service-worker.md) | Offline support through a generated service worker | Accepted |
 | [0016](0016-smart-paste-and-tool-handoff.md) | Smart paste and tool-to-tool handoff | Accepted |
+| [0017](0017-ssrf-guarded-outbound-inspection.md) | Outbound web inspection is confined to the public internet | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

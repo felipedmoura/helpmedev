@@ -6,6 +6,7 @@ import { toolCategories } from '_enums/Tool/ToolCategory';
 import { base64Codec } from '_features/Tools/Base64Codec/manifest';
 import { dnsLookup } from '_features/Tools/DnsLookup/manifest';
 import { emailAuth } from '_features/Tools/EmailAuth/manifest';
+import { webInspect } from '_features/Tools/WebInspect/manifest';
 import { hashGenerator } from '_features/Tools/HashGenerator/manifest';
 import { jsonFormatter } from '_features/Tools/JsonFormatter/manifest';
 import { jwtDecoder } from '_features/Tools/JwtDecoder/manifest';
@@ -45,6 +46,7 @@ export const tools: readonly ToolManifest[] = [
   ...dateTools,
   dnsLookup,
   emailAuth,
+  webInspect,
 ];
 
 export function findTool(id: string | undefined): ToolManifest | undefined {

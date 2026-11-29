@@ -29,11 +29,13 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `LOG_LEVEL` | `info` (`debug` in dev) | Minimum log level (JSON on stderr). |
 | `RATE_LIMIT_API` | `120` | Requests per minute per IP, all API routes. |
 | `RATE_LIMIT_DNS_LOOKUP` | `20` | Requests per minute per IP for DNS lookups. |
+| `RATE_LIMIT_WEB_INSPECT` | `10` | Requests per minute per IP for the HTTP inspector. |
 | `DNS_LOOKUP_CACHE_TTL` | `60` | Seconds identical lookups are served from cache. |
 | `HEALTH_HEARTBEAT_MAX_AGE` | `180` | Seconds after which a missing probe marks the queue as down. |
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` | `postgres` / `helpmedev` / `helpmedev` | Set by Compose. |
 | `NETKIT_URL` | `http://netkit:8080` | netkit base URL. |
 | `NETKIT_TIMEOUT` / `NETKIT_CONNECT_TIMEOUT` | `5` / `1` | Seconds. |
+| `NETKIT_INSPECT_TIMEOUT` | `15` | Seconds the API waits for a web inspection (netkit itself stops after 12). |
 | `CORS_ALLOWED_ORIGINS` | empty | Comma-separated origins for cross-origin API use. Empty = same-origin only. |
 | `HELPMEDEV_VERSION` | `0.1.0` | Reported by `GET /api/v1`. |
 | `HELPMEDEV_DOCUMENTATION_URL` | empty | Reported by `GET /api/v1`. |

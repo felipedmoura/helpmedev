@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/webinspect"
 )
 
 type stubLookuper struct {
@@ -35,7 +36,7 @@ func (stubResolver) LookupTXT(context.Context, string) ([]string, error) {
 }
 
 func newTestHandler(lookuper DNSLookuper, token string) http.Handler {
-	return NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), lookuper, token)
+	return NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), lookuper, nil, token)
 }
 
 func do(t *testing.T, handler http.Handler, method, path, body string, headers map[string]string) *httptest.ResponseRecorder {
@@ -148,5 +149,48 @@ func TestUnsafeRequestIDIsReplaced(t *testing.T) {
 
 	if id := rec.Header().Get(requestIDHeader); id == "bad id" || len(id) != 32 {
 		t.Fatalf("expected a generated id, got %q", id)
+	}
+}
+
+type stubInspector struct{ gotURL string }
+
+func (s *stubInspector) Inspect(_ context.Context, rawURL string) (webinspect.Result, error) {
+	s.gotURL = rawURL
+
+	if rawURL == "bad" {
+		return webinspect.Result{}, webinspect.ErrInvalidURL
+	}
+
+	return webinspect.Result{URL: rawURL, FinalURL: rawURL, Hops: []webinspect.Hop{{URL: rawURL, Status: 200}}}, nil
+}
+
+func TestWebInspection(t *testing.T) {
+	inspector := &stubInspector{}
+	handler := NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), &stubLookuper{}, inspector, "secret")
+	auth := map[string]string{"X-Internal-Token": "secret"}
+
+	rec := do(t, handler, http.MethodPost, "/v1/web/inspect", `{"url":"https://example.org"}`, auth)
+	if rec.Code != http.StatusOK || inspector.gotURL != "https://example.org" || !strings.Contains(rec.Body.String(), `"status":200`) {
+		t.Fatalf("unexpected response %d %s", rec.Code, rec.Body.String())
+	}
+
+	if rec := do(t, handler, http.MethodPost, "/v1/web/inspect", `{"url":"bad"}`, auth); rec.Code != http.StatusBadRequest || errorCode(t, rec) != "invalid_url" {
+		t.Errorf("invalid url: %d %s", rec.Code, rec.Body.String())
+	}
+
+	if rec := do(t, handler, http.MethodPost, "/v1/web/inspect", `{"url":"x","extra":1}`, auth); rec.Code != http.StatusBadRequest || errorCode(t, rec) != "invalid_request" {
+		t.Errorf("unknown field: %d %s", rec.Code, rec.Body.String())
+	}
+
+	if rec := do(t, handler, http.MethodPost, "/v1/web/inspect", `{"url":"https://example.org"}`, nil); rec.Code != http.StatusUnauthorized {
+		t.Errorf("missing token must be rejected, got %d", rec.Code)
+	}
+}
+
+func TestWebInspectionRouteIsAbsentWithoutAnInspector(t *testing.T) {
+	rec := do(t, newTestHandler(&stubLookuper{}, ""), http.MethodPost, "/v1/web/inspect", `{"url":"https://example.org"}`, nil)
+
+	if rec.Code != http.StatusNotFound && rec.Code != http.StatusMethodNotAllowed {
+		t.Errorf("got %d", rec.Code)
 	}
 }

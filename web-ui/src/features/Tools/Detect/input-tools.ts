@@ -28,6 +28,7 @@ export const inputToolIds: readonly string[] = [
   'color-converter',
   'cidr-calculator',
   'base-converter',
+  'http-inspector',
   'curl-converter',
   'csp-analyzer',
   'document-mask',

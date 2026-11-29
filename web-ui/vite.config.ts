@@ -72,5 +72,8 @@ export default defineConfig({
     restoreMocks: true,
     // The sidebar lists every tool (a product rule), so each rendered page is heavier in jsdom.
     testTimeout: 30_000,
+    // The first page render in each file is heavy (the sidebar lists every tool); too many parallel workers on a
+    // shared machine starve each other and time out.
+    maxWorkers: 4,
   },
 });

@@ -40,7 +40,7 @@ flowchart LR
 | `api` | PHP 8.5, Laravel 13, FrankenPHP | Versioned REST API: validation, per-IP rate limiting, localization, error envelope, caching, orchestration of internal services, audit events. | Via web-ui only (published on :8000 in development) |
 | `worker` | same image as `api` | Processes queued jobs (currently the dependency probe). | No |
 | `scheduler` | same image as `api` | Dispatches scheduled jobs every minute. | No |
-| `netkit` | Go 1.27, stdlib only | Network tooling: concurrent DNS resolution against a fixed upstream with timeouts. | No (internal network) |
+| `netkit` | Go 1.27 (stdlib + OpenTelemetry) | Network tooling: concurrent DNS resolution against a fixed upstream, and SSRF-guarded web inspection ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)). | No (internal network) |
 | `redis` | Redis 8 (no persistence) | Cache, queue, rate-limit counters, health results. | No |
 | `postgres` | PostgreSQL 18 | Curated Resources/Discover catalog ([ADR 0010](../adr/0010-postgresql-for-the-curated-catalog.md)). | No |
 | `migrate` | same image as `api`, one-shot | Runs migrations and `resources:sync` before the API starts. | No |

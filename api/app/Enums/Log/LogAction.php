@@ -16,4 +16,6 @@ enum LogAction: string
     case Health_DependencyStatusChanged = 'health.dependency_status_changed';
 
     case Queue_JobFailed = 'queue.job_failed';
+
+    case Web_InspectionPerformed = 'web.inspection_performed';
 }

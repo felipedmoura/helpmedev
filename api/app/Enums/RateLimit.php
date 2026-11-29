@@ -9,4 +9,5 @@ enum RateLimit: string
 {
     case Api = 'api';
     case DnsLookup = 'dns-lookup';
+    case WebInspect = 'web-inspect';
 }

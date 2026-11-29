@@ -7,16 +7,47 @@ import (
 	"net/http"
 
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/webinspect"
 )
 
 type handlers struct {
 	logger *slog.Logger
 	dns    DNSLookuper
+	web    WebInspector
 }
 
 type lookupRequest struct {
 	Hostname string           `json:"hostname"`
 	Types    []dns.RecordType `json:"types"`
+}
+
+type inspectRequest struct {
+	URL string `json:"url"`
+}
+
+func (h *handlers) inspectWeb(w http.ResponseWriter, r *http.Request) {
+	var req inspectRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with url")
+
+		return
+	}
+
+	result, err := h.web.Inspect(r.Context(), req.URL)
+
+	switch {
+	case errors.Is(err, webinspect.ErrInvalidURL):
+		writeError(w, http.StatusBadRequest, "invalid_url", err.Error())
+	case err != nil:
+		h.logger.ErrorContext(r.Context(), "web inspection failed", "error", err)
+		writeError(w, http.StatusInternalServerError, "internal_error", "inspection failed")
+	default:
+		writeJSON(w, http.StatusOK, result)
+	}
 }
 
 func (h *handlers) health(w http.ResponseWriter, _ *http.Request) {

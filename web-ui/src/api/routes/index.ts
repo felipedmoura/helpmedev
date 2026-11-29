@@ -14,5 +14,8 @@ export const routes = {
     dns: {
       lookup: _('v1', 'tools', 'dns', 'lookup'),
     },
+    web: {
+      inspect: _('v1', 'tools', 'web', 'inspect'),
+    },
   },
 } as const;

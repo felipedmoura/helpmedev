@@ -2,6 +2,7 @@
 
 return [
     'hostname' => 'hostname',
+    'url' => 'URL',
     'types' => 'record types',
     'type' => 'record type',
     'section' => 'section',

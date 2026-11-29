@@ -21,6 +21,7 @@ import (
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/httpapi"
 	"helpmedev/netkit/internal/telemetry"
+	"helpmedev/netkit/internal/webinspect"
 )
 
 func main() {
@@ -60,7 +61,7 @@ func run() error {
 
 	resolver := dns.NewUpstreamResolver(cfg.DNSUpstream, cfg.LookupTimeout)
 	service := dns.NewService(resolver, cfg.DNSUpstream, cfg.LookupTimeout, cfg.MaxInFlight)
-	server := httpapi.NewServer(cfg.Addr, httpapi.NewHandler(logger, service, cfg.Token))
+	server := httpapi.NewServer(cfg.Addr, httpapi.NewHandler(logger, service, webinspect.NewService(webinspect.Config{Timeout: 12 * time.Second}), cfg.Token))
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()

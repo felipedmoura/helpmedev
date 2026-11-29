@@ -18,4 +18,5 @@ return [
         'array' => 'O campo :attribute deve ter pelo menos :min itens.',
     ],
     'public_hostname' => 'O :attribute deve ser um nome de domínio público, como example.com.',
+    'public_url' => 'O campo :attribute deve ser um endereço web público, como https://exemplo.com.br.',
 ];
