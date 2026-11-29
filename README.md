@@ -23,6 +23,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | Hash Generator — MD5, SHA-1/256/384/512, HMAC, files up to 128 MB, checksum verification | Security | Browser |
 | Developer converters — YAML ⇄ JSON, CSV ⇄ JSON, JSON → TypeScript/Zod/Go/PHP/Python types, escape/unescape (HTML, JS, JSON, regex, SQL, shell…), XML and SQL formatters, identifier case and slugs | Converters, Formatters, Encoders, Text | Browser |
 | PostgreSQL EXPLAIN visualizer — text or JSON plans, own time per node, bad estimates, Seq Scans, sorts on disk and what to do | Formatters | Browser |
+| Log viewer — JSON lines (slog, pino, Monolog), laravel.log and logfmt with levels, fields, stack traces, filters and top messages | Formatters | Browser |
 | Developer utilities — text diff (with JSON key sorting and patch output), JSONPath tester, cron explainer with next runs, color converter with WCAG contrast, number base and data size converters, chmod and CIDR/subnet calculators, ULID, NanoID and KSUID generators | Text, Formatters, Converters, Network, Generators | Browser |
 | HAR analyzer — waterfall, filters, slowest/largest requests, errors and a sanitized copy (no cookies or auth headers) to share | Network | Browser |
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT; Reverse DNS (PTR) with forward confirmation | Network | Server (API → netkit) |

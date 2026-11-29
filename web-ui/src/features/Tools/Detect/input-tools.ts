@@ -24,6 +24,7 @@ export const inputToolIds: readonly string[] = [
   'nfe-xml-viewer',
   'sql-formatter',
   'postgres-explain',
+  'log-viewer',
   'cpf-validator',
   'cnpj-validator',
   'boleto-validator',

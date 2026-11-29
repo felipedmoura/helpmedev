@@ -738,7 +738,7 @@
   },
   {
     "slug": "ndjson-logs",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "JSON log viewer",
       "pt": "Visualizador de logs JSON",
@@ -755,7 +755,8 @@
       "developer"
     ],
     "issue_url": null,
-    "position": 21
+    "position": 0,
+    "shipped_on": "2026-11-29"
   },
   {
     "slug": "laravel-kit",

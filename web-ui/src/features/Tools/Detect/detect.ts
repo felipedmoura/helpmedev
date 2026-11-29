@@ -82,6 +82,12 @@ export function detectTools(raw: string): string[] {
   ) {
     add('csp-analyzer');
   }
+  if (
+    /^\[\d{4}-\d{2}-\d{2}[ T][\d:]+\] [\w-]+\.[A-Z]+: /m.test(text) ||
+    text.split('\n').filter((line) => /^\s*\{.*\}\s*$/.test(line)).length >= 2
+  ) {
+    add('log-viewer');
+  }
   if (/^[{[]/.test(text)) {
     try {
       JSON.parse(text);

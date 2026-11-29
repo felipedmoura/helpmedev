@@ -21,6 +21,8 @@ describe('detectTools', () => {
     ['*/5 * * * *', 'cron-explainer'],
     ['@daily', 'cron-explainer'],
     ['SELECT * FROM users', 'sql-formatter'],
+    ['{"level":"info","msg":"a"}\n{"level":"error","msg":"b"}', 'log-viewer'],
+    ['[2026-11-29 10:42:01] production.ERROR: Boom', 'log-viewer'],
     ['{"log": {"version": "1.2", "entries": []}}', 'har-analyzer'],
     ['Seq Scan on users  (cost=0.00..18.50 rows=850 width=36)', 'postgres-explain'],
     ['<root><a/></root>', 'xml-formatter'],

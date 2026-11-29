@@ -223,3 +223,20 @@ describe('HAR analyzer', () => {
     expect(list).toHaveTextContent('Request headers');
   });
 });
+
+describe('log viewer', () => {
+  it('lists the sample, toggles levels and filters by field', async () => {
+    renderApp('/tools/log-viewer');
+
+    const list = await screen.findByRole('region', { name: 'Entries' });
+    expect(list).toHaveTextContent('12 of 12 entries');
+    expect(screen.getByRole('region', { name: 'Most frequent messages' })).toHaveTextContent('5×');
+
+    fireEvent.click(screen.getByRole('button', { name: /INFO/ }));
+    expect(list).toHaveTextContent('5 of 12 entries');
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Field filter' }), { target: { value: 'user.plan=pro' } });
+    expect(list).toHaveTextContent('1 of 12 entries');
+    expect(list).toHaveTextContent('payment failed');
+  });
+});
