@@ -492,5 +492,301 @@
     "issue_url": null,
     "position": 10,
     "shipped_on": "2026-11-28"
+  },
+  {
+    "slug": "pix-qr",
+    "status": "planned",
+    "title": {
+      "en": "QR code for Pix copy and paste",
+      "pt": "QR code do Pix copia e cola",
+      "es": "Código QR del Pix copia y pega",
+      "fr": "QR code du Pix copier-coller"
+    },
+    "summary": {
+      "en": "Show the Pix BR Code as a QR code, ready to scan or download as PNG or SVG.",
+      "pt": "Mostre o BR Code do Pix como QR code, pronto para escanear ou baixar em PNG ou SVG.",
+      "es": "Muestra el BR Code de Pix como código QR, listo para escanear o descargar en PNG o SVG.",
+      "fr": "Affichez le BR Code Pix en QR code, prêt à scanner ou à télécharger en PNG ou SVG."
+    },
+    "tags": [
+      "brazil"
+    ],
+    "issue_url": null,
+    "position": 10
+  },
+  {
+    "slug": "invisible-chars",
+    "status": "planned",
+    "title": {
+      "en": "Invisible character detector",
+      "pt": "Detector de caracteres invisíveis",
+      "es": "Detector de caracteres invisibles",
+      "fr": "Détecteur de caractères invisibles"
+    },
+    "summary": {
+      "en": "Find zero-width spaces, odd blanks, bidi marks and look-alike letters that break comparisons.",
+      "pt": "Encontre espaços de largura zero, brancos estranhos, marcas bidi e letras parecidas que quebram comparações.",
+      "es": "Encuentra espacios de ancho cero, blancos extraños, marcas bidi y letras parecidas que rompen comparaciones.",
+      "fr": "Trouvez espaces de largeur nulle, blancs étranges, marques bidi et lettres sosies qui faussent les comparaisons."
+    },
+    "tags": [
+      "text"
+    ],
+    "issue_url": null,
+    "position": 11
+  },
+  {
+    "slug": "semver-calculator",
+    "status": "planned",
+    "title": {
+      "en": "Semver range calculator",
+      "pt": "Calculadora de semver",
+      "es": "Calculadora de semver",
+      "fr": "Calculateur semver"
+    },
+    "summary": {
+      "en": "See which versions satisfy an npm or Composer constraint, and the newest one that fits.",
+      "pt": "Veja quais versões satisfazem uma restrição do npm ou do Composer, e a mais nova que serve.",
+      "es": "Consulta qué versiones cumplen una restricción de npm o Composer, y la más nueva que encaja.",
+      "fr": "Voyez quelles versions satisfont une contrainte npm ou Composer, et la plus récente qui convient."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 12
+  },
+  {
+    "slug": "docker-compose-converter",
+    "status": "planned",
+    "title": {
+      "en": "docker run ⇄ Compose converter",
+      "pt": "Conversor docker run ⇄ Compose",
+      "es": "Conversor docker run ⇄ Compose",
+      "fr": "Convertisseur docker run ⇄ Compose"
+    },
+    "summary": {
+      "en": "Turn a docker run command into a Compose service and back, with every flag explained.",
+      "pt": "Transforme um docker run em serviço do Compose e vice-versa, com cada flag explicada.",
+      "es": "Convierte un docker run en servicio de Compose y viceversa, con cada flag explicada.",
+      "fr": "Transformez un docker run en service Compose et inversement, avec chaque option expliquée."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 13
+  },
+  {
+    "slug": "timezone-converter",
+    "status": "planned",
+    "title": {
+      "en": "Time zone converter",
+      "pt": "Conversor de fusos horários",
+      "es": "Conversor de zonas horarias",
+      "fr": "Convertisseur de fuseaux horaires"
+    },
+    "summary": {
+      "en": "See one moment in several time zones at once, with offsets and daylight-saving changes.",
+      "pt": "Veja um momento em vários fusos de uma vez, com diferenças e mudanças de horário de verão.",
+      "es": "Consulta un momento en varias zonas a la vez, con diferencias y cambios de horario de verano.",
+      "fr": "Voyez un instant dans plusieurs fuseaux à la fois, avec décalages et changements d’heure."
+    },
+    "tags": [
+      "dates"
+    ],
+    "issue_url": null,
+    "position": 14
+  },
+  {
+    "slug": "redactor",
+    "status": "planned",
+    "title": {
+      "en": "Sensitive data redactor",
+      "pt": "Mascarador de dados sensíveis",
+      "es": "Enmascarador de datos sensibles",
+      "fr": "Masqueur de données sensibles"
+    },
+    "summary": {
+      "en": "Mask tokens, keys, e-mails, IPs, cards and CPF/CNPJ in logs before sharing them, locally.",
+      "pt": "Mascare tokens, chaves, e-mails, IPs, cartões e CPF/CNPJ em logs antes de compartilhar, localmente.",
+      "es": "Enmascara tokens, claves, correos, IP, tarjetas y CPF/CNPJ en logs antes de compartirlos, en local.",
+      "fr": "Masquez jetons, clés, e-mails, IP, cartes et CPF/CNPJ dans des logs avant de les partager, en local."
+    },
+    "tags": [
+      "privacy",
+      "security"
+    ],
+    "issue_url": null,
+    "position": 15
+  },
+  {
+    "slug": "magic-decode",
+    "status": "planned",
+    "title": {
+      "en": "Decode anything",
+      "pt": "Decodificar qualquer coisa",
+      "es": "Decodificar cualquier cosa",
+      "fr": "Tout décoder"
+    },
+    "summary": {
+      "en": "Paste a blob and peel its layers: Base64, hex, URL, gzip, JWT and JSON, step by step.",
+      "pt": "Cole um blob e descasque as camadas: Base64, hex, URL, gzip, JWT e JSON, passo a passo.",
+      "es": "Pega un blob y quita sus capas: Base64, hex, URL, gzip, JWT y JSON, paso a paso.",
+      "fr": "Collez un blob et retirez ses couches : Base64, hex, URL, gzip, JWT et JSON, étape par étape."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 16
+  },
+  {
+    "slug": "json-schema",
+    "status": "planned",
+    "title": {
+      "en": "JSON Schema generator and validator",
+      "pt": "Gerador e validador de JSON Schema",
+      "es": "Generador y validador de JSON Schema",
+      "fr": "Générateur et validateur de JSON Schema"
+    },
+    "summary": {
+      "en": "Generate a schema from a sample and validate payloads against it, with the path of each error.",
+      "pt": "Gere um schema a partir de um exemplo e valide payloads contra ele, com o caminho de cada erro.",
+      "es": "Genera un schema a partir de un ejemplo y valida payloads contra él, con la ruta de cada error.",
+      "fr": "Générez un schéma à partir d’un exemple et validez des payloads, avec le chemin de chaque erreur."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 17
+  },
+  {
+    "slug": "nfe-xml-viewer",
+    "status": "planned",
+    "title": {
+      "en": "NF-e and CT-e XML viewer",
+      "pt": "Visualizador de XML de NF-e e CT-e",
+      "es": "Visor de XML de NF-e y CT-e",
+      "fr": "Visionneuse XML NF-e et CT-e"
+    },
+    "summary": {
+      "en": "Read issuer, recipient, items, taxes and totals of a fiscal XML in a clean layout.",
+      "pt": "Leia emitente, destinatário, itens, impostos e totais de um XML fiscal num layout limpo.",
+      "es": "Lee emisor, destinatario, ítems, impuestos y totales de un XML fiscal en un diseño claro.",
+      "fr": "Lisez émetteur, destinataire, articles, taxes et totaux d’un XML fiscal dans une mise en page claire."
+    },
+    "tags": [
+      "brazil"
+    ],
+    "issue_url": null,
+    "position": 18
+  },
+  {
+    "slug": "postgres-explain",
+    "status": "planned",
+    "title": {
+      "en": "PostgreSQL EXPLAIN visualizer",
+      "pt": "Visualizador de EXPLAIN do PostgreSQL",
+      "es": "Visor de EXPLAIN de PostgreSQL",
+      "fr": "Visualiseur d’EXPLAIN PostgreSQL"
+    },
+    "summary": {
+      "en": "See a query plan as a tree with time, rows and the slow nodes highlighted.",
+      "pt": "Veja o plano de uma consulta como árvore, com tempo, linhas e os nós lentos destacados.",
+      "es": "Consulta el plan de una consulta como árbol, con tiempo, filas y los nodos lentos resaltados.",
+      "fr": "Voyez un plan de requête en arbre, avec temps, lignes et nœuds lents mis en évidence."
+    },
+    "tags": [
+      "database"
+    ],
+    "issue_url": null,
+    "position": 19
+  },
+  {
+    "slug": "har-analyzer",
+    "status": "planned",
+    "title": {
+      "en": "HAR analyzer",
+      "pt": "Analisador de HAR",
+      "es": "Analizador de HAR",
+      "fr": "Analyseur HAR"
+    },
+    "summary": {
+      "en": "Open a browser HAR export and find slow, large and failing requests in a waterfall.",
+      "pt": "Abra um HAR exportado do navegador e encontre requisições lentas, grandes e com erro numa cascata.",
+      "es": "Abre un HAR exportado del navegador y encuentra peticiones lentas, grandes y con error en una cascada.",
+      "fr": "Ouvrez un HAR exporté du navigateur et repérez requêtes lentes, lourdes ou en erreur dans une cascade."
+    },
+    "tags": [
+      "network"
+    ],
+    "issue_url": null,
+    "position": 20
+  },
+  {
+    "slug": "ndjson-logs",
+    "status": "planned",
+    "title": {
+      "en": "JSON log viewer",
+      "pt": "Visualizador de logs JSON",
+      "es": "Visor de logs JSON",
+      "fr": "Visionneuse de logs JSON"
+    },
+    "summary": {
+      "en": "Filter NDJSON logs from Laravel, Go slog or pino by level and field, with stack traces folded.",
+      "pt": "Filtre logs NDJSON de Laravel, Go slog ou pino por nível e campo, com stack traces recolhidos.",
+      "es": "Filtra logs NDJSON de Laravel, Go slog o pino por nivel y campo, con stack traces plegados.",
+      "fr": "Filtrez des logs NDJSON Laravel, Go slog ou pino par niveau et champ, avec piles d’appels repliées."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 21
+  },
+  {
+    "slug": "laravel-kit",
+    "status": "planned",
+    "title": {
+      "en": "Laravel kit",
+      "pt": "Kit Laravel",
+      "es": "Kit Laravel",
+      "fr": "Kit Laravel"
+    },
+    "summary": {
+      "en": "Turn a table or a JSON sample into a migration, model, FormRequest, Resource and factory.",
+      "pt": "Transforme uma tabela ou um JSON de exemplo em migration, model, FormRequest, Resource e factory.",
+      "es": "Convierte una tabla o un JSON de ejemplo en migración, modelo, FormRequest, Resource y factory.",
+      "fr": "Transformez une table ou un exemple JSON en migration, modèle, FormRequest, Resource et factory."
+    },
+    "tags": [
+      "laravel",
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 22
+  },
+  {
+    "slug": "cep-cnpj-lookup",
+    "status": "planned",
+    "title": {
+      "en": "CEP and CNPJ lookup",
+      "pt": "Consulta de CEP e CNPJ",
+      "es": "Consulta de CEP y CNPJ",
+      "fr": "Consultation de CEP et CNPJ"
+    },
+    "summary": {
+      "en": "Find the address of a CEP and the public registration data of a CNPJ.",
+      "pt": "Encontre o endereço de um CEP e os dados públicos de cadastro de um CNPJ.",
+      "es": "Encuentra la dirección de un CEP y los datos públicos de registro de un CNPJ.",
+      "fr": "Trouvez l’adresse d’un CEP et les données publiques d’enregistrement d’un CNPJ."
+    },
+    "tags": [
+      "brazil"
+    ],
+    "issue_url": null,
+    "position": 23
   }
 ]
