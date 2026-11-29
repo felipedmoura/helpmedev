@@ -104,6 +104,9 @@ export function detectTools(raw: string): string[] {
   }
   if (/^\s*(select|insert\s+into|update|delete\s+from|with|create\s+table)\b/i.test(text)) {
     add('sql-formatter');
+    if (/^\s*create\s+table\b/i.test(text)) {
+      add('laravel-kit');
+    }
   }
   if (/^<\?xml|^<[A-Za-z][\w:-]*[\s>/]/.test(text) && text.endsWith('>')) {
     if (/<infNFe\b|<infCte\b/.test(text)) {

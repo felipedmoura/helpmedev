@@ -25,6 +25,7 @@ export const inputToolIds: readonly string[] = [
   'sql-formatter',
   'postgres-explain',
   'log-viewer',
+  'laravel-kit',
   'cpf-validator',
   'cnpj-validator',
   'boleto-validator',

@@ -240,3 +240,21 @@ describe('log viewer', () => {
     expect(list).toHaveTextContent('payment failed');
   });
 });
+
+describe('Laravel kit', () => {
+  it('generates the five files from the CREATE TABLE sample and from JSON', async () => {
+    renderApp('/tools/laravel-kit');
+
+    expect(await screen.findByRole('region', { name: 'Columns' })).toHaveTextContent('orders · 13 columns');
+    const migration = screen.getByRole<HTMLTextAreaElement>('textbox', { name: /create_orders_table\.php$/ });
+    expect(migration.value).toContain("$table->foreignId('customer_id')->constrained()->cascadeOnDelete();");
+
+    fireEvent.click(screen.getByRole('radio', { name: 'FormRequest' }));
+    expect(
+      screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'app/Http/Requests/StoreOrderRequest.php' }).value,
+    ).toContain("'exists:customers,id'");
+
+    fireEvent.click(screen.getByRole('radio', { name: 'JSON sample' }));
+    expect(screen.getByRole('region', { name: 'Columns' })).toHaveTextContent('posts · 11 columns');
+  });
+});

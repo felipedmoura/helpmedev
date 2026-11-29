@@ -21,6 +21,7 @@ describe('detectTools', () => {
     ['*/5 * * * *', 'cron-explainer'],
     ['@daily', 'cron-explainer'],
     ['SELECT * FROM users', 'sql-formatter'],
+    ['CREATE TABLE users (id int primary key)', 'laravel-kit'],
     ['{"level":"info","msg":"a"}\n{"level":"error","msg":"b"}', 'log-viewer'],
     ['[2026-11-29 10:42:01] production.ERROR: Boom', 'log-viewer'],
     ['{"log": {"version": "1.2", "entries": []}}', 'har-analyzer'],
