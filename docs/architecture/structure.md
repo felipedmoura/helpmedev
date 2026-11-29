@@ -13,14 +13,14 @@
 │   │   ├── Http/
 │   │   │   ├── Controllers/      Thin, final controllers (@route docblocks)
 │   │   │   ├── Integrations/     Clients for internal services (Netkit/)
-│   │   │   ├── Middleware/       Request id, request log, locale, JSON negotiation
+│   │   │   ├── Middleware/       Request id, request log, locale, JSON negotiation, MCP endpoint guard
 │   │   │   ├── Requests/         FormRequest base + <Domain>/ requests
 │   │   │   └── Resources/        JSON contracts per domain
 │   │   ├── Jobs/<Domain>/        Queued jobs
 │   │   ├── Listeners/Logs/       Audit listeners (one per domain)
 │   │   ├── Models/               Eloquent models
 │   │   ├── Rules/                Custom validation rules
-│   │   └── Services/             Use cases
+│   │   └── Services/             Use cases; Mcp/ (MCP server, tool registry, Tools/ per network tool)
 │   ├── config/helpmedev.php      App-specific settings (rate limits, cache TTLs, health)
 │   ├── database/                 migrations/, factories/, data/{resources,roadmap}.json (curated content)
 │   ├── lang/{en,pt,es,fr}/       Server-side translations
@@ -34,6 +34,7 @@
 │   │   ├── components/{ui,layout}/  Primitives (_ui) and layout pieces (_layout)
 │   │   ├── enums/                Mirrors of API enums + UI enums
 │   │   ├── features/
+│   │   │   ├── Agents/           Agent tool catalog (contract, validator, tools/, prompts), WebMCP bridge, /agents page
 │   │   │   ├── Catalog/          Home, search, category pages, tool cards
 │   │   │   ├── Resources/        Resources/Discover directory pages
 │   │   │   ├── Command/          Command palette (search, actions, smart paste)
@@ -55,7 +56,7 @@
 │   ├── test/                     Vitest setup and render helpers
 │   └── docker/                   nginx config, dev entrypoint
 ├── packages/
-│   └── core/                     @helpmedev/core: library + CLI built from the web UI's pure logic (ADR 0018)
+│   └── core/                     @helpmedev/core: library, CLI and MCP stdio server built from the web UI's logic (ADR 0018, 0022)
 ├── services/
 │   └── netkit/                   Go network service (cmd/, internal/{dns,netguard,webinspect,rdap,brasilapi,httpapi}, api/openapi.yaml)
 ├── infra/                        Redis start script, Postgres dev init (testing database)

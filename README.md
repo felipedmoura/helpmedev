@@ -72,6 +72,21 @@ projects), searchable and filterable, with content maintained in Git.
 - **Search-friendly.** Every route is prerendered with its own title, description and structured data
   ([ADR 0014](docs/adr/0014-build-time-seo-prerender.md)).
 
+## Use it from an AI agent
+
+Humans and agents use the same tools. 40 of them are exposed to agents with JSON Schemas, a predictable
+`{ ok, data | error }` envelope and recovery hints ([guide](docs/guides/agents.md),
+[ADR 0022](docs/adr/0022-agent-tools-webmcp-and-mcp.md)):
+
+- **WebMCP** — browser agents discover the tools of every page through `document.modelContext`, with no screen
+  reading. Tools that send input to the server stay off until you allow them on `/agents`, which also shows the calls
+  made in the tab.
+- **MCP over stdio** — 34 local tools, resources and workflow prompts on your machine, offline:
+  `claude mcp add helpmedev -- npx -y @helpmedev/core mcp`.
+- **MCP over HTTP** — DNS, reverse DNS, RDAP, HTTP inspection, CEP and CNPJ at `POST /api/v1/mcp` (stateless
+  2026-07-28 revision, older clients via `initialize`), sharing validation, cache, audit and rate limits with the REST API.
+- **Machine-readable** — `/agent-tools.json` (catalog with schemas) and `/llms.txt`, generated at build time.
+
 ## Use it from code or the terminal
 
 The same validated logic as the web tools is available as a package and a CLI, built from this repository
@@ -81,6 +96,7 @@ The same validated logic as the web tools is available as a package and a CLI, b
 npx @helpmedev/core cpf generate --count 5
 npx @helpmedev/core pix decode "000201…"
 npx @helpmedev/core cron "*/15 9-17 * * 1-5" --count 3
+npx @helpmedev/core call cidr_calculate '{"cidr":"10.0.0.0/22"}'   # any agent tool, JSON in and out
 ```
 
 ```ts
@@ -134,7 +150,7 @@ Details: [architecture overview](docs/architecture/overview.md) · [repository s
 | Everything CI runs | `make check` |
 
 Guides: [getting started](docs/guides/getting-started.md) · [configuration](docs/guides/configuration.md) ·
-[adding a tool](docs/guides/adding-a-tool.md) · [testing](docs/guides/testing.md) ·
+[adding a tool](docs/guides/adding-a-tool.md) · [agents (WebMCP, MCP)](docs/guides/agents.md) · [testing](docs/guides/testing.md) ·
 [conventions](docs/guides/conventions.md).
 
 ## Contributing

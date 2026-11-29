@@ -81,8 +81,17 @@ URLs, domains or headers ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspectio
 `internal/brasilapi`, which calls BrasilAPI over the same public-only dialer. The number is disclosed to BrasilAPI;
 audit events carry only outcome and cached flag ([ADR 0021](../adr/0021-public-brazilian-records-through-brasilapi.md)).
 
+**Agents (WebMCP and MCP).** One catalog in `web-ui/src/features/Agents/` describes 34 local tools and 6 network
+tools (schemas, annotations, examples, call envelope). In the browser, `WebMcpBridge` lazily registers them with
+`document.modelContext`; network tools only after the person allows them on `/agents`, and then through the same REST
+routes as the pages. `@helpmedev/core` serves the local tools over MCP stdio. `POST /api/v1/mcp` (stateless,
+2026-07-28 plus legacy `initialize`) → `ProtectMcpEndpoint` (Origin, optional `MCP_TOKEN`) → `JsonRpcMessage`
+(routing headers) → `McpServerService` → `McpTool` (the REST FormRequest, Service and Resource, consuming the REST
+route's rate-limit counter) → `McpToolCalled` audited with tool, outcome and duration
+([ADR 0022](../adr/0022-agent-tools-webmcp-and-mcp.md)).
+
 **Build-time SEO and offline.** `vite build` prerenders one HTML file per route (title, description, JSON-LD) and
-writes `sw.js`, `sitemap.xml` and `robots.txt` ([ADR 0014](../adr/0014-build-time-seo-prerender.md),
+writes `sw.js`, `sitemap.xml`, `robots.txt`, `llms.txt` and `agent-tools.json` ([ADR 0014](../adr/0014-build-time-seo-prerender.md),
 [ADR 0015](../adr/0015-offline-first-service-worker.md)). The service worker never touches `/api/`.
 
 **Roadmap.** `GET /api/v1/roadmap` returns the curated items with vote counts; `POST|DELETE /roadmap/{slug}/votes` adds or removes
@@ -119,6 +128,9 @@ heartbeat in Redis → `GET /api/v1/health` reads them ([ADR 0009](../adr/0009-o
   state in the URL fragment, which is never sent to a server ([ADR 0013](../adr/0013-shareable-tool-state-in-the-url-fragment.md)).
 - Browser: strict CSP (`default-src 'self'`, no inline scripts), `X-Frame-Options: DENY`,
   `Referrer-Policy: no-referrer`; React escapes all output (no `dangerouslySetInnerHTML`).
+- Agents: every tool is read-only; browser agents get server tools only with the person's permission; network
+  results are flagged as untrusted content; the MCP endpoint validates `Origin` and keeps no session
+  ([ADR 0022](../adr/0022-agent-tools-webmcp-and-mcp.md)).
 - CSRF does not apply: the API is stateless, uses no cookies and accepts no credentials. CORS is an explicit
   allow-list (empty by default: same-origin deployment).
 - Secrets come from the environment; production refuses to start without them.

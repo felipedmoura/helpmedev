@@ -26,6 +26,13 @@
   identifiers, shipped items refusing votes, rate limiting, the sync command (create/update/delete, votes kept, validation
   rejecting bad files) and the shipped `roadmap.json` itself (Pest); board UI, optimistic votes with rollback, topic
   filter and voter-id handling (Vitest). The page is also in the a11y sweep.
+- **Agents** ([ADR 0022](../adr/0022-agent-tools-webmcp-and-mcp.md)): every agent tool has a unique name, a registered
+  web tool, a description and examples that must succeed; the schema validator (pointers, defaults, unions, prototype
+  keys); WebMCP registration, execution, page tools, opt-in server tools and unregistration through a fake
+  `document.modelContext` (Vitest); the stdio MCP server in both protocol eras and the `call` CLI (`node --test` in
+  `packages/core`); the HTTP MCP endpoint: discovery, legacy handshake, tool calls matching the REST contract,
+  validation errors, shared rate limits, routing headers, origins, token and audit (Pest); and an end-to-end WebMCP
+  call plus `/llms.txt`, `/agent-tools.json` and `/api/v1/mcp` against the running stack (Playwright).
 - **Input history**: limits (entries per tool, tools, size), duplicates, hostile storage contents, credential tools,
   opt-in/opt-out deleting data, and the privacy page toggle (`state/history.test.ts`, `Kit/history.test.tsx`).
 - **Web**: tool logic (JSON formatting incl. big numbers and error positions, Base64 incl. UTF-8 and URL-safe,

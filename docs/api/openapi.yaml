@@ -428,6 +428,71 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  /mcp:
+    post:
+      summary: MCP endpoint for the network tools (Streamable HTTP, stateless)
+      description: |
+        Model Context Protocol server for AI agents (ADR 0022). One JSON-RPC 2.0 message per request; no sessions.
+        Revision 2026-07-28 requests carry `params._meta["io.modelcontextprotocol/protocolVersion"]` and the
+        `MCP-Protocol-Version`, `Mcp-Method` (and, for `tools/call`, `Mcp-Name`) headers, which must match the body.
+        Older clients may use `initialize` (2025-11-25, 2025-06-18, 2025-03-26). Methods: `server/discover`,
+        `initialize`, `ping`, `tools/list`, `tools/call`. Tools: `dns_lookup`, `dns_reverse`, `domain_rdap`,
+        `web_inspect`, `cep_lookup`, `cnpj_lookup`; their input and validation are those of the REST routes and each
+        call counts against the same per-IP rate limit. Tool problems are results with `isError: true`.
+        Browser `Origin`s must be `APP_URL` or listed in `CORS_ALLOWED_ORIGINS`. With `MCP_TOKEN` set, a bearer token
+        is required. Limited to `RATE_LIMIT_MCP` messages per minute per IP (default 120).
+      operationId: mcp
+      parameters:
+        - { name: MCP-Protocol-Version, in: header, required: false, schema: { type: string, examples: ["2026-07-28"] } }
+        - { name: Mcp-Method, in: header, required: false, schema: { type: string, examples: ["tools/call"] } }
+        - { name: Mcp-Name, in: header, required: false, schema: { type: string, examples: ["dns_lookup"] } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jsonrpc, method]
+              properties:
+                jsonrpc: { const: "2.0" }
+                id: { type: [string, integer], description: Omitted for notifications. }
+                method: { type: string, examples: ["tools/call"] }
+                params: { type: object }
+            example:
+              jsonrpc: "2.0"
+              id: 1
+              method: tools/call
+              params:
+                _meta:
+                  io.modelcontextprotocol/protocolVersion: "2026-07-28"
+                  io.modelcontextprotocol/clientCapabilities: {}
+                name: dns_lookup
+                arguments: { hostname: example.com, types: [MX, TXT] }
+      responses:
+        "200":
+          description: JSON-RPC response (`result`, or `error` for unknown tools and legacy unknown methods).
+          headers:
+            Cache-Control: { schema: { type: string, const: "no-store, private" } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [jsonrpc, id]
+                properties:
+                  jsonrpc: { const: "2.0" }
+                  id: { type: [string, integer, "null"] }
+                  result: { type: object }
+                  error: { $ref: "#/components/schemas/JsonRpcError" }
+        "202": { description: Notification accepted (no body). }
+        "400":
+          description: Not one JSON-RPC message (-32700, -32600), header mismatch (-32020) or unsupported version (-32022).
+          content: { application/json: { schema: { type: object, properties: { error: { $ref: "#/components/schemas/JsonRpcError" } } } } }
+        "401": { description: "`MCP_TOKEN` is set and the bearer token is missing or wrong (-32001)." }
+        "403": { description: The browser origin is not allowed (-32002). }
+        "404": { description: Unknown method on revision 2026-07-28 (-32601). }
+        "405": { description: Only POST is supported. }
+        "429": { description: Endpoint rate limit (-32000), with `Retry-After`. }
+
 components:
   responses:
     ValidationFailed:
@@ -443,6 +508,13 @@ components:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
   schemas:
+    JsonRpcError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: integer, examples: [-32602] }
+        message: { type: string }
+        data: { description: Machine-readable details, e.g. `supported` versions or `available` tools. }
     Error:
       type: object
       required: [message, code, request_id]

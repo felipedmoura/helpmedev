@@ -33,6 +33,8 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `RATE_LIMIT_WEB_INSPECT` | `10` | Requests per minute per IP for the HTTP inspector. |
 | `RATE_LIMIT_DOMAIN_RDAP` / `RDAP_CACHE_TTL` | `10` / `600` | Requests per minute per IP for domain registration lookups, and seconds an answer is cached. |
 | `RATE_LIMIT_BR_LOOKUP` | `20` | Requests per minute per IP for CEP and CNPJ lookups (both routes together). |
+| `RATE_LIMIT_MCP` | `120` | JSON-RPC messages per minute per IP on the MCP endpoint. Tool calls also count against their tool's own limit (shared with the REST route). |
+| `MCP_TOKEN` | empty | Empty: the MCP endpoint is public, like the REST API. Set it on private deployments to require `Authorization: Bearer <token>` ([ADR 0022](../adr/0022-agent-tools-webmcp-and-mcp.md)). |
 | `BR_CEP_CACHE_TTL` / `BR_CNPJ_CACHE_TTL` | `604800` / `86400` | Seconds a CEP / CNPJ answer is cached ("not found" at most 3600), so each number reaches BrasilAPI at most once per TTL ([ADR 0021](../adr/0021-public-brazilian-records-through-brasilapi.md)). |
 | `DNS_LOOKUP_CACHE_TTL` | `60` | Seconds identical lookups are served from cache. |
 | `HEALTH_HEARTBEAT_MAX_AGE` | `180` | Seconds after which a missing probe marks the queue as down. |
@@ -40,7 +42,7 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `NETKIT_URL` | `http://netkit:8080` | netkit base URL. |
 | `NETKIT_TIMEOUT` / `NETKIT_CONNECT_TIMEOUT` | `5` / `1` | Seconds. |
 | `NETKIT_INSPECT_TIMEOUT` | `15` | Seconds the API waits for a web inspection (netkit itself stops after 12). |
-| `CORS_ALLOWED_ORIGINS` | empty | Comma-separated origins for cross-origin API use. Empty = same-origin only. |
+| `CORS_ALLOWED_ORIGINS` | empty | Comma-separated origins for cross-origin API use. Empty = same-origin only. Also the browser origins (besides `APP_URL`) allowed to call the MCP endpoint. |
 | `HELPMEDEV_VERSION` | `0.1.0` | Reported by `GET /api/v1`. |
 | `HELPMEDEV_DOCUMENTATION_URL` | empty | Reported by `GET /api/v1`. |
 

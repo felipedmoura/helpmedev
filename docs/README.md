@@ -11,6 +11,7 @@
 | Add a link to Resources / Discover | [guides/adding-a-resource.md](guides/adding-a-resource.md) |
 | Testing strategy and commands | [guides/testing.md](guides/testing.md) |
 | Code conventions | [guides/conventions.md](guides/conventions.md) |
+| Connect AI agents (WebMCP, MCP, tool catalog) | [guides/agents.md](guides/agents.md), [adr/0022](adr/0022-agent-tools-webmcp-and-mcp.md) |
 | Use the logic from code or the terminal | [../packages/core/README.md](../packages/core/README.md), [adr/0018](adr/0018-core-package-and-cli.md) |
 | Public REST API (OpenAPI 3.1) | [api/openapi.yaml](api/openapi.yaml) |
 | netkit service | [../services/netkit/README.md](../services/netkit/README.md) |
