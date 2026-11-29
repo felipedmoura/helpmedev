@@ -3,6 +3,7 @@ import type { RouteObject } from 'react-router';
 import { NotFound } from '_app/+not-found';
 import { RouteError } from '_app/_catch';
 import { RootLayout } from '_app/_layout';
+import { AgentsRoute } from '_app/agents';
 import { CategoryRoute } from '_app/categories/[categoryId]';
 import { DiscoverRoute } from '_app/discover';
 import { HomeRoute } from '_app/index';
@@ -24,6 +25,7 @@ export const routes: RouteObject[] = [
       { path: 'discover', element: <DiscoverRoute /> },
       { path: 'privacy', element: <PrivacyRoute /> },
       { path: 'roadmap', element: <RoadmapRoute /> },
+      { path: 'agents', element: <AgentsRoute /> },
       { path: '*', element: <NotFound /> },
     ],
   },

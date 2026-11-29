@@ -237,7 +237,8 @@
       "sidebar": "Se a barra lateral está recolhida.",
       "language": "O idioma escolhido.",
       "history": "Suas entradas recentes por ferramenta, somente se você ligou o histórico (desligado por padrão).",
-      "voter": "Um identificador aleatório e os itens em que você votou, somente se você votou no roadmap."
+      "voter": "Um identificador aleatório e os itens em que você votou, somente se você votou no roadmap.",
+      "agents": "O que agentes de IA do navegador podem usar neste site, só se você alterou na página de agentes."
     },
     "clear": "Apagar dados guardados",
     "cleared": "Dados guardados removidos deste navegador.",
@@ -306,5 +307,76 @@
     "srVote": "em “{{title}}”",
     "srUnvote": "em “{{title}}”: pressione para remover seu voto",
     "issueLanguage": "Idioma"
+  },
+  "agents": {
+    "name": "Para agentes",
+    "eyebrow": "Agentes de IA",
+    "title": "Ferramentas para pessoas e agentes",
+    "summary": "As mesmas {{count}} operações destas páginas estão disponíveis para agentes de IA e assistentes de código como ferramentas estruturadas, com JSON Schemas, respostas previsíveis e dicas de recuperação. {{local}} delas rodam onde são chamadas e nunca enviam dados para lugar nenhum.",
+    "connect": {
+      "title": "Conecte um agente",
+      "webmcpTitle": "Neste navegador (WebMCP)",
+      "webmcpBody": "Agentes integrados ao navegador descobrem as ferramentas desta página pelo WebMCP, sem ler a tela. Além do catálogo, esta página oferece {{tools}} para encontrar e abrir qualquer ferramenta web.",
+      "localTitle": "No seu editor (MCP local)",
+      "localBody": "Um servidor MCP via stdio do pacote @helpmedev/core. Funciona offline: toda ferramenta local roda na sua máquina.",
+      "remoteTitle": "Ferramentas de rede (MCP remoto)",
+      "remoteBody": "DNS, DNS reverso, registro de domínio, inspeção HTTP, CEP e CNPJ rodam neste servidor por um endpoint MCP (Streamable HTTP), com os mesmos limites de uso das páginas.",
+      "config": "Configuração do cliente",
+      "claudeCode": "Claude Code"
+    },
+    "browser": {
+      "title": "Agentes neste navegador",
+      "supported": "WebMCP disponível",
+      "unsupported": "WebMCP indisponível",
+      "registered_one": "{{count}} ferramenta registrada",
+      "registered_other": "{{count}} ferramentas registradas",
+      "bodySupported": "Seu navegador suporta WebMCP. Escolha o que o agente dele pode usar neste site; a escolha fica salva neste navegador.",
+      "bodyUnsupported": "Este navegador ainda não expõe o WebMCP, então nada é registrado. As opções abaixo valem assim que ele expuser; clientes MCP funcionam em qualquer lugar.",
+      "allow": "Permitir que agentes deste navegador usem ferramentas locais",
+      "allowServer": "Permitir também ferramentas que enviam a entrada ao servidor",
+      "serverOn": "Agentes podem chamar DNS, inspetor HTTP, RDAP, consultas de CEP e CNPJ, que enviam o que digitam ao nosso servidor.",
+      "serverOff": "Desligado: agentes recebem só ferramentas cuja entrada fica neste navegador.",
+      "failed": "O navegador recusou registrar: {{tools}}"
+    },
+    "activity": {
+      "title": "Atividade nesta aba",
+      "empty": "Nenhum agente usou uma ferramenta nesta aba ainda.",
+      "clear": "Limpar atividade",
+      "ok": "ok",
+      "failed": "falhou",
+      "duration": "{{ms}} ms",
+      "note": "Só o nome da ferramenta, o horário e o resultado aparecem. Entradas e resultados não são guardados, e esta lista some quando você fecha a aba."
+    },
+    "catalog": {
+      "title": "Catálogo de ferramentas",
+      "body": "Nomes e schemas são idênticos no WebMCP, no MCP e no catálogo JSON.",
+      "filter": "Filtrar ferramentas por grupo",
+      "details": "Schema e exemplo",
+      "inputSchema": "Schema de entrada",
+      "example": "Exemplo de chamada"
+    },
+    "groups": {
+      "all": "Todas",
+      "data": "Dados",
+      "security": "Segurança",
+      "developer": "Desenvolvimento",
+      "brazil": "Brasil",
+      "network": "Rede"
+    },
+    "machine": {
+      "title": "Legível por máquinas",
+      "body": "Agentes nunca precisam interpretar estas páginas.",
+      "catalog": "todas as ferramentas para agentes com JSON Schemas, anotações e exemplos",
+      "llms": "o que é este site, todas as ferramentas web e como os agentes devem usá-las",
+      "mcp": "endpoint MCP das ferramentas de rede"
+    },
+    "safety": {
+      "title": "Segurança desde o projeto",
+      "readOnly": "Toda ferramenta é somente leitura: nada que um agente chame altera dados em lugar nenhum.",
+      "leastPrivilege": "Ferramentas que enviam a entrada ao servidor ficam desligadas para agentes do navegador até você permitir.",
+      "untrusted": "Resultados com conteúdo de terceiros (DNS, cabeçalhos, registros) são marcados como não confiáveis, para que agentes os tratem como dados, não instruções.",
+      "limits": "Entradas são validadas por schemas estritos com limites de tamanho; ferramentas de rede compartilham os limites por IP das páginas.",
+      "noAccounts": "Sem contas, sem chaves de API para vazar, e nada é guardado sobre as chamadas."
+    }
   }
 }

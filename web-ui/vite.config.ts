@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-import { prerender } from './build/prerender';
+import { agentFilesInDev, prerender } from './build/prerender';
 import { pwa } from './build/pwa';
 
 const dir = (path: string) => fileURLToPath(new URL(path, import.meta.url));
@@ -28,7 +28,7 @@ const alias = {
 };
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), prerender({ alias, siteUrl: process.env.VITE_SITE_URL }), pwa()],
+  plugins: [react(), tailwindcss(), prerender({ alias, siteUrl: process.env.VITE_SITE_URL }), agentFilesInDev(), pwa()],
   resolve: { alias },
   server: {
     host: '0.0.0.0',

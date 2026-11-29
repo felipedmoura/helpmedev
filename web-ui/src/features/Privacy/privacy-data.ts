@@ -4,6 +4,7 @@ export const localStorageKeys = [
   { key: 'helpmedev.favorites.v1', purpose: 'favorites' },
   { key: 'helpmedev.history.v1', purpose: 'history' },
   { key: 'helpmedev.voter.v1', purpose: 'voter' },
+  { key: 'helpmedev.agents.v1', purpose: 'agents' },
   { key: 'helpmedev.theme', purpose: 'theme' },
   { key: 'helpmedev.sidebar', purpose: 'sidebar' },
   { key: 'i18nextLng', purpose: 'language' },

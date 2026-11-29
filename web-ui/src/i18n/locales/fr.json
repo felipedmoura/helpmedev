@@ -237,7 +237,8 @@
       "sidebar": "Si la barre latérale est repliée.",
       "language": "La langue choisie.",
       "history": "Vos saisies récentes par outil, seulement si vous avez activé l’historique (désactivé par défaut).",
-      "voter": "Un identifiant aléatoire et les éléments pour lesquels vous avez voté, seulement si vous avez voté sur la feuille de route."
+      "voter": "Un identifiant aléatoire et les éléments pour lesquels vous avez voté, seulement si vous avez voté sur la feuille de route.",
+      "agents": "Ce que les agents IA du navigateur peuvent utiliser sur ce site, seulement si vous l'avez modifié sur la page des agents."
     },
     "clear": "Effacer les données conservées",
     "cleared": "Données conservées supprimées de ce navigateur.",
@@ -306,5 +307,76 @@
     "srVote": "pour « {{title}} »",
     "srUnvote": "pour « {{title}} » : appuyez pour retirer votre vote",
     "issueLanguage": "Langue"
+  },
+  "agents": {
+    "name": "Pour les agents",
+    "eyebrow": "Agents IA",
+    "title": "Des outils pour les humains et les agents",
+    "summary": "Les mêmes {{count}} opérations que ces pages sont proposées aux agents IA et aux assistants de code sous forme d'outils structurés, avec des JSON Schemas, des réponses prévisibles et des pistes de reprise. {{local}} d'entre elles s'exécutent là où elles sont appelées et n'envoient jamais de données.",
+    "connect": {
+      "title": "Connecter un agent",
+      "webmcpTitle": "Dans ce navigateur (WebMCP)",
+      "webmcpBody": "Les agents intégrés au navigateur découvrent les outils de cette page via WebMCP, sans lire l'écran. En plus du catalogue, cette page propose {{tools}} pour trouver et ouvrir n'importe quel outil web.",
+      "localTitle": "Dans votre éditeur (MCP local)",
+      "localBody": "Un serveur MCP en stdio fourni par le paquet @helpmedev/core. Fonctionne hors ligne : chaque outil local s'exécute sur votre machine.",
+      "remoteTitle": "Outils réseau (MCP distant)",
+      "remoteBody": "DNS, DNS inverse, enregistrement de domaine, inspection HTTP, CEP et CNPJ s'exécutent sur ce serveur via un point d'accès MCP (Streamable HTTP), avec les mêmes limites que les pages.",
+      "config": "Configuration du client",
+      "claudeCode": "Claude Code"
+    },
+    "browser": {
+      "title": "Agents dans ce navigateur",
+      "supported": "WebMCP disponible",
+      "unsupported": "WebMCP indisponible",
+      "registered_one": "{{count}} outil enregistré",
+      "registered_other": "{{count}} outils enregistrés",
+      "bodySupported": "Votre navigateur prend en charge WebMCP. Choisissez ce que son agent peut utiliser sur ce site ; le choix est enregistré dans ce navigateur.",
+      "bodyUnsupported": "Ce navigateur n'expose pas encore WebMCP, donc rien n'est enregistré. Les réglages ci-dessous s'appliqueront dès qu'il le fera ; les clients MCP fonctionnent partout.",
+      "allow": "Autoriser les agents de ce navigateur à utiliser les outils locaux",
+      "allowServer": "Autoriser aussi les outils qui envoient la saisie au serveur",
+      "serverOn": "Les agents peuvent appeler le DNS, l'inspecteur HTTP, RDAP et les recherches de CEP et CNPJ, qui envoient leur saisie à notre serveur.",
+      "serverOff": "Désactivé : les agents n'ont que les outils dont la saisie reste dans ce navigateur.",
+      "failed": "Le navigateur a refusé d'enregistrer : {{tools}}"
+    },
+    "activity": {
+      "title": "Activité dans cet onglet",
+      "empty": "Aucun agent n'a encore utilisé d'outil dans cet onglet.",
+      "clear": "Effacer l'activité",
+      "ok": "ok",
+      "failed": "échec",
+      "duration": "{{ms}} ms",
+      "note": "Seuls le nom de l'outil, l'heure et le résultat sont affichés. Les saisies et les résultats ne sont pas conservés, et cette liste disparaît à la fermeture de l'onglet."
+    },
+    "catalog": {
+      "title": "Catalogue d'outils",
+      "body": "Les noms et les schemas sont identiques dans WebMCP, MCP et le catalogue JSON.",
+      "filter": "Filtrer les outils par groupe",
+      "details": "Schema et exemple",
+      "inputSchema": "Schema d'entrée",
+      "example": "Exemple d'appel"
+    },
+    "groups": {
+      "all": "Tous",
+      "data": "Données",
+      "security": "Sécurité",
+      "developer": "Développement",
+      "brazil": "Brésil",
+      "network": "Réseau"
+    },
+    "machine": {
+      "title": "Lisible par les machines",
+      "body": "Les agents n'ont jamais besoin d'analyser ces pages.",
+      "catalog": "chaque outil pour agents avec ses JSON Schemas, annotations et exemples",
+      "llms": "ce qu'est ce site, chaque outil web et comment les agents doivent les utiliser",
+      "mcp": "point d'accès MCP des outils réseau"
+    },
+    "safety": {
+      "title": "Sûr par conception",
+      "readOnly": "Tous les outils sont en lecture seule : rien de ce qu'un agent appelle ne modifie des données.",
+      "leastPrivilege": "Les outils qui envoient la saisie au serveur sont désactivés pour les agents du navigateur jusqu'à ce que vous les autorisiez.",
+      "untrusted": "Les résultats contenant des données tierces (DNS, en-têtes, registres) sont marqués non fiables, pour que les agents les traitent comme des données et non comme des instructions.",
+      "limits": "Les saisies sont validées par des schemas stricts avec des limites de taille ; les outils réseau partagent les limites par IP des pages.",
+      "noAccounts": "Pas de compte, pas de clé d'API à divulguer, et rien n'est conservé sur les appels."
+    }
   }
 }

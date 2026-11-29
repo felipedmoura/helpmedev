@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 
+import { WebMcpBridge } from '_features/Agents/webmcp/WebMcpBridge';
 import { CommandPaletteProvider } from '_features/Command/CommandPalette';
 import { Footer } from '_layout/Footer';
 import { Header } from '_layout/Header';
@@ -34,6 +35,7 @@ export function RootLayout({ children }: { children?: ReactNode }) {
           <Footer />
         </div>
         <ScrollRestoration />
+        <WebMcpBridge />
       </div>
     </CommandPaletteProvider>
   );

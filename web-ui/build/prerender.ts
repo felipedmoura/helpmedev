@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 
 import { createServer, type Plugin } from 'vite';
 
+import { buildAgentCatalog, buildLlmsTxt, type AgentToolEntry } from './agents';
 import { applyMeta, buildRobots, buildSitemap, normalizeSiteUrl, type PageMeta } from './seo';
 
 interface PrerenderOptions {
@@ -16,16 +17,92 @@ interface RegistryModule {
     id: string;
     category: string;
     tags: readonly string[];
+    processing: string;
     messages: { en: { name: string; description: string } };
   }[];
   categoriesInUse: readonly string[];
+}
+
+interface AgentCatalogModule {
+  agentToolDescriptors: readonly AgentToolEntry[];
+  agentCatalogVersion: string;
+  agentGuide: string;
 }
 
 interface Locale {
   app: { name: string; tagline: string };
   privacy: { title: string; summary: string };
   roadmap: { title: string; intro: string };
+  agents: { title: string; summary: string };
   categories: Record<string, { name: string; description: string } | undefined>;
+}
+
+type ModuleLoader = (url: string) => Promise<Record<string, unknown>>;
+
+/** `/agent-tools.json` and `/llms.txt` from the live catalog and registry (ADR 0022). */
+function renderAgentFiles(
+  registry: RegistryModule,
+  en: Locale,
+  agents: AgentCatalogModule,
+  siteUrl: string | undefined,
+): { catalog: string; llms: string } {
+  return {
+    catalog: buildAgentCatalog(agents.agentToolDescriptors, agents.agentCatalogVersion, siteUrl),
+    llms: buildLlmsTxt({
+      siteName: en.app.name,
+      tagline: en.app.tagline,
+      guide: agents.agentGuide,
+      agentTools: agents.agentToolDescriptors,
+      webTools: registry.tools.map((tool) => ({
+        id: tool.id,
+        category: tool.category,
+        processing: tool.processing,
+        name: tool.messages.en.name,
+        description: tool.messages.en.description,
+      })),
+      siteUrl,
+    }),
+  };
+}
+
+async function loadAgentFiles(load: ModuleLoader, siteUrl: string | undefined) {
+  const registry = (await load('/src/features/Tools/registry.ts')) as unknown as RegistryModule;
+  const en = ((await load('/src/i18n/locales/en.json')) as unknown as { default: Locale }).default;
+  const agents = (await load('/src/features/Agents/catalog.ts')) as unknown as AgentCatalogModule;
+
+  return renderAgentFiles(registry, en, agents, siteUrl);
+}
+
+/** Serves the same agent files during development, so the links on the Agents page work with `vite`. */
+export function agentFilesInDev(): Plugin {
+  const types: Record<string, string> = {
+    '/llms.txt': 'text/plain; charset=utf-8',
+    '/agent-tools.json': 'application/json; charset=utf-8',
+  };
+
+  return {
+    name: 'helpmedev:agent-files',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const path = request.url?.split('?')[0] ?? '';
+        const type = types[path];
+
+        if (!type) {
+          next();
+
+          return;
+        }
+
+        loadAgentFiles((url) => server.ssrLoadModule(url), undefined)
+          .then((files) => {
+            response.setHeader('Content-Type', type);
+            response.end(path === '/llms.txt' ? files.llms : files.catalog);
+          })
+          .catch(next);
+      });
+    },
+  };
 }
 
 /**
@@ -59,6 +136,7 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
       try {
         const registry = (await server.ssrLoadModule('/src/features/Tools/registry.ts')) as RegistryModule;
         const en = ((await server.ssrLoadModule('/src/i18n/locales/en.json')) as { default: Locale }).default;
+        const agents = (await server.ssrLoadModule('/src/features/Agents/catalog.ts')) as AgentCatalogModule;
         const template = await readFile(join(outDir, 'index.html'), 'utf8');
         const pages: PageMeta[] = [
           {
@@ -83,6 +161,17 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
             title: en.roadmap.title,
             description: en.roadmap.intro,
             heading: en.roadmap.title,
+          },
+          {
+            path: '/agents',
+            title: en.agents.title,
+            description: en.agents.summary
+              .replace('{{count}}', String(agents.agentToolDescriptors.length))
+              .replace(
+                '{{local}}',
+                String(agents.agentToolDescriptors.filter((tool) => tool.runtime === 'local').length),
+              ),
+            heading: en.agents.title,
           },
           {
             path: '/privacy',
@@ -121,6 +210,10 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
         }
 
         await writeFile(join(outDir, 'robots.txt'), buildRobots(siteUrl));
+        const agentFiles = renderAgentFiles(registry, en, agents, siteUrl);
+
+        await writeFile(join(outDir, 'agent-tools.json'), agentFiles.catalog);
+        await writeFile(join(outDir, 'llms.txt'), agentFiles.llms);
 
         if (siteUrl) {
           await writeFile(

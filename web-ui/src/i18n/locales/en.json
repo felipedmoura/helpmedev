@@ -237,7 +237,8 @@
       "sidebar": "Whether the sidebar is collapsed.",
       "language": "Your chosen language.",
       "history": "Your recent inputs per tool, only if you turned input history on (off by default).",
-      "voter": "A random id and the items you voted for, only if you voted on the roadmap."
+      "voter": "A random id and the items you voted for, only if you voted on the roadmap.",
+      "agents": "What in-browser AI agents may use on this site, only if you changed it on the Agents page."
     },
     "clear": "Clear stored data",
     "cleared": "Stored data removed from this browser.",
@@ -306,5 +307,76 @@
     "srVote": "for “{{title}}”",
     "srUnvote": "for “{{title}}”: press to remove your vote",
     "issueLanguage": "Language"
+  },
+  "agents": {
+    "name": "For agents",
+    "eyebrow": "AI agents",
+    "title": "Tools for people and agents",
+    "summary": "The same {{count}} operations behind these pages are available to AI agents and coding assistants as structured tools, with JSON schemas, predictable answers and recovery hints. {{local}} of them run where they are called and never send data anywhere.",
+    "connect": {
+      "title": "Connect an agent",
+      "webmcpTitle": "In this browser (WebMCP)",
+      "webmcpBody": "Agents built into the browser discover the tools of this page through WebMCP, without reading the screen. Besides the catalog, this page offers {{tools}} to find and open any web tool.",
+      "localTitle": "In your editor (local MCP)",
+      "localBody": "An MCP server over stdio from the @helpmedev/core package. Works offline: every local tool runs on your machine.",
+      "remoteTitle": "Network tools (remote MCP)",
+      "remoteBody": "DNS, reverse DNS, domain registration, HTTP inspection, CEP and CNPJ run on this server through an MCP endpoint (Streamable HTTP), with the same rate limits as the pages.",
+      "config": "Client configuration",
+      "claudeCode": "Claude Code"
+    },
+    "browser": {
+      "title": "Agents in this browser",
+      "supported": "WebMCP available",
+      "unsupported": "WebMCP not available",
+      "registered_one": "{{count}} tool registered",
+      "registered_other": "{{count}} tools registered",
+      "bodySupported": "Your browser supports WebMCP. Choose what its agent may use on this site; the choice is saved in this browser.",
+      "bodyUnsupported": "This browser does not expose WebMCP yet, so nothing is registered. The settings below apply as soon as it does; MCP clients work anywhere.",
+      "allow": "Let agents in this browser use local tools",
+      "allowServer": "Also allow tools that send input to the server",
+      "serverOn": "Agents may call DNS, HTTP inspector, RDAP, CEP and CNPJ lookups, which send what they type to our server.",
+      "serverOff": "Off: agents get only tools whose input stays in this browser.",
+      "failed": "The browser refused to register: {{tools}}"
+    },
+    "activity": {
+      "title": "Activity in this tab",
+      "empty": "No agent has used a tool in this tab yet.",
+      "clear": "Clear activity",
+      "ok": "ok",
+      "failed": "failed",
+      "duration": "{{ms}} ms",
+      "note": "Only the tool name, time and outcome are shown. Inputs and results are not kept, and this list disappears when you close the tab."
+    },
+    "catalog": {
+      "title": "Tool catalog",
+      "body": "Names and schemas are identical in WebMCP, MCP and the JSON catalog.",
+      "filter": "Filter tools by group",
+      "details": "Schema and example",
+      "inputSchema": "Input schema",
+      "example": "Example call"
+    },
+    "groups": {
+      "all": "All",
+      "data": "Data",
+      "security": "Security",
+      "developer": "Developer",
+      "brazil": "Brazil",
+      "network": "Network"
+    },
+    "machine": {
+      "title": "Machine-readable",
+      "body": "Agents never need to parse these pages.",
+      "catalog": "every agent tool with its JSON Schemas, annotations and examples",
+      "llms": "what this site is, every web tool and how agents should use them",
+      "mcp": "MCP endpoint for the network tools"
+    },
+    "safety": {
+      "title": "Safety by design",
+      "readOnly": "Every tool is read-only: nothing an agent calls changes data anywhere.",
+      "leastPrivilege": "Tools that send input to the server are off for browser agents until you allow them.",
+      "untrusted": "Results with third-party content (DNS, headers, registries) are marked untrusted, so agents treat them as data, not instructions.",
+      "limits": "Inputs are validated against strict schemas with size limits; network tools share the per-IP rate limits of the pages.",
+      "noAccounts": "No accounts, no API keys to leak, and nothing is stored about the calls."
+    }
   }
 }

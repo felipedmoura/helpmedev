@@ -77,3 +77,72 @@ test('browses the curated catalog served from PostgreSQL', async ({ page }) => {
   await page.getByRole('option', { name: 'Português' }).click();
   await expect(page.getByText('API REST falsa e gratuita para testes e protótipos.')).toBeVisible();
 });
+
+test('lets an in-browser agent use tools through WebMCP', async ({ page }) => {
+  // Stand-in for a browser with WebMCP (document.modelContext, W3C WebML CG draft), installed before the app loads.
+  await page.addInitScript(() => {
+    const tools = new Map<string, { execute: (input: unknown) => Promise<unknown> }>();
+    const registerTool = (
+      tool: { name: string; execute: (input: unknown) => Promise<unknown> },
+      options?: { signal?: AbortSignal },
+    ) => {
+      tools.set(tool.name, tool);
+      options?.signal?.addEventListener('abort', () => tools.delete(tool.name));
+
+      return new Promise(() => undefined);
+    };
+
+    Object.defineProperty(document, 'modelContext', { value: { registerTool } });
+    Object.defineProperty(window, '__agentCall', {
+      value: (name: string, input: unknown) => tools.get(name)?.execute(input),
+    });
+  });
+  await page.goto('/agents');
+
+  await expect(page.getByText('WebMCP available')).toBeVisible();
+  await expect(page.getByText(/tools registered$/)).toBeVisible();
+
+  const result = await page.evaluate(() =>
+    (window as unknown as { __agentCall: (name: string, input: unknown) => Promise<unknown> }).__agentCall(
+      'br_document_validate',
+      {
+        kind: 'cpf',
+        values: ['529.982.247-25'],
+      },
+    ),
+  );
+
+  expect(result).toMatchObject({ ok: true, data: { valid: 1 } });
+  await expect(page.getByRole('list', { name: 'Activity in this tab' })).toContainText('br_document_validate');
+});
+
+test('serves the agent discovery files and the MCP endpoint', async ({ request }) => {
+  expect(await (await request.get('/llms.txt')).text()).toContain('## Agent tools');
+  expect((await (await request.get('/agent-tools.json')).json()) as { tools: unknown[] }).toMatchObject({
+    version: '1.0.0',
+  });
+
+  const response = await request.post('/api/v1/mcp', {
+    headers: {
+      'MCP-Protocol-Version': '2026-07-28',
+      'Mcp-Method': 'tools/list',
+      Accept: 'application/json, text/event-stream',
+    },
+    data: {
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'tools/list',
+      params: {
+        _meta: {
+          'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+          'io.modelcontextprotocol/clientCapabilities': {},
+        },
+      },
+    },
+  });
+
+  expect(response.status()).toBe(200);
+  expect(
+    ((await response.json()) as { result: { tools: { name: string }[] } }).result.tools.map((tool) => tool.name),
+  ).toContain('dns_lookup');
+});
