@@ -25,6 +25,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
 | Email authentication check — SPF, DMARC and DKIM records read through the DNS API and explained in plain language | Network | Server (API → netkit) |
 | Brazilian document generators — CPF, CNPJ (incl. alphanumeric), RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration (26 UFs), civil certificates, CEP, bank accounts, cards | Generators | Browser |
+| cURL converter (fetch, axios, Python, Laravel Http, Go), CSP analyzer, HTTP status code reference, bcrypt hash and verify, CPF/CNPJ/CEP batch mask | Converters, Security, Network, Text | Browser |
 | QR code generator (SVG/PNG), TOTP/2FA code generator with otpauth URI and QR, business days, add business days and Brazilian national holidays (Easter-based) | Generators, Security, Dates | Browser |
 | Pix BR Code generator and decoder (CRC16), boleto validator (bank and utility), NF-e/CT-e access key validator and generator, CNS (SUS card) validator and generator | Generators, Validators | Browser |
 | Test-data generators — people, companies, resumes, names, nicknames, vehicles, license plates, passwords, random numbers, number draw, Lorem Ipsum, images, fancy letters | Generators | Browser |

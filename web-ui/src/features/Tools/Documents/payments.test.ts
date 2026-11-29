@@ -1,4 +1,5 @@
 import { generateCnpj } from './cnpj';
+import { maskDocuments } from './mask';
 import {
   accessKeyCheckDigit,
   buildPix,
@@ -188,5 +189,16 @@ describe('CNS', () => {
     expect(isValidCns(cns.slice(0, 14))).toBe(false);
     expect(isValidCns(`3${cns.slice(1)}`)).toBe(false);
     expect(isValidCns(cns.slice(0, 14) + String((Number(cns[14]) + 1) % 10))).toBe(false);
+  });
+});
+
+describe('document masks', () => {
+  it('formats and strips CPF, CNPJ (also alphanumeric) and CEP, line by line', () => {
+    expect(maskDocuments('52998224725\n11222333000181\n01310100\n12ABC34501DE35\nhello', 'format')).toBe(
+      '529.982.247-25\n11.222.333/0001-81\n01310-100\n12.ABC.345/01DE-35\nhello',
+    );
+    expect(maskDocuments('529.982.247-25\n11.222.333/0001-81\n01310-100\n12.ABC.345/01DE-35\n 123 ', 'strip')).toBe(
+      '52998224725\n11222333000181\n01310100\n12ABC34501DE35\n123',
+    );
   });
 });

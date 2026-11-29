@@ -5,6 +5,8 @@ import { csvToJson, jsonToCsv, jsonToYaml, yamlToJson, type ConvertResult } from
 import { escapeFormats, escapeText, type EscapeFormat } from './escape';
 import { convertIdentifiers, identifierStyles, slugify, type IdentifierStyle } from './identifiers';
 import { formatSql, formatXml, sqlDialects, type SqlDialect } from './markup';
+import { analyzeCsp } from './csp';
+import { curlTargets, parseCurl, renderCurl, type CurlTarget } from './curl';
 import { jsonToTypes, type TypeTarget } from './types';
 
 const toResult = (result: ConvertResult): TransformResult => (result.ok ? result.output : { error: result.error });
@@ -233,6 +235,70 @@ export function SqlFormatter() {
         const result = formatSql(input, asString(values.dialect) as SqlDialect, asBoolean(values.uppercase));
 
         return result.ok ? result.output : { error: result.error };
+      }}
+    />
+  );
+}
+
+const curlLabels: Record<CurlTarget, string> = {
+  fetch: 'JavaScript (fetch)',
+  axios: 'JavaScript (axios)',
+  python: 'Python (requests)',
+  php: 'PHP (Laravel Http)',
+  go: 'Go (net/http)',
+};
+
+export function CurlConverter() {
+  return (
+    <TextTransform
+      sample={`curl -X POST 'https://api.example.com/v1/users' \\\n  -H 'Content-Type: application/json' \\\n  -H 'Authorization: Bearer TOKEN' \\\n  -d '{"name":"Ada"}'`}
+      inputLabel="command"
+      outputLabel="code"
+      options={[
+        {
+          kind: 'select',
+          key: 'target',
+          label: 'target',
+          default: 'fetch',
+          choices: curlTargets.map((value) => ({ value, text: curlLabels[value] })),
+        },
+      ]}
+      transform={(input, values, t) => {
+        const parsed = parseCurl(input);
+
+        if (!parsed.ok) {
+          return parsed.error === 'empty' ? '' : { error: t(`error_${parsed.error}`) };
+        }
+
+        return renderCurl(parsed.request, asString(values.target) as CurlTarget);
+      }}
+    />
+  );
+}
+
+export function CspAnalyzer() {
+  return (
+    <TextTransform
+      sample="Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.example.com; img-src * data:"
+      inputLabel="policy"
+      outputLabel="analysis"
+      transform={(input, _values, t) => {
+        const analysis = analyzeCsp(input);
+
+        if (!analysis) {
+          return '';
+        }
+
+        const mark = { ok: '✔', info: 'ℹ', warn: '⚠', fail: '✘' } as const;
+
+        return [
+          ...analysis.findings.map(
+            (finding) => `${mark[finding.level]} ${t(`finding_${finding.code}`, finding.params ?? {})}`,
+          ),
+          '',
+          t('directives'),
+          ...analysis.directives.map(([name, sources]) => `  ${name}: ${sources.join(' ') || '—'}`),
+        ].join('\n');
       }}
     />
   );

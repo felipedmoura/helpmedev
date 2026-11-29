@@ -9,6 +9,7 @@ import { bankCodes, formatBankAccount, generateBankAccount, validateBankAccount,
 import { generateCep } from './cep';
 import { generateCertificate, isValidCertificate, type CertificateType } from './certificate';
 import { generateCnh, isValidCnh } from './cnh';
+import { maskDocuments, type MaskMode } from './mask';
 import { generateCnpj, isValidCnpj } from './cnpj';
 import { generateCpf, isValidCpf } from './cpf';
 import { cardBrandList, formatCardNumber, generateCard, validateCard, type CardBrand } from './creditCard';
@@ -496,6 +497,27 @@ export function CnsGenerator() {
     <ListGenerator
       options={[{ kind: 'checkbox', key: 'definitive', label: 'definitive', default: true }]}
       generate={(values, count) => times(count, () => generateCns({ definitive: asBoolean(values.definitive) }))}
+    />
+  );
+}
+
+export function DocumentMask() {
+  return (
+    <TextTransform
+      sample={'52998224725\n11222333000181\n01310100\n529.982.247-25'}
+      options={[
+        {
+          kind: 'select',
+          key: 'mode',
+          label: 'mode',
+          default: 'format',
+          choices: [
+            { value: 'format', label: 'modeFormat' },
+            { value: 'strip', label: 'modeStrip' },
+          ],
+        },
+      ]}
+      transform={(input, values) => maskDocuments(input, asString(values.mode) as MaskMode)}
     />
   );
 }

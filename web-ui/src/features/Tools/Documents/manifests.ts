@@ -766,7 +766,34 @@ export const cnsGenerator = defineKitTool({
   component: load('CnsGenerator'),
 });
 
+export const documentMask = defineKitTool({
+  id: 'document-mask',
+  category: ToolCategory.Text,
+  icon: Hash,
+  tags: ['cpf', 'cnpj', 'cep', 'mask', 'mascara', 'format', 'formatar', 'remover pontuacao', 'strip', 'lote', 'batch'],
+  name: fourLocales(
+    'CPF / CNPJ / CEP Mask',
+    'Máscara de CPF / CNPJ / CEP',
+    'Máscara de CPF / CNPJ / CEP',
+    'Masque CPF / CNPJ / CEP',
+  ),
+  description: fourLocales(
+    'Add or remove the punctuation of many CPF, CNPJ (including alphanumeric) and CEP numbers at once, one per line.',
+    'Adicione ou remova a pontuação de vários CPF, CNPJ (inclusive alfanumérico) e CEP de uma vez, um por linha.',
+    'Añade o quita la puntuación de muchos CPF, CNPJ (incluido alfanumérico) y CEP a la vez, uno por línea.',
+    'Ajoutez ou retirez la ponctuation de nombreux CPF, CNPJ (y compris alphanumériques) et CEP d’un coup, un par ligne.',
+  ),
+  extra: fourLocales(
+    { mode: 'Action', modeFormat: 'Add punctuation', modeStrip: 'Remove punctuation' },
+    { mode: 'Ação', modeFormat: 'Adicionar pontuação', modeStrip: 'Remover pontuação' },
+    { mode: 'Acción', modeFormat: 'Añadir puntuación', modeStrip: 'Quitar puntuación' },
+    { mode: 'Action', modeFormat: 'Ajouter la ponctuation', modeStrip: 'Retirer la ponctuation' },
+  ),
+  component: load('DocumentMask'),
+});
+
 export const documentTools = [
+  documentMask,
   pixGenerator,
   pixDecoder,
   boletoValidator,

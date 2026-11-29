@@ -75,3 +75,49 @@ describe('qr and totp', () => {
     expect(await screen.findByText(/must be Base32/)).toBeInTheDocument();
   });
 });
+
+describe('http, curl, csp and bcrypt tools', () => {
+  it('searches HTTP status codes', async () => {
+    renderApp('/tools/http-status-codes');
+
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Search' }), { target: { value: '4xx' } });
+    expect(screen.getByText('Not Found')).toBeInTheDocument();
+    expect(screen.queryByText('OK')).not.toBeInTheDocument();
+  });
+
+  it('converts a curl command and explains a CSP', async () => {
+    renderApp('/tools/curl-converter');
+
+    const code = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Code' });
+    expect(code.value).toContain("await fetch('https://api.example.com/v1/users'");
+  });
+
+  it('flags unsafe CSP sources', async () => {
+    renderApp('/tools/csp-analyzer');
+
+    const analysis = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Analysis' });
+    expect(analysis.value).toContain("script-src allows 'unsafe-inline'");
+  });
+
+  it('hashes with bcrypt and verifies the result', async () => {
+    renderApp('/tools/bcrypt-hash');
+
+    const [password, checkPassword] = await screen.findAllByRole('textbox', { name: 'Password' });
+    fireEvent.change(password as HTMLElement, { target: { value: 'hunter2' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Hash' }));
+
+    const hashed = await screen.findByLabelText('Hash', { selector: 'output' });
+    await waitFor(() => {
+      expect(hashed.textContent).toMatch(/^\$2[aby]\$10\$/);
+    });
+
+    fireEvent.change(checkPassword as HTMLElement, { target: { value: 'hunter2' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Hash to check' }), { target: { value: hashed.textContent } });
+    fireEvent.click(screen.getByRole('button', { name: 'Verify' }));
+    expect(await screen.findByText('The password matches the hash.')).toBeInTheDocument();
+
+    fireEvent.change(checkPassword as HTMLElement, { target: { value: 'wrong' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Verify' }));
+    expect(await screen.findByText('The password does not match.')).toBeInTheDocument();
+  });
+});

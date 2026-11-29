@@ -59,6 +59,16 @@ export function detectTools(raw: string): string[] {
   ) {
     add('cron-explainer');
   }
+  if (/^curl\s/.test(text)) {
+    add('curl-converter');
+  }
+  if (
+    /^(content-security-policy(-report-only)?:\s*)?(default|script|style|img|connect|frame|object|base)-(src|uri|ancestors)\s/i.test(
+      text,
+    )
+  ) {
+    add('csp-analyzer');
+  }
   if (/^[{[]/.test(text)) {
     try {
       JSON.parse(text);

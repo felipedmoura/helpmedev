@@ -28,6 +28,9 @@ export const inputToolIds: readonly string[] = [
   'color-converter',
   'cidr-calculator',
   'base-converter',
+  'curl-converter',
+  'csp-analyzer',
+  'document-mask',
 ];
 
 export const MAX_HANDOFF_LENGTH = 6000;

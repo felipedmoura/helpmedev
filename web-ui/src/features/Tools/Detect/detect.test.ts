@@ -21,6 +21,8 @@ describe('detectTools', () => {
     ['https://example.com/a?b=1', 'url-encoder'],
     ['SGVsbG8sIHdvcmxkISBIZWxsbw==', 'base64'],
     ['name: x\nversion: 1', 'yaml-json'],
+    ['curl -X POST https://a.dev -d x=1', 'curl-converter'],
+    ["default-src 'self'; img-src *", 'csp-analyzer'],
   ])('recognizes %j', (text, id) => {
     expect(detectTools(text)).toContain(id);
   });

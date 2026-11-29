@@ -1,4 +1,9 @@
 import { formatColors, parseColor, contrastRatio, wcagLevels } from './color';
+import { Locale } from '_enums/Locale';
+
+import { analyzeCsp } from './csp';
+import { parseCurl, renderCurl, shellSplit } from './curl';
+import { httpStatuses, searchStatuses } from './httpStatus';
 import { csvToJson, jsonToCsv, jsonToYaml, parseCsv, yamlToJson } from './convert';
 import { explainField, nextRuns, parseCron } from './cron';
 import { diffLines, toUnifiedDiff } from './diff';
@@ -335,5 +340,99 @@ describe('totp', () => {
     expect(
       otpauthUri({ secret: 'jbsw y3dp', issuer: 'Acme', account: 'a@b.c', algorithm: 'SHA-1', digits: 6, period: 30 }),
     ).toBe('otpauth://totp/Acme%3Aa%40b.c?secret=JBSWY3DP&issuer=Acme&algorithm=SHA1&digits=6&period=30');
+  });
+});
+
+describe('curl converter', () => {
+  const command = `curl -X POST 'https://api.example.com/v1/users?x=1' \\
+    -H 'Content-Type: application/json' -H "Authorization: Bearer abc" \\
+    -d '{"name":"Ada O'\\''Neil"}'`;
+
+  it('splits shell words with quotes and continuations', () => {
+    expect(shellSplit(`curl -H "a: b c" 'it'\\''s' x\\ y`)).toEqual(['curl', '-H', 'a: b c', "it's", 'x y']);
+    expect(shellSplit("curl 'open")).toBeNull();
+  });
+
+  it('parses method, headers, body, auth and defaults', () => {
+    const parsed = parseCurl(command);
+
+    expect(parsed.ok && parsed.request).toMatchObject({
+      url: 'https://api.example.com/v1/users?x=1',
+      method: 'POST',
+      body: `{"name":"Ada O'Neil"}`,
+      headers: [
+        ['Content-Type', 'application/json'],
+        ['Authorization', 'Bearer abc'],
+      ],
+    });
+    expect(parseCurl('curl -u me:secret https://a.dev')).toMatchObject({
+      ok: true,
+      request: { user: 'me:secret', method: 'GET' },
+    });
+    expect(parseCurl('curl -d a=1 https://a.dev')).toMatchObject({ ok: true, request: { method: 'POST' } });
+    expect(parseCurl('curl -G -d q=1 https://a.dev')).toMatchObject({
+      ok: true,
+      request: { url: 'https://a.dev?q=1', method: 'GET' },
+    });
+    expect(parseCurl('curl --json \'{"a":1}\' https://a.dev')).toMatchObject({ ok: true, request: { method: 'POST' } });
+    expect(parseCurl('curl -sSL --max-time 5 https://a.dev')).toMatchObject({
+      ok: true,
+      request: { url: 'https://a.dev' },
+    });
+  });
+
+  it('rejects other input', () => {
+    expect(parseCurl('')).toEqual({ ok: false, error: 'empty' });
+    expect(parseCurl('wget https://a.dev')).toEqual({ ok: false, error: 'notCurl' });
+    expect(parseCurl('curl -X POST')).toEqual({ ok: false, error: 'noUrl' });
+    expect(parseCurl("curl 'oops")).toEqual({ ok: false, error: 'unterminated' });
+  });
+
+  it('renders every target', () => {
+    const parsed = parseCurl(command);
+    const request = parsed.ok ? parsed.request : undefined;
+
+    expect(request && renderCurl(request, 'fetch')).toContain('body: \'{"name":"Ada O\\\'Neil"}\'');
+    expect(request && renderCurl(request, 'axios')).toContain("method: 'post'");
+    expect(request && renderCurl(request, 'python')).toContain("requests.request(\n    'POST'");
+    expect(request && renderCurl(request, 'php')).toContain(
+      "Http::withHeaders([\n    'Content-Type' => 'application/json'",
+    );
+    expect(request && renderCurl(request, 'go')).toContain(
+      'http.NewRequest("POST", "https://api.example.com/v1/users?x=1", strings.NewReader(',
+    );
+  });
+});
+
+describe('CSP analyzer', () => {
+  it('flags unsafe sources and missing hardening directives', () => {
+    const analysis = analyzeCsp(
+      "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https:",
+    );
+    const codes = analysis?.findings.map((finding) => finding.code);
+
+    expect(codes).toEqual(
+      expect.arrayContaining(['unsafe_inline', 'wildcard_source', 'object_src', 'no_base_uri', 'no_frame_ancestors']),
+    );
+    expect(analysis?.directives[1]).toEqual(['script-src', ["'self'", "'unsafe-inline'", 'https:']]);
+  });
+
+  it('accepts a hardened policy and ignores unsafe-inline when a nonce is present', () => {
+    const hardened = analyzeCsp(
+      "default-src 'self'; script-src 'nonce-abc' 'unsafe-inline' 'strict-dynamic'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; report-to csp",
+    );
+
+    expect(hardened?.findings.map((finding) => finding.code)).toEqual(['solid', 'strict_dynamic']);
+    expect(analyzeCsp('  ')).toBeNull();
+  });
+});
+
+describe('HTTP status reference', () => {
+  it('searches by code, class, name and meaning', () => {
+    expect(searchStatuses('404', Locale.En).map((entry) => entry.code)).toEqual([404]);
+    expect(searchStatuses('5xx', Locale.En).every((entry) => entry.code >= 500)).toBe(true);
+    expect(searchStatuses('teapot', Locale.En)[0]?.code).toBe(418);
+    expect(searchStatuses('redirecionamento', Locale.Pt).length).toBeGreaterThan(2);
+    expect(searchStatuses('', Locale.En)).toBe(httpStatuses);
   });
 });
