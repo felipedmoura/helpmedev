@@ -2,7 +2,9 @@ import { useState } from 'react';
 import type { TFunction } from 'i18next';
 
 import { OptionControls } from '_features/Tools/Kit/options';
-import { defaultValues, type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { ShareLink } from '_features/Tools/Kit/ShareLink';
+import { useSharedState } from '_features/Tools/Kit/useSharedState';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolToolbar } from '_layout/tool';
 import { Alert, CopyButton, Output, Text } from '_ui';
@@ -25,13 +27,17 @@ export interface CalculatorProps {
 /** Input fields → live list of labelled results. */
 export function Calculator({ fields, compute, caption }: CalculatorProps) {
   const { t } = useToolTranslation();
-  const [values, setValues] = useState<OptionValues>(() => defaultValues(fields));
+  const shared = useSharedState(fields);
+  const [values, setValues] = useState<OptionValues>(shared.values);
   const result = compute(values, t);
 
   return (
     <div className="flex flex-col gap-5">
       <ToolToolbar>
         <OptionControls options={fields} values={values} onChange={setValues} t={t} />
+        <div className="ml-auto flex items-center gap-2">
+          <ShareLink options={fields} values={values} />
+        </div>
       </ToolToolbar>
 
       {caption && (

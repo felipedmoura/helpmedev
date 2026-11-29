@@ -25,6 +25,10 @@ export const kitMessages = {
     anyState: 'Any state',
     options: 'Options',
     download: 'Download',
+    copyLink: 'Copy link',
+    copyLinkWithInput: 'Copy link with input',
+    linkCopied: 'Link copied',
+    linkTooLong: 'The input is too long to fit in a link.',
   },
   pt: {
     generate: 'Gerar',
@@ -49,6 +53,10 @@ export const kitMessages = {
     anyState: 'Qualquer estado',
     options: 'Opções',
     download: 'Baixar',
+    copyLink: 'Copiar link',
+    copyLinkWithInput: 'Copiar link com a entrada',
+    linkCopied: 'Link copiado',
+    linkTooLong: 'A entrada é longa demais para caber em um link.',
   },
   es: {
     generate: 'Generar',
@@ -73,6 +81,10 @@ export const kitMessages = {
     anyState: 'Cualquier estado',
     options: 'Opciones',
     download: 'Descargar',
+    copyLink: 'Copiar enlace',
+    copyLinkWithInput: 'Copiar enlace con la entrada',
+    linkCopied: 'Enlace copiado',
+    linkTooLong: 'La entrada es demasiado larga para un enlace.',
   },
   fr: {
     generate: 'Générer',
@@ -97,6 +109,10 @@ export const kitMessages = {
     anyState: 'Tout état',
     options: 'Options',
     download: 'Télécharger',
+    copyLink: 'Copier le lien',
+    copyLinkWithInput: 'Copier le lien avec la saisie',
+    linkCopied: 'Lien copié',
+    linkTooLong: 'La saisie est trop longue pour un lien.',
   },
 } satisfies Record<Locale, Record<string, string>>;
 

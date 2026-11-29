@@ -2,7 +2,9 @@ import { useState } from 'react';
 import type { TFunction } from 'i18next';
 
 import { OptionControls } from '_features/Tools/Kit/options';
-import { defaultValues, type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { ShareLink } from '_features/Tools/Kit/ShareLink';
+import { useSharedState } from '_features/Tools/Kit/useSharedState';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
 import { Alert, Button, CopyButton, TextArea } from '_ui';
@@ -28,8 +30,9 @@ export function TextTransform({
   outputLabel = 'output',
 }: TextTransformProps) {
   const { t } = useToolTranslation();
-  const [values, setValues] = useState<OptionValues>(() => defaultValues(options));
-  const [input, setInput] = useState(sample);
+  const shared = useSharedState(options);
+  const [values, setValues] = useState<OptionValues>(shared.values);
+  const [input, setInput] = useState(shared.input ?? sample);
   const result = transform(input, values, t);
   const output = typeof result === 'string' ? result : '';
   const inputTitle = t(inputLabel);
@@ -37,11 +40,12 @@ export function TextTransform({
 
   return (
     <div className="flex flex-col gap-5">
-      {options.length > 0 && (
-        <ToolToolbar>
-          <OptionControls options={options} values={values} onChange={setValues} t={t} />
-        </ToolToolbar>
-      )}
+      <ToolToolbar>
+        <OptionControls options={options} values={values} onChange={setValues} t={t} />
+        <div className="ml-auto flex items-center gap-2">
+          <ShareLink options={options} values={values} input={input} />
+        </div>
+      </ToolToolbar>
 
       <ToolPanes>
         <ToolPane

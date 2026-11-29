@@ -3,7 +3,9 @@ import type { TFunction } from 'i18next';
 import { RefreshCw } from 'lucide-react';
 
 import { OptionControls } from '_features/Tools/Kit/options';
-import { defaultValues, type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { ShareLink } from '_features/Tools/Kit/ShareLink';
+import { useSharedState } from '_features/Tools/Kit/useSharedState';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolToolbar } from '_layout/tool';
 import { Button, CopyButton, Field, Heading, Input, Paper } from '_ui';
@@ -25,9 +27,10 @@ const toText = (record: RecordField[]): string => record.map((field) => `${field
 /** Generates structured records (people, companies, vehicles) and shows each one as a card of labelled fields. */
 export function RecordGenerator({ options = [], generate, defaultCount = 3, maxCount = 30 }: RecordGeneratorProps) {
   const { t } = useToolTranslation();
-  const [values, setValues] = useState<OptionValues>(() => defaultValues(options));
-  const [count, setCount] = useState(defaultCount);
-  const [records, setRecords] = useState(() => generate(defaultValues(options), defaultCount, t));
+  const shared = useSharedState(options);
+  const [values, setValues] = useState<OptionValues>(shared.values);
+  const [count, setCount] = useState(Math.min(shared.count ?? defaultCount, maxCount));
+  const [records, setRecords] = useState(() => generate(shared.values, count, t));
 
   const run = (nextValues: OptionValues = values, nextCount: number = count) => {
     setRecords(generate(nextValues, Math.min(Math.max(1, Math.floor(nextCount) || 1), maxCount), t));
@@ -65,6 +68,7 @@ export function RecordGenerator({ options = [], generate, defaultCount = 3, maxC
           )}
         </Field>
         <div className="ml-auto flex items-center gap-2">
+          <ShareLink options={options} values={values} count={count} />
           <CopyButton value={all} />
           <Button
             variant="primary"

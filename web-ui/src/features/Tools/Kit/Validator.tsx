@@ -3,7 +3,9 @@ import type { TFunction } from 'i18next';
 import { Wand2 } from 'lucide-react';
 
 import { OptionControls } from '_features/Tools/Kit/options';
-import { defaultValues, type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { ShareLink } from '_features/Tools/Kit/ShareLink';
+import { useSharedState } from '_features/Tools/Kit/useSharedState';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolToolbar } from '_layout/tool';
 import { Badge, Button, Text, TextArea } from '_ui';
@@ -27,8 +29,9 @@ const MAX_LINES = 500;
 /** Validates one value per line and lists a verdict for each. */
 export function Validator({ options = [], validate, sample, placeholder }: ValidatorProps) {
   const { t } = useToolTranslation();
-  const [values, setValues] = useState<OptionValues>(() => defaultValues(options));
-  const [input, setInput] = useState(() => sample?.(defaultValues(options)) ?? '');
+  const shared = useSharedState(options);
+  const [values, setValues] = useState<OptionValues>(shared.values);
+  const [input, setInput] = useState(() => shared.input ?? sample?.(shared.values) ?? '');
   const lines = input
     .split(/\r\n|\r|\n/)
     .map((line) => line.trim())
@@ -41,17 +44,19 @@ export function Validator({ options = [], validate, sample, placeholder }: Valid
     <div className="flex flex-col gap-5">
       <ToolToolbar>
         <OptionControls options={options} values={values} onChange={setValues} t={t} />
-        {sample && (
-          <Button
-            className="ml-auto"
-            onClick={() => {
-              setInput(sample(values));
-            }}
-          >
-            <Wand2 aria-hidden className="size-4" />
-            {t('useExample')}
-          </Button>
-        )}
+        <div className="ml-auto flex items-center gap-2">
+          <ShareLink options={options} values={values} input={input} />
+          {sample && (
+            <Button
+              onClick={() => {
+                setInput(sample(values));
+              }}
+            >
+              <Wand2 aria-hidden className="size-4" />
+              {t('useExample')}
+            </Button>
+          )}
+        </div>
       </ToolToolbar>
 
       <div className="grid gap-4 lg:grid-cols-2">

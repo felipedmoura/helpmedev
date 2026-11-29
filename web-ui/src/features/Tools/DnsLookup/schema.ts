@@ -9,7 +9,14 @@ import { DnsRecordType } from '_enums/Dns/DnsRecordType';
 const HOSTNAME = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/;
 
 export function normalizeHostname(value: string): string {
-  return value.trim().toLowerCase().replace(/\.$/, '');
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//, '') // scheme
+    .replace(/[/?#].*$/, '') // path, query, fragment
+    .replace(/^[^@]*@/, '') // userinfo
+    .replace(/:\d+$/, '') // port
+    .replace(/\.$/, '');
 }
 
 /** Error messages are translation keys of the tool namespace. */

@@ -111,3 +111,34 @@ describe('text and math tools', () => {
     expect(screen.getByLabelText('Resulting date')).toHaveTextContent('2024-03-01');
   });
 });
+
+describe('permalinks', () => {
+  it('restores options and input from the URL fragment', async () => {
+    renderApp('/tools/cpf-validator#_i=529.982.247-25%0A111');
+
+    const input = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Input' });
+    expect(input.value).toBe('529.982.247-25\n111');
+    expect(screen.getByText('1 valid · 1 invalid')).toBeInTheDocument();
+  });
+
+  it('restores generator options and quantity', async () => {
+    renderApp('/tools/cpf-generator#formatted=false&_n=3');
+
+    const output = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: '3 results' });
+    expect(output.value).toMatch(/^\d{11}(\n\d{11}){2}$/);
+  });
+
+  it('copies a link carrying the input only on request', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText');
+    renderApp('/tools/remove-accents');
+
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Input' }), { target: { value: 'Ação' } });
+    await user.click(screen.getByRole('button', { name: 'Copy link with input' }));
+
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringMatching(/\/tools\/remove-accents#_i=A%C3%A7%C3%A3o$/));
+
+    await user.click(screen.getByRole('button', { name: 'Copy link' }));
+    expect(writeText).toHaveBeenLastCalledWith(expect.not.stringContaining('#'));
+  });
+});

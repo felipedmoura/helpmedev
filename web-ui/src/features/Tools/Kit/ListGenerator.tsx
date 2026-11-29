@@ -2,7 +2,9 @@ import { useState, type ReactNode } from 'react';
 import { RefreshCw } from 'lucide-react';
 
 import { OptionControls } from '_features/Tools/Kit/options';
-import { defaultValues, type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { ShareLink } from '_features/Tools/Kit/ShareLink';
+import { useSharedState } from '_features/Tools/Kit/useSharedState';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolToolbar } from '_layout/tool';
 import { Alert, Button, CopyButton, Field, Input, TextArea } from '_ui';
@@ -32,9 +34,10 @@ export function ListGenerator({
   footer,
 }: ListGeneratorProps) {
   const { t } = useToolTranslation();
-  const [values, setValues] = useState<OptionValues>(() => defaultValues(options));
-  const [count, setCount] = useState(singleResult ? 1 : defaultCount);
-  const [result, setResult] = useState(() => generate(defaultValues(options), singleResult ? 1 : defaultCount));
+  const shared = useSharedState(options);
+  const [values, setValues] = useState<OptionValues>(shared.values);
+  const [count, setCount] = useState(singleResult ? 1 : Math.min(shared.count ?? defaultCount, maxCount));
+  const [result, setResult] = useState(() => generate(shared.values, singleResult ? 1 : count));
 
   const run = (nextValues: OptionValues = values, nextCount: number = count) => {
     setResult(generate(nextValues, Math.min(Math.max(1, Math.floor(nextCount) || 1), maxCount)));
@@ -75,16 +78,18 @@ export function ListGenerator({
             )}
           </Field>
         )}
-        <Button
-          variant="primary"
-          className="ml-auto"
-          onClick={() => {
-            run();
-          }}
-        >
-          <RefreshCw aria-hidden className="size-4" />
-          {t('generate')}
-        </Button>
+        <div className="ml-auto flex items-center gap-2">
+          <ShareLink options={options} values={values} count={singleResult ? undefined : count} />
+          <Button
+            variant="primary"
+            onClick={() => {
+              run();
+            }}
+          >
+            <RefreshCw aria-hidden className="size-4" />
+            {t('generate')}
+          </Button>
+        </div>
       </ToolToolbar>
 
       <ToolPane title={title} actions={<CopyButton value={output} />}>
