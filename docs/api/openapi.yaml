@@ -173,6 +173,42 @@ paths:
                 properties:
                   data: { $ref: "#/components/schemas/DnsLookupResult" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
+  /tools/domain/rdap:
+    post:
+      summary: Registration data of a public domain (RDAP)
+      description: |
+        Netkit finds the TLD's RDAP server in the IANA bootstrap file and asks it for the domain (RFC 9083), so the
+        domain is disclosed to that registry, a third party. Only public registration data is returned: registrar,
+        status, dates, name servers and DNSSEC; contact entities are never extracted. "Not registered" and "TLD without
+        RDAP" are ordinary outcomes (HTTP 200). Answers are cached for `RDAP_CACHE_TTL` seconds (default 600). Limited
+        to `RATE_LIMIT_DOMAIN_RDAP` requests per minute per IP (default 10).
+      operationId: lookupRdap
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [hostname]
+              properties:
+                hostname:
+                  type: string
+                  maxLength: 253
+                  description: Registrable public domain. Underscores, IP literals and reserved suffixes are rejected.
+                  examples: [example.com]
+      responses:
+        "200":
+          description: Lookup completed.
+          headers:
+            Cache-Control: { schema: { type: string, const: "no-store, private" } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/DomainRdapResult" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
   /tools/web/inspect:
     post:
       summary: Inspect a public URL (redirect chain, headers, TLS certificate)
@@ -303,6 +339,21 @@ components:
     DnsRecordType:
       type: string
       enum: [A, AAAA, CNAME, MX, NS, TXT]
+    DomainRdapResult:
+      type: object
+      required: [outcome, domain, cached, status, nameservers]
+      properties:
+        outcome: { type: string, enum: [found, not_registered, unsupported_tld] }
+        domain: { type: string }
+        cached: { type: boolean }
+        registrar: { type: [string, "null"] }
+        status: { type: array, items: { type: string }, description: EPP status values as reported. }
+        registered_at: { type: [string, "null"], format: date-time }
+        expires_at: { type: [string, "null"], format: date-time }
+        updated_at: { type: [string, "null"], format: date-time }
+        nameservers: { type: array, items: { type: string } }
+        dnssec: { type: [boolean, "null"], description: "`delegationSigned`; null when the registry does not say." }
+        source: { type: [string, "null"], description: Host name of the RDAP server that answered. }
     WebInspectResult:
       type: object
       required: [url, final_url, duration_ms, too_many_redirects, hops]

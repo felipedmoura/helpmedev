@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -20,6 +21,7 @@ import (
 	"helpmedev/netkit/internal/config"
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/httpapi"
+	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/telemetry"
 	"helpmedev/netkit/internal/webinspect"
 )
@@ -61,7 +63,7 @@ func run() error {
 
 	resolver := dns.NewUpstreamResolver(cfg.DNSUpstream, cfg.LookupTimeout)
 	service := dns.NewService(resolver, cfg.DNSUpstream, cfg.LookupTimeout, cfg.MaxInFlight)
-	server := httpapi.NewServer(cfg.Addr, httpapi.NewHandler(logger, service, webinspect.NewService(webinspect.Config{Timeout: 12 * time.Second}), cfg.Token))
+	server := httpapi.NewServer(cfg.Addr, httpapi.NewHandler(logger, service, webinspect.NewService(webinspect.Config{Timeout: 12 * time.Second}), rdap.NewService(rdap.Config{Client: safeHTTPClient()}), cfg.Token))
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
@@ -116,4 +118,27 @@ func portOf(addr string) string {
 	}
 
 	return ":" + addr
+}
+
+// safeHTTPClient is the client for third-party registries: public addresses only (ADR 0017), HTTPS only, few redirects.
+func safeHTTPClient() *http.Client {
+	return &http.Client{
+		Timeout: 8 * time.Second,
+		Transport: &http.Transport{
+			DialContext: func(ctx context.Context, network, address string) (net.Conn, error) {
+				return webinspect.DialPublic(ctx, net.DefaultResolver, webinspect.IsPublic, network, address)
+			},
+			TLSHandshakeTimeout:    5 * time.Second,
+			ResponseHeaderTimeout:  6 * time.Second,
+			MaxResponseHeaderBytes: 32 << 10,
+			DisableKeepAlives:      true,
+		},
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if req.URL.Scheme != "https" || len(via) >= 3 {
+				return http.ErrUseLastResponse
+			}
+
+			return nil
+		},
+	}
 }

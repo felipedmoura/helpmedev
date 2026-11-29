@@ -16,11 +16,17 @@ return [
         'api' => (int) env('RATE_LIMIT_API', 120),
         'dns_lookup' => (int) env('RATE_LIMIT_DNS_LOOKUP', 20),
         'web_inspect' => (int) env('RATE_LIMIT_WEB_INSPECT', 10),
+        'domain_rdap' => (int) env('RATE_LIMIT_DOMAIN_RDAP', 10),
     ],
 
     'dns' => [
         // Identical lookups are served from cache to protect the resolver and upstream DNS.
         'cache_ttl' => (int) env('DNS_LOOKUP_CACHE_TTL', 60),
+    ],
+
+    'rdap' => [
+        // Registries rate-limit clients; identical lookups are answered from cache.
+        'cache_ttl' => (int) env('RDAP_CACHE_TTL', 600),
     ],
 
     'health' => [

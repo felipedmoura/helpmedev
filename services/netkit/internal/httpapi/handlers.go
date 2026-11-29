@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/webinspect"
 )
 
@@ -14,6 +15,7 @@ type handlers struct {
 	logger *slog.Logger
 	dns    DNSLookuper
 	web    WebInspector
+	rdap   DomainLooker
 }
 
 type lookupRequest struct {
@@ -45,6 +47,41 @@ func (h *handlers) inspectWeb(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		h.logger.ErrorContext(r.Context(), "web inspection failed", "error", err)
 		writeError(w, http.StatusInternalServerError, "internal_error", "inspection failed")
+	default:
+		writeJSON(w, http.StatusOK, result)
+	}
+}
+
+type rdapRequest struct {
+	Domain string `json:"domain"`
+}
+
+func (h *handlers) lookupRDAP(w http.ResponseWriter, r *http.Request) {
+	var req rdapRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with domain")
+
+		return
+	}
+
+	result, err := h.rdap.Lookup(r.Context(), req.Domain)
+
+	switch {
+	case errors.Is(err, rdap.ErrInvalidDomain):
+		writeError(w, http.StatusBadRequest, "invalid_domain", err.Error())
+	case errors.Is(err, rdap.ErrUnsupportedTLD):
+		writeError(w, http.StatusUnprocessableEntity, "unsupported_tld", err.Error())
+	case errors.Is(err, rdap.ErrNotFound):
+		writeError(w, http.StatusNotFound, "not_found", err.Error())
+	case errors.Is(err, rdap.ErrUpstream):
+		writeError(w, http.StatusBadGateway, "registry_unavailable", err.Error())
+	case err != nil:
+		h.logger.ErrorContext(r.Context(), "rdap lookup failed", "error", err)
+		writeError(w, http.StatusInternalServerError, "internal_error", "lookup failed")
 	default:
 		writeJSON(w, http.StatusOK, result)
 	}

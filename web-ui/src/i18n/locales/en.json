@@ -240,7 +240,7 @@
     "clear": "Clear stored data",
     "cleared": "Stored data removed from this browser.",
     "serverTitle": "What goes to the server",
-    "serverBody": "Only tools marked “Server” (for example DNS lookup and the email authentication check) send what you type, such as a domain name, to our server so it can query public DNS. It is not stored, request bodies are kept out of logs, and requests are rate-limited per IP address. The catalog (Resources and Discover) is read-only and sends only your search words.",
+    "serverBody": "Only tools marked “Server” (for example DNS lookup and the email authentication check) send what you type, such as a domain name, to our server so it can query public DNS. It is not stored, request bodies are kept out of logs, and requests are rate-limited per IP address. The catalog (Resources and Discover) is read-only and sends only your search words. The domain registration lookup also asks the top-level domain's registry (a third party) about the domain you enter.",
     "linksTitle": "Shared links",
     "linksBody": "“Copy link” puts options (and, only if you choose “with input”, your text) after the # of the address. Browsers never send that part to any server. Anyone who receives such a link can read what is in it.",
     "verifyTitle": "Check it yourself",

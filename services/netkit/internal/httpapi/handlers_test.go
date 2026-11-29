@@ -3,6 +3,7 @@ package httpapi
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"log/slog"
 	"net/http"
@@ -12,6 +13,7 @@ import (
 	"time"
 
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/webinspect"
 )
 
@@ -36,7 +38,7 @@ func (stubResolver) LookupTXT(context.Context, string) ([]string, error) {
 }
 
 func newTestHandler(lookuper DNSLookuper, token string) http.Handler {
-	return NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), lookuper, nil, token)
+	return NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), lookuper, nil, nil, token)
 }
 
 func do(t *testing.T, handler http.Handler, method, path, body string, headers map[string]string) *httptest.ResponseRecorder {
@@ -166,7 +168,7 @@ func (s *stubInspector) Inspect(_ context.Context, rawURL string) (webinspect.Re
 
 func TestWebInspection(t *testing.T) {
 	inspector := &stubInspector{}
-	handler := NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), &stubLookuper{}, inspector, "secret")
+	handler := NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), &stubLookuper{}, inspector, nil, "secret")
 	auth := map[string]string{"X-Internal-Token": "secret"}
 
 	rec := do(t, handler, http.MethodPost, "/v1/web/inspect", `{"url":"https://example.org"}`, auth)
@@ -192,5 +194,41 @@ func TestWebInspectionRouteIsAbsentWithoutAnInspector(t *testing.T) {
 
 	if rec.Code != http.StatusNotFound && rec.Code != http.StatusMethodNotAllowed {
 		t.Errorf("got %d", rec.Code)
+	}
+}
+
+type stubRegistry struct{ err error }
+
+func (s stubRegistry) Lookup(_ context.Context, domain string) (rdap.Result, error) {
+	return rdap.Result{Domain: domain, Status: []string{"active"}, Nameservers: []string{}}, s.err
+}
+
+func TestRDAPErrorsMapToStableCodes(t *testing.T) {
+	cases := map[string]struct {
+		err    error
+		status int
+		code   string
+	}{
+		"ok":          {nil, http.StatusOK, ""},
+		"invalid":     {rdap.ErrInvalidDomain, http.StatusBadRequest, "invalid_domain"},
+		"unsupported": {rdap.ErrUnsupportedTLD, http.StatusUnprocessableEntity, "unsupported_tld"},
+		"not found":   {rdap.ErrNotFound, http.StatusNotFound, "not_found"},
+		"upstream":    {rdap.ErrUpstream, http.StatusBadGateway, "registry_unavailable"},
+		"unexpected":  {errors.New("boom"), http.StatusInternalServerError, "internal_error"},
+	}
+
+	for name, tc := range cases {
+		handler := NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), &stubLookuper{}, nil, stubRegistry{err: tc.err}, "")
+		rec := do(t, handler, http.MethodPost, "/v1/rdap/domain", `{"domain":"example.com"}`, nil)
+
+		if rec.Code != tc.status || (tc.code != "" && errorCode(t, rec) != tc.code) {
+			t.Errorf("%s: got %d %s", name, rec.Code, rec.Body.String())
+		}
+	}
+
+	handler := NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), &stubLookuper{}, nil, stubRegistry{}, "")
+
+	if rec := do(t, handler, http.MethodPost, "/v1/rdap/domain", `{"domain":"x","extra":1}`, nil); rec.Code != http.StatusBadRequest {
+		t.Errorf("unknown fields must be rejected, got %d", rec.Code)
 	}
 }

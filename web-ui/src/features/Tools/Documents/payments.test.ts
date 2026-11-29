@@ -154,7 +154,7 @@ describe('fiscal access key', () => {
     const info = parseAccessKey(key);
 
     expect(key).toHaveLength(44);
-    expect(info).toMatchObject({ uf: 'RJ', model: '65', cnpjValid: false });
+    expect(info).toMatchObject({ uf: 'RJ', model: '65', cnpjValid: true });
     expect(String(accessKeyCheckDigit(key.slice(0, 43)))).toBe(key[43]);
   });
 

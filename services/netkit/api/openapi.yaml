@@ -117,6 +117,48 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  /v1/rdap/domain:
+    post:
+      summary: Look up the registration of a domain through its registry's RDAP server
+      description: |
+        Finds the RDAP base URL for the TLD in the IANA bootstrap file (cached for 24 h; HTTPS servers only) and
+        requests `domain/<name>`. Connections use the same public-address-only dialer as web inspection (ADR 0017),
+        redirects are limited to 3 and must stay on HTTPS, and bodies are capped at 1 MiB.
+      security:
+        - internalToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [domain]
+              properties:
+                domain: { type: string, maxLength: 253, examples: [example.com] }
+      responses:
+        "200":
+          description: Registration data; see the public API schema `DomainRdapResult` (without `outcome`, `cached`).
+        "400":
+          description: "`invalid_request` or `invalid_domain`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404":
+          description: "`not_found`: the registry has no record of the domain."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "422":
+          description: "`unsupported_tld`: the TLD has no RDAP service."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "502":
+          description: "`registry_unavailable`: the registry did not answer correctly."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
 
 components:
   securitySchemes:

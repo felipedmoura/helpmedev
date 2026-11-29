@@ -11,6 +11,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/telemetry"
 	"helpmedev/netkit/internal/webinspect"
 )
@@ -28,9 +29,14 @@ type WebInspector interface {
 	Inspect(ctx context.Context, rawURL string) (webinspect.Result, error)
 }
 
-// NewHandler wires routes and middleware. inspector may be nil, which leaves the web inspection route unregistered.
-func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspector, token string) http.Handler {
-	h := &handlers{logger: logger, dns: lookuper, web: inspector}
+// DomainLooker is implemented by *rdap.Service.
+type DomainLooker interface {
+	Lookup(ctx context.Context, domain string) (rdap.Result, error)
+}
+
+// NewHandler wires routes and middleware. inspector and registry may be nil, which leaves their routes unregistered.
+func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspector, registry DomainLooker, token string) http.Handler {
+	h := &handlers{logger: logger, dns: lookuper, web: inspector, rdap: registry}
 
 	mux := http.NewServeMux()
 	// Liveness probes are not traced: they would drown real traffic.
@@ -39,6 +45,10 @@ func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspecto
 
 	if inspector != nil {
 		mux.Handle("POST /v1/web/inspect", traced("POST /v1/web/inspect", requireToken(token, http.HandlerFunc(h.inspectWeb))))
+	}
+
+	if registry != nil {
+		mux.Handle("POST /v1/rdap/domain", traced("POST /v1/rdap/domain", requireToken(token, http.HandlerFunc(h.lookupRDAP))))
 	}
 
 	return requestID(accessLog(logger, recoverPanics(logger, mux)))

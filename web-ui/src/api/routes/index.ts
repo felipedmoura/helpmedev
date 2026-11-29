@@ -17,5 +17,8 @@ export const routes = {
     web: {
       inspect: _('v1', 'tools', 'web', 'inspect'),
     },
+    domain: {
+      rdap: _('v1', 'tools', 'domain', 'rdap'),
+    },
   },
 } as const;

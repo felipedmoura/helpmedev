@@ -3,6 +3,7 @@
 namespace App\Http\Integrations\Netkit;
 
 use App\Data\Dns\LookupData;
+use App\Data\Domain\RdapData;
 use App\Data\Web\InspectData;
 use App\Enums\Dns\DnsRecordType;
 use App\Exceptions\Netkit\NetkitUnavailableException;
@@ -82,6 +83,34 @@ final class NetkitClient
     }
 
     /**
+     * Netkit answers 404 (not registered) and 422 (TLD without RDAP) for ordinary outcomes: both are returned as
+     * the error body so the caller can report them, instead of being treated as an outage.
+     *
+     * @return array<array-key, mixed> Raw RDAP payload, or `['error' => ['code' => …]]`.
+     *
+     * @throws NetkitUnavailableException
+     */
+    public function lookupRdap(RdapData $data): array
+    {
+        $response = $this->send(
+            'domain.rdap',
+            fn (PendingRequest $request): Response => $request->post('/v1/rdap/domain', ['domain' => $data->hostname]),
+            timeout: (float) config('services.netkit.inspect_timeout'),
+            tolerate: [404, 422],
+        );
+
+        $payload = $response->json();
+
+        if (!is_array($payload)) {
+            Log::warning('netkit.invalid_payload', ['operation' => 'domain.rdap']);
+
+            throw new NetkitUnavailableException;
+        }
+
+        return $payload;
+    }
+
+    /**
      * @return int Round-trip latency in milliseconds.
      *
      * @throws NetkitUnavailableException
@@ -97,16 +126,17 @@ final class NetkitClient
 
     /**
      * @param callable(PendingRequest): Response $call
+     * @param list<int> $tolerate HTTP statuses that are valid answers for this operation.
      *
      * @throws NetkitUnavailableException
      */
-    private function send(string $operation, callable $call, ?float $timeout = null): Response
+    private function send(string $operation, callable $call, ?float $timeout = null, array $tolerate = []): Response
     {
         return $this->tracing->inSpan(
             name: "netkit {$operation}",
             kind: SpanKind::KIND_CLIENT,
             attributes: [ServerAttributes::SERVER_ADDRESS => (string) parse_url((string) config('services.netkit.url'), PHP_URL_HOST)],
-            callback: function (SpanInterface $span) use ($operation, $call, $timeout): Response {
+            callback: function (SpanInterface $span) use ($operation, $call, $timeout, $tolerate): Response {
                 try {
                     // Headers are built inside the span so `traceparent` points at it.
                     $response = $call($this->request($timeout));
@@ -118,7 +148,7 @@ final class NetkitClient
 
                 $span->setAttribute(HttpAttributes::HTTP_RESPONSE_STATUS_CODE, $response->status());
 
-                if ($response->failed()) {
+                if ($response->failed() && !in_array($response->status(), $tolerate, true)) {
                     $span->setStatus(StatusCode::STATUS_ERROR);
                     Log::warning('netkit.request_failed', ['operation' => $operation, 'status' => $response->status()]);
 

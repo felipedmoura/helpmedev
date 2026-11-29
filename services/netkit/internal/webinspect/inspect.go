@@ -285,15 +285,21 @@ func (s *Service) fetch(ctx context.Context, target *url.URL) (Hop, *url.URL) {
 	return done(), nil
 }
 
-// dial resolves the name itself and connects only to public addresses, so a hostname that points to an
-// internal address (or changes its answer between checks) cannot reach the private network.
+// dial is the dialer used for user-chosen URLs.
 func (s *Service) dial(ctx context.Context, network, address string) (net.Conn, error) {
+	return DialPublic(ctx, s.cfg.Resolver, s.cfg.Allow, network, address)
+}
+
+// DialPublic resolves the name itself and connects only to addresses that `allow` accepts (IsPublic in production),
+// so a hostname that points to an internal address, or changes its answer between checks, cannot reach the private
+// network. Every outbound client of netkit that talks to a user-influenced host must dial through it (ADR 0017).
+func DialPublic(ctx context.Context, resolver Resolver, allow func(netip.Addr) bool, network, address string) (net.Conn, error) {
 	host, port, err := net.SplitHostPort(address)
 	if err != nil {
 		return nil, err
 	}
 
-	addrs, err := s.cfg.Resolver.LookupNetIP(ctx, "ip", host)
+	addrs, err := resolver.LookupNetIP(ctx, "ip", host)
 	if err != nil || len(addrs) == 0 {
 		return nil, &dialError{code: "dns_failed"}
 	}
@@ -302,7 +308,7 @@ func (s *Service) dial(ctx context.Context, network, address string) (net.Conn, 
 	blocked := false
 
 	for _, addr := range addrs {
-		if !s.cfg.Allow(addr) {
+		if !allow(addr) {
 			blocked = true
 
 			continue

@@ -2,6 +2,7 @@
 
 use App\Enums\RateLimit;
 use App\Http\Controllers\DnsController;
+use App\Http\Controllers\DomainRdapController;
 use App\Http\Controllers\ExternalResourceController;
 use App\Http\Controllers\MetaController;
 use App\Http\Controllers\WebInspectController;
@@ -27,6 +28,10 @@ use Illuminate\Support\Facades\Route;
     Route::prefix('tools')->group(static function () {
         Route::prefix('dns')->controller(DnsController::class)->group(static function () {
             Route::post('lookup', 'lookup')->middleware('throttle:'.RateLimit::DnsLookup->value);
+        });
+
+        Route::prefix('domain')->controller(DomainRdapController::class)->group(static function () {
+            Route::post('rdap', 'lookup')->middleware('throttle:'.RateLimit::DomainRdap->value);
         });
 
         Route::prefix('web')->controller(WebInspectController::class)->group(static function () {

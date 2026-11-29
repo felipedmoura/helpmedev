@@ -1,6 +1,6 @@
 import { randomDigits } from '_features/Tools/Kit/random';
 
-import { isValidCnpj } from './cnpj';
+import { generateCnpj, isValidCnpj } from './cnpj';
 import { ufCodes } from './ufs';
 
 /* ------------------------------------------------------------------ Pix (BR Code, EMV QRCPS-MPM) */
@@ -380,7 +380,7 @@ export function generateAccessKey(options: { uf?: string; model?: string } = {})
   const code = ufCodes[options.uf ?? 'SP'] ?? '35';
   const now = new Date();
   const yymm = `${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, '0')}`;
-  const cnpj = `${randomDigits(8).join('')}000100`;
+  const cnpj = generateCnpj();
   const rest = `${options.model ?? '55'}${String(Math.floor(Math.random() * 10)).padStart(3, '0')}${randomDigits(9).join('')}1${randomDigits(8).join('')}`;
   const base = `${code}${yymm}${cnpj}${rest}`;
 

@@ -240,7 +240,7 @@
     "clear": "Borrar datos guardados",
     "cleared": "Datos guardados eliminados de este navegador.",
     "serverTitle": "Lo que va al servidor",
-    "serverBody": "Solo las herramientas marcadas como “Servidor” (por ejemplo, consulta DNS y verificación de autenticación de correo) envían lo que escribes, como un nombre de dominio, a nuestro servidor para consultar el DNS público. No se almacena, los cuerpos de las peticiones quedan fuera de los logs y hay límite de peticiones por IP. El catálogo (Recursos y Descubrir) es de solo lectura y envía solo tus palabras de búsqueda.",
+    "serverBody": "Solo las herramientas marcadas como “Servidor” (por ejemplo, consulta DNS y verificación de autenticación de correo) envían lo que escribes, como un nombre de dominio, a nuestro servidor para consultar el DNS público. No se almacena, los cuerpos de las peticiones quedan fuera de los logs y hay límite de peticiones por IP. El catálogo (Recursos y Descubrir) es de solo lectura y envía solo tus palabras de búsqueda. La consulta de registro de dominio también pregunta al registro del dominio de primer nivel (un tercero) por el dominio introducido.",
     "linksTitle": "Enlaces compartidos",
     "linksBody": "“Copiar enlace” coloca las opciones (y, solo si eliges “con la entrada”, tu texto) tras el # de la dirección. Los navegadores nunca envían esa parte a ningún servidor. Quien reciba un enlace así puede leer lo que contiene.",
     "verifyTitle": "Compruébalo tú mismo",

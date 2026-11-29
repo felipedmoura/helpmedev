@@ -30,6 +30,7 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `RATE_LIMIT_API` | `120` | Requests per minute per IP, all API routes. |
 | `RATE_LIMIT_DNS_LOOKUP` | `20` | Requests per minute per IP for DNS lookups. |
 | `RATE_LIMIT_WEB_INSPECT` | `10` | Requests per minute per IP for the HTTP inspector. |
+| `RATE_LIMIT_DOMAIN_RDAP` / `RDAP_CACHE_TTL` | `10` / `600` | Requests per minute per IP for domain registration lookups, and seconds an answer is cached. |
 | `DNS_LOOKUP_CACHE_TTL` | `60` | Seconds identical lookups are served from cache. |
 | `HEALTH_HEARTBEAT_MAX_AGE` | `180` | Seconds after which a missing probe marks the queue as down. |
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` | `postgres` / `helpmedev` / `helpmedev` | Set by Compose. |

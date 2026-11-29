@@ -31,4 +31,8 @@ Postgres, the API or cloud metadata (`169.254.169.254`) from inside the Docker n
 - Tests cover the address filter (`IsPublic`), URL parsing, loopback blocking, redirect loops, redirects to forbidden
   targets, TLS trust/expiry and timeouts.
 - Inspecting intranet or non-standard ports is intentionally impossible.
-- Any future outbound tool (RDAP, OCSP, ...) must reuse `webinspect`'s dialer rather than the default `http.Client`.
+- Any future outbound tool must dial through `webinspect.DialPublic` rather than the default `http.Client`. The RDAP
+  lookup (`internal/rdap`) does: the IANA bootstrap file and the registries are reached only on public addresses over
+  HTTPS, with at most 3 redirects, a 1 MiB body cap and a 24 h bootstrap cache. Unlike the inspector it **does
+  disclose the domain to a third party** (the TLD registry); the tool and the privacy page say so, and contact entities
+  (personal data) are never extracted.
