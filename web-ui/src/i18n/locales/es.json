@@ -144,7 +144,8 @@
   "footer": {
     "license": "Código abierto bajo la licencia MIT.",
     "privacy": "Sin cuentas. Sin rastreo.",
-    "source": "Código fuente"
+    "source": "Código fuente",
+    "privacyLink": "Detalles de privacidad"
   },
   "resources": {
     "sections": {
@@ -222,5 +223,28 @@
     "tooLarge": "El archivo es mayor que {{limit}}.",
     "binary": "Parece un archivo binario, no texto.",
     "unreadable": "No se pudo leer el archivo."
+  },
+  "privacy": {
+    "eyebrow": "Privacidad",
+    "title": "Privacidad y tus datos",
+    "summary": "Sin cuentas, sin analítica, sin peticiones a terceros. Casi todo se ejecuta en tu navegador, y esta página enumera lo poco que se guarda o se envía.",
+    "localTitle": "Lo que se queda en tu navegador",
+    "localBody": "El texto que escribes en una herramienta local se procesa en tu navegador y nunca se guarda. La app solo recuerda algunas preferencias en el almacenamiento de este navegador:",
+    "keys": {
+      "usage": "Qué herramientas abriste (conteo por día, 30 días) y las que fijaste.",
+      "favorites": "Recursos del catálogo que marcaste como favoritos.",
+      "theme": "Tema claro, oscuro o del sistema.",
+      "sidebar": "Si la barra lateral está plegada.",
+      "language": "El idioma elegido."
+    },
+    "clear": "Borrar datos guardados",
+    "cleared": "Datos guardados eliminados de este navegador.",
+    "serverTitle": "Lo que va al servidor",
+    "serverBody": "Solo las herramientas marcadas como “Servidor” (por ejemplo, consulta DNS y verificación de autenticación de correo) envían lo que escribes, como un nombre de dominio, a nuestro servidor para consultar el DNS público. No se almacena, los cuerpos de las peticiones quedan fuera de los logs y hay límite de peticiones por IP. El catálogo (Recursos y Descubrir) es de solo lectura y envía solo tus palabras de búsqueda.",
+    "linksTitle": "Enlaces compartidos",
+    "linksBody": "“Copiar enlace” coloca las opciones (y, solo si eliges “con la entrada”, tu texto) tras el # de la dirección. Los navegadores nunca envían esa parte a ningún servidor. Quien reciba un enlace así puede leer lo que contiene.",
+    "verifyTitle": "Compruébalo tú mismo",
+    "verifyBody": "Abre el panel de red del navegador al usar una herramienta local: ninguna petición lleva tus datos. El código es abierto, y una prueba automática visita todas las herramientas locales y falla ante cualquier llamada a la API o a terceros. Tras la primera visita la app también funciona sin conexión.",
+    "noThirdParties": "Las fuentes están alojadas por nosotros y no se carga nada desde un CDN."
   }
 }

@@ -23,6 +23,7 @@ interface RegistryModule {
 
 interface Locale {
   app: { name: string; tagline: string };
+  privacy: { title: string; summary: string };
   categories: Record<string, { name: string; description: string } | undefined>;
 }
 
@@ -75,6 +76,12 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
                 },
               }),
             },
+          },
+          {
+            path: '/privacy',
+            title: en.privacy.title,
+            description: en.privacy.summary,
+            heading: en.privacy.title,
           },
           ...registry.categoriesInUse.map((category) => ({
             path: `/categories/${category}`,

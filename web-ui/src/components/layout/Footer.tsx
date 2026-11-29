@@ -1,5 +1,6 @@
 import { Code } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { repositoryUrl } from '_config';
 import { ApiStatus } from '_features/Common/ApiStatus';
@@ -14,6 +15,9 @@ export function Footer() {
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>{t('footer.license')}</span>
           <span>{t('footer.privacy')}</span>
+          <Link to="/privacy" className="hover:text-ink underline underline-offset-4">
+            {t('footer.privacyLink')}
+          </Link>
           {repositoryUrl && (
             <a
               href={repositoryUrl}

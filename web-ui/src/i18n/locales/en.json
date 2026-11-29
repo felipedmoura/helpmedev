@@ -144,7 +144,8 @@
   "footer": {
     "license": "Open source under the MIT license.",
     "privacy": "No accounts. No tracking.",
-    "source": "Source code"
+    "source": "Source code",
+    "privacyLink": "Privacy details"
   },
   "resources": {
     "sections": {
@@ -222,5 +223,28 @@
     "tooLarge": "The file is larger than {{limit}}.",
     "binary": "This looks like a binary file, not text.",
     "unreadable": "The file could not be read."
+  },
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "Privacy and your data",
+    "summary": "No accounts, no analytics, no third-party requests. Almost everything runs in your browser, and this page lists the little that is stored or sent.",
+    "localTitle": "What stays in your browser",
+    "localBody": "Text you type into a local tool is processed in your browser and never stored. The app only remembers a few preferences in this browser's storage:",
+    "keys": {
+      "usage": "Which tools you opened (counts per day, 30 days) and your pinned tools.",
+      "favorites": "Catalog resources you starred.",
+      "theme": "Light, dark or system theme.",
+      "sidebar": "Whether the sidebar is collapsed.",
+      "language": "Your chosen language."
+    },
+    "clear": "Clear stored data",
+    "cleared": "Stored data removed from this browser.",
+    "serverTitle": "What goes to the server",
+    "serverBody": "Only tools marked “Server” (for example DNS lookup and the email authentication check) send what you type, such as a domain name, to our server so it can query public DNS. It is not stored, request bodies are kept out of logs, and requests are rate-limited per IP address. The catalog (Resources and Discover) is read-only and sends only your search words.",
+    "linksTitle": "Shared links",
+    "linksBody": "“Copy link” puts options (and, only if you choose “with input”, your text) after the # of the address. Browsers never send that part to any server. Anyone who receives such a link can read what is in it.",
+    "verifyTitle": "Check it yourself",
+    "verifyBody": "Open your browser's network panel while using a local tool: no request carries your data. The code is open source, and an automated test visits every local tool and fails on any API call or third-party request. After the first visit the app also works offline.",
+    "noThirdParties": "Fonts are self-hosted and nothing is loaded from a CDN."
   }
 }

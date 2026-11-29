@@ -144,7 +144,8 @@
   "footer": {
     "license": "Open source sous licence MIT.",
     "privacy": "Pas de compte. Pas de pistage.",
-    "source": "Code source"
+    "source": "Code source",
+    "privacyLink": "Détails de confidentialité"
   },
   "resources": {
     "sections": {
@@ -222,5 +223,28 @@
     "tooLarge": "Le fichier dépasse {{limit}}.",
     "binary": "Ce fichier semble binaire, pas du texte.",
     "unreadable": "Le fichier n'a pas pu être lu."
+  },
+  "privacy": {
+    "eyebrow": "Confidentialité",
+    "title": "Confidentialité et vos données",
+    "summary": "Pas de compte, pas d’analytique, pas de requête vers des tiers. Presque tout s’exécute dans votre navigateur, et cette page liste le peu qui est conservé ou envoyé.",
+    "localTitle": "Ce qui reste dans votre navigateur",
+    "localBody": "Le texte saisi dans un outil local est traité dans votre navigateur et n’est jamais conservé. L’application ne mémorise que quelques préférences dans le stockage de ce navigateur :",
+    "keys": {
+      "usage": "Les outils ouverts (compteurs par jour, 30 jours) et vos outils épinglés.",
+      "favorites": "Les ressources du catalogue que vous avez mises en favori.",
+      "theme": "Thème clair, sombre ou du système.",
+      "sidebar": "Si la barre latérale est repliée.",
+      "language": "La langue choisie."
+    },
+    "clear": "Effacer les données conservées",
+    "cleared": "Données conservées supprimées de ce navigateur.",
+    "serverTitle": "Ce qui part vers le serveur",
+    "serverBody": "Seuls les outils marqués « Serveur » (par exemple la requête DNS et la vérification d’authentification e-mail) envoient ce que vous saisissez, comme un nom de domaine, à notre serveur pour interroger le DNS public. Rien n’est stocké, les corps de requêtes sont exclus des journaux et les requêtes sont limitées par adresse IP. Le catalogue (Ressources et Découvrir) est en lecture seule et n’envoie que vos mots de recherche.",
+    "linksTitle": "Liens partagés",
+    "linksBody": "« Copier le lien » place les options (et, seulement si vous choisissez « avec la saisie », votre texte) après le # de l’adresse. Les navigateurs n’envoient jamais cette partie à un serveur. Quiconque reçoit un tel lien peut lire son contenu.",
+    "verifyTitle": "Vérifiez par vous-même",
+    "verifyBody": "Ouvrez le panneau réseau du navigateur en utilisant un outil local : aucune requête ne transporte vos données. Le code est ouvert, et un test automatisé visite chaque outil local et échoue à la moindre requête vers l’API ou un tiers. Après la première visite, l’application fonctionne aussi hors ligne.",
+    "noThirdParties": "Les polices sont hébergées par nous et rien n’est chargé depuis un CDN."
   }
 }

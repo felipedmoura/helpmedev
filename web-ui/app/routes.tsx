@@ -6,6 +6,7 @@ import { RootLayout } from '_app/_layout';
 import { CategoryRoute } from '_app/categories/[categoryId]';
 import { DiscoverRoute } from '_app/discover';
 import { HomeRoute } from '_app/index';
+import { PrivacyRoute } from '_app/privacy';
 import { ResourcesRoute } from '_app/resources';
 import { ToolRoute } from '_app/tools/[toolId]';
 
@@ -20,6 +21,7 @@ export const routes: RouteObject[] = [
       { path: 'tools/:toolId', element: <ToolRoute /> },
       { path: 'resources', element: <ResourcesRoute /> },
       { path: 'discover', element: <DiscoverRoute /> },
+      { path: 'privacy', element: <PrivacyRoute /> },
       { path: '*', element: <NotFound /> },
     ],
   },
