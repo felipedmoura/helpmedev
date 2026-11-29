@@ -236,12 +236,13 @@
       "theme": "Light, dark or system theme.",
       "sidebar": "Whether the sidebar is collapsed.",
       "language": "Your chosen language.",
-      "history": "Your recent inputs per tool, only if you turned input history on (off by default)."
+      "history": "Your recent inputs per tool, only if you turned input history on (off by default).",
+      "voter": "A random id and the items you voted for, only if you voted on the roadmap."
     },
     "clear": "Clear stored data",
     "cleared": "Stored data removed from this browser.",
     "serverTitle": "What goes to the server",
-    "serverBody": "Only tools marked “Server” (for example DNS lookup and the email authentication check) send what you type, such as a domain name, to our server so it can query public DNS. It is not stored, request bodies are kept out of logs, and requests are rate-limited per IP address. The catalog (Resources and Discover) is read-only and sends only your search words. The domain registration lookup also asks the top-level domain's registry (a third party) about the domain you enter.",
+    "serverBody": "Only tools marked “Server” (for example DNS lookup and the email authentication check) send what you type, such as a domain name, to our server so it can query public DNS. It is not stored, request bodies are kept out of logs, and requests are rate-limited per IP address. The catalog (Resources and Discover) is read-only and sends only your search words. The domain registration lookup also asks the top-level domain's registry (a third party) about the domain you enter. On the roadmap, a vote sends a random id from your browser, and the server keeps only a one-way hash of it next to the item (never your IP address).",
     "linksTitle": "Shared links",
     "linksBody": "“Copy link” puts options (and, only if you choose “with input”, your text) after the # of the address. Browsers never send that part to any server. Anyone who receives such a link can read what is in it.",
     "verifyTitle": "Check it yourself",
@@ -261,5 +262,48 @@
     "empty": "Nothing saved yet. Inputs you type are saved after you stop typing.",
     "restore": "Use this input",
     "warning": "Saved only in this browser, in plain text. Do not use on shared computers."
+  },
+  "roadmap": {
+    "name": "Roadmap",
+    "eyebrow": "Shaped in the open",
+    "title": "What we are building",
+    "intro": "See what is planned, in progress and already shipped. Vote on what you would like to see next, and suggest ideas for new tools.",
+    "suggest": "Suggest an idea",
+    "issueTitle": "Idea: ",
+    "issueBody": "## What would you like to see?\n\n\n## What problem would it solve for you?\n\n",
+    "loading": "Loading the roadmap…",
+    "progress": "Progress",
+    "filterByTag": "Filter by topic",
+    "allTags": "All",
+    "tags": "Topics",
+    "emptyColumn": "Nothing here yet.",
+    "showAll": "Show all {{count}}",
+    "showLess": "Show less",
+    "shipped": "Shipped",
+    "shippedOn": "Shipped {{date}}",
+    "discuss": "Discuss",
+    "votesNote": "Votes are anonymous: your browser sends a random id, and the server keeps only a one-way hash of it.",
+    "status": {
+      "idea": {
+        "name": "Ideas",
+        "hint": "Suggested and being considered"
+      },
+      "planned": {
+        "name": "Planned",
+        "hint": "Decided, not started yet"
+      },
+      "in_progress": {
+        "name": "In progress",
+        "hint": "Being built right now"
+      },
+      "done": {
+        "name": "Shipped",
+        "hint": "Live and ready to use"
+      }
+    },
+    "voteShort": "Vote",
+    "voted": "Voted",
+    "srVote": "for “{{title}}”",
+    "srUnvote": "for “{{title}}”: press to remove your vote"
   }
 }

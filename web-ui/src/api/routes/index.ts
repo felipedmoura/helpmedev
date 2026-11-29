@@ -10,6 +10,9 @@ export const routes = {
     search: _('v1', 'resources'),
     facets: _('v1', 'resources', 'facets'),
   },
+  roadmap: {
+    board: _('v1', 'roadmap'),
+  },
   tools: {
     dns: {
       lookup: _('v1', 'tools', 'dns', 'lookup'),

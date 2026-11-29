@@ -29,6 +29,7 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `LOG_LEVEL` | `info` (`debug` in dev) | Minimum log level (JSON on stderr). |
 | `RATE_LIMIT_API` | `120` | Requests per minute per IP, all API routes. |
 | `RATE_LIMIT_DNS_LOOKUP` | `20` | Requests per minute per IP for DNS lookups. |
+| `RATE_LIMIT_ROADMAP_VOTE` | `30` | Roadmap votes (and undo) per minute per IP. |
 | `RATE_LIMIT_WEB_INSPECT` | `10` | Requests per minute per IP for the HTTP inspector. |
 | `RATE_LIMIT_DOMAIN_RDAP` / `RDAP_CACHE_TTL` | `10` / `600` | Requests per minute per IP for domain registration lookups, and seconds an answer is cached. |
 | `DNS_LOOKUP_CACHE_TTL` | `60` | Seconds identical lookups are served from cache. |
@@ -67,6 +68,6 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | Variable | Default | Description |
 |---|---|---|
 | `VITE_API_URL` | `/api` | API base URL. Keep same-origin unless you also configure CORS. |
-| `VITE_REPOSITORY_URL` | empty | Shows a "Source code" link in the footer. |
+| `VITE_REPOSITORY_URL` | empty | Shows a "Source code" link in the footer and enables the roadmap's "Suggest an idea" button (a pre-filled GitHub issue; hidden without it). |
 | `VITE_SITE_URL` | empty | Public origin (e.g. `https://helpmedev.example`). Enables canonical links and `sitemap.xml` in the build (ADR 0014). |
 | `VITE_API_PROXY_TARGET` | `http://localhost:8000` | Dev server proxy target (`http://api:8000` in Compose). |

@@ -22,6 +22,10 @@
   `preventStrayRequests()`.
 - **Pure logic with published test vectors**: RFC 6238 TOTP, RFC 1321 MD5, RFC 4231 HMAC, CRC16 of the BR Code,
   FEBRABAN boleto digits (fixtures built by an independent implementation), Easter dates, CIDR and IPv6 compression.
+- **Roadmap**: board ordering and localization, once-per-voter votes and undo, hashed voter ids and audit events without
+  identifiers, shipped items refusing votes, rate limiting, the sync command (create/update/delete, votes kept, validation
+  rejecting bad files) and the shipped `roadmap.json` itself (Pest); board UI, optimistic votes with rollback, topic
+  filter and voter-id handling (Vitest). The page is also in the a11y sweep.
 - **Input history**: limits (entries per tool, tools, size), duplicates, hostile storage contents, credential tools,
   opt-in/opt-out deleting data, and the privacy page toggle (`state/history.test.ts`, `Kit/history.test.tsx`).
 - **Web**: tool logic (JSON formatting incl. big numbers and error positions, Base64 incl. UTF-8 and URL-safe,

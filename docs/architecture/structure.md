@@ -22,7 +22,7 @@
 │   │   ├── Rules/                Custom validation rules
 │   │   └── Services/             Use cases
 │   ├── config/helpmedev.php      App-specific settings (rate limits, cache TTLs, health)
-│   ├── database/                 migrations/, factories/, data/resources.json (curated catalog)
+│   ├── database/                 migrations/, factories/, data/{resources,roadmap}.json (curated content)
 │   ├── lang/{en,pt,es,fr}/       Server-side translations
 │   ├── routes/api/               index.php → v1.php (versioned)
 │   ├── tests/{Feature,Unit}/     Pest
@@ -39,6 +39,7 @@
 │   │   │   ├── Command/          Command palette (search, actions, smart paste)
 │   │   │   ├── Common/           Theme toggle, language switcher, API status
 │   │   │   ├── Privacy/          Privacy page (stored data, clear button)
+│   │   │   ├── Roadmap/          Public roadmap board (columns, cards, anonymous votes)
 │   │   │   └── Tools/            registry.ts, types.ts, ToolPage/, one folder per custom tool (JsonFormatter,
 │   │   │                         DnsLookup, EmailAuth, WebInspect, DomainRdap…), Kit/ (generic components,
 │   │   │                         permalinks, Send to), Detect/ (smart paste) and domain folders (Documents,

@@ -236,12 +236,13 @@
       "theme": "Thème clair, sombre ou du système.",
       "sidebar": "Si la barre latérale est repliée.",
       "language": "La langue choisie.",
-      "history": "Vos saisies récentes par outil, seulement si vous avez activé l’historique (désactivé par défaut)."
+      "history": "Vos saisies récentes par outil, seulement si vous avez activé l’historique (désactivé par défaut).",
+      "voter": "Un identifiant aléatoire et les éléments pour lesquels vous avez voté, seulement si vous avez voté sur la feuille de route."
     },
     "clear": "Effacer les données conservées",
     "cleared": "Données conservées supprimées de ce navigateur.",
     "serverTitle": "Ce qui part vers le serveur",
-    "serverBody": "Seuls les outils marqués « Serveur » (par exemple la requête DNS et la vérification d’authentification e-mail) envoient ce que vous saisissez, comme un nom de domaine, à notre serveur pour interroger le DNS public. Rien n’est stocké, les corps de requêtes sont exclus des journaux et les requêtes sont limitées par adresse IP. Le catalogue (Ressources et Découvrir) est en lecture seule et n’envoie que vos mots de recherche. La consultation d’enregistrement de domaine interroge aussi le registre du domaine de premier niveau (un tiers) sur le domaine saisi.",
+    "serverBody": "Seuls les outils marqués « Serveur » (par exemple la requête DNS et la vérification d’authentification e-mail) envoient ce que vous saisissez, comme un nom de domaine, à notre serveur pour interroger le DNS public. Rien n’est stocké, les corps de requêtes sont exclus des journaux et les requêtes sont limitées par adresse IP. Le catalogue (Ressources et Découvrir) est en lecture seule et n’envoie que vos mots de recherche. La consultation d’enregistrement de domaine interroge aussi le registre du domaine de premier niveau (un tiers) sur le domaine saisi. Sur la feuille de route, un vote envoie un identifiant aléatoire de votre navigateur et le serveur n’en garde qu’une empreinte irréversible à côté de l’élément (jamais votre adresse IP).",
     "linksTitle": "Liens partagés",
     "linksBody": "« Copier le lien » place les options (et, seulement si vous choisissez « avec la saisie », votre texte) après le # de l’adresse. Les navigateurs n’envoient jamais cette partie à un serveur. Quiconque reçoit un tel lien peut lire son contenu.",
     "verifyTitle": "Vérifiez par vous-même",
@@ -261,5 +262,48 @@
     "empty": "Rien d’enregistré pour l’instant. Les saisies sont enregistrées quand vous arrêtez de taper.",
     "restore": "Utiliser cette saisie",
     "warning": "Enregistré uniquement dans ce navigateur, en clair. À éviter sur un ordinateur partagé."
+  },
+  "roadmap": {
+    "name": "Feuille de route",
+    "eyebrow": "Construit au grand jour",
+    "title": "Ce que nous construisons",
+    "intro": "Voyez ce qui est prévu, en cours et déjà livré. Votez pour la suite et proposez des idées de nouveaux outils.",
+    "suggest": "Proposer une idée",
+    "issueTitle": "Idée : ",
+    "issueBody": "## Que souhaiteriez-vous voir ?\n\n\n## Quel problème cela résoudrait-il pour vous ?\n\n",
+    "loading": "Chargement de la feuille de route…",
+    "progress": "Progression",
+    "filterByTag": "Filtrer par thème",
+    "allTags": "Tous",
+    "tags": "Thèmes",
+    "emptyColumn": "Rien ici pour l’instant.",
+    "showAll": "Tout voir ({{count}})",
+    "showLess": "Voir moins",
+    "shipped": "Livré",
+    "shippedOn": "Livré le {{date}}",
+    "discuss": "Discuter",
+    "votesNote": "Les votes sont anonymes : votre navigateur envoie un identifiant aléatoire et le serveur n’en garde qu’une empreinte irréversible.",
+    "status": {
+      "idea": {
+        "name": "Idées",
+        "hint": "Proposées et à l’étude"
+      },
+      "planned": {
+        "name": "Prévu",
+        "hint": "Décidé, pas encore commencé"
+      },
+      "in_progress": {
+        "name": "En cours",
+        "hint": "En construction maintenant"
+      },
+      "done": {
+        "name": "Livré",
+        "hint": "En ligne et prêt à l’emploi"
+      }
+    },
+    "voteShort": "Voter",
+    "voted": "Voté",
+    "srVote": "pour « {{title}} »",
+    "srUnvote": "pour « {{title}} » : appuyez pour retirer votre vote"
   }
 }

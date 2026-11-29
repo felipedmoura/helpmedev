@@ -28,6 +28,10 @@ final class AppServiceProvider extends ServiceProvider
             (int) config('helpmedev.rate_limits.web_inspect'),
         )->by((string) $request->ip()));
 
+        RateLimiter::for(RateLimit::RoadmapVote->value, static fn (Request $request): Limit => Limit::perMinute(
+            (int) config('helpmedev.rate_limits.roadmap_vote'),
+        )->by((string) $request->ip()));
+
         RateLimiter::for(RateLimit::DomainRdap->value, static fn (Request $request): Limit => Limit::perMinute(
             (int) config('helpmedev.rate_limits.domain_rdap'),
         )->by((string) $request->ip()));

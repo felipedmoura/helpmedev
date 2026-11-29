@@ -80,6 +80,10 @@ URLs, domains or headers ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspectio
 writes `sw.js`, `sitemap.xml` and `robots.txt` ([ADR 0014](../adr/0014-build-time-seo-prerender.md),
 [ADR 0015](../adr/0015-offline-first-service-worker.md)). The service worker never touches `/api/`.
 
+**Roadmap.** `GET /api/v1/roadmap` returns the curated items with vote counts; `POST|DELETE /roadmap/{slug}/votes` adds or removes
+a vote (idempotent, rate limited). The browser sends a random id and the API stores only an HMAC of it
+([ADR 0020](../adr/0020-roadmap-board-and-anonymous-votes.md)). Ideas arrive through GitHub Issues, not through the API.
+
 **Catalog (Resources / Discover).** `GET /api/v1/resources` with section, kind, tag, `q` and page parameters →
 `SearchRequest` → `SearchData` → `ExternalResourceService::search()` (scopes from `ExternalResourceBuilder`) →
 paginated `ExternalResourceResource` collection, localized by `Accept-Language`. Content changes only through

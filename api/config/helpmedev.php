@@ -17,6 +17,7 @@ return [
         'dns_lookup' => (int) env('RATE_LIMIT_DNS_LOOKUP', 20),
         'web_inspect' => (int) env('RATE_LIMIT_WEB_INSPECT', 10),
         'domain_rdap' => (int) env('RATE_LIMIT_DOMAIN_RDAP', 10),
+        'roadmap_vote' => (int) env('RATE_LIMIT_ROADMAP_VOTE', 30),
     ],
 
     'dns' => [

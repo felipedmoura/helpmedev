@@ -236,12 +236,13 @@
       "theme": "Tema claro, escuro ou do sistema.",
       "sidebar": "Se a barra lateral está recolhida.",
       "language": "O idioma escolhido.",
-      "history": "Suas entradas recentes por ferramenta, somente se você ligou o histórico (desligado por padrão)."
+      "history": "Suas entradas recentes por ferramenta, somente se você ligou o histórico (desligado por padrão).",
+      "voter": "Um identificador aleatório e os itens em que você votou, somente se você votou no roadmap."
     },
     "clear": "Apagar dados guardados",
     "cleared": "Dados guardados removidos deste navegador.",
     "serverTitle": "O que vai para o servidor",
-    "serverBody": "Apenas as ferramentas marcadas como “Servidor” (por exemplo, consulta DNS e verificação de autenticação de e-mail) enviam o que você digita, como um nome de domínio, ao nosso servidor para consultar o DNS público. Nada é armazenado, os corpos das requisições ficam fora dos logs e há limite de requisições por IP. O catálogo (Recursos e Descobrir) é somente leitura e envia apenas suas palavras de busca. A consulta de registro de domínio também pergunta ao registro do domínio de topo (um terceiro) sobre o domínio informado.",
+    "serverBody": "Apenas as ferramentas marcadas como “Servidor” (por exemplo, consulta DNS e verificação de autenticação de e-mail) enviam o que você digita, como um nome de domínio, ao nosso servidor para consultar o DNS público. Nada é armazenado, os corpos das requisições ficam fora dos logs e há limite de requisições por IP. O catálogo (Recursos e Descobrir) é somente leitura e envia apenas suas palavras de busca. A consulta de registro de domínio também pergunta ao registro do domínio de topo (um terceiro) sobre o domínio informado. No roadmap, um voto envia um identificador aleatório do seu navegador, e o servidor guarda apenas um hash irreversível dele junto ao item (nunca o seu IP).",
     "linksTitle": "Links compartilhados",
     "linksBody": "“Copiar link” coloca as opções (e, só se você escolher “com a entrada”, o seu texto) depois do # do endereço. Os navegadores nunca enviam essa parte a nenhum servidor. Quem receber um link assim pode ler o que há nele.",
     "verifyTitle": "Confira você mesmo",
@@ -261,5 +262,48 @@
     "empty": "Nada salvo ainda. As entradas são salvas depois que você para de digitar.",
     "restore": "Usar esta entrada",
     "warning": "Salvo apenas neste navegador, em texto simples. Não use em computadores compartilhados."
+  },
+  "roadmap": {
+    "name": "Roadmap",
+    "eyebrow": "Construído às claras",
+    "title": "O que estamos construindo",
+    "intro": "Veja o que está planejado, em andamento e já entregue. Vote no que você quer ver a seguir e sugira ideias de novas ferramentas.",
+    "suggest": "Sugerir uma ideia",
+    "issueTitle": "Ideia: ",
+    "issueBody": "## O que você gostaria de ver?\n\n\n## Que problema isso resolveria para você?\n\n",
+    "loading": "Carregando o roadmap…",
+    "progress": "Progresso",
+    "filterByTag": "Filtrar por tema",
+    "allTags": "Todos",
+    "tags": "Temas",
+    "emptyColumn": "Nada por aqui ainda.",
+    "showAll": "Ver todos ({{count}})",
+    "showLess": "Ver menos",
+    "shipped": "Entregue",
+    "shippedOn": "Entregue em {{date}}",
+    "discuss": "Discutir",
+    "votesNote": "Os votos são anônimos: seu navegador envia um identificador aleatório e o servidor guarda apenas um hash irreversível dele.",
+    "status": {
+      "idea": {
+        "name": "Ideias",
+        "hint": "Sugeridas e em avaliação"
+      },
+      "planned": {
+        "name": "Planejado",
+        "hint": "Decidido, ainda não iniciado"
+      },
+      "in_progress": {
+        "name": "Em andamento",
+        "hint": "Sendo construído agora"
+      },
+      "done": {
+        "name": "Entregue",
+        "hint": "No ar e pronto para usar"
+      }
+    },
+    "voteShort": "Votar",
+    "voted": "Votado",
+    "srVote": "em “{{title}}”",
+    "srUnvote": "em “{{title}}”: pressione para remover seu voto"
   }
 }

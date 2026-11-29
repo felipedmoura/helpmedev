@@ -9,4 +9,5 @@ return [
     'http_error' => 'The request could not be processed.',
     'service_unavailable' => 'The service is temporarily unavailable. Please try again later.',
     'internal_error' => 'An unexpected error occurred.',
+    'conflict' => 'This item is no longer open for this action.',
 ];

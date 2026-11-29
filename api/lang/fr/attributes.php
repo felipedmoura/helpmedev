@@ -3,6 +3,7 @@
 return [
     'hostname' => 'nom d\'hôte',
     'ip' => 'adresse IP',
+    'voter' => 'identifiant de vote',
     'url' => 'URL',
     'types' => 'types d\'enregistrement',
     'type' => 'type d\'enregistrement',

@@ -236,12 +236,13 @@
       "theme": "Tema claro, oscuro o del sistema.",
       "sidebar": "Si la barra lateral está plegada.",
       "language": "El idioma elegido.",
-      "history": "Tus entradas recientes por herramienta, solo si activaste el historial (desactivado por defecto)."
+      "history": "Tus entradas recientes por herramienta, solo si activaste el historial (desactivado por defecto).",
+      "voter": "Un identificador aleatorio y los elementos por los que votaste, solo si votaste en la hoja de ruta."
     },
     "clear": "Borrar datos guardados",
     "cleared": "Datos guardados eliminados de este navegador.",
     "serverTitle": "Lo que va al servidor",
-    "serverBody": "Solo las herramientas marcadas como “Servidor” (por ejemplo, consulta DNS y verificación de autenticación de correo) envían lo que escribes, como un nombre de dominio, a nuestro servidor para consultar el DNS público. No se almacena, los cuerpos de las peticiones quedan fuera de los logs y hay límite de peticiones por IP. El catálogo (Recursos y Descubrir) es de solo lectura y envía solo tus palabras de búsqueda. La consulta de registro de dominio también pregunta al registro del dominio de primer nivel (un tercero) por el dominio introducido.",
+    "serverBody": "Solo las herramientas marcadas como “Servidor” (por ejemplo, consulta DNS y verificación de autenticación de correo) envían lo que escribes, como un nombre de dominio, a nuestro servidor para consultar el DNS público. No se almacena, los cuerpos de las peticiones quedan fuera de los logs y hay límite de peticiones por IP. El catálogo (Recursos y Descubrir) es de solo lectura y envía solo tus palabras de búsqueda. La consulta de registro de dominio también pregunta al registro del dominio de primer nivel (un tercero) por el dominio introducido. En la hoja de ruta, un voto envía un identificador aleatorio de tu navegador y el servidor guarda solo un hash irreversible junto al elemento (nunca tu IP).",
     "linksTitle": "Enlaces compartidos",
     "linksBody": "“Copiar enlace” coloca las opciones (y, solo si eliges “con la entrada”, tu texto) tras el # de la dirección. Los navegadores nunca envían esa parte a ningún servidor. Quien reciba un enlace así puede leer lo que contiene.",
     "verifyTitle": "Compruébalo tú mismo",
@@ -261,5 +262,48 @@
     "empty": "Aún no hay nada guardado. Las entradas se guardan cuando dejas de escribir.",
     "restore": "Usar esta entrada",
     "warning": "Se guarda solo en este navegador, en texto plano. No lo uses en ordenadores compartidos."
+  },
+  "roadmap": {
+    "name": "Hoja de ruta",
+    "eyebrow": "Construido a la vista",
+    "title": "Lo que estamos construyendo",
+    "intro": "Consulta lo planificado, lo que está en curso y lo ya entregado. Vota lo que quieres ver después y sugiere ideas de nuevas herramientas.",
+    "suggest": "Sugerir una idea",
+    "issueTitle": "Idea: ",
+    "issueBody": "## ¿Qué te gustaría ver?\n\n\n## ¿Qué problema te resolvería?\n\n",
+    "loading": "Cargando la hoja de ruta…",
+    "progress": "Progreso",
+    "filterByTag": "Filtrar por tema",
+    "allTags": "Todos",
+    "tags": "Temas",
+    "emptyColumn": "Aún no hay nada aquí.",
+    "showAll": "Ver todos ({{count}})",
+    "showLess": "Ver menos",
+    "shipped": "Entregado",
+    "shippedOn": "Entregado el {{date}}",
+    "discuss": "Debatir",
+    "votesNote": "Los votos son anónimos: tu navegador envía un identificador aleatorio y el servidor solo guarda un hash irreversible.",
+    "status": {
+      "idea": {
+        "name": "Ideas",
+        "hint": "Sugeridas y en estudio"
+      },
+      "planned": {
+        "name": "Planificado",
+        "hint": "Decidido, sin empezar"
+      },
+      "in_progress": {
+        "name": "En curso",
+        "hint": "Se está construyendo ahora"
+      },
+      "done": {
+        "name": "Entregado",
+        "hint": "Disponible y listo para usar"
+      }
+    },
+    "voteShort": "Votar",
+    "voted": "Votado",
+    "srVote": "por “{{title}}”",
+    "srUnvote": "por “{{title}}”: pulsa para quitar tu voto"
   }
 }

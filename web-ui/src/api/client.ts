@@ -29,7 +29,7 @@ export class NetworkError extends Error {
 }
 
 interface RequestOptions {
-  method?: 'GET' | 'POST';
+  method?: 'GET' | 'POST' | 'DELETE';
   body?: unknown;
   signal?: AbortSignal;
   /** Non-2xx statuses whose body is still a valid payload (e.g. 503 from /health). */

@@ -42,6 +42,7 @@ x-api-env: &api-env
   RATE_LIMIT_API: ${RATE_LIMIT_API:-120}
   RATE_LIMIT_DNS_LOOKUP: ${RATE_LIMIT_DNS_LOOKUP:-20}
   RATE_LIMIT_WEB_INSPECT: ${RATE_LIMIT_WEB_INSPECT:-10}
+  RATE_LIMIT_ROADMAP_VOTE: ${RATE_LIMIT_ROADMAP_VOTE:-30}
   RATE_LIMIT_DOMAIN_RDAP: ${RATE_LIMIT_DOMAIN_RDAP:-10}
   RDAP_CACHE_TTL: ${RDAP_CACHE_TTL:-600}
   DNS_LOOKUP_CACHE_TTL: ${DNS_LOOKUP_CACHE_TTL:-60}
@@ -85,7 +86,7 @@ services:
   # then exits. Everything else that uses the database starts after it succeeded.
   migrate:
     <<: *api-service
-    command: ["sh", "-c", "php artisan migrate --force --isolated && php artisan resources:sync"]
+    command: ["sh", "-c", "php artisan migrate --force --isolated && php artisan resources:sync && php artisan roadmap:sync"]
     networks: [backend]
     restart: "no"
     healthcheck:

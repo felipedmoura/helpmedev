@@ -18,6 +18,9 @@ export function Footer() {
           <Link to="/privacy" className="hover:text-ink underline underline-offset-4">
             {t('footer.privacyLink')}
           </Link>
+          <Link to="/roadmap" className="hover:text-ink underline underline-offset-4">
+            {t('roadmap.name')}
+          </Link>
           {repositoryUrl && (
             <a
               href={repositoryUrl}

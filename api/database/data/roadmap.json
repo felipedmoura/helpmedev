@@ -1,0 +1,496 @@
+[
+  {
+    "slug": "first-release",
+    "status": "in_progress",
+    "title": {
+      "en": "Preparing the first public release",
+      "pt": "Preparando a primeira versão pública",
+      "es": "Preparando la primera versión pública",
+      "fr": "Préparation de la première version publique"
+    },
+    "summary": {
+      "en": "Checking the production stack end to end: images, caching, accessibility and security headers.",
+      "pt": "Verificando a stack de produção de ponta a ponta: imagens, cache, acessibilidade e cabeçalhos de segurança.",
+      "es": "Comprobando la pila de producción de extremo a extremo: imágenes, caché, accesibilidad y cabeceras de seguridad.",
+      "fr": "Vérification de bout en bout de la pile de production : images, cache, accessibilité et en-têtes de sécurité."
+    },
+    "tags": [
+      "platform"
+    ],
+    "issue_url": null,
+    "position": 0
+  },
+  {
+    "slug": "publish-core",
+    "status": "planned",
+    "title": {
+      "en": "Publish @helpmedev/core on npm",
+      "pt": "Publicar @helpmedev/core no npm",
+      "es": "Publicar @helpmedev/core en npm",
+      "fr": "Publier @helpmedev/core sur npm"
+    },
+    "summary": {
+      "en": "Release the library and CLI so scripts and CI can use the same validators and generators.",
+      "pt": "Lançar a biblioteca e a CLI para que scripts e CI usem os mesmos validadores e geradores.",
+      "es": "Lanzar la biblioteca y la CLI para que scripts y CI usen los mismos validadores y generadores.",
+      "fr": "Publier la bibliothèque et la CLI pour que scripts et CI utilisent les mêmes validateurs et générateurs."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 0
+  },
+  {
+    "slug": "jwt-verify",
+    "status": "planned",
+    "title": {
+      "en": "Verify JWT signatures locally",
+      "pt": "Verificar assinaturas de JWT localmente",
+      "es": "Verificar firmas de JWT localmente",
+      "fr": "Vérifier les signatures JWT en local"
+    },
+    "summary": {
+      "en": "Check HS256, RS256 and ES256 signatures in the browser with a key you paste, never sent anywhere.",
+      "pt": "Confira assinaturas HS256, RS256 e ES256 no navegador com uma chave que você cola, sem enviar a lugar nenhum.",
+      "es": "Comprueba firmas HS256, RS256 y ES256 en el navegador con una clave que pegas, sin enviarla a ningún sitio.",
+      "fr": "Contrôlez les signatures HS256, RS256 et ES256 dans le navigateur avec une clé collée, jamais envoyée."
+    },
+    "tags": [
+      "security"
+    ],
+    "issue_url": null,
+    "position": 1
+  },
+  {
+    "slug": "markdown-preview",
+    "status": "planned",
+    "title": {
+      "en": "Markdown preview with a safe renderer",
+      "pt": "Pré-visualização de Markdown com renderizador seguro",
+      "es": "Vista previa de Markdown con renderizador seguro",
+      "fr": "Aperçu Markdown avec rendu sécurisé"
+    },
+    "summary": {
+      "en": "Live preview that never injects raw HTML, so pasted content cannot run code.",
+      "pt": "Prévia ao vivo que nunca injeta HTML bruto, então o conteúdo colado não executa código.",
+      "es": "Vista previa en vivo que nunca inyecta HTML en bruto, así que el contenido pegado no ejecuta código.",
+      "fr": "Aperçu en direct qui n’injecte jamais de HTML brut : le contenu collé ne peut pas exécuter de code."
+    },
+    "tags": [
+      "text"
+    ],
+    "issue_url": null,
+    "position": 2
+  },
+  {
+    "slug": "pwa-icons",
+    "status": "planned",
+    "title": {
+      "en": "PNG icons for installing the app",
+      "pt": "Ícones PNG para instalar o app",
+      "es": "Iconos PNG para instalar la app",
+      "fr": "Icônes PNG pour installer l’application"
+    },
+    "summary": {
+      "en": "Add 192 and 512 px icons so every browser offers a polished install prompt.",
+      "pt": "Adicionar ícones de 192 e 512 px para que todo navegador ofereça uma instalação bem acabada.",
+      "es": "Añadir iconos de 192 y 512 px para que todos los navegadores ofrezcan una instalación cuidada.",
+      "fr": "Ajouter des icônes 192 et 512 px pour que chaque navigateur propose une installation soignée."
+    },
+    "tags": [
+      "platform"
+    ],
+    "issue_url": null,
+    "position": 3
+  },
+  {
+    "slug": "history-more-tools",
+    "status": "planned",
+    "title": {
+      "en": "Input history for Regex, SQL and Diff",
+      "pt": "Histórico de entradas para Regex, SQL e Diff",
+      "es": "Historial de entradas para Regex, SQL y Diff",
+      "fr": "Historique des saisies pour Regex, SQL et Diff"
+    },
+    "summary": {
+      "en": "Extend the opt-in history to the tools that keep their input in custom fields.",
+      "pt": "Estender o histórico opcional às ferramentas que guardam a entrada em campos próprios.",
+      "es": "Extender el historial opcional a las herramientas que guardan su entrada en campos propios.",
+      "fr": "Étendre l’historique facultatif aux outils dont la saisie vit dans des champs spécifiques."
+    },
+    "tags": [
+      "privacy"
+    ],
+    "issue_url": null,
+    "position": 4
+  },
+  {
+    "slug": "x509-parser",
+    "status": "idea",
+    "title": {
+      "en": "X.509 certificate and CSR decoder",
+      "pt": "Decodificador de certificado X.509 e CSR",
+      "es": "Decodificador de certificados X.509 y CSR",
+      "fr": "Décodeur de certificats X.509 et CSR"
+    },
+    "summary": {
+      "en": "Paste a PEM certificate or request and read subject, SANs, validity and key details.",
+      "pt": "Cole um certificado ou requisição PEM e veja titular, SANs, validade e detalhes da chave.",
+      "es": "Pega un certificado o solicitud PEM y consulta titular, SAN, validez y detalles de la clave.",
+      "fr": "Collez un certificat ou une demande PEM et lisez sujet, SAN, validité et détails de la clé."
+    },
+    "tags": [
+      "security"
+    ],
+    "issue_url": null,
+    "position": 0
+  },
+  {
+    "slug": "image-tools",
+    "status": "idea",
+    "title": {
+      "en": "Resize and convert images in the browser",
+      "pt": "Redimensionar e converter imagens no navegador",
+      "es": "Redimensionar y convertir imágenes en el navegador",
+      "fr": "Redimensionner et convertir des images dans le navigateur"
+    },
+    "summary": {
+      "en": "Change size and format (PNG, JPEG, WebP, AVIF) without uploading the file.",
+      "pt": "Mude tamanho e formato (PNG, JPEG, WebP, AVIF) sem enviar o arquivo.",
+      "es": "Cambia tamaño y formato (PNG, JPEG, WebP, AVIF) sin subir el archivo.",
+      "fr": "Changez taille et format (PNG, JPEG, WebP, AVIF) sans envoyer le fichier."
+    },
+    "tags": [
+      "media"
+    ],
+    "issue_url": null,
+    "position": 1
+  },
+  {
+    "slug": "regex-library",
+    "status": "idea",
+    "title": {
+      "en": "Library of common regular expressions",
+      "pt": "Biblioteca de expressões regulares comuns",
+      "es": "Biblioteca de expresiones regulares comunes",
+      "fr": "Bibliothèque d’expressions régulières courantes"
+    },
+    "summary": {
+      "en": "Tested patterns for e-mail, URLs, dates, CPF and more, ready to open in the Regex Tester.",
+      "pt": "Padrões testados para e-mail, URLs, datas, CPF e mais, prontos para abrir no Testador de Regex.",
+      "es": "Patrones probados para correo, URL, fechas, CPF y más, listos para abrir en el Probador de Regex.",
+      "fr": "Motifs testés pour e-mail, URL, dates, CPF et plus, prêts à ouvrir dans le Testeur de Regex."
+    },
+    "tags": [
+      "text"
+    ],
+    "issue_url": null,
+    "position": 2
+  },
+  {
+    "slug": "cron-dialects",
+    "status": "idea",
+    "title": {
+      "en": "Quartz and Kubernetes cron dialects",
+      "pt": "Dialetos de cron Quartz e Kubernetes",
+      "es": "Dialectos de cron Quartz y Kubernetes",
+      "fr": "Dialectes cron Quartz et Kubernetes"
+    },
+    "summary": {
+      "en": "Understand 6- and 7-field Quartz expressions and the extra syntax some schedulers accept.",
+      "pt": "Entender expressões Quartz de 6 e 7 campos e a sintaxe extra que alguns agendadores aceitam.",
+      "es": "Entender expresiones Quartz de 6 y 7 campos y la sintaxis extra que aceptan algunos planificadores.",
+      "fr": "Comprendre les expressions Quartz à 6 et 7 champs et la syntaxe supplémentaire de certains planificateurs."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 3
+  },
+  {
+    "slug": "ua-parser",
+    "status": "idea",
+    "title": {
+      "en": "User-Agent parser",
+      "pt": "Analisador de User-Agent",
+      "es": "Analizador de User-Agent",
+      "fr": "Analyseur de User-Agent"
+    },
+    "summary": {
+      "en": "Break a User-Agent string into browser, engine, OS and device.",
+      "pt": "Separe uma string User-Agent em navegador, engine, sistema e dispositivo.",
+      "es": "Descompón una cadena User-Agent en navegador, motor, sistema y dispositivo.",
+      "fr": "Décomposez une chaîne User-Agent en navigateur, moteur, système et appareil."
+    },
+    "tags": [
+      "network"
+    ],
+    "issue_url": null,
+    "position": 4
+  },
+  {
+    "slug": "gitignore-generator",
+    "status": "idea",
+    "title": {
+      "en": "Generators for .gitignore and .editorconfig",
+      "pt": "Geradores de .gitignore e .editorconfig",
+      "es": "Generadores de .gitignore y .editorconfig",
+      "fr": "Générateurs de .gitignore et .editorconfig"
+    },
+    "summary": {
+      "en": "Pick languages and tools and get a clean, commented starting file.",
+      "pt": "Escolha linguagens e ferramentas e receba um arquivo inicial limpo e comentado.",
+      "es": "Elige lenguajes y herramientas y obtén un archivo inicial limpio y comentado.",
+      "fr": "Choisissez langages et outils et obtenez un fichier de départ propre et commenté."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 5
+  },
+  {
+    "slug": "roadmap-board",
+    "status": "done",
+    "title": {
+      "en": "Public roadmap with votes",
+      "pt": "Roadmap público com votos",
+      "es": "Hoja de ruta pública con votos",
+      "fr": "Feuille de route publique avec votes"
+    },
+    "summary": {
+      "en": "See what is planned, in progress and shipped, and vote on what you want next.",
+      "pt": "Veja o que está planejado, em andamento e entregue, e vote no que quer ver a seguir.",
+      "es": "Consulta lo planificado, en curso y entregado, y vota lo que quieres ver después.",
+      "fr": "Voyez ce qui est prévu, en cours et livré, et votez pour la suite."
+    },
+    "tags": [
+      "platform"
+    ],
+    "issue_url": null,
+    "position": 0,
+    "shipped_on": "2026-11-29"
+  },
+  {
+    "slug": "network-tools",
+    "status": "done",
+    "title": {
+      "en": "HTTP inspector, domain lookup, reverse DNS and e-mail checks",
+      "pt": "Inspetor HTTP, consulta de domínio, DNS reverso e e-mail",
+      "es": "Inspector HTTP, consulta de dominio, DNS inverso y correo",
+      "fr": "Inspecteur HTTP, domaine, DNS inverse et e-mail"
+    },
+    "summary": {
+      "en": "Redirects, headers and TLS of any URL; registration data; PTR with confirmation; SPF, DKIM and DMARC.",
+      "pt": "Redirects, cabeçalhos e TLS de qualquer URL; dados de registro; PTR com confirmação; SPF, DKIM e DMARC.",
+      "es": "Redirecciones, cabeceras y TLS de cualquier URL; datos de registro; PTR con confirmación; SPF, DKIM y DMARC.",
+      "fr": "Redirections, en-têtes et TLS de toute URL ; données d’enregistrement ; PTR confirmé ; SPF, DKIM et DMARC."
+    },
+    "tags": [
+      "network"
+    ],
+    "issue_url": null,
+    "position": 1,
+    "shipped_on": "2026-11-29"
+  },
+  {
+    "slug": "core-cli",
+    "status": "done",
+    "title": {
+      "en": "Library and command line",
+      "pt": "Biblioteca e linha de comando",
+      "es": "Biblioteca y línea de comandos",
+      "fr": "Bibliothèque et ligne de commande"
+    },
+    "summary": {
+      "en": "The same validators and generators as a package and a CLI for scripts and CI.",
+      "pt": "Os mesmos validadores e geradores como pacote e CLI para scripts e CI.",
+      "es": "Los mismos validadores y generadores como paquete y CLI para scripts y CI.",
+      "fr": "Les mêmes validateurs et générateurs en paquet et en CLI pour scripts et CI."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 2,
+    "shipped_on": "2026-11-29"
+  },
+  {
+    "slug": "input-history",
+    "status": "done",
+    "title": {
+      "en": "Optional input history",
+      "pt": "Histórico opcional de entradas",
+      "es": "Historial opcional de entradas",
+      "fr": "Historique facultatif des saisies"
+    },
+    "summary": {
+      "en": "Off by default: remember recent inputs per tool, only in your browser and never for credentials.",
+      "pt": "Desligado por padrão: lembre entradas recentes por ferramenta, só no seu navegador e nunca de credenciais.",
+      "es": "Desactivado por defecto: recuerda entradas recientes por herramienta, solo en tu navegador y nunca credenciales.",
+      "fr": "Désactivé par défaut : mémorise les saisies récentes par outil, dans votre navigateur seulement, jamais les identifiants."
+    },
+    "tags": [
+      "privacy"
+    ],
+    "issue_url": null,
+    "position": 3,
+    "shipped_on": "2026-11-29"
+  },
+  {
+    "slug": "privacy-page",
+    "status": "done",
+    "title": {
+      "en": "Privacy page",
+      "pt": "Página de privacidade",
+      "es": "Página de privacidad",
+      "fr": "Page de confidentialité"
+    },
+    "summary": {
+      "en": "See exactly what the app stores in your browser, and clear it with one click.",
+      "pt": "Veja exatamente o que o app guarda no seu navegador e apague com um clique.",
+      "es": "Consulta exactamente qué guarda la app en tu navegador y bórralo con un clic.",
+      "fr": "Voyez exactement ce que l’application conserve dans votre navigateur et effacez-le en un clic."
+    },
+    "tags": [
+      "privacy"
+    ],
+    "issue_url": null,
+    "position": 4,
+    "shipped_on": "2026-11-29"
+  },
+  {
+    "slug": "brazil-payments",
+    "status": "done",
+    "title": {
+      "en": "Pix, boleto, NF-e key and CNS tools",
+      "pt": "Ferramentas de Pix, boleto, chave NF-e e CNS",
+      "es": "Herramientas de Pix, boleto, clave NF-e y CNS",
+      "fr": "Outils Pix, boleto, clé NF-e et CNS"
+    },
+    "summary": {
+      "en": "Generate and validate Brazilian payment and fiscal documents with correct check digits.",
+      "pt": "Gere e valide documentos de pagamento e fiscais brasileiros com dígitos verificadores corretos.",
+      "es": "Genera y valida documentos de pago y fiscales brasileños con dígitos verificadores correctos.",
+      "fr": "Générez et validez des documents de paiement et fiscaux brésiliens avec des chiffres de contrôle corrects."
+    },
+    "tags": [
+      "brazil"
+    ],
+    "issue_url": null,
+    "position": 5,
+    "shipped_on": "2026-11-28"
+  },
+  {
+    "slug": "smart-paste",
+    "status": "done",
+    "title": {
+      "en": "Smart paste and Send to",
+      "pt": "Colar inteligente e Enviar para",
+      "es": "Pegado inteligente y Enviar a",
+      "fr": "Collage intelligent et Envoyer vers"
+    },
+    "summary": {
+      "en": "Paste anything into the search and get the right tool; send a result straight to another tool.",
+      "pt": "Cole qualquer coisa na busca e receba a ferramenta certa; envie um resultado direto para outra ferramenta.",
+      "es": "Pega cualquier cosa en la búsqueda y obtén la herramienta adecuada; envía un resultado a otra herramienta.",
+      "fr": "Collez n’importe quoi dans la recherche pour obtenir le bon outil ; envoyez un résultat vers un autre outil."
+    },
+    "tags": [
+      "platform"
+    ],
+    "issue_url": null,
+    "position": 6,
+    "shipped_on": "2026-11-28"
+  },
+  {
+    "slug": "offline-pwa",
+    "status": "done",
+    "title": {
+      "en": "Works offline and can be installed",
+      "pt": "Funciona offline e pode ser instalado",
+      "es": "Funciona sin conexión y se puede instalar",
+      "fr": "Fonctionne hors ligne et s’installe"
+    },
+    "summary": {
+      "en": "After the first visit the tools keep working without a connection.",
+      "pt": "Depois da primeira visita, as ferramentas continuam funcionando sem conexão.",
+      "es": "Tras la primera visita, las herramientas siguen funcionando sin conexión.",
+      "fr": "Après la première visite, les outils continuent de fonctionner sans connexion."
+    },
+    "tags": [
+      "platform"
+    ],
+    "issue_url": null,
+    "position": 7,
+    "shipped_on": "2026-11-28"
+  },
+  {
+    "slug": "shareable-links",
+    "status": "done",
+    "title": {
+      "en": "Shareable links",
+      "pt": "Links compartilháveis",
+      "es": "Enlaces compartibles",
+      "fr": "Liens partageables"
+    },
+    "summary": {
+      "en": "Copy a link that restores a tool's options, without ever sending your text to a server.",
+      "pt": "Copie um link que restaura as opções de uma ferramenta, sem enviar seu texto a um servidor.",
+      "es": "Copia un enlace que restaura las opciones de una herramienta, sin enviar tu texto a un servidor.",
+      "fr": "Copiez un lien qui restaure les options d’un outil, sans jamais envoyer votre texte à un serveur."
+    },
+    "tags": [
+      "platform"
+    ],
+    "issue_url": null,
+    "position": 8,
+    "shipped_on": "2026-11-28"
+  },
+  {
+    "slug": "dev-converters",
+    "status": "done",
+    "title": {
+      "en": "YAML, CSV, SQL, XML and JSON-to-types tools",
+      "pt": "Ferramentas de YAML, CSV, SQL, XML e JSON para tipos",
+      "es": "Herramientas de YAML, CSV, SQL, XML y JSON a tipos",
+      "fr": "Outils YAML, CSV, SQL, XML et JSON vers types"
+    },
+    "summary": {
+      "en": "Convert and format everyday data, and generate types for TypeScript, Zod, Go, PHP and Python.",
+      "pt": "Converta e formate dados do dia a dia e gere tipos para TypeScript, Zod, Go, PHP e Python.",
+      "es": "Convierte y formatea datos cotidianos y genera tipos para TypeScript, Zod, Go, PHP y Python.",
+      "fr": "Convertissez et formatez vos données courantes et générez des types TypeScript, Zod, Go, PHP et Python."
+    },
+    "tags": [
+      "developer"
+    ],
+    "issue_url": null,
+    "position": 9,
+    "shipped_on": "2026-11-28"
+  },
+  {
+    "slug": "tool-kit",
+    "status": "done",
+    "title": {
+      "en": "Over 75 everyday tools",
+      "pt": "Mais de 75 ferramentas do dia a dia",
+      "es": "Más de 75 herramientas cotidianas",
+      "fr": "Plus de 75 outils du quotidien"
+    },
+    "summary": {
+      "en": "Formatters, encoders, generators, validators, text, math and date tools that run in your browser.",
+      "pt": "Formatadores, codificadores, geradores, validadores, texto, matemática e datas, tudo no navegador.",
+      "es": "Formateadores, codificadores, generadores, validadores, texto, matemáticas y fechas, en tu navegador.",
+      "fr": "Formateurs, encodeurs, générateurs, validateurs, texte, maths et dates, directement dans le navigateur."
+    },
+    "tags": [
+      "platform"
+    ],
+    "issue_url": null,
+    "position": 10,
+    "shipped_on": "2026-11-28"
+  }
+]

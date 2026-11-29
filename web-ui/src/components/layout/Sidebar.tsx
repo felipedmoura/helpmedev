@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronRight, Home, PanelLeftClose, PanelLeftOpen, Search, type LucideIcon } from 'lucide-react';
+import { ChevronRight, Home, PanelLeftClose, PanelLeftOpen, Route, Search, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router';
 
@@ -333,6 +333,9 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
             />
           </li>
         ))}
+        <li>
+          <NavItem to="/roadmap" icon={Route} label={t('roadmap.name')} collapsed={collapsed} />
+        </li>
       </NavSection>
     </nav>
   );

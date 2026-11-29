@@ -46,6 +46,8 @@ projects), searchable and filterable, with content maintained in Git.
   never reaches a server ([ADR 0013](docs/adr/0013-shareable-tool-state-in-the-url-fragment.md)).
 - **Smart paste and handoff.** Paste a JWT, JSON, cron, Pix code… into the command palette (`Ctrl/⌘ K`) and it offers the
   right tool; outputs have a "Send to…" menu ([ADR 0016](docs/adr/0016-smart-paste-and-tool-handoff.md)).
+- **Public roadmap.** A clean board of ideas, planned, in-progress and shipped work at `/roadmap`, with anonymous votes and a
+  button to suggest ideas through GitHub Issues ([ADR 0020](docs/adr/0020-roadmap-board-and-anonymous-votes.md)).
 - **Files.** Drop or open text files into inputs; hash files up to 128 MB.
 - **Optional history.** Off by default: turn it on to keep your recent inputs per tool, saved only in this browser and
   never for credential tools ([ADR 0019](docs/adr/0019-opt-in-input-history.md)).

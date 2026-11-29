@@ -3,6 +3,7 @@ export const localStorageKeys = [
   { key: 'helpmedev.usage.v1', purpose: 'usage' },
   { key: 'helpmedev.favorites.v1', purpose: 'favorites' },
   { key: 'helpmedev.history.v1', purpose: 'history' },
+  { key: 'helpmedev.voter.v1', purpose: 'voter' },
   { key: 'helpmedev.theme', purpose: 'theme' },
   { key: 'helpmedev.sidebar', purpose: 'sidebar' },
   { key: 'i18nextLng', purpose: 'language' },

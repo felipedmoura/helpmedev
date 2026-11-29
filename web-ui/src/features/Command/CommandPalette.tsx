@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
-import { CornerDownLeft, Languages, Pin, PinOff, Search, SunMoon, Trash2, type LucideIcon } from 'lucide-react';
+import { CornerDownLeft, Languages, Pin, PinOff, Route, Search, SunMoon, Trash2, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMatch, useNavigate } from 'react-router';
 
@@ -153,6 +153,8 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
       icon: ResourceSectionInfo[section].icon,
       run: () => void navigate(ResourceSectionInfo[section].path),
     }));
+
+    go.push({ id: 'go-roadmap', label: t('roadmap.name'), icon: Route, run: () => void navigate('/roadmap') });
 
     const currentTool = findTool(currentToolId);
     const nextTheme = themeOrder[(themeOrder.indexOf(theme) + 1) % themeOrder.length] ?? Theme.System;

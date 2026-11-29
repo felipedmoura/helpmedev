@@ -20,5 +20,8 @@ enum LogAction: string
 
     case Queue_JobFailed = 'queue.job_failed';
 
+    case Roadmap_Synced = 'roadmap.synced';
+    case Roadmap_VoteChanged = 'roadmap.vote_changed';
+
     case Web_InspectionPerformed = 'web.inspection_performed';
 }

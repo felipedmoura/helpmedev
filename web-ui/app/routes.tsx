@@ -8,6 +8,7 @@ import { DiscoverRoute } from '_app/discover';
 import { HomeRoute } from '_app/index';
 import { PrivacyRoute } from '_app/privacy';
 import { ResourcesRoute } from '_app/resources';
+import { RoadmapRoute } from '_app/roadmap';
 import { ToolRoute } from '_app/tools/[toolId]';
 
 /** Route table. Route modules stay thin; UI lives in src/features. */
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
       { path: 'resources', element: <ResourcesRoute /> },
       { path: 'discover', element: <DiscoverRoute /> },
       { path: 'privacy', element: <PrivacyRoute /> },
+      { path: 'roadmap', element: <RoadmapRoute /> },
       { path: '*', element: <NotFound /> },
     ],
   },

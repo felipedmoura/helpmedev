@@ -9,4 +9,5 @@ return [
     'http_error' => 'No se pudo procesar la solicitud.',
     'service_unavailable' => 'El servicio no está disponible temporalmente. Inténtalo más tarde.',
     'internal_error' => 'Se produjo un error inesperado.',
+    'conflict' => 'Este elemento ya no admite esta acción.',
 ];

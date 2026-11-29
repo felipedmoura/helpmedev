@@ -45,7 +45,7 @@ async function discoverPaths(page: Page): Promise<string[]> {
     .locator('a[href^="/tools/"], a[href^="/categories/"]')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
 
-  return ['/', '/?q=zzzz', '/does-not-exist', '/resources', '/discover', ...new Set(hrefs)];
+  return ['/', '/?q=zzzz', '/does-not-exist', '/resources', '/discover', '/privacy', '/roadmap', ...new Set(hrefs)];
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {

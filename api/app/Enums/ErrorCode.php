@@ -10,6 +10,7 @@ enum ErrorCode: string
     case ValidationFailed = 'validation_failed';
     case NotFound = 'not_found';
     case MethodNotAllowed = 'method_not_allowed';
+    case Conflict = 'conflict';
     case PayloadTooLarge = 'payload_too_large';
     case RateLimited = 'rate_limited';
     case HttpError = 'http_error';

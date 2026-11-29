@@ -24,6 +24,7 @@ interface RegistryModule {
 interface Locale {
   app: { name: string; tagline: string };
   privacy: { title: string; summary: string };
+  roadmap: { title: string; intro: string };
   categories: Record<string, { name: string; description: string } | undefined>;
 }
 
@@ -76,6 +77,12 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
                 },
               }),
             },
+          },
+          {
+            path: '/roadmap',
+            title: en.roadmap.title,
+            description: en.roadmap.intro,
+            heading: en.roadmap.title,
           },
           {
             path: '/privacy',

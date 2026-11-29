@@ -5,6 +5,7 @@ use App\Http\Controllers\DnsController;
 use App\Http\Controllers\DomainRdapController;
 use App\Http\Controllers\ExternalResourceController;
 use App\Http\Controllers\MetaController;
+use App\Http\Controllers\RoadmapController;
 use App\Http\Controllers\WebInspectController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,14 @@ use Illuminate\Support\Facades\Route;
     Route::prefix('resources')->controller(ExternalResourceController::class)->group(static function () {
         Route::get('', 'search');
         Route::get('facets', 'facets');
+    });
+
+    // Roadmap //
+
+    Route::prefix('roadmap')->controller(RoadmapController::class)->group(static function () {
+        Route::get('', 'board');
+        Route::post('{item}/votes', 'vote')->middleware('throttle:'.RateLimit::RoadmapVote->value);
+        Route::delete('{item}/votes', 'unvote')->middleware('throttle:'.RateLimit::RoadmapVote->value);
     });
 
     // Tools //
