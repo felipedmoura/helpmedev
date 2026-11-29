@@ -2,6 +2,8 @@
 
 namespace App\Http\Integrations\Netkit;
 
+use App\Data\Br\CepData;
+use App\Data\Br\CnpjData;
 use App\Data\Dns\LookupData;
 use App\Data\Dns\ReverseData;
 use App\Data\Domain\RdapData;
@@ -124,6 +126,54 @@ final class NetkitClient
 
         if (!is_array($payload)) {
             Log::warning('netkit.invalid_payload', ['operation' => 'domain.rdap']);
+
+            throw new NetkitUnavailableException;
+        }
+
+        return $payload;
+    }
+
+    /**
+     * Netkit answers 404 when BrasilAPI has no record: returned as the error body, not treated as an outage.
+     *
+     * @return array<array-key, mixed> Raw CEP payload, or `['error' => ['code' => 'not_found']]`.
+     *
+     * @throws NetkitUnavailableException
+     */
+    public function lookupCep(CepData $data): array
+    {
+        return $this->brLookup('br.cep', '/v1/br/cep', ['cep' => $data->cep]);
+    }
+
+    /**
+     * @return array<array-key, mixed> Raw CNPJ payload, or `['error' => ['code' => 'not_found']]`.
+     *
+     * @throws NetkitUnavailableException
+     */
+    public function lookupCnpj(CnpjData $data): array
+    {
+        return $this->brLookup('br.cnpj', '/v1/br/cnpj', ['cnpj' => $data->cnpj]);
+    }
+
+    /**
+     * @param array<string, string> $body
+     * @return array<array-key, mixed>
+     *
+     * @throws NetkitUnavailableException
+     */
+    private function brLookup(string $operation, string $path, array $body): array
+    {
+        $response = $this->send(
+            $operation,
+            fn (PendingRequest $request): Response => $request->post($path, $body),
+            timeout: (float) config('services.netkit.inspect_timeout'),
+            tolerate: [404],
+        );
+
+        $payload = $response->json();
+
+        if (!is_array($payload)) {
+            Log::warning('netkit.invalid_payload', ['operation' => $operation]);
 
             throw new NetkitUnavailableException;
         }

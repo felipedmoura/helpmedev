@@ -20,4 +20,6 @@ return [
     'public_hostname' => 'Le :attribute doit être un nom de domaine public, comme example.com.',
     'public_url' => 'Le champ :attribute doit être une adresse web publique, comme https://exemple.fr.',
     'public_ip' => 'Le champ :attribute doit être une adresse IPv4 ou IPv6 publique, comme 1.1.1.1.',
+    'cep' => 'Le :attribute doit comporter 8 chiffres, par exemple 01001-000.',
+    'cnpj' => 'Le :attribute n’est pas valide : vérifiez les 14 caractères et les deux chiffres de contrôle.',
 ];

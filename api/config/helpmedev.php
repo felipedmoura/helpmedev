@@ -17,6 +17,7 @@ return [
         'dns_lookup' => (int) env('RATE_LIMIT_DNS_LOOKUP', 20),
         'web_inspect' => (int) env('RATE_LIMIT_WEB_INSPECT', 10),
         'domain_rdap' => (int) env('RATE_LIMIT_DOMAIN_RDAP', 10),
+        'br_lookup' => (int) env('RATE_LIMIT_BR_LOOKUP', 20),
         'roadmap_vote' => (int) env('RATE_LIMIT_ROADMAP_VOTE', 30),
     ],
 
@@ -28,6 +29,12 @@ return [
     'rdap' => [
         // Registries rate-limit clients; identical lookups are answered from cache.
         'cache_ttl' => (int) env('RDAP_CACHE_TTL', 600),
+    ],
+
+    'br' => [
+        // Public records change slowly; caching keeps each number from being sent to BrasilAPI again (ADR 0021).
+        'cep_cache_ttl' => (int) env('BR_CEP_CACHE_TTL', 604800),
+        'cnpj_cache_ttl' => (int) env('BR_CNPJ_CACHE_TTL', 86400),
     ],
 
     'health' => [

@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\RateLimit;
+use App\Http\Controllers\BrLookupController;
 use App\Http\Controllers\DnsController;
 use App\Http\Controllers\DomainRdapController;
 use App\Http\Controllers\ExternalResourceController;
@@ -35,6 +36,11 @@ use Illuminate\Support\Facades\Route;
     // Tools //
 
     Route::prefix('tools')->group(static function () {
+        Route::prefix('br')->controller(BrLookupController::class)->group(static function () {
+            Route::post('cep', 'cep')->middleware('throttle:'.RateLimit::BrLookup->value);
+            Route::post('cnpj', 'cnpj')->middleware('throttle:'.RateLimit::BrLookup->value);
+        });
+
         Route::prefix('dns')->controller(DnsController::class)->group(static function () {
             Route::post('lookup', 'lookup')->middleware('throttle:'.RateLimit::DnsLookup->value);
             Route::post('reverse', 'reverse')->middleware('throttle:'.RateLimit::DnsLookup->value);

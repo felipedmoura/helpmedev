@@ -38,7 +38,10 @@ export function detectTools(raw: string): string[] {
     add('cpf-validator');
   }
   if (/^[0-9A-Za-z]{2}\.?[0-9A-Za-z]{3}\.?[0-9A-Za-z]{3}\/?[0-9A-Za-z]{4}-?\d{2}$/.test(text) && /\d/.test(text)) {
-    add('cnpj-validator');
+    add('cnpj-validator', 'cnpj-lookup');
+  }
+  if (/^\d{5}-\d{3}$/.test(text)) {
+    add('cep-lookup');
   }
   if (/^\d{10}$|^\d{13}$/.test(text)) {
     add('timestamp-converter');

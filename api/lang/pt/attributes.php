@@ -13,4 +13,6 @@ return [
     'q' => 'termo de busca',
     'page' => 'página',
     'per_page' => 'tamanho da página',
+    'cep' => 'CEP',
+    'cnpj' => 'CNPJ',
 ];

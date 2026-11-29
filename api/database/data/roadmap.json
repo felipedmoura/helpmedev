@@ -783,7 +783,7 @@
   },
   {
     "slug": "cep-cnpj-lookup",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "CEP and CNPJ lookup",
       "pt": "Consulta de CEP e CNPJ",
@@ -800,6 +800,7 @@
       "brazil"
     ],
     "issue_url": null,
-    "position": 23
+    "position": 0,
+    "shipped_on": "2026-11-29"
   }
 ]

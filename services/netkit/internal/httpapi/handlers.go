@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 
+	"helpmedev/netkit/internal/brasilapi"
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/webinspect"
@@ -16,6 +17,7 @@ type handlers struct {
 	dns    DNSLookuper
 	web    WebInspector
 	rdap   DomainLooker
+	br     BrazilLooker
 }
 
 type lookupRequest struct {
@@ -113,6 +115,73 @@ func (h *handlers) lookupRDAP(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "internal_error", "lookup failed")
 	default:
 		writeJSON(w, http.StatusOK, result)
+	}
+}
+
+type cepRequest struct {
+	CEP string `json:"cep"`
+}
+
+func (h *handlers) lookupCEP(w http.ResponseWriter, r *http.Request) {
+	var req cepRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with cep")
+
+		return
+	}
+
+	result, err := h.br.CEP(r.Context(), req.CEP)
+	if err == nil {
+		writeJSON(w, http.StatusOK, result)
+
+		return
+	}
+
+	h.writeBrazilError(w, r, err, brasilapi.ErrInvalidCEP, "invalid_cep")
+}
+
+type cnpjRequest struct {
+	CNPJ string `json:"cnpj"`
+}
+
+func (h *handlers) lookupCNPJ(w http.ResponseWriter, r *http.Request) {
+	var req cnpjRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with cnpj")
+
+		return
+	}
+
+	result, err := h.br.CNPJ(r.Context(), req.CNPJ)
+	if err == nil {
+		writeJSON(w, http.StatusOK, result)
+
+		return
+	}
+
+	h.writeBrazilError(w, r, err, brasilapi.ErrInvalidCNPJ, "invalid_cnpj")
+}
+
+func (h *handlers) writeBrazilError(w http.ResponseWriter, r *http.Request, err, invalid error, invalidCode string) {
+	switch {
+	case errors.Is(err, invalid):
+		writeError(w, http.StatusBadRequest, invalidCode, err.Error())
+	case errors.Is(err, brasilapi.ErrNotFound):
+		writeError(w, http.StatusNotFound, "not_found", err.Error())
+	case errors.Is(err, brasilapi.ErrUpstream):
+		h.logger.WarnContext(r.Context(), "brasilapi unavailable", "error", err)
+		writeError(w, http.StatusBadGateway, "upstream_unavailable", err.Error())
+	default:
+		h.logger.ErrorContext(r.Context(), "brazil lookup failed", "error", err)
+		writeError(w, http.StatusInternalServerError, "internal_error", "lookup failed")
 	}
 }
 

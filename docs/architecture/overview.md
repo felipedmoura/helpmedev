@@ -76,6 +76,11 @@ redirect, never reads response bodies (inspection) or contact entities (RDAP), a
 Results are not stored; RDAP answers are cached for `RDAP_CACHE_TTL`. Audit events carry counts and outcomes, never
 URLs, domains or headers ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)).
 
+**CEP and CNPJ lookups.** `POST /api/v1/tools/br/cep` (`cep`) or `/tools/br/cnpj` (`cnpj`) → validation (`Cep` /
+`Cnpj`, alphanumeric CNPJ included) → `BrLookupService` (cache: CEP 7 days, CNPJ 1 day) → `NetkitClient` → netkit
+`internal/brasilapi`, which calls BrasilAPI over the same public-only dialer. The number is disclosed to BrasilAPI;
+audit events carry only outcome and cached flag ([ADR 0021](../adr/0021-public-brazilian-records-through-brasilapi.md)).
+
 **Build-time SEO and offline.** `vite build` prerenders one HTML file per route (title, description, JSON-LD) and
 writes `sw.js`, `sitemap.xml` and `robots.txt` ([ADR 0014](../adr/0014-build-time-seo-prerender.md),
 [ADR 0015](../adr/0015-offline-first-service-worker.md)). The service worker never touches `/api/`.

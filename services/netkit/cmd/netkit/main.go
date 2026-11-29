@@ -18,6 +18,7 @@ import (
 	"syscall"
 	"time"
 
+	"helpmedev/netkit/internal/brasilapi"
 	"helpmedev/netkit/internal/config"
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/httpapi"
@@ -63,7 +64,7 @@ func run() error {
 
 	resolver := dns.NewUpstreamResolver(cfg.DNSUpstream, cfg.LookupTimeout)
 	service := dns.NewService(resolver, cfg.DNSUpstream, cfg.LookupTimeout, cfg.MaxInFlight)
-	server := httpapi.NewServer(cfg.Addr, httpapi.NewHandler(logger, service, webinspect.NewService(webinspect.Config{Timeout: 12 * time.Second}), rdap.NewService(rdap.Config{Client: safeHTTPClient()}), cfg.Token))
+	server := httpapi.NewServer(cfg.Addr, httpapi.NewHandler(logger, service, webinspect.NewService(webinspect.Config{Timeout: 12 * time.Second}), rdap.NewService(rdap.Config{Client: safeHTTPClient()}), brasilapi.NewService(brasilapi.Config{Client: safeHTTPClient()}), cfg.Token))
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
@@ -120,7 +121,7 @@ func portOf(addr string) string {
 	return ":" + addr
 }
 
-// safeHTTPClient is the client for third-party registries: public addresses only (ADR 0017), HTTPS only, few redirects.
+// safeHTTPClient is the client for third-party registries and BrasilAPI: public addresses only (ADR 0017), HTTPS only, few redirects.
 func safeHTTPClient() *http.Client {
 	return &http.Client{
 		Timeout: 8 * time.Second,

@@ -9,6 +9,8 @@ enum CacheKey: string
 {
     case DnsLookup = 'dns.lookup';
     case DnsReverse = 'dns.reverse';
+    case BrCep = 'br.cep';
+    case BrCnpj = 'br.cnpj';
     case DomainRdap = 'domain.rdap';
     case HealthDependency = 'health.dependency';
     case HealthHeartbeat = 'health.heartbeat';

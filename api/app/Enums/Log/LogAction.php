@@ -7,6 +7,9 @@ namespace App\Enums\Log;
  */
 enum LogAction: string
 {
+    case Br_CepLookupPerformed = 'br.cep_lookup_performed';
+    case Br_CnpjLookupPerformed = 'br.cnpj_lookup_performed';
+
     case Dns_LookupPerformed = 'dns.lookup_performed';
     case Dns_ReversePerformed = 'dns.reverse_performed';
 

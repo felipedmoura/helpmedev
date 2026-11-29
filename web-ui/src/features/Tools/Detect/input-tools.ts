@@ -28,6 +28,8 @@ export const inputToolIds: readonly string[] = [
   'laravel-kit',
   'cpf-validator',
   'cnpj-validator',
+  'cnpj-lookup',
+  'cep-lookup',
   'boleto-validator',
   'nfe-access-key-validator',
   'pix-decoder',

@@ -28,6 +28,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | HAR analyzer — waterfall, filters, slowest/largest requests, errors and a sanitized copy (no cookies or auth headers) to share | Network | Browser |
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT; Reverse DNS (PTR) with forward confirmation | Network | Server (API → netkit) |
 | Domain registration lookup (RDAP) — registrar, status, creation/expiry, name servers and DNSSEC | Network | Server (API → netkit → registry) |
+| CEP and CNPJ lookups — address of a CEP; public Receita Federal record of a CNPJ (numeric or alphanumeric): status, CNAE, address, Simples/MEI, partners. Via BrasilAPI, cached | Validators | Server |
 | HTTP inspector — redirect chain, response headers, missing security headers and TLS certificate of any public URL | Network | Server (API → netkit) |
 | Email authentication check — SPF, DMARC and DKIM records read through the DNS API and explained in plain language | Network | Server (API → netkit) |
 | Brazilian document generators — CPF, CNPJ (incl. alphanumeric), RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration (26 UFs), civil certificates, CEP, bank accounts, cards | Generators | Browser |

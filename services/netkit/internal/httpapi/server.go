@@ -10,6 +10,7 @@ import (
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 	"go.opentelemetry.io/otel/trace"
 
+	"helpmedev/netkit/internal/brasilapi"
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/telemetry"
@@ -35,9 +36,15 @@ type DomainLooker interface {
 	Lookup(ctx context.Context, domain string) (rdap.Result, error)
 }
 
-// NewHandler wires routes and middleware. inspector and registry may be nil, which leaves their routes unregistered.
-func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspector, registry DomainLooker, token string) http.Handler {
-	h := &handlers{logger: logger, dns: lookuper, web: inspector, rdap: registry}
+// BrazilLooker is implemented by *brasilapi.Service.
+type BrazilLooker interface {
+	CEP(ctx context.Context, cep string) (brasilapi.CEPResult, error)
+	CNPJ(ctx context.Context, cnpj string) (brasilapi.CNPJResult, error)
+}
+
+// NewHandler wires routes and middleware. inspector, registry and brazil may be nil, which leaves their routes unregistered.
+func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspector, registry DomainLooker, brazil BrazilLooker, token string) http.Handler {
+	h := &handlers{logger: logger, dns: lookuper, web: inspector, rdap: registry, br: brazil}
 
 	mux := http.NewServeMux()
 	// Liveness probes are not traced: they would drown real traffic.
@@ -51,6 +58,11 @@ func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspecto
 
 	if registry != nil {
 		mux.Handle("POST /v1/rdap/domain", traced("POST /v1/rdap/domain", requireToken(token, http.HandlerFunc(h.lookupRDAP))))
+	}
+
+	if brazil != nil {
+		mux.Handle("POST /v1/br/cep", traced("POST /v1/br/cep", requireToken(token, http.HandlerFunc(h.lookupCEP))))
+		mux.Handle("POST /v1/br/cnpj", traced("POST /v1/br/cnpj", requireToken(token, http.HandlerFunc(h.lookupCNPJ))))
 	}
 
 	return requestID(accessLog(logger, recoverPanics(logger, mux)))

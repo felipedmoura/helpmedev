@@ -11,6 +11,8 @@ describe('detectTools', () => {
     ['2026-11-28T10:00:00Z', 'timestamp-converter'],
     ['529.982.247-25', 'cpf-validator'],
     ['11.222.333/0001-81', 'cnpj-validator'],
+    ['11.222.333/0001-81', 'cnpj-lookup'],
+    ['01001-000', 'cep-lookup'],
     ['#3b82f6', 'color-converter'],
     ['192.168.0.0/24', 'cidr-calculator'],
     ['8.8.8.8', 'reverse-dns'],

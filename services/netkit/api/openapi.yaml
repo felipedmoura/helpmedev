@@ -190,6 +190,78 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  /v1/br/cep:
+    post:
+      summary: Look up a Brazilian postal code (CEP) through BrasilAPI
+      description: |
+        Calls `https://brasilapi.com.br/api/cep/v2/<cep>` with the public-address-only dialer (ADR 0017); the CEP is
+        sent to that third party (ADR 0021). Bodies are capped at 256 KiB and the call is bounded to 8 seconds.
+      security:
+        - internalToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [cep]
+              properties:
+                cep: { type: string, maxLength: 16, examples: ["01001-000"] }
+      responses:
+        "200":
+          description: "`{ cep, state, city, neighborhood?, street?, ibge_city?, latitude?, longitude?, source? }`."
+        "400":
+          description: "`invalid_request` or `invalid_cep`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404":
+          description: "`not_found`: no public record of this CEP."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "502":
+          description: "`upstream_unavailable`: BrasilAPI did not answer correctly."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /v1/br/cnpj:
+    post:
+      summary: Look up a company registration (CNPJ) through BrasilAPI
+      description: |
+        Validates the check digits (numeric and alphanumeric CNPJ) and calls `https://brasilapi.com.br/api/cnpj/v1/<cnpj>`
+        under the same rules as `/v1/br/cep`. Board members (QSA) are returned without the masked CPF.
+      security:
+        - internalToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [cnpj]
+              properties:
+                cnpj: { type: string, maxLength: 24, examples: ["00.000.000/0001-91"] }
+      responses:
+        "200":
+          description: Registration data; see the public API schema `CnpjResult` (without `cached`).
+        "400":
+          description: "`invalid_request` or `invalid_cnpj`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404":
+          description: "`not_found`: no public record of this CNPJ."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "502":
+          description: "`upstream_unavailable`: BrasilAPI did not answer correctly."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
 
 components:
   securitySchemes:

@@ -32,6 +32,8 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `RATE_LIMIT_ROADMAP_VOTE` | `30` | Roadmap votes (and undo) per minute per IP. |
 | `RATE_LIMIT_WEB_INSPECT` | `10` | Requests per minute per IP for the HTTP inspector. |
 | `RATE_LIMIT_DOMAIN_RDAP` / `RDAP_CACHE_TTL` | `10` / `600` | Requests per minute per IP for domain registration lookups, and seconds an answer is cached. |
+| `RATE_LIMIT_BR_LOOKUP` | `20` | Requests per minute per IP for CEP and CNPJ lookups (both routes together). |
+| `BR_CEP_CACHE_TTL` / `BR_CNPJ_CACHE_TTL` | `604800` / `86400` | Seconds a CEP / CNPJ answer is cached ("not found" at most 3600), so each number reaches BrasilAPI at most once per TTL ([ADR 0021](../adr/0021-public-brazilian-records-through-brasilapi.md)). |
 | `DNS_LOOKUP_CACHE_TTL` | `60` | Seconds identical lookups are served from cache. |
 | `HEALTH_HEARTBEAT_MAX_AGE` | `180` | Seconds after which a missing probe marks the queue as down. |
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` | `postgres` / `helpmedev` / `helpmedev` | Set by Compose. |

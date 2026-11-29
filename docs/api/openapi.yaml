@@ -325,6 +325,67 @@ paths:
                 properties:
                   data: { $ref: "#/components/schemas/DomainRdapResult" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
+  /tools/br/cep:
+    post:
+      summary: Address of a Brazilian postal code (CEP)
+      description: |
+        Netkit asks BrasilAPI (ADR 0021), so the CEP is disclosed to that third party. "Not found" is an ordinary
+        outcome (HTTP 200). Answers are cached for `BR_CEP_CACHE_TTL` seconds (default 7 days). Limited, together with
+        the CNPJ lookup, to `RATE_LIMIT_BR_LOOKUP` requests per minute per IP (default 20).
+      operationId: lookupCep
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cep]
+              properties:
+                cep: { type: string, description: 8 digits; dots, dashes and spaces are ignored., examples: ["01001-000"] }
+      responses:
+        "200":
+          description: Lookup completed.
+          headers:
+            Cache-Control: { schema: { type: string, const: "no-store, private" } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/CepResult" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+  /tools/br/cnpj:
+    post:
+      summary: Public registration of a Brazilian company (CNPJ)
+      description: |
+        Netkit asks BrasilAPI (ADR 0021), so the CNPJ is disclosed to that third party. Returns the Receita Federal
+        public record: legal and trade names, status, CNAE activities, address, company phone/e-mail, Simples/MEI and
+        board members (without the masked CPF). Numeric and alphanumeric CNPJs are validated. Cached for
+        `BR_CNPJ_CACHE_TTL` seconds (default 1 day); shares the `RATE_LIMIT_BR_LOOKUP` limit.
+      operationId: lookupCnpj
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cnpj]
+              properties:
+                cnpj: { type: string, description: 14 characters with valid check digits; punctuation is ignored., examples: ["00.000.000/0001-91"] }
+      responses:
+        "200":
+          description: Lookup completed.
+          headers:
+            Cache-Control: { schema: { type: string, const: "no-store, private" } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/CnpjResult" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
   /tools/web/inspect:
     post:
       summary: Inspect a public URL (redirect chain, headers, TLS certificate)
@@ -492,6 +553,68 @@ components:
         nameservers: { type: array, items: { type: string } }
         dnssec: { type: [boolean, "null"], description: "`delegationSigned`; null when the registry does not say." }
         source: { type: [string, "null"], description: Host name of the RDAP server that answered. }
+    CepResult:
+      type: object
+      required: [outcome, cep, cached]
+      properties:
+        outcome: { type: string, enum: [found, not_found] }
+        cep: { type: string, pattern: "^[0-9]{8}$" }
+        cached: { type: boolean }
+        state: { type: [string, "null"] }
+        city: { type: [string, "null"] }
+        neighborhood: { type: [string, "null"] }
+        street: { type: [string, "null"] }
+        ibge_city: { type: [string, "null"] }
+        latitude: { type: [string, "null"] }
+        longitude: { type: [string, "null"] }
+        source: { type: [string, "null"], description: Source BrasilAPI used (correios, open-cep…). }
+    CnpjResult:
+      type: object
+      required: [outcome, cnpj, cached, secondary_activities, address, partners]
+      properties:
+        outcome: { type: string, enum: [found, not_found] }
+        cnpj: { type: string, pattern: "^[0-9A-Z]{12}[0-9]{2}$" }
+        cached: { type: boolean }
+        legal_name: { type: [string, "null"] }
+        trade_name: { type: [string, "null"] }
+        status: { type: [string, "null"], examples: [ATIVA] }
+        status_date: { type: [string, "null"], format: date }
+        status_reason: { type: [string, "null"] }
+        opened_on: { type: [string, "null"], format: date }
+        branch: { type: [string, "null"], examples: [MATRIZ] }
+        legal_nature: { type: [string, "null"] }
+        size: { type: [string, "null"] }
+        share_capital: { type: [number, "null"] }
+        main_activity:
+          type: [object, "null"]
+          properties: { code: { type: string }, description: { type: string } }
+        secondary_activities:
+          type: array
+          items: { type: object, properties: { code: { type: string }, description: { type: string } } }
+        address:
+          type: object
+          properties:
+            street: { type: [string, "null"] }
+            number: { type: [string, "null"] }
+            complement: { type: [string, "null"] }
+            district: { type: [string, "null"] }
+            city: { type: [string, "null"] }
+            state: { type: [string, "null"] }
+            cep: { type: [string, "null"] }
+        phone: { type: [string, "null"] }
+        email: { type: [string, "null"] }
+        simples: { type: [boolean, "null"] }
+        mei: { type: [boolean, "null"] }
+        partners:
+          type: array
+          items:
+            type: object
+            required: [name]
+            properties:
+              name: { type: string }
+              role: { type: [string, "null"] }
+              since: { type: [string, "null"], format: date }
+              age_range: { type: [string, "null"] }
     WebInspectResult:
       type: object
       required: [url, final_url, duration_ms, too_many_redirects, hops]

@@ -11,5 +11,6 @@ enum RateLimit: string
     case DnsLookup = 'dns-lookup';
     case WebInspect = 'web-inspect';
     case DomainRdap = 'domain-rdap';
+    case BrLookup = 'br-lookup';
     case RoadmapVote = 'roadmap-vote';
 }

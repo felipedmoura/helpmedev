@@ -14,6 +14,10 @@ export const routes = {
     board: _('v1', 'roadmap'),
   },
   tools: {
+    br: {
+      cep: _('v1', 'tools', 'br', 'cep'),
+      cnpj: _('v1', 'tools', 'br', 'cnpj'),
+    },
     dns: {
       lookup: _('v1', 'tools', 'dns', 'lookup'),
       reverse: _('v1', 'tools', 'dns', 'reverse'),
