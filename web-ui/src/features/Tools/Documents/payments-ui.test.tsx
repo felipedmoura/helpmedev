@@ -39,3 +39,26 @@ describe('boleto validator', () => {
     expect(within(result).getByText('Invalid')).toBeInTheDocument();
   });
 });
+
+describe('NF-e / CT-e XML viewer', () => {
+  it('shows the sample NF-e and switches to the CT-e sample', async () => {
+    renderApp('/tools/nfe-xml-viewer');
+
+    const summary = await screen.findByRole('region', { name: 'Summary' });
+    expect(summary).toHaveTextContent('NF-e no. 1234 · series 1');
+    expect(within(summary).getByText('Authorized')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: '2 items' })).toHaveTextContent('Teclado mecanico');
+    expect(screen.getByRole('region', { name: 'Totals' })).toHaveTextContent('R$394.90');
+
+    fireEvent.click(screen.getByRole('button', { name: 'CT-e example' }));
+    expect(await screen.findByRole('region', { name: 'Freight' })).toHaveTextContent('Pedagio');
+    expect(screen.getByRole('region', { name: 'General' })).toHaveTextContent('Sao Paulo/SP → Curitiba/PR');
+  });
+
+  it('explains what is wrong with the input', async () => {
+    renderApp('/tools/nfe-xml-viewer');
+
+    fireEvent.change(await screen.findByRole('textbox', { name: 'XML' }), { target: { value: '<root/>' } });
+    expect(screen.getByText(/No NF-e, NFC-e or CT-e found/)).toBeInTheDocument();
+  });
+});

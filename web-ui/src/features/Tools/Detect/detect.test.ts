@@ -22,6 +22,7 @@ describe('detectTools', () => {
     ['@daily', 'cron-explainer'],
     ['SELECT * FROM users', 'sql-formatter'],
     ['<root><a/></root>', 'xml-formatter'],
+    ['<nfeProc><NFe><infNFe Id="NFe1"></infNFe></NFe></nfeProc>', 'nfe-xml-viewer'],
     ['hello%20world', 'url-encoder'],
     ['https://example.com/a?b=1', 'url-encoder'],
     ['SGVsbG8sIHdvcmxkISBIZWxsbw==', 'base64'],

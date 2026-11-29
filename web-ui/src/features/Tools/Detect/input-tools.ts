@@ -20,6 +20,7 @@ export const inputToolIds: readonly string[] = [
   'identifier-case',
   'slugify',
   'xml-formatter',
+  'nfe-xml-viewer',
   'sql-formatter',
   'cpf-validator',
   'cnpj-validator',

@@ -94,6 +94,9 @@ export function detectTools(raw: string): string[] {
     add('sql-formatter');
   }
   if (/^<\?xml|^<[A-Za-z][\w:-]*[\s>/]/.test(text) && text.endsWith('>')) {
+    if (/<infNFe\b|<infCte\b/.test(text)) {
+      add('nfe-xml-viewer');
+    }
     add('xml-formatter');
   }
   if (/%[0-9A-Fa-f]{2}/.test(text) || /^https?:\/\//i.test(text)) {

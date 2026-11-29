@@ -35,6 +35,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | cURL converter (fetch, axios, Python, Laravel Http, Go), CSP analyzer, HTTP status code reference, bcrypt hash and verify, CPF/CNPJ/CEP batch mask | Converters, Security, Network, Text | Browser |
 | QR code generator (SVG/PNG), TOTP/2FA code generator with otpauth URI and QR, business days, add business days and Brazilian national holidays (Easter-based) | Generators, Security, Dates | Browser |
 | Pix BR Code generator (with QR code, PNG/SVG) and decoder (CRC16), boleto validator (bank and utility), NF-e/CT-e access key validator and generator, CNS (SUS card) validator and generator | Generators, Validators | Browser |
+| NF-e / NFC-e / CT-e XML viewer — parties, items, taxes, totals, protocol and consistency checks (key, totals, environment) | Validators | Browser |
 | Test-data generators — people, companies, resumes, names, nicknames, vehicles, license plates, passwords, random numbers, number draw, Lorem Ipsum, images, fancy letters | Generators | Browser |
 | Validators — CPF, CNPJ, RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration, certificates, bank accounts, credit cards (Luhn + brand) | Validators | Browser |
 | Invisible character detector — zero-width, odd spaces, direction marks, control characters and look-alike letters, with a cleaned copy | Text | Browser |

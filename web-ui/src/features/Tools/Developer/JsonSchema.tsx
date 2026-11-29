@@ -156,7 +156,7 @@ export function JsonSchema() {
               <div>
                 <Badge tone="danger">{t('errors', { count: validation.errors.length })}</Badge>
               </div>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="group" aria-label={t('result')}>
                 <table className="w-full text-left text-sm">
                   <thead className="text-ink-muted text-xs">
                     <tr>
