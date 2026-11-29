@@ -90,6 +90,9 @@ export function detectTools(raw: string): string[] {
       // Not JSON: leave it to the other detectors.
     }
   }
+  if (/\(cost=[\d.]+\.\.[\d.]+ rows=\d+|"Node Type":\s*"/.test(text)) {
+    add('postgres-explain');
+  }
   if (/^\s*(select|insert\s+into|update|delete\s+from|with|create\s+table)\b/i.test(text)) {
     add('sql-formatter');
   }

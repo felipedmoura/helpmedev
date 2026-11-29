@@ -21,6 +21,7 @@ describe('detectTools', () => {
     ['*/5 * * * *', 'cron-explainer'],
     ['@daily', 'cron-explainer'],
     ['SELECT * FROM users', 'sql-formatter'],
+    ['Seq Scan on users  (cost=0.00..18.50 rows=850 width=36)', 'postgres-explain'],
     ['<root><a/></root>', 'xml-formatter'],
     ['<nfeProc><NFe><infNFe Id="NFe1"></infNFe></NFe></nfeProc>', 'nfe-xml-viewer'],
     ['hello%20world', 'url-encoder'],

@@ -193,3 +193,18 @@ describe('JSON Schema', () => {
     expect(result).toHaveTextContent('$.id');
   });
 });
+
+describe('PostgreSQL EXPLAIN visualizer', () => {
+  it('shows the sample plan with the slowest nodes and the warnings explained', async () => {
+    renderApp('/tools/postgres-explain');
+
+    const summary = await screen.findByRole('region', { name: 'Summary' });
+    expect(summary).toHaveTextContent('7 nodes');
+    expect(screen.getByRole('region', { name: 'Slowest nodes (own time)' })).toHaveTextContent('Seq Scan');
+    expect(screen.getByRole('region', { name: 'Plan' })).toHaveTextContent('customers_pkey');
+    expect(screen.getByRole('region', { name: 'What the warnings mean' })).toHaveTextContent('Sort on disk');
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Query plan' }), { target: { value: 'hello' } });
+    expect(screen.getByText(/does not look like an EXPLAIN plan/)).toBeInTheDocument();
+  });
+});

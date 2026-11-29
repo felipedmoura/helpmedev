@@ -1,4 +1,5 @@
 import {
+  Gauge,
   Binary,
   Braces,
   CalendarClock,
@@ -2026,6 +2027,204 @@ export const jsonSchema = defineKitTool({
   component: lazyNamed(() => import('./JsonSchema'), 'JsonSchema'),
 });
 
+export const explainVisualizer = defineKitTool({
+  id: 'postgres-explain',
+  category: ToolCategory.Formatters,
+  icon: Gauge,
+  tags: [
+    'explain',
+    'analyze',
+    'postgres',
+    'postgresql',
+    'query plan',
+    'slow query',
+    'index',
+    'seq scan',
+    'performance',
+    'sql',
+    'plano de execução',
+  ],
+  name: fourLocales(
+    'PostgreSQL EXPLAIN Visualizer',
+    'Visualizador de EXPLAIN do PostgreSQL',
+    'Visor de EXPLAIN de PostgreSQL',
+    'Visualiseur EXPLAIN PostgreSQL',
+  ),
+  description: fourLocales(
+    'Paste an EXPLAIN (ANALYZE) plan, text or JSON, and see where the time goes: per-node time, bad estimates, Seq Scans, sorts on disk.',
+    'Cole um plano do EXPLAIN (ANALYZE), em texto ou JSON, e veja para onde vai o tempo: tempo por nó, estimativas ruins, Seq Scans, sort em disco.',
+    'Pega un plan de EXPLAIN (ANALYZE), en texto o JSON, y mira a dónde va el tiempo: tiempo por nodo, malas estimaciones, Seq Scans, ordenación en disco.',
+    'Collez un plan EXPLAIN (ANALYZE), texte ou JSON, et voyez où part le temps : temps par nœud, mauvaises estimations, Seq Scans, tris sur disque.',
+  ),
+  extra: fourLocales(
+    {
+      plan: 'Query plan',
+      sample: 'Example',
+      placeholder: 'Paste the output of EXPLAIN (ANALYZE, BUFFERS) … or EXPLAIN (ANALYZE, FORMAT JSON) …',
+      error_unrecognized:
+        'This does not look like an EXPLAIN plan. Paste the text output (with the -> lines) or FORMAT JSON.',
+      error_json: 'The plan looks like JSON but could not be parsed.',
+      summary: 'Summary',
+      executionTime: 'Execution {{time}}',
+      planningTime: 'Planning {{time}}',
+      nodes_one: '{{count}} node',
+      nodes_other: '{{count}} nodes',
+      notAnalyzed: 'No ANALYZE: costs and estimates only',
+      slowest: 'Slowest nodes (own time)',
+      tree: 'Plan',
+      whatToDo: 'What the warnings mean',
+      neverExecuted: 'never executed',
+      rowsActual: 'rows {{actual}} (est. {{estimated}})',
+      rowsEstimated: 'est. {{rows}} rows',
+      loops_one: '{{count}} loop',
+      loops_other: '{{count}} loops',
+      cost: 'cost {{cost}}',
+      warn_estimate: 'Bad estimate',
+      warn_seqScan: 'Large Seq Scan',
+      warn_filterRemoved: 'Filter discards most rows',
+      warn_diskSort: 'Sort on disk',
+      warn_nestedLoop: 'Many inner loops',
+      warn_hashBatches: 'Hash in batches',
+      tip_estimate:
+        "Actual rows differ 10× or more from the planner's estimate. Run ANALYZE on the tables; for correlated columns, consider CREATE STATISTICS. Bad estimates lead to bad join choices above.",
+      tip_seqScan:
+        'The whole table was read. If the query filters on a few rows, an index on the filtered/joined columns usually helps; for most of the table, a Seq Scan is fine.',
+      tip_filterRemoved:
+        'Most rows read were thrown away by the filter. An index (or a partial index) matching the condition avoids reading them.',
+      tip_diskSort:
+        'The sort did not fit in work_mem and spilled to disk. Raise work_mem for this query, sort fewer rows, or add an index that already returns rows in order.',
+      tip_nestedLoop:
+        'The inner side ran thousands of times. Make sure it uses an index; with many outer rows a Hash Join may be better (check the estimates).',
+      tip_hashBatches:
+        'The hash table did not fit in work_mem and was split into batches. Raise work_mem or reduce the rows/columns being hashed.',
+    },
+    {
+      plan: 'Plano de execução',
+      sample: 'Exemplo',
+      placeholder: 'Cole a saída de EXPLAIN (ANALYZE, BUFFERS) … ou EXPLAIN (ANALYZE, FORMAT JSON) …',
+      error_unrecognized:
+        'Isto não parece um plano de EXPLAIN. Cole a saída em texto (com as linhas ->) ou FORMAT JSON.',
+      error_json: 'O plano parece JSON, mas não pôde ser lido.',
+      summary: 'Resumo',
+      executionTime: 'Execução {{time}}',
+      planningTime: 'Planejamento {{time}}',
+      nodes_one: '{{count}} nó',
+      nodes_other: '{{count}} nós',
+      notAnalyzed: 'Sem ANALYZE: apenas custos e estimativas',
+      slowest: 'Nós mais lentos (tempo próprio)',
+      tree: 'Plano',
+      whatToDo: 'O que os alertas significam',
+      neverExecuted: 'nunca executado',
+      rowsActual: 'linhas {{actual}} (est. {{estimated}})',
+      rowsEstimated: 'est. {{rows}} linhas',
+      loops_one: '{{count}} loop',
+      loops_other: '{{count}} loops',
+      cost: 'custo {{cost}}',
+      warn_estimate: 'Estimativa ruim',
+      warn_seqScan: 'Seq Scan grande',
+      warn_filterRemoved: 'Filtro descarta a maioria',
+      warn_diskSort: 'Sort em disco',
+      warn_nestedLoop: 'Muitos loops internos',
+      warn_hashBatches: 'Hash em lotes',
+      tip_estimate:
+        'As linhas reais diferem 10× ou mais da estimativa do planejador. Rode ANALYZE nas tabelas; para colunas correlacionadas, considere CREATE STATISTICS. Estimativas ruins levam a escolhas de join ruins acima.',
+      tip_seqScan:
+        'A tabela inteira foi lida. Se a consulta filtra poucas linhas, um índice nas colunas filtradas/de join costuma ajudar; para a maior parte da tabela, Seq Scan é normal.',
+      tip_filterRemoved:
+        'A maioria das linhas lidas foi descartada pelo filtro. Um índice (ou índice parcial) que bata com a condição evita lê-las.',
+      tip_diskSort:
+        'O sort não coube no work_mem e foi para o disco. Aumente o work_mem para a consulta, ordene menos linhas ou crie um índice que já devolva na ordem.',
+      tip_nestedLoop:
+        'O lado interno rodou milhares de vezes. Garanta que ele usa índice; com muitas linhas externas, um Hash Join pode ser melhor (confira as estimativas).',
+      tip_hashBatches:
+        'A tabela hash não coube no work_mem e foi dividida em lotes. Aumente o work_mem ou reduza as linhas/colunas no hash.',
+    },
+    {
+      plan: 'Plan de ejecución',
+      sample: 'Ejemplo',
+      placeholder: 'Pega la salida de EXPLAIN (ANALYZE, BUFFERS) … o EXPLAIN (ANALYZE, FORMAT JSON) …',
+      error_unrecognized:
+        'Esto no parece un plan de EXPLAIN. Pega la salida en texto (con las líneas ->) o FORMAT JSON.',
+      error_json: 'El plan parece JSON, pero no se pudo leer.',
+      summary: 'Resumen',
+      executionTime: 'Ejecución {{time}}',
+      planningTime: 'Planificación {{time}}',
+      nodes_one: '{{count}} nodo',
+      nodes_other: '{{count}} nodos',
+      notAnalyzed: 'Sin ANALYZE: solo costes y estimaciones',
+      slowest: 'Nodos más lentos (tiempo propio)',
+      tree: 'Plan',
+      whatToDo: 'Qué significan las alertas',
+      neverExecuted: 'nunca ejecutado',
+      rowsActual: 'filas {{actual}} (est. {{estimated}})',
+      rowsEstimated: 'est. {{rows}} filas',
+      loops_one: '{{count}} bucle',
+      loops_other: '{{count}} bucles',
+      cost: 'coste {{cost}}',
+      warn_estimate: 'Mala estimación',
+      warn_seqScan: 'Seq Scan grande',
+      warn_filterRemoved: 'El filtro descarta casi todo',
+      warn_diskSort: 'Ordenación en disco',
+      warn_nestedLoop: 'Muchos bucles internos',
+      warn_hashBatches: 'Hash por lotes',
+      tip_estimate:
+        'Las filas reales difieren 10× o más de la estimación del planificador. Ejecuta ANALYZE en las tablas; para columnas correlacionadas, considera CREATE STATISTICS. Las malas estimaciones llevan a malas elecciones de join.',
+      tip_seqScan:
+        'Se leyó toda la tabla. Si la consulta filtra pocas filas, un índice en las columnas filtradas o de join suele ayudar; para casi toda la tabla, un Seq Scan es normal.',
+      tip_filterRemoved:
+        'La mayoría de las filas leídas se descartó en el filtro. Un índice (o índice parcial) que coincida con la condición evita leerlas.',
+      tip_diskSort:
+        'La ordenación no cupo en work_mem y pasó a disco. Sube work_mem para la consulta, ordena menos filas o crea un índice que ya devuelva el orden.',
+      tip_nestedLoop:
+        'El lado interno se ejecutó miles de veces. Asegúrate de que use un índice; con muchas filas externas, un Hash Join puede ser mejor (revisa las estimaciones).',
+      tip_hashBatches:
+        'La tabla hash no cupo en work_mem y se dividió en lotes. Sube work_mem o reduce las filas/columnas del hash.',
+    },
+    {
+      plan: 'Plan d’exécution',
+      sample: 'Exemple',
+      placeholder: 'Collez la sortie de EXPLAIN (ANALYZE, BUFFERS) … ou EXPLAIN (ANALYZE, FORMAT JSON) …',
+      error_unrecognized:
+        'Cela ne ressemble pas à un plan EXPLAIN. Collez la sortie texte (avec les lignes ->) ou FORMAT JSON.',
+      error_json: 'Le plan ressemble à du JSON mais n’a pas pu être lu.',
+      summary: 'Résumé',
+      executionTime: 'Exécution {{time}}',
+      planningTime: 'Planification {{time}}',
+      nodes_one: '{{count}} nœud',
+      nodes_other: '{{count}} nœuds',
+      notAnalyzed: 'Sans ANALYZE : coûts et estimations seulement',
+      slowest: 'Nœuds les plus lents (temps propre)',
+      tree: 'Plan',
+      whatToDo: 'Ce que signifient les alertes',
+      neverExecuted: 'jamais exécuté',
+      rowsActual: 'lignes {{actual}} (est. {{estimated}})',
+      rowsEstimated: 'est. {{rows}} lignes',
+      loops_one: '{{count}} boucle',
+      loops_other: '{{count}} boucles',
+      cost: 'coût {{cost}}',
+      warn_estimate: 'Mauvaise estimation',
+      warn_seqScan: 'Gros Seq Scan',
+      warn_filterRemoved: 'Le filtre rejette presque tout',
+      warn_diskSort: 'Tri sur disque',
+      warn_nestedLoop: 'Beaucoup de boucles internes',
+      warn_hashBatches: 'Hash par lots',
+      tip_estimate:
+        'Les lignes réelles diffèrent de 10× ou plus de l’estimation du planificateur. Lancez ANALYZE sur les tables ; pour des colonnes corrélées, envisagez CREATE STATISTICS. De mauvaises estimations mènent à de mauvais choix de jointure.',
+      tip_seqScan:
+        'Toute la table a été lue. Si la requête filtre peu de lignes, un index sur les colonnes filtrées ou de jointure aide souvent ; pour la majeure partie de la table, un Seq Scan est normal.',
+      tip_filterRemoved:
+        'La plupart des lignes lues ont été rejetées par le filtre. Un index (ou index partiel) correspondant à la condition évite de les lire.',
+      tip_diskSort:
+        'Le tri n’a pas tenu dans work_mem et a débordé sur disque. Augmentez work_mem pour la requête, triez moins de lignes ou ajoutez un index qui renvoie déjà l’ordre.',
+      tip_nestedLoop:
+        'Le côté interne s’est exécuté des milliers de fois. Vérifiez qu’il utilise un index ; avec beaucoup de lignes externes, un Hash Join peut être meilleur (vérifiez les estimations).',
+      tip_hashBatches:
+        'La table de hachage n’a pas tenu dans work_mem et a été découpée en lots. Augmentez work_mem ou réduisez les lignes/colonnes hachées.',
+    },
+  ),
+  component: lazyNamed(() => import('./ExplainVisualizer'), 'ExplainVisualizer'),
+});
+
 export const developerTools = [
   yamlJson,
   csvJson,
@@ -2037,6 +2236,7 @@ export const developerTools = [
   slugify,
   xmlFormatter,
   sqlFormatter,
+  explainVisualizer,
   textDiff,
   cronExplainer,
   colorConverter,
