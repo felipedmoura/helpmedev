@@ -32,6 +32,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | Pix BR Code generator (with QR code, PNG/SVG) and decoder (CRC16), boleto validator (bank and utility), NF-e/CT-e access key validator and generator, CNS (SUS card) validator and generator | Generators, Validators | Browser |
 | Test-data generators — people, companies, resumes, names, nicknames, vehicles, license plates, passwords, random numbers, number draw, Lorem Ipsum, images, fancy letters | Generators | Browser |
 | Validators — CPF, CNPJ, RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration, certificates, bank accounts, credit cards (Luhn + brand) | Validators | Browser |
+| Invisible character detector — zero-width, odd spaces, direction marks, control characters and look-alike letters, with a cleaned copy | Text | Browser |
 | Text functions — sort, counters, word occurrences, text to HTML, cut, split, character info, reverse, case, number in words, remove accents, `\n` replace, spell checker, custom letters, symbols | Text | Browser |
 | Math — online calculator, percentage, rule of three, remainder, GCD, LCM, factorization, Roman numerals | Math | Browser |
 | Geometry — areas of 13 plane shapes (circle, square, rectangle, triangle, polygons, rhombus, trapezoid, ellipse, annulus, sector…) | Geometry | Browser |

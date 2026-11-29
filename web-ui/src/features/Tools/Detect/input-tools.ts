@@ -14,6 +14,7 @@ export const inputToolIds: readonly string[] = [
   'json-to-types',
   'jsonpath',
   'escape-text',
+  'invisible-characters',
   'identifier-case',
   'slugify',
   'xml-formatter',

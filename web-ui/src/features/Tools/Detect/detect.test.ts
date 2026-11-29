@@ -14,6 +14,7 @@ describe('detectTools', () => {
     ['#3b82f6', 'color-converter'],
     ['192.168.0.0/24', 'cidr-calculator'],
     ['8.8.8.8', 'reverse-dns'],
+    ['user\u200B@example.com', 'invisible-characters'],
     ['*/5 * * * *', 'cron-explainer'],
     ['@daily', 'cron-explainer'],
     ['SELECT * FROM users', 'sql-formatter'],

@@ -17,6 +17,9 @@ export function detectTools(raw: string): string[] {
       }
     }
   };
+  if (/[\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF\u00A0]/.test(raw)) {
+    add('invisible-characters');
+  }
   const digits = text.replace(/[\s.\-/]/g, '');
 
   if (/^eyJ[\w-]+\.eyJ[\w-]+\.[\w-]*$/.test(text)) {
