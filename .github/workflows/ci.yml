@@ -80,6 +80,27 @@ jobs:
       - name: Dependency audit
         run: npm audit --omit=dev --audit-level=high
 
+  core:
+    name: "@helpmedev/core (package and CLI)"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/core
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: packages/core/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Type check
+        run: npm run typecheck
+      - name: Build and test (library, CLI, declarations)
+        run: npm test
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
   netkit:
     name: netkit (Go)
     runs-on: ubuntu-latest

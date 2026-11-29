@@ -10,7 +10,7 @@ export function ToolToolbar({ children, className }: { children: ReactNode; clas
   return (
     <div
       className={cx(
-        'flex flex-wrap items-end gap-3 [&>[data-checkbox]]:min-w-44 [&>[data-checkbox]]:flex-[1_1_11rem] [&>[data-field]]:min-w-40 [&>[data-field]]:flex-[1_1_11rem]',
+        'flex flex-wrap items-end gap-3 has-[[data-field-hint]]:pb-6 [&>[data-checkbox]]:min-w-44 [&>[data-checkbox]]:flex-[1_1_11rem] [&>[data-field]]:relative [&>[data-field]]:min-w-40 [&>[data-field]]:flex-[1_1_11rem] [&>[data-field]>[data-field-hint]]:absolute [&>[data-field]>[data-field-hint]]:inset-x-0 [&>[data-field]>[data-field-hint]]:top-full [&>[data-field]>[data-field-hint]]:mt-1.5',
         className,
       )}
     >

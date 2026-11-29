@@ -200,7 +200,7 @@ export function Field({
       </label>
       {children({ id, 'aria-describedby': describedBy, ...(error ? { 'aria-invalid': true } : {}) })}
       {hint && !error && (
-        <p id={hintId} className="text-ink-muted text-xs">
+        <p id={hintId} data-field-hint className="text-ink-muted text-xs">
           {hint}
         </p>
       )}

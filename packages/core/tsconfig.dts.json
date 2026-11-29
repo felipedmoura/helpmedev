@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist/types",
+    "rootDir": "../..",
+    "composite": false
+  },
+  "include": [
+    "src",
+    "../../web-ui/src/types/json-raw.d.ts"
+  ],
+  "exclude": [
+    "../../web-ui/src/**/*.test.ts",
+    "../../web-ui/src/**/*.test.tsx"
+  ]
+}

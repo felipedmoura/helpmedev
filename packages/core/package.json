@@ -1,0 +1,30 @@
+{
+  "name": "@helpmedev/core",
+  "version": "0.1.0",
+  "description": "HelpMeDev's developer-tool logic as a library and CLI: Brazilian documents, Pix, boleto, cron, CIDR, JWT, hashes, converters and more.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "bin": { "helpmedev": "./bin/helpmedev.mjs" },
+  "files": ["dist", "bin", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/core.test.mjs"
+  },
+  "dependencies": {
+    "sql-formatter": "^15.10.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "rolldown": "^1.3.4",
+    "typescript": "~6.0.3"
+  }
+}

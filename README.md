@@ -39,6 +39,23 @@ Tools process your input **locally** whenever possible; the few that need a serv
 Plus **Resources** (curated documentation and references) and **Discover** (libraries, frameworks, public APIs and
 projects), searchable and filterable, with content maintained in Git.
 
+## Use it from code or the terminal
+
+The same validated logic as the web tools is available as a package and a CLI, built from this repository
+([ADR 0018](docs/adr/0018-core-package-and-cli.md)):
+
+```bash
+npx @helpmedev/core cpf generate --count 5
+npx @helpmedev/core pix decode "000201…"
+npx @helpmedev/core cron "*/15 9-17 * * 1-5" --count 3
+```
+
+```ts
+import { isValidCnpj, buildPix, businessDaysBetween } from '@helpmedev/core';
+```
+
+See [packages/core](packages/core/README.md). Build it with `make core`.
+
 ## Quick start
 
 Requires Docker with Compose v2.

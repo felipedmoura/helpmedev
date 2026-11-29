@@ -68,6 +68,9 @@ format: ## Apply formatters
 e2e: ## Playwright against the running dev stack
 	$(COMPOSE) --profile e2e run --rm e2e
 
+core: ## Build and test the @helpmedev/core package and CLI (needs Node 24)
+	cd packages/core && npm ci --no-audit --no-fund && npm test
+
 check-links: ## Verify every catalog URL still answers (network)
 	node scripts/check-links.mjs
 

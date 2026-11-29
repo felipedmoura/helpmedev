@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [
+      "node"
+    ],
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "paths": {
+      "_enums/*": [
+        "../../web-ui/src/enums/*"
+      ],
+      "_features/*": [
+        "../../web-ui/src/features/*"
+      ],
+      "_utils/*": [
+        "../../web-ui/src/utils/*"
+      ],
+      "yaml": [
+        "./node_modules/yaml"
+      ],
+      "sql-formatter": [
+        "./node_modules/sql-formatter"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../../web-ui/src/types/json-raw.d.ts"
+  ]
+}
