@@ -142,3 +142,19 @@ describe('docker run to compose', () => {
     expect(output.value).toContain('- 8080:80');
   });
 });
+
+describe('redactor', () => {
+  it('masks the sample and lets groups be turned off', async () => {
+    renderApp('/tools/redactor');
+
+    const output = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Redacted' });
+    expect(output.value).toContain('[EMAIL_1]');
+    expect(output.value).toContain('postgres://app:[URL_PASSWORD_1]@db.internal');
+    expect(output.value).not.toContain('AKIAIOSFODNN7EXAMPLE');
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'E-mails' }));
+    expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Redacted' }).value).toContain(
+      'ana.souza@example.com',
+    );
+  });
+});

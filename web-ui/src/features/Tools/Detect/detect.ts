@@ -65,6 +65,13 @@ export function detectTools(raw: string): string[] {
   if (/^(sudo\s+)?docker\s+(container\s+)?run\s/.test(text)) {
     add('docker-compose-converter');
   }
+  if (
+    /AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abprs]-|-----BEGIN [A-Z ]*PRIVATE KEY|sk_live_|(password|secret|token)\s*[=:]/i.test(
+      text,
+    )
+  ) {
+    add('redactor');
+  }
   if (/^curl\s/.test(text)) {
     add('curl-converter');
   }

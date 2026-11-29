@@ -14,6 +14,7 @@ describe('detectTools', () => {
     ['#3b82f6', 'color-converter'],
     ['192.168.0.0/24', 'cidr-calculator'],
     ['8.8.8.8', 'reverse-dns'],
+    ['DB_PASSWORD=hunter2\nAWS=AKIAIOSFODNN7EXAMPLE', 'redactor'],
     ['docker run -p 80:80 nginx', 'docker-compose-converter'],
     ['user\u200B@example.com', 'invisible-characters'],
     ['*/5 * * * *', 'cron-explainer'],
