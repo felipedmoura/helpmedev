@@ -304,6 +304,7 @@
     "voteShort": "Voter",
     "voted": "Voté",
     "srVote": "pour « {{title}} »",
-    "srUnvote": "pour « {{title}} » : appuyez pour retirer votre vote"
+    "srUnvote": "pour « {{title}} » : appuyez pour retirer votre vote",
+    "issueLanguage": "Langue"
   }
 }

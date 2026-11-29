@@ -304,6 +304,7 @@
     "voteShort": "Votar",
     "voted": "Votado",
     "srVote": "em “{{title}}”",
-    "srUnvote": "em “{{title}}”: pressione para remover seu voto"
+    "srUnvote": "em “{{title}}”: pressione para remover seu voto",
+    "issueLanguage": "Idioma"
   }
 }

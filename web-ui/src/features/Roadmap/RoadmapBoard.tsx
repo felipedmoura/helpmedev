@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 
 import { useRoadmap, useRoadmapVote } from '_api/hooks/roadmap';
 import { repositoryUrl } from '_config';
+import { fallbackLocale, LocaleInfo, locales } from '_enums/Locale';
 import { RoadmapStatus, RoadmapStatusInfo, roadmapStatuses } from '_enums/RoadmapStatus';
 import { useDocumentTitle } from '_hooks/app/useDocumentTitle';
 import { LoadingState, MessageState } from '_layout/states';
@@ -14,7 +15,7 @@ import { Alert, Button, Chip, Eyebrow, Heading, Text } from '_ui';
 import { describeApiError } from '_utils/api-errors';
 import { cx } from '_utils/cx';
 
-import { filterByTag, groupByStatus, progressOf, suggestionUrl, tagsOf, type Progress } from './board';
+import { filterByTag, groupByStatus, issueDraft, progressOf, suggestionUrl, tagsOf, type Progress } from './board';
 import { RoadmapCard } from './RoadmapCard';
 
 /** On a phone the columns stack: what is happening now comes first, shipped history last. Tailwind needs literal classes. */
@@ -29,7 +30,7 @@ const mobileOrder: Record<RoadmapStatus, string> = {
 const DONE_PREVIEW = 5;
 
 export function RoadmapBoard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const roadmap = useRoadmap();
   const vote = useRoadmapVote();
   const { voted, record } = useVoter();
@@ -42,7 +43,14 @@ export function RoadmapBoard() {
   const visible = useMemo(() => filterByTag(items, tag), [items, tag]);
   const groups = useMemo(() => groupByStatus(visible), [visible]);
   const tags = useMemo(() => tagsOf(items), [items]);
-  const suggest = suggestionUrl(repositoryUrl, t('roadmap.issueTitle'), t('roadmap.issueBody'));
+  const code = locales.find((locale) => locale === i18n.resolvedLanguage) ?? fallbackLocale;
+  const suggest = suggestionUrl(
+    repositoryUrl,
+    issueDraft(
+      { code, flag: LocaleInfo[code].flag, nativeName: LocaleInfo[code].nativeName },
+      { title: t('roadmap.issueTitle'), languageLabel: t('roadmap.issueLanguage'), body: t('roadmap.issueBody') },
+    ),
+  );
 
   const onVote = (item: RoadmapItem, add: boolean) => {
     setBusy(item.slug);

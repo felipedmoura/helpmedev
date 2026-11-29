@@ -49,8 +49,29 @@ export function progressOf(items: readonly RoadmapItem[]): Progress {
   };
 }
 
+export interface IssueDraft {
+  title: string;
+  body: string;
+  labels: string[];
+}
+
+/**
+ * The pre-filled issue for an idea. The flag and language are in the title, the first body line and a `lang:<code>` label, so
+ * maintainers can tell at a glance which language the person wrote in (and answer in it).
+ */
+export function issueDraft(
+  locale: { code: string; flag: string; nativeName: string },
+  text: { title: string; languageLabel: string; body: string },
+): IssueDraft {
+  return {
+    title: `${locale.flag} ${text.title}`,
+    body: `**${text.languageLabel}:** ${locale.flag} ${locale.nativeName} (\`${locale.code}\`)\n\n${text.body}`,
+    labels: ['idea', `lang:${locale.code}`],
+  };
+}
+
 /** Pre-filled "new issue" link for the repository, or undefined when no valid https repository URL is configured. */
-export function suggestionUrl(repository: string | undefined, title: string, body: string): string | undefined {
+export function suggestionUrl(repository: string | undefined, draft: IssueDraft): string | undefined {
   try {
     const url = new URL(repository ?? '');
 
@@ -59,7 +80,11 @@ export function suggestionUrl(repository: string | undefined, title: string, bod
     }
 
     url.pathname = `${url.pathname.replace(/\/+$/, '')}/issues/new`;
-    url.search = new URLSearchParams({ labels: 'idea', title, body }).toString();
+    url.search = new URLSearchParams({
+      labels: draft.labels.join(','),
+      title: draft.title,
+      body: draft.body,
+    }).toString();
 
     return url.toString();
   } catch {

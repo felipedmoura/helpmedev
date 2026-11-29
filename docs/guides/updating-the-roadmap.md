@@ -32,7 +32,10 @@ and vote on cards; nothing they write is stored by us ([ADR 0020](../adr/0020-ro
 
 ## Workflow
 
-1. A visitor opens a pre-filled issue with the **Suggest an idea** button (needs `VITE_REPOSITORY_URL`).
+1. A visitor opens a pre-filled issue with the **Suggest an idea** button (needs `VITE_REPOSITORY_URL`). The issue is marked with the
+   visitor's language so you can recognize it at a glance and answer in it: a flag in the title (🇺🇸 🇧🇷 🇪🇸 🇫🇷), a first line such as
+   `**Idioma:** 🇧🇷 Português (`pt`)`, and the labels `idea` and `lang:en|pt|es|fr`. Create those labels once in the repository
+   (GitHub ignores labels that do not exist when someone without write access opens the issue).
 2. You triage it. If it is worth tracking, add an `idea` (or `planned`) item to `roadmap.json` with the issue link.
 3. Move it along by changing `status` in a pull request; set `shipped_on` when it ships.
 4. Deploys run `php artisan roadmap:sync` (the `migrate` service) and the board updates. Locally:

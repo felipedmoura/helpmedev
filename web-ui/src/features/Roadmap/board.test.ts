@@ -1,7 +1,7 @@
 import { RoadmapStatus } from '_enums/RoadmapStatus';
 import type { RoadmapItem } from '_models/Roadmap';
 
-import { filterByTag, formatShipped, groupByStatus, progressOf, suggestionUrl, tagsOf } from './board';
+import { filterByTag, formatShipped, groupByStatus, issueDraft, progressOf, suggestionUrl, tagsOf } from './board';
 
 const item = (slug: string, status: RoadmapStatus, tags: string[] = []): RoadmapItem => ({
   slug,
@@ -43,13 +43,34 @@ describe('roadmap board helpers', () => {
     });
   });
 
-  it('builds a pre-filled issue link only for https repositories', () => {
-    const url = suggestionUrl('https://github.com/acme/helpmedev/', 'Idea: ', 'What & why?');
+  it('puts the flag and language of the writer in the issue, in its title, body and label', () => {
+    const draft = issueDraft(
+      { code: 'pt', flag: '🇧🇷', nativeName: 'Português' },
+      { title: 'Ideia: ', languageLabel: 'Idioma', body: '## O que?' },
+    );
 
-    expect(url).toBe('https://github.com/acme/helpmedev/issues/new?labels=idea&title=Idea%3A+&body=What+%26+why%3F');
-    expect(suggestionUrl(undefined, 'a', 'b')).toBeUndefined();
-    expect(suggestionUrl('http://insecure.example', 'a', 'b')).toBeUndefined();
-    expect(suggestionUrl('javascript:alert(1)', 'a', 'b')).toBeUndefined();
+    expect(draft).toEqual({
+      title: '🇧🇷 Ideia: ',
+      body: '**Idioma:** 🇧🇷 Português (`pt`)\n\n## O que?',
+      labels: ['idea', 'lang:pt'],
+    });
+  });
+
+  it('builds a pre-filled issue link only for https repositories', () => {
+    const draft = {
+      title: '🇺🇸 Idea: ',
+      body: '**Language:** 🇺🇸 English (`en`)\n\nWhat & why?',
+      labels: ['idea', 'lang:en'],
+    };
+    const url = new URL(suggestionUrl('https://github.com/acme/helpmedev/', draft) ?? '');
+
+    expect(url.origin + url.pathname).toBe('https://github.com/acme/helpmedev/issues/new');
+    expect(url.searchParams.get('labels')).toBe('idea,lang:en');
+    expect(url.searchParams.get('title')).toBe('🇺🇸 Idea: ');
+    expect(url.searchParams.get('body')).toContain('What & why?');
+    expect(suggestionUrl(undefined, draft)).toBeUndefined();
+    expect(suggestionUrl('http://insecure.example', draft)).toBeUndefined();
+    expect(suggestionUrl('javascript:alert(1)', draft)).toBeUndefined();
   });
 
   it('formats calendar dates without shifting the day', () => {
