@@ -22,8 +22,11 @@ cidr('192.168.10.37/22')?.network; // '192.168.8.0'
 Brazilian documents (CPF, CNPJ incl. alphanumeric, PIS, CNH, RENAVAM, CEP, voter ID, CNS, masks), Pix BR Code, boleto,
 NF-e access keys, holidays and business days, cron, CIDR, colors and WCAG contrast, number bases, data sizes,
 ULID/NanoID/KSUID, TOTP, JWT decoding, hashes, JSON/YAML/CSV converters, JSON to types, escaping, identifiers, SQL
-formatting, diff, cURL conversion, CSP and SPF/DKIM/DMARC analysis. Not included on purpose: anything that needs a DOM
-(XML formatting, QR) or the network (DNS, HTTP inspection).
+formatting, diff, cURL conversion, CSP and SPF/DKIM/DMARC analysis, semver ranges (npm/Composer), `docker run` ⇄ Compose,
+time zones, sensitive-data redaction, layered decoding, invisible characters, PostgreSQL EXPLAIN, HAR and log parsing,
+and the Laravel generators (CREATE TABLE or JSON → migration, model, FormRequest, Resource, Factory). Not included on
+purpose: anything that needs a DOM (XML formatting, NF-e XML, QR), a validator with dependencies (JSON Schema) or the
+network (DNS, HTTP inspection, CEP/CNPJ).
 
 ## CLI
 

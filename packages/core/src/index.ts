@@ -50,6 +50,18 @@ export { convertDataSize, parseInBase, toBase } from '../../../web-ui/src/featur
 export { ksuid, nanoId, ulid } from '../../../web-ui/src/features/Tools/Developer/ids';
 export { base32Decode, base32Encode, hotp, otpauthUri, randomSecret, totp } from '../../../web-ui/src/features/Tools/Developer/totp';
 export { analyzeDkim, analyzeDmarc, analyzeSpf } from '../../../web-ui/src/features/Tools/EmailAuth/emailAuth';
+export { analyze as analyzeSemver, compare as compareVersions, parseRange, parseVersion, satisfies, type Dialect } from '../../../web-ui/src/features/Tools/Developer/semver';
+export { composeToRun, runToCompose } from '../../../web-ui/src/features/Tools/Developer/docker';
+export { redact, redactGroups, type RedactGroup, type RedactResult } from '../../../web-ui/src/features/Tools/Developer/redact';
+export { decodeLayers, type Decoded } from '../../../web-ui/src/features/Tools/Developer/decode';
+export { parseExplain, type ExplainPlan, type PlanNode } from '../../../web-ui/src/features/Tools/Developer/explain';
+export { filterEntries as filterHarEntries, parseHar, sanitizeHar, type HarEntry, type HarSummary } from '../../../web-ui/src/features/Tools/Developer/har';
+export { filterLogs, parseLogfmt, parseLogs, topMessages, type LogEntry } from '../../../web-ui/src/features/Tools/Developer/logs';
+export { parseCreateTable } from '../../../web-ui/src/features/Tools/Developer/laravel/ddl';
+export { tableFromJson } from '../../../web-ui/src/features/Tools/Developer/laravel/fromJson';
+export { generateAll as generateLaravel, type GeneratedFile } from '../../../web-ui/src/features/Tools/Developer/laravel/generate';
+export { cleanText, findSpecialChars, type SpecialChar } from '../../../web-ui/src/features/Tools/Strings/invisible';
+export { fromZonedTime, isDaylightSaving, offsetMinutes, viewIn } from '../../../web-ui/src/features/Tools/Dates/timezones';
 
 // Tokens, hashes, JSON
 export { decodeJwt, tokenStatus } from '../../../web-ui/src/features/Tools/JwtDecoder/jwt';

@@ -13,13 +13,17 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 async function expectNoViolations(page: Page) {
   // Entrance animations fade content in; axe would measure contrast mid-fade and report false positives.
   // Infinite animations (the logo) never finish, so only finite ones are awaited.
+  // Bounded: a paused animation never settles and would otherwise hang the whole run.
   await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
-        .map((animation) => animation.finished.catch(() => undefined)),
-    ),
+    Promise.race([
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+          .map((animation) => animation.finished.catch(() => undefined)),
+      ),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]),
   );
 
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
@@ -53,10 +57,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
     test.use({ colorScheme });
 
     test('every page passes axe WCAG 2.2 AA checks', async ({ page }) => {
-      // ~110 pages per color scheme.
-      test.setTimeout(480_000);
+      const paths = await discoverPaths(page);
 
-      for (const path of await discoverPaths(page)) {
+      // About 4 s per page on the dev server, with headroom; the catalog keeps growing.
+      test.setTimeout(Math.max(480_000, paths.length * 8_000));
+
+      for (const path of paths) {
         await test.step(path, async () => {
           await page.goto(path);
           await page.getByRole('main').waitFor();

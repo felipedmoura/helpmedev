@@ -14,6 +14,21 @@ test('exports the documented API', () => {
   }
 });
 
+test('developer tools added in 2026-11', async () => {
+  assert.equal(core.satisfies(core.parseVersion('1.4.2'), core.parseRange('^1.2', 'npm').sets), true);
+  assert.match(core.runToCompose('docker run -d -p 8080:80 --name web nginx:1.27').output ?? '', /8080:80/);
+  assert.equal(core.redact('mail ana@example.com', new Set(core.redactGroups)).text, 'mail [EMAIL_1]');
+  assert.equal(core.findSpecialChars('a\u200Bb').length, 1);
+  assert.equal(core.parseExplain('Seq Scan on users  (cost=0.00..18.50 rows=850 width=36)').ok, true);
+  assert.equal(core.parseLogs('{"level":"error","msg":"x"}')[0].level, 'error');
+  assert.equal(core.parseHar('{"log":{"entries":[]}}').ok, true);
+
+  const table = core.parseCreateTable('CREATE TABLE posts (id bigserial primary key, title varchar(120) not null)');
+  assert.equal(table.ok, true);
+  assert.match(core.generateLaravel(table.table)[0].code, /\$table->string\('title', 120\);/);
+  assert.equal((await core.decodeLayers('aGVsbG8gd29ybGQ=')).final, 'hello world');
+});
+
 test('documents', () => {
   assert.equal(core.isValidCpf('529.982.247-25'), true);
   assert.equal(core.isValidCpf('111.111.111-11'), false);
