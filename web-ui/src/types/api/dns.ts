@@ -4,3 +4,7 @@ export interface DnsLookupReq {
   hostname: string;
   types: DnsRecordType[];
 }
+
+export interface DnsReverseReq {
+  ip: string;
+}

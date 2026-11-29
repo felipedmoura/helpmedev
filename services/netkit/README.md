@@ -16,6 +16,8 @@ It is reachable only from the API on the internal Docker network ([ADR 0005](../
 - Bound every lookup with a deadline and the number of concurrent upstream queries.
 - Report a per-type status (`ok`, `no_records`, `not_found`, `timeout`, `failed`) instead of failing whole requests.
 
+- **Reverse DNS**: PTR lookup of public addresses with forward confirmation (`internal/dns`); the shared address filter lives
+  in `internal/netguard`.
 - **Inspect URLs** (`internal/webinspect`): GET without reading bodies, up to 5 redirects followed manually, headers and
   TLS certificate (trust, expiry, SANs, key) per hop. The host is resolved here and only public addresses are dialed.
 - **Look up domain registration** (`internal/rdap`): finds the TLD's RDAP server in the IANA bootstrap file (cached 24 h,
@@ -29,11 +31,12 @@ Not its job: rate limiting, caching, localization, auditing — the API handles 
 |---|---|---|---|
 | GET | `/healthz` | none | Liveness. |
 | POST | `/v1/dns/lookup` | `X-Internal-Token` when configured | `{ "hostname": "example.com", "types": ["A", "MX"] }` |
+| POST | `/v1/dns/reverse` | same | `{ "ip": "1.1.1.1" }`: PTR names, each with `confirmed` (resolves back to the IP) |
 | POST | `/v1/web/inspect` | same | `{ "url": "https://example.com" }`: hops with status, headers, TLS; fetch failures are per-hop `error` codes |
 | POST | `/v1/rdap/domain` | same | `{ "domain": "example.com" }`: registrar, status, dates, name servers, DNSSEC |
 
 Errors: `{"error": {"code": "...", "message": "..."}}` with `invalid_request`, `invalid_hostname`,
-`invalid_types`, `invalid_url`, `invalid_domain` (400), `unauthorized` (401), `not_found` (404, RDAP: unregistered),
+`invalid_types`, `invalid_url`, `invalid_domain`, `invalid_ip` (400), `unauthorized` (401), `not_found` (404, RDAP: unregistered),
 `payload_too_large` (413), `unsupported_tld` (422, RDAP), `internal_error` (500), `registry_unavailable` (502).
 
 Hostnames accept one leading-underscore service label (`_dmarc`, `_domainkey`); `my_host.com` is still rejected.

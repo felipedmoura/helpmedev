@@ -8,6 +8,7 @@ namespace App\Enums;
 enum CacheKey: string
 {
     case DnsLookup = 'dns.lookup';
+    case DnsReverse = 'dns.reverse';
     case DomainRdap = 'domain.rdap';
     case HealthDependency = 'health.dependency';
     case HealthHeartbeat = 'health.heartbeat';

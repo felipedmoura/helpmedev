@@ -23,6 +23,35 @@ type lookupRequest struct {
 	Types    []dns.RecordType `json:"types"`
 }
 
+type reverseRequest struct {
+	IP string `json:"ip"`
+}
+
+func (h *handlers) reverseDNS(w http.ResponseWriter, r *http.Request) {
+	var req reverseRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with ip")
+
+		return
+	}
+
+	result, err := h.dns.Reverse(r.Context(), req.IP)
+
+	switch {
+	case errors.Is(err, dns.ErrInvalidIP):
+		writeError(w, http.StatusBadRequest, "invalid_ip", err.Error())
+	case err != nil:
+		h.logger.ErrorContext(r.Context(), "reverse dns failed", "error", err)
+		writeError(w, http.StatusInternalServerError, "internal_error", "lookup failed")
+	default:
+		writeJSON(w, http.StatusOK, result)
+	}
+}
+
 type inspectRequest struct {
 	URL string `json:"url"`
 }

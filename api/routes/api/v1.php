@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Route;
     Route::prefix('tools')->group(static function () {
         Route::prefix('dns')->controller(DnsController::class)->group(static function () {
             Route::post('lookup', 'lookup')->middleware('throttle:'.RateLimit::DnsLookup->value);
+            Route::post('reverse', 'reverse')->middleware('throttle:'.RateLimit::DnsLookup->value);
         });
 
         Route::prefix('domain')->controller(DomainRdapController::class)->group(static function () {

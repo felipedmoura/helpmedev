@@ -37,6 +37,14 @@ func (stubResolver) LookupTXT(context.Context, string) ([]string, error) {
 	return []string{"hello"}, nil
 }
 
+func (s *stubLookuper) Reverse(_ context.Context, ip string) (dns.ReverseResult, error) {
+	if ip == "10.0.0.1" {
+		return dns.ReverseResult{}, dns.ErrInvalidIP
+	}
+
+	return dns.ReverseResult{IP: ip, Status: dns.StatusOK, Names: []dns.PTRName{{Name: "one.one.one.one", Confirmed: true}}}, nil
+}
+
 func newTestHandler(lookuper DNSLookuper, token string) http.Handler {
 	return NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), lookuper, nil, nil, token)
 }
@@ -229,6 +237,23 @@ func TestRDAPErrorsMapToStableCodes(t *testing.T) {
 	handler := NewHandler(slog.New(slog.NewJSONHandler(io.Discard, nil)), &stubLookuper{}, nil, stubRegistry{}, "")
 
 	if rec := do(t, handler, http.MethodPost, "/v1/rdap/domain", `{"domain":"x","extra":1}`, nil); rec.Code != http.StatusBadRequest {
+		t.Errorf("unknown fields must be rejected, got %d", rec.Code)
+	}
+}
+
+func TestReverseDNS(t *testing.T) {
+	handler := newTestHandler(&stubLookuper{}, "")
+
+	rec := do(t, handler, http.MethodPost, "/v1/dns/reverse", `{"ip":"1.1.1.1"}`, nil)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"confirmed":true`) {
+		t.Fatalf("unexpected response %d %s", rec.Code, rec.Body.String())
+	}
+
+	if rec := do(t, handler, http.MethodPost, "/v1/dns/reverse", `{"ip":"10.0.0.1"}`, nil); rec.Code != http.StatusBadRequest || errorCode(t, rec) != "invalid_ip" {
+		t.Errorf("private address: %d %s", rec.Code, rec.Body.String())
+	}
+
+	if rec := do(t, handler, http.MethodPost, "/v1/dns/reverse", `{"ip":"1.1.1.1","x":1}`, nil); rec.Code != http.StatusBadRequest {
 		t.Errorf("unknown fields must be rejected, got %d", rec.Code)
 	}
 }

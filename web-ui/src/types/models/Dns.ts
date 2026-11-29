@@ -18,3 +18,17 @@ export interface DnsLookupResult {
   duration_ms: number;
   results: DnsTypeResult[];
 }
+
+export interface PtrName {
+  name: string;
+  /** The name resolves back to the same address (forward-confirmed reverse DNS). */
+  confirmed: boolean;
+}
+
+export interface DnsReverseResult {
+  ip: string;
+  status: DnsLookupStatus;
+  cached: boolean;
+  duration_ms: number;
+  names: PtrName[];
+}

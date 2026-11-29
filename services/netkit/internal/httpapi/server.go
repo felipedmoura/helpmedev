@@ -22,6 +22,7 @@ const MaxBodyBytes = 4 << 10
 // DNSLookuper is implemented by *dns.Service.
 type DNSLookuper interface {
 	Lookup(ctx context.Context, hostname string, types []dns.RecordType) (dns.Result, error)
+	Reverse(ctx context.Context, ip string) (dns.ReverseResult, error)
 }
 
 // WebInspector is implemented by *webinspect.Service.
@@ -41,6 +42,7 @@ func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspecto
 	mux := http.NewServeMux()
 	// Liveness probes are not traced: they would drown real traffic.
 	mux.HandleFunc("GET /healthz", h.health)
+	mux.Handle("POST /v1/dns/reverse", traced("POST /v1/dns/reverse", requireToken(token, http.HandlerFunc(h.reverseDNS))))
 	mux.Handle("POST /v1/dns/lookup", traced("POST /v1/dns/lookup", requireToken(token, http.HandlerFunc(h.lookupDNS))))
 
 	if inspector != nil {

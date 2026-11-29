@@ -83,6 +83,37 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  /v1/dns/reverse:
+    post:
+      summary: Reverse DNS (PTR) of a public IP address
+      description: |
+        Resolves the PTR record(s) through the configured upstream and checks, for up to 5 names, whether the name
+        resolves back to the address (`confirmed`). Non-public addresses are refused with `invalid_ip`.
+      security:
+        - internalToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ip]
+              properties:
+                ip: { type: string, maxLength: 45, examples: ["1.1.1.1"] }
+      responses:
+        "200":
+          description: "`{ ip, status, names: [{ name, confirmed }], duration_ms }`."
+        "400":
+          description: "`invalid_request` or `invalid_ip`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401":
+          description: "`unauthorized`: missing or invalid internal token."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
   /v1/web/inspect:
     post:
       summary: Fetch a public URL and report redirects, headers and TLS

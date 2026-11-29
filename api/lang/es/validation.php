@@ -19,4 +19,5 @@ return [
     ],
     'public_hostname' => 'El :attribute debe ser un nombre de dominio público, como example.com.',
     'public_url' => 'El campo :attribute debe ser una dirección web pública, como https://ejemplo.com.',
+    'public_ip' => 'El campo :attribute debe ser una dirección IPv4 o IPv6 pública, como 1.1.1.1.',
 ];

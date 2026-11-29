@@ -30,6 +30,7 @@ export const inputToolIds: readonly string[] = [
   'base-converter',
   'http-inspector',
   'domain-rdap',
+  'reverse-dns',
   'curl-converter',
   'csp-analyzer',
   'document-mask',

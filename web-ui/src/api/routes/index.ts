@@ -13,6 +13,7 @@ export const routes = {
   tools: {
     dns: {
       lookup: _('v1', 'tools', 'dns', 'lookup'),
+      reverse: _('v1', 'tools', 'dns', 'reverse'),
     },
     web: {
       inspect: _('v1', 'tools', 'web', 'inspect'),

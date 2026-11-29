@@ -173,6 +173,53 @@ paths:
                 properties:
                   data: { $ref: "#/components/schemas/DnsLookupResult" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
+  /tools/dns/reverse:
+    post:
+      summary: Reverse DNS (PTR) of a public IP address
+      description: |
+        Looks up the PTR record(s) of a public IPv4/IPv6 address and checks each name resolves back to the same address
+        (forward-confirmed reverse DNS). At most 5 names are returned. Private, loopback, link-local and other
+        non-public addresses are rejected. Identical lookups are cached for `DNS_LOOKUP_CACHE_TTL` seconds and share the
+        `RATE_LIMIT_DNS_LOOKUP` limit with the forward lookup.
+      operationId: reverseDns
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ip]
+              properties:
+                ip: { type: string, maxLength: 45, examples: ["1.1.1.1"] }
+      responses:
+        "200":
+          description: Lookup completed. `status` is `not_found` or `no_records` when there is no PTR.
+          headers:
+            Cache-Control: { schema: { type: string, const: "no-store, private" } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [ip, status, cached, duration_ms, names]
+                    properties:
+                      ip: { type: string }
+                      status: { type: string, enum: [ok, no_records, not_found, timeout, failed] }
+                      cached: { type: boolean }
+                      duration_ms: { type: integer }
+                      names:
+                        type: array
+                        maxItems: 5
+                        items:
+                          type: object
+                          required: [name, confirmed]
+                          properties:
+                            name: { type: string }
+                            confirmed: { type: boolean, description: The name resolves back to this address. }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
   /tools/domain/rdap:
     post:
       summary: Registration data of a public domain (RDAP)

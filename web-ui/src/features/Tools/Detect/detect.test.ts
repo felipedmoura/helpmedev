@@ -13,6 +13,7 @@ describe('detectTools', () => {
     ['11.222.333/0001-81', 'cnpj-validator'],
     ['#3b82f6', 'color-converter'],
     ['192.168.0.0/24', 'cidr-calculator'],
+    ['8.8.8.8', 'reverse-dns'],
     ['*/5 * * * *', 'cron-explainer'],
     ['@daily', 'cron-explainer'],
     ['SELECT * FROM users', 'sql-formatter'],

@@ -3,6 +3,7 @@
 namespace App\Http\Integrations\Netkit;
 
 use App\Data\Dns\LookupData;
+use App\Data\Dns\ReverseData;
 use App\Data\Domain\RdapData;
 use App\Data\Web\InspectData;
 use App\Enums\Dns\DnsRecordType;
@@ -51,6 +52,26 @@ final class NetkitClient
 
         if (!is_array($payload)) {
             Log::warning('netkit.invalid_payload', ['operation' => 'dns.lookup']);
+
+            throw new NetkitUnavailableException;
+        }
+
+        return $payload;
+    }
+
+    /**
+     * @return array<array-key, mixed> Raw reverse lookup payload.
+     *
+     * @throws NetkitUnavailableException
+     */
+    public function reverseDns(ReverseData $data): array
+    {
+        $response = $this->send('dns.reverse', fn (PendingRequest $request): Response => $request->post('/v1/dns/reverse', ['ip' => $data->ip]));
+
+        $payload = $response->json();
+
+        if (!is_array($payload)) {
+            Log::warning('netkit.invalid_payload', ['operation' => 'dns.reverse']);
 
             throw new NetkitUnavailableException;
         }

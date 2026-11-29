@@ -8,6 +8,7 @@ namespace App\Enums\Log;
 enum LogAction: string
 {
     case Dns_LookupPerformed = 'dns.lookup_performed';
+    case Dns_ReversePerformed = 'dns.reverse_performed';
 
     case Domain_RdapPerformed = 'domain.rdap_performed';
 

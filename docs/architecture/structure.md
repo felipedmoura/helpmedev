@@ -56,7 +56,7 @@
 ├── packages/
 │   └── core/                     @helpmedev/core: library + CLI built from the web UI's pure logic (ADR 0018)
 ├── services/
-│   └── netkit/                   Go network service (cmd/, internal/{dns,webinspect,rdap,httpapi}, api/openapi.yaml)
+│   └── netkit/                   Go network service (cmd/, internal/{dns,netguard,webinspect,rdap,httpapi}, api/openapi.yaml)
 ├── infra/                        Redis start script, Postgres dev init (testing database)
 ├── docs/                         Architecture, guides, ADRs, API contract
 ├── scripts/                      Helper scripts (secrets, catalog link check)

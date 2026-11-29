@@ -50,7 +50,7 @@ export function detectTools(raw: string): string[] {
     add('color-converter');
   }
   if (/^(\d{1,3}\.){3}\d{1,3}(\/\d{1,2})?$/.test(text) || /^[0-9a-f:]*:[0-9a-f:]*(\/\d{1,3})?$/i.test(text)) {
-    add('cidr-calculator');
+    add('cidr-calculator', 'reverse-dns');
   }
   if (
     /^(@\w+|([\d*/,\-?A-Za-z]+\s+){4}[\d*/,\-?A-Za-z]+)$/.test(text) &&

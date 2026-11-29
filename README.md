@@ -22,7 +22,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | Hash Generator — MD5, SHA-1/256/384/512, HMAC, files up to 128 MB, checksum verification | Security | Browser |
 | Developer converters — YAML ⇄ JSON, CSV ⇄ JSON, JSON → TypeScript/Zod/Go/PHP/Python types, escape/unescape (HTML, JS, JSON, regex, SQL, shell…), XML and SQL formatters, identifier case and slugs | Converters, Formatters, Encoders, Text | Browser |
 | Developer utilities — text diff (with JSON key sorting and patch output), JSONPath tester, cron explainer with next runs, color converter with WCAG contrast, number base and data size converters, chmod and CIDR/subnet calculators, ULID, NanoID and KSUID generators | Text, Formatters, Converters, Network, Generators | Browser |
-| DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
+| DNS Lookup — A, AAAA, CNAME, MX, NS, TXT; Reverse DNS (PTR) with forward confirmation | Network | Server (API → netkit) |
 | Domain registration lookup (RDAP) — registrar, status, creation/expiry, name servers and DNSSEC | Network | Server (API → netkit → registry) |
 | HTTP inspector — redirect chain, response headers, missing security headers and TLS certificate of any public URL | Network | Server (API → netkit) |
 | Email authentication check — SPF, DMARC and DKIM records read through the DNS API and explained in plain language | Network | Server (API → netkit) |

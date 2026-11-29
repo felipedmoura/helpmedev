@@ -15,6 +15,8 @@ import (
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
+
+	"helpmedev/netkit/internal/netguard"
 )
 
 // RecordType is a supported DNS record type.
@@ -71,6 +73,7 @@ type Resolver interface {
 	LookupMX(ctx context.Context, name string) ([]*net.MX, error)
 	LookupNS(ctx context.Context, name string) ([]*net.NS, error)
 	LookupTXT(ctx context.Context, name string) ([]string, error)
+	LookupAddr(ctx context.Context, addr string) ([]string, error)
 }
 
 // ErrInvalidHostname is returned for hostnames that are not public FQDNs.
@@ -253,4 +256,84 @@ func mapSlice[T any](items []T, fn func(T) Record) []Record {
 	}
 
 	return records
+}
+
+// ErrInvalidIP is returned for addresses that are not globally routable (private, loopback, link-local…).
+var ErrInvalidIP = errors.New("address must be a public IPv4 or IPv6 address")
+
+// PTRName is one reverse-DNS answer. Confirmed is true when the name resolves back to the same address
+// (forward-confirmed reverse DNS), the check mail servers rely on.
+type PTRName struct {
+	Name      string `json:"name"`
+	Confirmed bool   `json:"confirmed"`
+}
+
+// ReverseResult is the response of a reverse lookup.
+type ReverseResult struct {
+	IP         string    `json:"ip"`
+	Status     Status    `json:"status"`
+	Names      []PTRName `json:"names"`
+	DurationMs int64     `json:"duration_ms"`
+}
+
+const maxPTRNames = 5
+
+// Reverse looks up the PTR record(s) of a public address and confirms each name resolves back to it.
+func (s *Service) Reverse(ctx context.Context, ip string) (ReverseResult, error) {
+	addr, err := netip.ParseAddr(strings.TrimSpace(ip))
+	if err != nil || !netguard.IsPublic(addr) {
+		return ReverseResult{}, ErrInvalidIP
+	}
+
+	addr = addr.Unmap()
+	started := time.Now()
+	ctx, cancel := context.WithTimeout(ctx, s.timeout)
+	defer cancel()
+
+	ctx, span := otel.Tracer("helpmedev/netkit/dns").Start(ctx, "dns.reverse")
+	defer span.End()
+
+	select {
+	case s.slots <- struct{}{}:
+		defer func() { <-s.slots }()
+	case <-ctx.Done():
+		return ReverseResult{IP: addr.String(), Status: StatusTimeout, Names: []PTRName{}, DurationMs: time.Since(started).Milliseconds()}, nil
+	}
+
+	names, err := s.resolver.LookupAddr(ctx, addr.String())
+	result := ReverseResult{IP: addr.String(), Names: []PTRName{}}
+
+	for _, name := range names {
+		if len(result.Names) == maxPTRNames {
+			break
+		}
+
+		name = strings.TrimSuffix(strings.ToLower(name), ".")
+		result.Names = append(result.Names, PTRName{Name: name, Confirmed: s.resolvesTo(ctx, name, addr)})
+	}
+
+	if err != nil && len(result.Names) > 0 {
+		err = nil // A partial answer is still an answer.
+	}
+
+	result.Status = classify(mapSlice(result.Names, func(n PTRName) Record { return Record{Value: n.Name} }), err)
+	result.DurationMs = time.Since(started).Milliseconds()
+	span.SetAttributes(attribute.String("dns.status", string(result.Status)), attribute.Int("dns.records", len(result.Names)))
+
+	return result, nil
+}
+
+func (s *Service) resolvesTo(ctx context.Context, name string, want netip.Addr) bool {
+	addrs, err := s.resolver.LookupNetIP(ctx, "ip", name)
+	if err != nil {
+		return false
+	}
+
+	for _, addr := range addrs {
+		if addr.Unmap() == want {
+			return true
+		}
+	}
+
+	return false
 }

@@ -163,3 +163,66 @@ func TestValidHostname(t *testing.T) {
 		}
 	}
 }
+
+type reverseResolver struct {
+	Resolver
+	ptr     []string
+	ptrErr  error
+	forward map[string][]netip.Addr
+}
+
+func (r reverseResolver) LookupAddr(context.Context, string) ([]string, error) {
+	return r.ptr, r.ptrErr
+}
+
+func (r reverseResolver) LookupNetIP(_ context.Context, _, host string) ([]netip.Addr, error) {
+	return r.forward[host], nil
+}
+
+func TestReverseConfirmsForwardDNS(t *testing.T) {
+	ip := netip.MustParseAddr("1.1.1.1")
+	resolver := reverseResolver{
+		ptr:     []string{"One.One.One.One.", "fake.example.org."},
+		forward: map[string][]netip.Addr{"one.one.one.one": {ip, netip.MustParseAddr("1.0.0.1")}, "fake.example.org": {netip.MustParseAddr("9.9.9.9")}},
+	}
+
+	result, err := NewService(resolver, "1.1.1.1:53", time.Second, 4).Reverse(context.Background(), " 1.1.1.1 ")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if result.Status != StatusOK || result.IP != "1.1.1.1" || len(result.Names) != 2 {
+		t.Fatalf("unexpected result: %+v", result)
+	}
+	if result.Names[0] != (PTRName{Name: "one.one.one.one", Confirmed: true}) || result.Names[1].Confirmed {
+		t.Errorf("forward confirmation wrong: %+v", result.Names)
+	}
+}
+
+func TestReverseStatusesAndRefusals(t *testing.T) {
+	notFound := &net.DNSError{Err: "no such host", IsNotFound: true}
+	service := NewService(reverseResolver{ptrErr: notFound}, "1.1.1.1:53", time.Second, 4)
+
+	if result, err := service.Reverse(context.Background(), "8.8.8.8"); err != nil || result.Status != StatusNotFound || len(result.Names) != 0 {
+		t.Errorf("not found: %+v, %v", result, err)
+	}
+
+	for _, ip := range []string{"10.0.0.1", "127.0.0.1", "169.254.169.254", "::1", "fe80::1", "::ffff:10.0.0.1", "not an ip", ""} {
+		if _, err := service.Reverse(context.Background(), ip); !errors.Is(err, ErrInvalidIP) {
+			t.Errorf("%q must be refused, got %v", ip, err)
+		}
+	}
+
+	many := make([]string, 12)
+	for i := range many {
+		many[i] = "h" + string(rune('a'+i)) + ".example.org."
+	}
+
+	if result, _ := NewService(reverseResolver{ptr: many}, "x", time.Second, 4).Reverse(context.Background(), "8.8.4.4"); len(result.Names) != maxPTRNames {
+		t.Errorf("names must be capped at %d, got %d", maxPTRNames, len(result.Names))
+	}
+}
+
+func (f fakeResolver) LookupAddr(ctx context.Context, _ string) ([]string, error) {
+	return nil, f.wait(ctx)
+}
