@@ -89,3 +89,18 @@ describe('DNS lookup', () => {
     expect(await screen.findByText('This service is temporarily unavailable. Try again later.')).toBeInTheDocument();
   });
 });
+
+describe('offline', () => {
+  it('warns that server tools need a connection, and not client tools', async () => {
+    mockApi(() => undefined);
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+
+    const dns = renderApp('/tools/dns-lookup');
+    expect(await screen.findByText(/You are offline/)).toBeInTheDocument();
+    dns.unmount();
+
+    renderApp('/tools/uuid-generator');
+    await screen.findByRole('heading', { name: 'UUID Generator' });
+    expect(screen.queryByText(/You are offline/)).not.toBeInTheDocument();
+  });
+});

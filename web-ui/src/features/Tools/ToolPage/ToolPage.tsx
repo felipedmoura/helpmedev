@@ -3,15 +3,17 @@ import { ChevronRight, ExternalLink, Pin, PinOff, RotateCcw } from 'lucide-react
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { ToolProcessing } from '_enums/Tool/ToolProcessing';
 import { ProcessingBadge } from '_features/Catalog/ProcessingBadge';
 import { ToolProvider } from '_features/Tools/ToolContext';
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
 import { categoryPath, homePath } from '_hooks/app/links';
 import { useDocumentTitle } from '_hooks/app/useDocumentTitle';
+import { useOnlineStatus } from '_hooks/app/useOnlineStatus';
 import { ErrorBoundary } from '_layout/error-boundary';
 import { LoadingState, MessageState } from '_layout/states';
 import { useIsPinned, useUsage } from '_state/usage-context';
-import { Button, Eyebrow, Heading, Text } from '_ui';
+import { Alert, Button, Eyebrow, Heading, Text } from '_ui';
 
 export function ToolPage({ tool }: { tool: ToolManifest }) {
   const { t } = useTranslation();
@@ -21,6 +23,7 @@ export function ToolPage({ tool }: { tool: ToolManifest }) {
   const ToolComponent = tool.component;
   const Icon = tool.icon;
   const PinIcon = pinned ? PinOff : Pin;
+  const online = useOnlineStatus();
 
   useDocumentTitle(tt('name'));
 
@@ -82,7 +85,8 @@ export function ToolPage({ tool }: { tool: ToolManifest }) {
           </div>
         </header>
 
-        <div className="min-w-0">
+        <div className="flex min-w-0 flex-col gap-4">
+          {!online && tool.processing === ToolProcessing.Server && <Alert tone="warn">{t('tool.offline')}</Alert>}
           <ErrorBoundary
             fallback={(reset) => (
               <MessageState

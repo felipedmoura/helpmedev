@@ -102,7 +102,8 @@
     "loading": "Chargement de l’outil…",
     "pin": "Épingler",
     "pinned": "Épinglé",
-    "about": "À propos de cet outil"
+    "about": "À propos de cet outil",
+    "offline": "Vous êtes hors ligne. Cet outil envoie la requête à notre serveur et nécessite donc une connexion."
   },
   "theme": {
     "label": "Thème",

@@ -102,7 +102,8 @@
     "loading": "Loading tool…",
     "pin": "Pin",
     "pinned": "Pinned",
-    "about": "About this tool"
+    "about": "About this tool",
+    "offline": "You are offline. This tool sends your request to our server, so it needs a connection."
   },
   "theme": {
     "label": "Theme",

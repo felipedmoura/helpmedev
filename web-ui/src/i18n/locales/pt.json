@@ -102,7 +102,8 @@
     "loading": "Carregando ferramenta…",
     "pin": "Fixar",
     "pinned": "Fixada",
-    "about": "Sobre esta ferramenta"
+    "about": "Sobre esta ferramenta",
+    "offline": "Você está offline. Esta ferramenta envia a requisição ao nosso servidor, então precisa de conexão."
   },
   "theme": {
     "label": "Tema",
