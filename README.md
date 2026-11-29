@@ -24,6 +24,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | Developer utilities — text diff (with JSON key sorting and patch output), JSONPath tester, cron explainer with next runs, color converter with WCAG contrast, number base and data size converters, chmod and CIDR/subnet calculators, ULID, NanoID and KSUID generators | Text, Formatters, Converters, Network, Generators | Browser |
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
 | Brazilian document generators — CPF, CNPJ (incl. alphanumeric), RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration (26 UFs), civil certificates, CEP, bank accounts, cards | Generators | Browser |
+| QR code generator (SVG/PNG), TOTP/2FA code generator with otpauth URI and QR, business days, add business days and Brazilian national holidays (Easter-based) | Generators, Security, Dates | Browser |
 | Pix BR Code generator and decoder (CRC16), boleto validator (bank and utility), NF-e/CT-e access key validator and generator, CNS (SUS card) validator and generator | Generators, Validators | Browser |
 | Test-data generators — people, companies, resumes, names, nicknames, vehicles, license plates, passwords, random numbers, number draw, Lorem Ipsum, images, fancy letters | Generators | Browser |
 | Validators — CPF, CNPJ, RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration, certificates, bank accounts, credit cards (Luhn + brand) | Validators | Browser |

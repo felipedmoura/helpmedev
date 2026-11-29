@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 
 import { mockApi, renderApp } from '_test/render';
 
@@ -52,5 +52,26 @@ describe('converters', () => {
     const output = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Matches' });
     expect(output.value).toContain('Emma');
     expect(output.value).not.toContain('Dune');
+  });
+});
+
+describe('qr and totp', () => {
+  it('renders a QR code preview for the content', async () => {
+    renderApp('/tools/qr-code-generator');
+
+    const image = await screen.findByRole('img', { name: 'Generated QR code' });
+    expect(image.getAttribute('src')).toMatch(/^data:image\/svg\+xml/);
+  });
+
+  it('shows a one-time code for a valid secret and rejects an invalid one', async () => {
+    renderApp('/tools/totp-generator');
+
+    const code = await screen.findByLabelText('Current code');
+    await waitFor(() => {
+      expect(code.textContent).toMatch(/^\d{6}$/);
+    });
+
+    fireEvent.change(screen.getByRole('textbox', { name: /Secret/ }), { target: { value: '!!!' } });
+    expect(await screen.findByText(/must be Base32/)).toBeInTheDocument();
   });
 });

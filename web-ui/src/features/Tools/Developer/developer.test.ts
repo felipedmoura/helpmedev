@@ -3,6 +3,7 @@ import { csvToJson, jsonToCsv, jsonToYaml, parseCsv, yamlToJson } from './conver
 import { explainField, nextRuns, parseCron } from './cron';
 import { diffLines, toUnifiedDiff } from './diff';
 import { ksuid, nanoId, ulid } from './ids';
+import { base32Decode, base32Encode, otpauthUri, totp } from './totp';
 import { cidr, formatIpv6, parseIpv6, permissionsToOctal, permissionsToSymbolic, type Permissions } from './network';
 import { convertDataSize, parseInBase, toBase } from './numbers';
 import { escapeText } from './escape';
@@ -310,5 +311,29 @@ describe('diff', () => {
     const result = diffLines('1\n2\n3\n4\n5\n6\n7\n8\n9', '1\n2\n3\n4\nX\n6\n7\n8\n9', off);
 
     expect(result.ok && toUnifiedDiff(result.lines, 1)).toBe(' 4\n-5\n+X\n 6\n…');
+  });
+});
+
+describe('totp', () => {
+  const ascii = (text: string) => new TextEncoder().encode(text);
+
+  it('matches the RFC 6238 test vectors', async () => {
+    const sha1 = ascii('12345678901234567890');
+    const sha256 = ascii('12345678901234567890123456789012');
+
+    expect(await totp(sha1, 59_000, 30, 8, 'SHA-1')).toBe('94287082');
+    expect(await totp(sha256, 59_000, 30, 8, 'SHA-256')).toBe('46119246');
+    expect(await totp(sha1, 1_111_111_109_000, 30, 8, 'SHA-1')).toBe('07081804');
+  });
+
+  it('round-trips base32 and builds an otpauth URI', () => {
+    const bytes = ascii('Hello!');
+
+    expect(base32Encode(bytes)).toBe('JBSWY3DPEE');
+    expect(Array.from(base32Decode('jbsw y3dp ee======') ?? [])).toEqual(Array.from(bytes));
+    expect(base32Decode('not base32!')).toBeNull();
+    expect(
+      otpauthUri({ secret: 'jbsw y3dp', issuer: 'Acme', account: 'a@b.c', algorithm: 'SHA-1', digits: 6, period: 30 }),
+    ).toBe('otpauth://totp/Acme%3Aa%40b.c?secret=JBSWY3DP&issuer=Acme&algorithm=SHA1&digits=6&period=30');
   });
 });
