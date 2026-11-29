@@ -13,6 +13,7 @@ export const inputToolIds: readonly string[] = [
   'yaml-json',
   'csv-json',
   'json-to-types',
+  'json-schema',
   'jsonpath',
   'escape-text',
   'invisible-characters',

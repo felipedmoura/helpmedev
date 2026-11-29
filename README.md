@@ -31,6 +31,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | docker run ⇄ Compose converter, reporting what has no equivalent | Converters | Browser |
 | Semver range calculator for npm and Composer (^, ~, ranges, ||, prereleases) | Converters | Browser |
 | Sensitive data redactor — tokens, keys, passwords, e-mails, IPs, cards, CPF/CNPJ and phones masked with stable placeholders | Security | Browser |
+| JSON Schema generator (draft 2020-12, formats, nullable fields) and validator with the path of every error | Validators | Browser |
 | cURL converter (fetch, axios, Python, Laravel Http, Go), CSP analyzer, HTTP status code reference, bcrypt hash and verify, CPF/CNPJ/CEP batch mask | Converters, Security, Network, Text | Browser |
 | QR code generator (SVG/PNG), TOTP/2FA code generator with otpauth URI and QR, business days, add business days and Brazilian national holidays (Easter-based) | Generators, Security, Dates | Browser |
 | Pix BR Code generator (with QR code, PNG/SVG) and decoder (CRC16), boleto validator (bank and utility), NF-e/CT-e access key validator and generator, CNS (SUS card) validator and generator | Generators, Validators | Browser |

@@ -174,3 +174,22 @@ describe('decode anything', () => {
     );
   });
 });
+
+describe('JSON Schema', () => {
+  it('generates a schema from the sample and validates data against it', async () => {
+    renderApp('/tools/json-schema');
+
+    const schema = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Schema' });
+    expect(schema.value).toContain('"format": "email"');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Use to validate' }));
+    const result = await screen.findByRole('region', { name: 'Result' });
+    expect(result).toHaveTextContent('Valid');
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'JSON data' }), {
+      target: { value: '{"id":"x","email":"ana@example.com","createdAt":"2026-11-29T10:00:00Z","items":[]}' },
+    });
+    expect(result).toHaveTextContent('1 error');
+    expect(result).toHaveTextContent('$.id');
+  });
+});
