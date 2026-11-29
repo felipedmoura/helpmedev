@@ -72,8 +72,8 @@ export function PasswordGenerator() {
 /* ------------------------------------------------------------------ numbers */
 
 const numberFields = (unique: boolean): OptionDef[] => [
-  { kind: 'decimal', key: 'min', label: 'min', default: '1', width: 'w-28' },
-  { kind: 'decimal', key: 'max', label: 'max', default: unique ? '60' : '100', width: 'w-28' },
+  { kind: 'decimal', key: 'min', label: 'min', default: '1' },
+  { kind: 'decimal', key: 'max', label: 'max', default: unique ? '60' : '100' },
   ...(unique ? [] : [{ kind: 'number', key: 'decimals', label: 'decimals', default: 0, min: 0, max: 6 } as const]),
   ...(unique
     ? [{ kind: 'checkbox', key: 'sorted', label: 'sorted', default: true } as const]
@@ -407,7 +407,7 @@ export function ImageGenerator() {
               min={1}
               max={MAX_SIDE}
               value={width}
-              className="w-24"
+
               onChange={(e) => {
                 setWidth(Number(e.target.value));
               }}
@@ -422,7 +422,7 @@ export function ImageGenerator() {
               min={1}
               max={MAX_SIDE}
               value={height}
-              className="w-24"
+
               onChange={(e) => {
                 setHeight(Number(e.target.value));
               }}
@@ -435,7 +435,7 @@ export function ImageGenerator() {
               {...props}
               type="color"
               value={background}
-              className="w-16 cursor-pointer p-1"
+              className="cursor-pointer p-1"
               onChange={(e) => {
                 setBackground(e.target.value);
               }}
@@ -448,7 +448,7 @@ export function ImageGenerator() {
               {...props}
               type="color"
               value={foreground}
-              className="w-16 cursor-pointer p-1"
+              className="cursor-pointer p-1"
               onChange={(e) => {
                 setForeground(e.target.value);
               }}
@@ -461,7 +461,7 @@ export function ImageGenerator() {
               {...props}
               value={label}
               placeholder={`${String(w)}×${String(h)}`}
-              className="w-44"
+
               onChange={(e) => {
                 setLabel(e.target.value);
               }}
@@ -485,7 +485,7 @@ export function ImageGenerator() {
         <Checkbox
           label={t('gradient')}
           checked={gradient}
-          className="h-10"
+
           onChange={(e) => {
             setGradient(e.target.checked);
           }}

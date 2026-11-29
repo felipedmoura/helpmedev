@@ -196,7 +196,7 @@ export function WordOccurrences() {
             <Input
               {...props}
               value={term}
-              className="w-48"
+
               onChange={(event) => {
                 setTerm(event.target.value);
               }}
@@ -211,7 +211,7 @@ export function WordOccurrences() {
               min={1}
               max={50}
               value={minLength}
-              className="w-24"
+
               onChange={(event) => {
                 setMinLength(Math.max(1, Number(event.target.value) || 1));
               }}
@@ -221,7 +221,7 @@ export function WordOccurrences() {
         <Checkbox
           label={t('ignoreCase')}
           checked={ignoreCase}
-          className="h-10"
+
           onChange={(e) => {
             setIgnoreCase(e.target.checked);
           }}
@@ -229,7 +229,7 @@ export function WordOccurrences() {
         <Checkbox
           label={t('ignoreAccents')}
           checked={ignoreAccents}
-          className="h-10"
+
           onChange={(e) => {
             setIgnoreAccents(e.target.checked);
           }}
@@ -237,7 +237,7 @@ export function WordOccurrences() {
         <Checkbox
           label={t('wholeWord')}
           checked={wholeWord}
-          className="h-10"
+
           onChange={(e) => {
             setWholeWord(e.target.checked);
           }}
@@ -335,7 +335,7 @@ export function TextCutter() {
         { kind: 'number', key: 'amount', label: 'amount', default: 10, min: 0, max: 1_000_000 },
         { kind: 'number', key: 'from', label: 'from', default: 1, min: 1, max: 1_000_000 },
         { kind: 'number', key: 'to', label: 'to', default: 10, min: 1, max: 1_000_000 },
-        { kind: 'text', key: 'marker', label: 'marker', default: ':', width: 'w-24' },
+        { kind: 'text', key: 'marker', label: 'marker', default: ':' },
         { kind: 'checkbox', key: 'perLine', label: 'perLine', default: true },
       ]}
       transform={(input, values) =>
@@ -368,7 +368,7 @@ export function StringSplitter() {
             { value: 'every', label: 'modeEvery' },
           ],
         },
-        { kind: 'text', key: 'separator', label: 'separator', default: ',', width: 'w-28' },
+        { kind: 'text', key: 'separator', label: 'separator', default: ',' },
         { kind: 'checkbox', key: 'useRegex', label: 'useRegex', default: false },
         { kind: 'number', key: 'everyN', label: 'everyN', default: 3, min: 1, max: 1_000_000 },
         { kind: 'checkbox', key: 'trim', label: 'trim', default: true },
@@ -586,8 +586,8 @@ export function ReplaceNewlines() {
             { value: 'insert', label: 'modeInsert' },
           ],
         },
-        { kind: 'text', key: 'replacement', label: 'replacement', default: ' ', width: 'w-28' },
-        { kind: 'text', key: 'find', label: 'find', default: ';', width: 'w-28' },
+        { kind: 'text', key: 'replacement', label: 'replacement', default: ' ' },
+        { kind: 'text', key: 'find', label: 'find', default: ';' },
         { kind: 'checkbox', key: 'collapse', label: 'collapse', default: true },
       ]}
       transform={(input, values) =>

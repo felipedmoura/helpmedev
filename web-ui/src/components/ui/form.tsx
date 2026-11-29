@@ -54,8 +54,9 @@ export function TextArea({ className = 'min-h-64', ref, ...props }: ComponentPro
 export function Checkbox({ label, className, ...props }: Omit<ComponentProps<'input'>, 'type'> & { label: ReactNode }) {
   return (
     <label
+      data-checkbox
       className={cx(
-        'text-ink-muted hover:text-ink has-[:checked]:text-ink inline-flex cursor-pointer items-center gap-2.5 font-mono text-sm transition-colors select-none',
+        'text-ink-muted bg-paper-raised border-line-strong hover:border-ink-subtle hover:text-ink has-[:checked]:text-ink has-[:checked]:border-accent/60 has-[:checked]:bg-accent-soft/40 inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-sm border px-3 font-mono text-sm transition-[color,background-color,border-color] select-none',
         className,
       )}
     >
@@ -122,7 +123,7 @@ export function Field({
   const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div data-field className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-ink-muted font-mono text-xs font-medium">
         {label}
       </label>

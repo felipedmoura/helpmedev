@@ -64,7 +64,7 @@ export function ListGenerator({
                 min={1}
                 max={maxCount}
                 value={count}
-                className="w-24"
+
                 onChange={(event) => {
                   setCount(Number(event.target.value));
                 }}

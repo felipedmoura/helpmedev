@@ -31,7 +31,7 @@ export function OptionControls({
                 key={option.key}
                 label={label}
                 checked={asBoolean(values[option.key])}
-                className="h-10"
+
                 onChange={(event) => {
                   set(option.key, event.target.checked);
                 }}
@@ -65,7 +65,7 @@ export function OptionControls({
                     min={option.min}
                     max={option.max}
                     value={asNumber(values[option.key])}
-                    className="w-24"
+
                     onChange={(event) => {
                       const value = Number(event.target.value);
 
@@ -86,7 +86,7 @@ export function OptionControls({
                     {...props}
                     type="date"
                     value={asString(values[option.key])}
-                    className="w-44"
+
                     onChange={(event) => {
                       set(option.key, event.target.value);
                     }}
@@ -105,7 +105,7 @@ export function OptionControls({
                     autoComplete="off"
                     placeholder={option.placeholder}
                     value={asString(values[option.key])}
-                    className={option.width ?? 'w-40'}
+
                     onChange={(event) => {
                       set(option.key, event.target.value);
                     }}

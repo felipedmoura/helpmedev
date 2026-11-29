@@ -57,7 +57,6 @@ export default function Base64Codec() {
             onChange={(e) => {
               setUrlSafe(e.target.checked);
             }}
-            className="h-10"
           />
         )}
         <Button onClick={swap} disabled={!result.output} className="ml-auto">

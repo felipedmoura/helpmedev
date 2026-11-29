@@ -18,8 +18,8 @@ export type OptionDef =
   | (Base & { kind: 'checkbox'; default: boolean })
   | (Base & { kind: 'select'; default: string; choices: readonly Choice[] })
   | (Base & { kind: 'number'; default: number; min: number; max: number })
-  | (Base & { kind: 'text'; default: string; width?: string; placeholder?: string })
-  | (Base & { kind: 'decimal'; default: string; width?: string; placeholder?: string })
+  | (Base & { kind: 'text'; default: string; placeholder?: string })
+  | (Base & { kind: 'decimal'; default: string; placeholder?: string })
   | (Base & { kind: 'date'; default: string });
 
 export function defaultValues(options: readonly OptionDef[]): OptionValues {

@@ -53,7 +53,6 @@ export default function JsonFormatter() {
           onChange={(e) => {
             setMinify(e.target.checked);
           }}
-          className="h-10"
         />
         <Checkbox
           label={t('sortKeys')}
@@ -61,7 +60,6 @@ export default function JsonFormatter() {
           onChange={(e) => {
             setSortKeys(e.target.checked);
           }}
-          className="h-10"
         />
       </ToolToolbar>
 

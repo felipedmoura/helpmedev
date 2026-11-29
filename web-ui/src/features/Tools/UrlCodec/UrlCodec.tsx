@@ -63,7 +63,7 @@ export default function UrlCodec() {
           <Checkbox
             label={t('plusAsSpace')}
             checked={plusAsSpace}
-            className="h-10"
+
             onChange={(e) => {
               setPlusAsSpace(e.target.checked);
             }}

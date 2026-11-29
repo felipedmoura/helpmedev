@@ -219,7 +219,7 @@ export function RomanNumerals() {
 export function Factorize() {
   return (
     <Calculator
-      fields={[{ kind: 'decimal', key: 'value', label: 'number', default: '360', width: 'w-48' }]}
+      fields={[{ kind: 'decimal', key: 'value', label: 'number', default: '360' }]}
       compute={(values, t) => {
         const raw = asString(values.value).trim();
 
@@ -261,7 +261,7 @@ export function Factorize() {
 function ListCalculator({ kind }: { kind: 'gcd' | 'lcm' }) {
   return (
     <Calculator
-      fields={[{ kind: 'text', key: 'values', label: 'numbers', default: '48, 18, 30', width: 'w-72' }]}
+      fields={[{ kind: 'text', key: 'values', label: 'numbers', default: '48, 18, 30' }]}
       compute={(values, t) => {
         const raw = asString(values.values);
 
@@ -323,8 +323,8 @@ export function Percentage() {
             { value: 'change', label: 'modeChange' },
           ],
         },
-        { kind: 'decimal', key: 'a', label: 'valueA', default: '15', width: 'w-32' },
-        { kind: 'decimal', key: 'b', label: 'valueB', default: '200', width: 'w-32' },
+        { kind: 'decimal', key: 'a', label: 'valueA', default: '15' },
+        { kind: 'decimal', key: 'b', label: 'valueB', default: '200' },
       ]}
       caption={(t) => t('captionHelp')}
       compute={(values, t) => {
@@ -370,9 +370,9 @@ export function RuleOfThree() {
             { value: 'inverse', label: 'inverse' },
           ],
         },
-        { kind: 'decimal', key: 'a', label: 'a', default: '3', width: 'w-28' },
-        { kind: 'decimal', key: 'b', label: 'b', default: '12', width: 'w-28' },
-        { kind: 'decimal', key: 'c', label: 'c', default: '5', width: 'w-28' },
+        { kind: 'decimal', key: 'a', label: 'a', default: '3' },
+        { kind: 'decimal', key: 'b', label: 'b', default: '12' },
+        { kind: 'decimal', key: 'c', label: 'c', default: '5' },
       ]}
       caption={(t) => t('caption')}
       compute={(values, t) => {
@@ -403,8 +403,8 @@ export function DivisionRemainder() {
   return (
     <Calculator
       fields={[
-        { kind: 'decimal', key: 'dividend', label: 'dividend', default: '17', width: 'w-32' },
-        { kind: 'decimal', key: 'divisor', label: 'divisor', default: '5', width: 'w-32' },
+        { kind: 'decimal', key: 'dividend', label: 'dividend', default: '17' },
+        { kind: 'decimal', key: 'divisor', label: 'divisor', default: '5' },
       ]}
       compute={(values, t) => {
         const dividend = parseNumber(asString(values.dividend));

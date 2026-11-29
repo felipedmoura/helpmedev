@@ -2,9 +2,21 @@ import type { ReactNode } from 'react';
 
 import { cx } from '_utils/cx';
 
-/** Row of tool controls (options + actions). Spacing, not a rule, separates it from the panes. */
+/**
+ * Row of tool controls (options + actions). Fields and checkboxes share one grid of equal-height cells
+ * and stretch to fill the row (as wide as the panes below); buttons keep their natural size.
+ */
 export function ToolToolbar({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('flex flex-wrap items-end gap-x-5 gap-y-3', className)}>{children}</div>;
+  return (
+    <div
+      className={cx(
+        'flex flex-wrap items-end gap-3 [&>[data-checkbox]]:min-w-44 [&>[data-checkbox]]:flex-[1_1_11rem] [&>[data-field]]:min-w-40 [&>[data-field]]:flex-[1_1_11rem]',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
 }
 
 /** Input / output panes, side by side on wide screens. */

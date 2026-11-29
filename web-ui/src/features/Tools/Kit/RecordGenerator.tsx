@@ -54,7 +54,7 @@ export function RecordGenerator({ options = [], generate, defaultCount = 3, maxC
               min={1}
               max={maxCount}
               value={count}
-              className="w-24"
+
               onChange={(event) => {
                 setCount(Number(event.target.value));
               }}

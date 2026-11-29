@@ -46,7 +46,7 @@ export default function UuidGenerator() {
               min={1}
               max={MAX_UUIDS}
               value={count}
-              className="w-24"
+
               onChange={(e) => {
                 setCount(Number(e.target.value));
               }}
@@ -59,7 +59,7 @@ export default function UuidGenerator() {
         <Checkbox
           label={t('uppercase')}
           checked={format.uppercase}
-          className="h-10"
+
           onChange={(e) => {
             const next = { ...format, uppercase: e.target.checked };
             setFormat(next);
@@ -69,7 +69,7 @@ export default function UuidGenerator() {
         <Checkbox
           label={t('hyphens')}
           checked={format.hyphens}
-          className="h-10"
+
           onChange={(e) => {
             const next = { ...format, hyphens: e.target.checked };
             setFormat(next);
