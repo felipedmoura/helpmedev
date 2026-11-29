@@ -19,7 +19,8 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | Timestamp Converter — Unix s/ms, ISO 8601, HTTP date, local and relative time | Converters | Browser |
 | Regex Tester — live highlighting, groups, replace; runs in a Web Worker with a timeout | Text | Browser |
 | JWT Decoder — header, payload, exp/nbf status (no signature verification) | Security | Browser |
-| Hash Generator — MD5, SHA-1/256/384/512, HMAC | Security | Browser |
+| Hash Generator — MD5, SHA-1/256/384/512, HMAC, files up to 128 MB, checksum verification | Security | Browser |
+| Developer converters — YAML ⇄ JSON, CSV ⇄ JSON, JSON → TypeScript/Zod/Go/PHP/Python types, escape/unescape (HTML, JS, JSON, regex, SQL, shell…), XML and SQL formatters, identifier case and slugs | Converters, Formatters, Encoders, Text | Browser |
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
 | Brazilian document generators — CPF, CNPJ (incl. alphanumeric), RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration (26 UFs), civil certificates, CEP, bank accounts, cards | Generators | Browser |
 | Test-data generators — people, companies, resumes, names, nicknames, vehicles, license plates, passwords, random numbers, number draw, Lorem Ipsum, images, fancy letters | Generators | Browser |

@@ -13,6 +13,7 @@ import { timestampConverter } from '_features/Tools/TimestampConverter/manifest'
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
 import { urlCodec } from '_features/Tools/UrlCodec/manifest';
 import { uuidGenerator } from '_features/Tools/UuidGenerator/manifest';
+import { developerTools } from '_features/Tools/Developer/manifests';
 import { dateTools } from '_features/Tools/Dates/manifests';
 import { documentTools } from '_features/Tools/Documents/manifests';
 import { identityTools } from '_features/Tools/Identity/manifests';
@@ -33,6 +34,7 @@ export const tools: readonly ToolManifest[] = [
   regexTester,
   jwtDecoder,
   hashGenerator,
+  ...developerTools,
   ...documentTools,
   ...identityTools,
   ...miscTools,
