@@ -23,7 +23,11 @@ HelpMeDev has no accounts, so there is no user data to exfiltrate by design. Are
 - Ways to make a tool send user input anywhere when it is marked as local.
 - XSS or CSP bypasses in the web UI.
 - Rate-limit bypasses, request smuggling, resource exhaustion against the API or netkit.
-- Reaching internal services or internal DNS names (SSRF) through server-side tools.
+- Reaching internal services or internal DNS names (SSRF) through server-side tools, in particular the HTTP inspector
+  and the domain lookup (see [ADR 0017](docs/adr/0017-ssrf-guarded-outbound-inspection.md) for the controls: public
+  addresses only, checked at dial time and on every redirect, allowed ports, bounded bodies and time).
+- Ways to make the app store or transmit what users type into local tools, or to read another user's data from the
+  URL fragment, local storage or service-worker cache.
 - Container escapes or privilege issues in the provided Compose/Docker configuration.
 
 Out of scope: denial of service through sheer volume, reports from automated scanners without a demonstrated

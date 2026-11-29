@@ -21,6 +21,12 @@ test('client-side tools make no data requests', async ({ page, baseURL }) => {
     }
   });
 
+  // The footer polls the health endpoint on every page. It is allowed, but answering it locally keeps this sweep
+  // (~115 page loads) from exhausting the API's per-IP rate limit and failing specs that run in parallel.
+  await page.route('**/api/v1/health', (route) =>
+    route.fulfill({ json: { data: { status: 'up', dependencies: [] } } }),
+  );
+
   await page.goto('/');
   const hrefs = await page
     .locator('nav a[href^="/tools/"]')

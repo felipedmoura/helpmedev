@@ -1,9 +1,10 @@
 # netkit
 
-Internal Go service for network tooling. Today: concurrent DNS lookups. It is reachable only from the API on
-the internal Docker network ([ADR 0005](../../docs/adr/0005-go-netkit-service.md)).
+Internal Go service for network tooling: concurrent DNS lookups, SSRF-guarded web inspection and RDAP domain lookups.
+It is reachable only from the API on the internal Docker network ([ADR 0005](../../docs/adr/0005-go-netkit-service.md)).
 
 - Language: Go 1.27, standard library plus the official OpenTelemetry modules (tracing, opt-in).
+- Security model for outbound requests: [ADR 0017](../../docs/adr/0017-ssrf-guarded-outbound-inspection.md).
 - Contract: [api/openapi.yaml](api/openapi.yaml).
 - Image: static binary on `distroless/static:nonroot`, read-only root filesystem.
 
@@ -15,6 +16,11 @@ the internal Docker network ([ADR 0005](../../docs/adr/0005-go-netkit-service.md
 - Bound every lookup with a deadline and the number of concurrent upstream queries.
 - Report a per-type status (`ok`, `no_records`, `not_found`, `timeout`, `failed`) instead of failing whole requests.
 
+- **Inspect URLs** (`internal/webinspect`): GET without reading bodies, up to 5 redirects followed manually, headers and
+  TLS certificate (trust, expiry, SANs, key) per hop. The host is resolved here and only public addresses are dialed.
+- **Look up domain registration** (`internal/rdap`): finds the TLD's RDAP server in the IANA bootstrap file (cached 24 h,
+  HTTPS only) and returns registrar, status, dates, name servers and DNSSEC. Contact entities are never extracted.
+
 Not its job: rate limiting, caching, localization, auditing — the API handles those.
 
 ## Endpoints
@@ -23,9 +29,14 @@ Not its job: rate limiting, caching, localization, auditing — the API handles 
 |---|---|---|---|
 | GET | `/healthz` | none | Liveness. |
 | POST | `/v1/dns/lookup` | `X-Internal-Token` when configured | `{ "hostname": "example.com", "types": ["A", "MX"] }` |
+| POST | `/v1/web/inspect` | same | `{ "url": "https://example.com" }`: hops with status, headers, TLS; fetch failures are per-hop `error` codes |
+| POST | `/v1/rdap/domain` | same | `{ "domain": "example.com" }`: registrar, status, dates, name servers, DNSSEC |
 
 Errors: `{"error": {"code": "...", "message": "..."}}` with `invalid_request`, `invalid_hostname`,
-`invalid_types` (400), `unauthorized` (401), `payload_too_large` (413), `internal_error` (500).
+`invalid_types`, `invalid_url`, `invalid_domain` (400), `unauthorized` (401), `not_found` (404, RDAP: unregistered),
+`payload_too_large` (413), `unsupported_tld` (422, RDAP), `internal_error` (500), `registry_unavailable` (502).
+
+Hostnames accept one leading-underscore service label (`_dmarc`, `_domainkey`); `my_host.com` is still rejected.
 
 ## Configuration
 
@@ -42,10 +53,11 @@ Errors: `{"error": {"code": "...", "message": "..."}}` with `invalid_request`, `
 ## Failure handling
 
 - HTTP server timeouts: read header 2s, read 5s, write 15s, idle 60s; header limit 8 KiB; body limit 4 KiB.
+- Web inspection stops after 12 s in total; RDAP requests after 8 s, with a 1 MiB body cap and at most 3 HTTPS-only redirects.
 - Lookup deadline per request; types that miss it report `timeout`.
 - Panics are recovered and answered with `500 internal_error`.
 - Graceful shutdown on SIGTERM (10s).
-- The API calls netkit with a 5s timeout and no retries, and maps failures to `503 service_unavailable`.
+- The API calls netkit with a 5s timeout (15s for web inspection and RDAP) and no retries, and maps failures to `503 service_unavailable`.
 
 ## Observability
 
@@ -80,4 +92,5 @@ curl -s localhost:8080/v1/dns/lookup -d '{"hostname":"example.com","types":["A",
 ```
 
 Layout: `cmd/netkit` (entrypoint, `healthcheck` subcommand), `internal/config`, `internal/dns` (validation,
-resolution), `internal/httpapi` (handlers, middleware).
+resolution), `internal/webinspect` (URL parsing, public-address dialer, redirect chain, TLS), `internal/rdap`
+(bootstrap and registry client), `internal/httpapi` (handlers, middleware).

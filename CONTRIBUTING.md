@@ -17,7 +17,8 @@ Thanks for helping! This guide covers the workflow; technical details live in [d
 1. Fork and create a branch from `development`: `feat/hash-generator`, `fix/json-error-position`.
 2. Start the stack: `docker compose up -d --build` (only Docker is required).
 3. Make focused changes with tests.
-4. Run `make check` (lint + unit/integration tests + E2E). CI runs the same.
+4. Run `make check` (lint + unit/integration tests + E2E). CI runs the same. If you touch the pure tool logic, `make core`
+   also builds and tests the `@helpmedev/core` package and CLI.
 5. Open a pull request against `development` and fill in the template.
 
 ## Commit messages

@@ -36,22 +36,31 @@
 │   │   ├── features/
 │   │   │   ├── Catalog/          Home, search, category pages, tool cards
 │   │   │   ├── Resources/        Resources/Discover directory pages
+│   │   │   ├── Command/          Command palette (search, actions, smart paste)
 │   │   │   ├── Common/           Theme toggle, language switcher, API status
-│   │   │   └── Tools/            registry.ts, types.ts, ToolPage/, one folder per custom tool,
-│   │   │                         Kit/ (generic components) and domain folders (Documents, Identity, Strings, Math, Dates, Misc)
+│   │   │   ├── Privacy/          Privacy page (stored data, clear button)
+│   │   │   └── Tools/            registry.ts, types.ts, ToolPage/, one folder per custom tool (JsonFormatter,
+│   │   │                         DnsLookup, EmailAuth, WebInspect, DomainRdap…), Kit/ (generic components,
+│   │   │                         permalinks, Send to), Detect/ (smart paste) and domain folders (Documents,
+│   │   │                         Identity, Strings, Math, Dates, Misc, Developer)
 │   │   ├── hooks/{app,ui}/       Navigation helpers, clipboard, document title
 │   │   ├── i18n/                 i18next setup + shared locale files
-│   │   ├── state/                UI preferences (theme)
+│   │   ├── state/                Local-only state: theme, usage (pins, recents), favorites
 │   │   ├── theme/                Tailwind entry + design tokens
 │   │   └── types/{api,models}/   Request DTOs and response models
-│   ├── e2e/                      Playwright specs
+│   ├── build/                    Build-time plugins: SEO prerender, service worker, sitemap (pure helpers tested)
+│   ├── public/                   favicon, web manifest
+│   ├── e2e/                      Playwright specs (smoke, a11y, privacy guard)
 │   ├── test/                     Vitest setup and render helpers
 │   └── docker/                   nginx config, dev entrypoint
+├── packages/
+│   └── core/                     @helpmedev/core: library + CLI built from the web UI's pure logic (ADR 0018)
 ├── services/
-│   └── netkit/                   Go network service (cmd/, internal/, api/openapi.yaml)
+│   └── netkit/                   Go network service (cmd/, internal/{dns,webinspect,rdap,httpapi}, api/openapi.yaml)
 ├── infra/                        Redis start script, Postgres dev init (testing database)
 ├── docs/                         Architecture, guides, ADRs, API contract
-├── scripts/                      Helper scripts (secrets)
+├── scripts/                      Helper scripts (secrets, catalog link check)
+├── .github/workflows/            CI (ci.yml) and the weekly catalog link check (links.yml)
 ├── compose.yaml                  Base services and networks
 ├── compose.override.yaml         Development (auto-loaded)
 ├── compose.prod.yaml             Production overrides

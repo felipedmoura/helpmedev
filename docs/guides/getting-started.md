@@ -29,7 +29,9 @@ make ps            # service status and health
 make logs          # follow all logs (JSON lines)
 make test          # Pest + Vitest + go test
 make lint          # Pint, PHPStan, ESLint, Prettier, tsc, gofmt, go vet
-make e2e           # Playwright against the running stack
+make e2e           # Playwright against the running stack (a full run takes ~15 minutes)
+make core          # build and test @helpmedev/core and its CLI (needs Node 24)
+make check-links   # verify every Resources/Discover URL (needs network)
 make down          # stop
 docker compose exec api php artisan route:list
 docker compose exec api php artisan resources:sync     # after editing api/database/data/resources.json
@@ -65,6 +67,10 @@ reverse proxy or load balancer in front of it. Production differences:
 - Secrets are mandatory: Compose refuses to start without them; netkit refuses tokens shorter than 32 chars.
 - `APP_DEBUG=false`, OPcache without timestamp validation, PHP request body limit 64 KB.
 
+Optional build argument `VITE_SITE_URL` (for example `https://tools.example.org`) adds canonical links and
+`sitemap.xml` to the prerendered pages. The web UI registers a service worker in production builds only, so the app
+works offline after the first visit; dev servers are never cached.
+
 Upgrading: `git pull && docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait`.
 Migrations and the catalog sync run automatically through the `migrate` service.
 
@@ -76,4 +82,6 @@ Migrations and the catalog sync run automatically through the `migrate` service.
 | `api` never starts | `docker compose logs migrate` — a migration or catalog validation error stops the stack on purpose. |
 | Health stays `degraded` | `docker compose logs worker scheduler`; the queue heartbeat comes from them. |
 | DNS lookups return `service_unavailable` | `docker compose logs netkit`; the host must allow outbound DNS to `NETKIT_DNS_UPSTREAM`. |
+| HTTP inspector or domain lookup fails | The `netkit` container needs outbound HTTPS (it reaches public sites and registries). After pulling changes to `services/netkit`, rebuild it: `docker compose up -d --build netkit`. |
+| Email check says the host name is invalid | Same cause: an old `netkit` image still rejects `_dmarc` / `_domainkey` labels; rebuild it. |
 | Port already in use | Set `WEB_PORT` / `API_PORT` in `.env`. |

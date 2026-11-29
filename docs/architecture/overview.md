@@ -1,7 +1,9 @@
 # Architecture overview
 
 HelpMeDev is a catalog of developer tools. Most tools run entirely in the browser; the few that cannot
-(network tools) go through the API, which orchestrates internal services.
+(DNS, email-authentication, HTTP inspection and domain registration lookups) go through the API, which orchestrates
+internal services. The same pure logic is also published as `@helpmedev/core` and a CLI
+([ADR 0018](../adr/0018-core-package-and-cli.md)).
 
 ```mermaid
 flowchart LR
@@ -15,6 +17,7 @@ flowchart LR
     api -->|"HTTP/JSON + token"| netkit["netkit<br/>Go"]
     worker -->|health probe| netkit
     netkit -->|"DNS (UDP/TCP 53)"| upstream([Public resolver])
+    netkit -->|"HTTPS, public IPs only"| internet([Public sites and RDAP registries])
 
     subgraph edge [edge network]
       web
@@ -66,6 +69,17 @@ locally. No API call involves the input. The footer still polls `GET /api/v1/hea
 7. `LookupResultResource` returns the JSON with `Cache-Control: no-store`.
 8. Failures map to the error envelope: 422 validation, 429 rate limit, 503 netkit unavailable.
 
+**Web inspection and domain registration (HTTP inspector, Domain lookup).** `POST /api/v1/tools/web/inspect`
+(`url`) or `/tools/domain/rdap` (`hostname`) → validation (`PublicUrl` / `PublicHostname`) → service → `NetkitClient`
+(15 s timeout) → netkit. netkit resolves the host itself, refuses every non-public address at dial time and on every
+redirect, never reads response bodies (inspection) or contact entities (RDAP), and reports fetch failures per hop.
+Results are not stored; RDAP answers are cached for `RDAP_CACHE_TTL`. Audit events carry counts and outcomes, never
+URLs, domains or headers ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)).
+
+**Build-time SEO and offline.** `vite build` prerenders one HTML file per route (title, description, JSON-LD) and
+writes `sw.js`, `sitemap.xml` and `robots.txt` ([ADR 0014](../adr/0014-build-time-seo-prerender.md),
+[ADR 0015](../adr/0015-offline-first-service-worker.md)). The service worker never touches `/api/`.
+
 **Catalog (Resources / Discover).** `GET /api/v1/resources` with section, kind, tag, `q` and page parameters →
 `SearchRequest` → `SearchData` → `ExternalResourceService::search()` (scopes from `ExternalResourceBuilder`) →
 paginated `ExternalResourceResource` collection, localized by `Accept-Language`. Content changes only through
@@ -85,9 +99,13 @@ heartbeat in Redis → `GET /api/v1/health` reads them ([ADR 0009](../adr/0009-o
   (64 KB nginx/Caddy, 4 KB netkit) + timeouts at every hop.
 - No arbitrary code execution: tools operate on data only; the API never evaluates user input.
 - Internal services are on internal Docker networks; netkit additionally requires `X-Internal-Token` in
-  production and resolves only public hostnames through a fixed upstream (no internal name disclosure / SSRF).
+  production and resolves DNS only through a fixed upstream (no internal name disclosure). Its outbound web requests
+  (inspector, RDAP) are SSRF-guarded: public addresses only, checked at connection time and on every redirect, on
+  ports 80/443/8080/8443, with bounded time, headers and bodies ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)).
 - Containers run as non-root with `cap_drop: ALL`, `no-new-privileges` and, in production, read-only root
   filesystems.
+- Local-first: tools marked `Client` never call the API; `web-ui/e2e/privacy.spec.ts` enforces it. Shared links keep
+  state in the URL fragment, which is never sent to a server ([ADR 0013](../adr/0013-shareable-tool-state-in-the-url-fragment.md)).
 - Browser: strict CSP (`default-src 'self'`, no inline scripts), `X-Frame-Options: DENY`,
   `Referrer-Policy: no-referrer`; React escapes all output (no `dangerouslySetInnerHTML`).
 - CSRF does not apply: the API is stateless, uses no cookies and accepts no credentials. CORS is an explicit

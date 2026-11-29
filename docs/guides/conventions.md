@@ -35,6 +35,11 @@ The binding rules are in [AGENTS.md](../../AGENTS.md), [ai/ARCHITECTURE.md](../a
   computed value with `Output` or a read-only `TextArea` so it gets the result styling and change flash.
   Reuse the `animate-*` / `reveal` utilities for motion instead of ad-hoc keyframes.
 - Anything that adapts to the user (pins, recents) reads from `_state/usage-context` and stays local (ADR 0010).
+- Tool state that can be shared lives in option definitions (kit) so permalinks work; option keys never start with `_`
+  (reserved for `_n` quantity and `_i` input, ADR 0013). Text a tool should accept from smart paste is read with
+  `useInitialInput()` and listed in `Detect/input-tools.ts` (ADR 0016).
+- Anything that stores data in the browser must be listed in `features/Privacy/privacy-data.ts`, so the privacy page
+  shows it and can clear it.
 - Components: `PascalCase.tsx`; hooks: `useX.ts`; non-component modules: `kebab-case.ts`.
 - Pure logic lives in plain `.ts` modules with unit tests; components stay thin.
 - Accessibility: every control has a label, errors use `role="alert"`, keyboard navigation works.
@@ -42,6 +47,8 @@ The binding rules are in [AGENTS.md](../../AGENTS.md), [ai/ARCHITECTURE.md](../a
 ## Go (`services/`)
 
 - Standard library first; `internal/` packages; `gofmt`, `go vet`, table-driven tests.
+- Outbound connections to user-influenced hosts dial through `webinspect.DialPublic` (ADR 0017); never use the default
+  `http.Client` for them.
 - Errors wrap context (`fmt.Errorf("...: %w", err)`); no panics across package boundaries.
 
 ## Git

@@ -8,7 +8,9 @@
 | Web unit + component | Vitest 5, Testing Library, jsdom | `web-ui/**/*.test.ts(x)` | `make test-web` |
 | Web static checks | ESLint (strict type-checked), Prettier, `tsc -b` | `web-ui/eslint.config.js` | `make lint-web` |
 | netkit | `go test` (+ `-race` in CI), `go vet`, `gofmt`, govulncheck (CI) | `services/netkit/**/_test.go` | `make test-netkit` |
+| Core package + CLI | `node --test` against the built bundle, plus a TypeScript consumer check | `packages/core/test` | `make core` |
 | End-to-end | Playwright (Chromium) against the real stack | `web-ui/e2e/smoke.spec.ts` | `make e2e` |
+| Privacy guard | Playwright: every local tool is visited and any API call or third-party request fails the test | `web-ui/e2e/privacy.spec.ts` | `make e2e` |
 | Accessibility | axe-core (WCAG 2.0–2.2 A/AA) via Playwright, light + dark | `web-ui/e2e/a11y.spec.ts` | `make e2e` |
 
 ## What is covered
@@ -18,16 +20,30 @@
   CORS allow-list, health states (unknown, up, degraded, stale heartbeat, cache down), event dispatch and audit
   listeners, translation key parity across `en/pt/es/fr`. External calls use `Http::fake()` with
   `preventStrayRequests()`.
+- **Pure logic with published test vectors**: RFC 6238 TOTP, RFC 1321 MD5, RFC 4231 HMAC, CRC16 of the BR Code,
+  FEBRABAN boleto digits (fixtures built by an independent implementation), Easter dates, CIDR and IPv6 compression.
 - **Web**: tool logic (JSON formatting incl. big numbers and error positions, Base64 incl. UTF-8 and URL-safe,
   UUID v4/v7 bit layout), search, API client error mapping, registry invariants, locale parity, and full-app
   rendering tests (routing, search, language and theme switching, DNS tool against a mocked API).
 - **netkit**: config validation, hostname validation, concurrent lookup ordering, error classification, timeouts,
-  HTTP handler contract (auth, body limits, unknown fields, panics).
+  HTTP handler contract (auth, body limits, unknown fields, panics). Outbound code is tested adversarially:
+  `webinspect` covers the address filter (loopback, private, link-local, CGNAT, NAT64, IPv4-mapped IPv6), URL parsing
+  (schemes, ports, credentials, numeric hosts), redirect loops, redirects to forbidden targets, TLS trust/expiry and
+  timeouts; `rdap` covers bootstrap caching, HTTPS-only servers and error mapping, against local TLS servers.
 - **E2E**: health indicator, search → local tool, DNS lookup through nginx → API → netkit → real DNS,
   language persistence, 404 page, regex evaluation in a Web Worker including the timeout for runaway patterns.
 - **Accessibility**: every page (home, search, categories and every tool, discovered from the home page so new
   tools are covered automatically, plus 404) must have zero axe violations for WCAG 2.2 AA in both color schemes.
   Automated checks find only part of the issues; keyboard and screen-reader checks remain part of review.
+
+## Flaky-test notes
+
+Rendering a page in jsdom mounts the sidebar with every tool, so the first test of each file is heavy. Vitest runs with
+`maxWorkers: 4` and generous timeouts (`test/setup.ts`, `vite.config.ts`) so loaded machines stay deterministic. The
+a11y suite waits for finite entrance animations before running axe, otherwise it measures contrast mid-fade.
+`smoke.spec.ts › reports a healthy API` needs the `worker` service (queue heartbeat): if `docker compose ps` does not list
+it, run `docker compose up -d worker` first. The privacy sweep answers the footer's health poll locally, because ~115 page
+loads would otherwise exhaust the API's per-IP rate limit and fail specs running in parallel.
 
 ## Tracing
 
@@ -54,5 +70,5 @@ docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait
 docker compose -f compose.yaml -f compose.prod.yaml --profile e2e run --rm -e E2E_BASE_URL=http://web-ui:8080 e2e
 ```
 
-CI (`.github/workflows/ci.yml`) runs every suite above, plus dependency audits, then boots the production stack
+CI (`.github/workflows/ci.yml`) runs every suite above (including the `core` package job), plus dependency audits, then boots the production stack
 and runs the E2E suite against it.

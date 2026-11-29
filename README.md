@@ -40,6 +40,21 @@ Tools process your input **locally** whenever possible; the few that need a serv
 Plus **Resources** (curated documentation and references) and **Discover** (libraries, frameworks, public APIs and
 projects), searchable and filterable, with content maintained in Git.
 
+## Beyond the tools
+
+- **Shareable state.** "Copy link" keeps a tool's options (and, only if you ask, its input) in the URL fragment, which
+  never reaches a server ([ADR 0013](docs/adr/0013-shareable-tool-state-in-the-url-fragment.md)).
+- **Smart paste and handoff.** Paste a JWT, JSON, cron, Pix code… into the command palette (`Ctrl/⌘ K`) and it offers the
+  right tool; outputs have a "Send to…" menu ([ADR 0016](docs/adr/0016-smart-paste-and-tool-handoff.md)).
+- **Files.** Drop or open text files into inputs; hash files up to 128 MB.
+- **Works offline** after the first visit, and is installable ([ADR 0015](docs/adr/0015-offline-first-service-worker.md)).
+- **Shortcuts.** `Ctrl/⌘ Enter` regenerates, `Ctrl/⌘ Shift C` copies the result, `/` or `Ctrl/⌘ K` opens search.
+- **Privacy you can check.** The [privacy page](web-ui/src/features/Privacy/PrivacyPage.tsx) (`/privacy`) lists what is
+  stored in your browser and can clear it, and an end-to-end test fails if a local tool makes any API or third-party
+  request.
+- **Search-friendly.** Every route is prerendered with its own title, description and structured data
+  ([ADR 0014](docs/adr/0014-build-time-seo-prerender.md)).
+
 ## Use it from code or the terminal
 
 The same validated logic as the web tools is available as a package and a CLI, built from this repository
@@ -68,7 +83,8 @@ docker compose up -d --build
 Open http://localhost:5173 (web UI) — the API answers on http://localhost:8000/api/v1.
 `make help` lists shortcuts for tests, linting and E2E.
 
-Production: see [docs/guides/getting-started.md](docs/guides/getting-started.md#production).
+Production: see [docs/guides/getting-started.md](docs/guides/getting-started.md#production). Set `VITE_SITE_URL` at build
+time to get canonical links and `sitemap.xml`.
 
 ## Architecture
 
@@ -80,7 +96,8 @@ browser → web-ui (React SPA, nginx) → api (Laravel) → netkit (Go, internal
 
 - **web-ui** — React 19 + TypeScript + Vite + Tailwind 4. Tool registry, client-side processing, i18n.
 - **api** — PHP 8.5 + Laravel 13 (FrankenPHP). Versioned REST API, validation, rate limiting, localization.
-- **netkit** — Go 1.27, standard library only. Concurrent DNS resolution with strict timeouts.
+- **netkit** — Go 1.27, standard library plus OpenTelemetry. Concurrent DNS resolution, SSRF-guarded web inspection and
+  RDAP lookups, all with strict timeouts ([ADR 0017](docs/adr/0017-ssrf-guarded-outbound-inspection.md)).
 - **redis** — cache, queue and rate-limit counters (no persistence).
 - **postgres** — curated Resources/Discover catalog, synced from `api/database/data/resources.json`.
   There is no authentication and no user data is stored.
