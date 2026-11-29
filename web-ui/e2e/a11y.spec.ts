@@ -12,8 +12,14 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function expectNoViolations(page: Page) {
   // Entrance animations fade content in; axe would measure contrast mid-fade and report false positives.
+  // Infinite animations (the logo) never finish, so only finite ones are awaited.
   await page.evaluate(() =>
-    Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined))),
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+        .map((animation) => animation.finished.catch(() => undefined)),
+    ),
   );
 
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
