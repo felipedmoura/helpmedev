@@ -67,3 +67,19 @@ export { fromZonedTime, isDaylightSaving, offsetMinutes, viewIn } from '../../..
 export { decodeJwt, tokenStatus } from '../../../web-ui/src/features/Tools/JwtDecoder/jwt';
 export { computeHash, encodeDigest, hashAlgorithms } from '../../../web-ui/src/features/Tools/HashGenerator/hash';
 export { formatJson, locateError } from '../../../web-ui/src/features/Tools/JsonFormatter/format';
+
+// Agent tools (ADR 0022): the same catalog as WebMCP, with JSON Schemas and the call envelope, plus the MCP server
+export { agentCatalogVersion, agentGuide, agentToolDescriptors, findAgentTool, localAgentTools as agentTools } from '../../../web-ui/src/features/Agents/catalog';
+export {
+  AgentErrorCode,
+  AgentToolError,
+  type AgentCallResult,
+  type AgentError,
+  type AgentTool,
+  type AgentToolDescriptor,
+  type JsonSchema,
+} from '../../../web-ui/src/features/Agents/contract';
+export { executeAgentTool } from '../../../web-ui/src/features/Agents/execute';
+export { agentPrompts, type AgentPrompt } from '../../../web-ui/src/features/Agents/prompts';
+export { validateInput } from '../../../web-ui/src/features/Agents/validate';
+export { createMcpServer, MCP_PROTOCOL_VERSION, MCP_SUPPORTED_VERSIONS, type JsonRpcResponse, type McpServerOptions } from './mcp';

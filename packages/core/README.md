@@ -43,6 +43,30 @@ helpmedev curl "curl -X POST https://api.dev -d a=1" --to python
 helpmedev --help
 ```
 
+## For AI agents (MCP)
+
+The package doubles as an MCP server for the 34 local agent tools, with the same schemas and call envelope as the
+web app's WebMCP tools ([guide](../../docs/guides/agents.md), [ADR 0022](../../docs/adr/0022-agent-tools-webmcp-and-mcp.md)).
+It runs on your machine and never touches the network.
+
+```bash
+claude mcp add helpmedev -- npx -y @helpmedev/core mcp          # Claude Code
+helpmedev tools                                                  # list the agent tools
+helpmedev call semver_check '{"range":"^8.1","versions":["8.0.9","8.3.0"],"dialect":"composer"}'
+```
+
+```ts
+import { agentTools, executeAgentTool, createMcpServer } from '@helpmedev/core';
+
+await executeAgentTool(agentTools, 'json_format', { json: '{"b":1,"a":2}', sort_keys: true });
+// { ok: true, tool: 'json_format', data: { output: '{\n  "a": 2,\n  "b": 1\n}' } }
+const server = createMcpServer(); // transport-agnostic: await server.handle(jsonRpcMessage)
+```
+
+The server answers MCP 2026-07-28 (`server/discover`, per-request `_meta`) and the `initialize` handshake of
+2025-11-25, 2025-06-18 and 2025-03-26. Resources: `helpmedev://guide`, `helpmedev://catalog`. Prompts:
+`review_email_domain`, `prepare_test_fixtures`, `triage_logs`, `inspect_token`.
+
 ## Develop
 
 ```bash

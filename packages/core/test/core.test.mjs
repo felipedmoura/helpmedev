@@ -112,3 +112,72 @@ test('CLI reports problems with exit code 1', () => {
 test('declarations resolve for consumers', () => {
   execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'test/consumer/tsconfig.json'], { stdio: 'pipe' });
 });
+
+test('agent tools share the envelope with the web app', async () => {
+  assert.ok(core.agentTools.length >= 30);
+  assert.deepEqual(await core.executeAgentTool(core.agentTools, 'json_format', { json: '[1, 2]', minify: true }), { ok: true, tool: 'json_format', data: { output: '[1,2]' } });
+  assert.equal((await core.executeAgentTool(core.agentTools, 'json_format', {})).error.code, 'invalid_input');
+  assert.ok(core.agentToolDescriptors.some((tool) => tool.name === 'dns_lookup' && tool.runtime === 'server'));
+});
+
+test('CLI lists and calls agent tools', () => {
+  assert.match(run('tools').stdout, /^json_format\s/m);
+
+  const called = run('call', 'br_document_validate', '{"kind":"cpf","values":["529.982.247-25"]}');
+
+  assert.equal(called.status, 0);
+  assert.equal(JSON.parse(called.stdout).data.valid, 1);
+  assert.equal(run('call', 'json_format', '{"json":"{"}').status, 1);
+  assert.equal(run('call', 'json_format', 'not json').status, 1);
+});
+
+/** Runs the stdio MCP server, sends one message per line and collects the responses by id. */
+function mcpSession(messages) {
+  const result = spawnSync(process.execPath, [cli, 'mcp'], { input: `${messages.map((message) => JSON.stringify(message)).join('\n')}\n{broken\n`, encoding: 'utf8' });
+  const responses = result.stdout.trim().split('\n').map((line) => JSON.parse(line));
+
+  return { status: result.status, stderr: result.stderr, byId: new Map(responses.map((response) => [response.id, response])), responses };
+}
+
+test('MCP over stdio speaks both protocol eras', () => {
+  const meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} };
+  const session = mcpSession([
+    { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } },
+    { jsonrpc: '2.0', method: 'notifications/initialized' },
+    { jsonrpc: '2.0', id: 2, method: 'server/discover', params: { _meta: meta } },
+    { jsonrpc: '2.0', id: 3, method: 'tools/list', params: { _meta: meta } },
+    { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { _meta: meta, name: 'cidr_calculate', arguments: { cidr: '10.0.0.0/22' } } },
+    { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { _meta: meta, name: 'cidr_calculate', arguments: { cidr: 'nope' } } },
+    { jsonrpc: '2.0', id: 6, method: 'tools/call', params: { _meta: meta, name: 'dns_lookup', arguments: {} } },
+    { jsonrpc: '2.0', id: 7, method: 'resources/read', params: { _meta: meta, uri: 'helpmedev://guide' } },
+    { jsonrpc: '2.0', id: 8, method: 'prompts/get', params: { _meta: meta, name: 'triage_logs', arguments: { log: 'ERROR boom' } } },
+    { jsonrpc: '2.0', id: 9, method: 'tools/list', params: { _meta: { ...meta, 'io.modelcontextprotocol/protocolVersion': '1999-01-01' } } },
+    { jsonrpc: '2.0', id: 10, method: 'nope' },
+  ]);
+
+  assert.equal(session.status, 0);
+  assert.match(session.stderr, /MCP server/);
+  assert.equal(session.byId.get(1).result.protocolVersion, '2025-06-18');
+  assert.deepEqual(session.byId.get(2).result.supportedVersions.slice(0, 2), ['2026-07-28', '2025-11-25']);
+  assert.equal(session.byId.get(2).result.resultType, 'complete');
+
+  const tools = session.byId.get(3).result;
+  assert.equal(tools.cacheScope, 'public');
+  assert.ok(tools.tools.every((tool) => tool.inputSchema.type === 'object' && tool.annotations.readOnlyHint === true));
+
+  const call = session.byId.get(4).result;
+  assert.equal(call.isError, false);
+  assert.equal(call.structuredContent.network, '10.0.0.0');
+  assert.deepEqual(JSON.parse(call.content[0].text), call.structuredContent);
+
+  assert.equal(session.byId.get(5).result.isError, true);
+  assert.match(JSON.parse(session.byId.get(5).result.content[0].text).hint, /prefix/);
+  assert.equal(session.byId.get(6).error.code, -32602);
+  assert.match(session.byId.get(7).result.contents[0].text, /envelope/);
+  assert.match(session.byId.get(8).result.messages[0].content.text, /redact_sensitive_data/);
+  assert.equal(session.byId.get(9).error.code, -32022);
+  assert.equal(session.byId.get(10).error.code, -32601);
+  // One response per request: the notification got none, the unparsable line got a parse error.
+  assert.equal(session.responses.length, 11);
+  assert.equal(session.byId.get(null).error.code, -32700);
+});

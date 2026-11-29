@@ -12,6 +12,8 @@ Developer       cron <expression>   |   cidr <ip/prefix>   |   color <css color>
                 base <number> <from-base> <to-base>   |   slug <text>   |   case <style> <text>
                 totp <base32 secret>   |   ulid|nanoid|ksuid   |   hash <algorithm> <text>
                 jwt <token>   |   curl <command> --to fetch|axios|python|php|go
+Agents          mcp                      MCP server over stdio (local tools; for Claude Code, VS Code, Cursor…)
+                tools [--json]           list the agent tools   |   call <tool> '<json input>' (or - for stdin)
 
 Exit code 1 means the input is invalid (validate) or the command failed.`;
 
@@ -66,8 +68,73 @@ const documents = {
 
 const [command, ...rest] = args;
 
+/** MCP over stdio: one JSON-RPC message per line in, one per line out; logs go to stderr only. */
+async function serveMcp() {
+  const { createInterface } = await import('node:readline');
+  const server = core.createMcpServer();
+  const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
+  const write = (message) => process.stdout.write(`${JSON.stringify(message)}\n`);
+  const pending = new Set();
+
+  console.error(`helpmedev MCP server ${server.serverInfo.version} (${server.tools.length} tools) on stdio`);
+
+  for await (const line of lines) {
+    if (!line.trim()) {
+      continue;
+    }
+
+    let message;
+
+    try {
+      message = JSON.parse(line);
+    } catch {
+      write({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error.' } });
+      continue;
+    }
+
+    // Requests are independent: answer each as soon as it is done, in any order (ids correlate them).
+    const task = server.handle(message).then((response) => response && write(response));
+
+    pending.add(task);
+    void task.finally(() => pending.delete(task));
+  }
+
+  await Promise.all(pending);
+}
+
+async function readStdin() {
+  const chunks = [];
+
+  for await (const chunk of process.stdin) {
+    chunks.push(chunk);
+  }
+
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 if (!command || command === 'help') {
   console.log(HELP);
+} else if (command === 'mcp') {
+  await serveMcp();
+} else if (command === 'tools') {
+  flags.json
+    ? out(core.agentToolDescriptors)
+    : console.log(core.agentToolDescriptors.map((tool) => `${tool.name.padEnd(28)} ${tool.runtime === 'local' ? '      ' : 'server'} ${tool.title}`).join('\n'));
+} else if (command === 'call') {
+  const name = need(rest[0], "call <tool> '<json input>'");
+  const raw = rest[1] === undefined ? '{}' : rest[1] === '-' ? await readStdin() : rest[1];
+  let input;
+
+  try {
+    input = JSON.parse(raw);
+  } catch {
+    fail('The input must be a JSON object.');
+  }
+
+  const result = await core.executeAgentTool(core.agentTools, name, input);
+
+  console.log(JSON.stringify(result, null, 2));
+  process.exit(result.ok ? 0 : 1);
 } else if (command in documents) {
   const [action, value] = rest;
   const document = documents[command];
