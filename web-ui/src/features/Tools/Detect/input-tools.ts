@@ -33,6 +33,7 @@ export const inputToolIds: readonly string[] = [
   'domain-rdap',
   'reverse-dns',
   'curl-converter',
+  'docker-compose-converter',
   'csp-analyzer',
   'document-mask',
 ];

@@ -3,6 +3,7 @@ import {
   Braces,
   CalendarClock,
   Code2,
+  Container,
   Database,
   FileCode2,
   FileDiff,
@@ -1581,6 +1582,71 @@ export const semverCalculator = defineKitTool({
   component: load('SemverCalculator'),
 });
 
+export const dockerCompose = defineKitTool({
+  id: 'docker-compose-converter',
+  category: ToolCategory.Converters,
+  icon: Container,
+  tags: ['docker', 'docker run', 'compose', 'docker-compose', 'yaml', 'container', 'convert'],
+  name: fourLocales('docker run ⇄ Compose', 'docker run ⇄ Compose', 'docker run ⇄ Compose', 'docker run ⇄ Compose'),
+  description: fourLocales(
+    'Turn a docker run command into a Compose service, or a Compose file into docker run commands, and see what has no equivalent.',
+    'Transforme um docker run em serviço do Compose, ou um arquivo Compose em comandos docker run, e veja o que não tem equivalente.',
+    'Convierte un docker run en un servicio de Compose, o un archivo Compose en comandos docker run, y consulta lo que no tiene equivalente.',
+    'Transformez un docker run en service Compose, ou un fichier Compose en commandes docker run, et voyez ce qui n’a pas d’équivalent.',
+  ),
+  extra: fourLocales(
+    {
+      mode: 'Direction',
+      toCompose: 'docker run → Compose',
+      toRun: 'Compose → docker run',
+      notConverted: 'Not converted',
+      error_notDockerRun: 'The command must start with “docker run”.',
+      error_noImage: 'No image found in the command.',
+      error_unterminated: 'A quote is not closed.',
+      error_invalidCompose: 'This is not valid YAML.',
+      error_noServices: 'The file has no services.',
+    },
+    {
+      mode: 'Direção',
+      toCompose: 'docker run → Compose',
+      toRun: 'Compose → docker run',
+      notConverted: 'Não convertido',
+      error_notDockerRun: 'O comando precisa começar com “docker run”.',
+      error_noImage: 'Nenhuma imagem encontrada no comando.',
+      error_unterminated: 'Há uma aspa sem fechar.',
+      error_invalidCompose: 'Este não é um YAML válido.',
+      error_noServices: 'O arquivo não tem serviços.',
+    },
+    {
+      mode: 'Dirección',
+      toCompose: 'docker run → Compose',
+      toRun: 'Compose → docker run',
+      notConverted: 'No convertido',
+      error_notDockerRun: 'El comando debe empezar por “docker run”.',
+      error_noImage: 'No se encontró ninguna imagen en el comando.',
+      error_unterminated: 'Hay una comilla sin cerrar.',
+      error_invalidCompose: 'No es un YAML válido.',
+      error_noServices: 'El archivo no tiene servicios.',
+    },
+    {
+      mode: 'Sens',
+      toCompose: 'docker run → Compose',
+      toRun: 'Compose → docker run',
+      notConverted: 'Non converti',
+      error_notDockerRun: 'La commande doit commencer par « docker run ».',
+      error_noImage: 'Aucune image trouvée dans la commande.',
+      error_unterminated: 'Un guillemet n’est pas fermé.',
+      error_invalidCompose: 'Ce n’est pas du YAML valide.',
+      error_noServices: 'Le fichier ne contient aucun service.',
+    },
+  ),
+  references: [
+    { label: 'docker run', url: 'https://docs.docker.com/reference/cli/docker/container/run/' },
+    { label: 'Compose file reference', url: 'https://docs.docker.com/reference/compose-file/services/' },
+  ],
+  component: load('DockerCompose'),
+});
+
 export const developerTools = [
   yamlJson,
   csvJson,
@@ -1608,4 +1674,5 @@ export const developerTools = [
   httpStatusReference,
   bcryptTool,
   semverCalculator,
+  dockerCompose,
 ];

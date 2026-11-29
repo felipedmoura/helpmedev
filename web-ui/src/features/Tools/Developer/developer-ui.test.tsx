@@ -132,3 +132,13 @@ describe('semver calculator', () => {
     expect(output.value).toContain('✗ 2.0.0');
   });
 });
+
+describe('docker run to compose', () => {
+  it('converts the sample command into a service', async () => {
+    renderApp('/tools/docker-compose-converter');
+
+    const output = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Output' });
+    expect(output.value).toContain('services:\n  web:\n    image: nginx:1.27');
+    expect(output.value).toContain('- 8080:80');
+  });
+});

@@ -7,6 +7,7 @@ import { convertIdentifiers, identifierStyles, slugify, type IdentifierStyle } f
 import { formatSql, formatXml, sqlDialects, type SqlDialect } from './markup';
 import { analyzeCsp } from './csp';
 import { curlTargets, parseCurl, renderCurl, type CurlTarget } from './curl';
+import { composeToRun, runToCompose } from './docker';
 import { analyze, type Dialect } from './semver';
 import { jsonToTypes, type TypeTarget } from './types';
 
@@ -355,6 +356,45 @@ export function SemverCalculator() {
           ...result.failing.map((version) => `✗ ${version}`),
           ...result.invalid.map((version) => `? ${version} (${t('notAVersion')})`),
         ].join('\n');
+      }}
+    />
+  );
+}
+
+export function DockerCompose() {
+  return (
+    <TextTransform
+      sample={
+        'docker run -d --name web -p 8080:80 \\\n  -v ./html:/usr/share/nginx/html:ro \\\n  -e TZ=America/Sao_Paulo --restart unless-stopped nginx:1.27'
+      }
+      inputLabel="input"
+      outputLabel="output"
+      options={[
+        {
+          kind: 'select',
+          key: 'mode',
+          label: 'mode',
+          default: 'toCompose',
+          choices: [
+            { value: 'toCompose', label: 'toCompose' },
+            { value: 'toRun', label: 'toRun' },
+          ],
+        },
+      ]}
+      transform={(input, values, t) => {
+        if (!input.trim()) {
+          return '';
+        }
+
+        const result = asString(values.mode) === 'toRun' ? composeToRun(input) : runToCompose(input);
+
+        if (!result.ok) {
+          return { error: t(`error_${result.error}`) };
+        }
+
+        const notes = result.skipped.map((item) => `# ${t('notConverted')}: ${item}`);
+
+        return [result.output.trimEnd(), ...(notes.length ? ['', ...notes] : [])].join('\n');
       }}
     />
   );

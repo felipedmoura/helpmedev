@@ -27,6 +27,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | HTTP inspector — redirect chain, response headers, missing security headers and TLS certificate of any public URL | Network | Server (API → netkit) |
 | Email authentication check — SPF, DMARC and DKIM records read through the DNS API and explained in plain language | Network | Server (API → netkit) |
 | Brazilian document generators — CPF, CNPJ (incl. alphanumeric), RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration (26 UFs), civil certificates, CEP, bank accounts, cards | Generators | Browser |
+| docker run ⇄ Compose converter, reporting what has no equivalent | Converters | Browser |
 | Semver range calculator for npm and Composer (^, ~, ranges, ||, prereleases) | Converters | Browser |
 | cURL converter (fetch, axios, Python, Laravel Http, Go), CSP analyzer, HTTP status code reference, bcrypt hash and verify, CPF/CNPJ/CEP batch mask | Converters, Security, Network, Text | Browser |
 | QR code generator (SVG/PNG), TOTP/2FA code generator with otpauth URI and QR, business days, add business days and Brazilian national holidays (Easter-based) | Generators, Security, Dates | Browser |

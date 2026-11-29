@@ -62,6 +62,9 @@ export function detectTools(raw: string): string[] {
   ) {
     add('cron-explainer');
   }
+  if (/^(sudo\s+)?docker\s+(container\s+)?run\s/.test(text)) {
+    add('docker-compose-converter');
+  }
   if (/^curl\s/.test(text)) {
     add('curl-converter');
   }

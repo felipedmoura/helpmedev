@@ -561,7 +561,7 @@
   },
   {
     "slug": "docker-compose-converter",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "docker run ⇄ Compose converter",
       "pt": "Conversor docker run ⇄ Compose",
@@ -578,7 +578,8 @@
       "developer"
     ],
     "issue_url": null,
-    "position": 13
+    "position": 0,
+    "shipped_on": "2026-11-29"
   },
   {
     "slug": "timezone-converter",
