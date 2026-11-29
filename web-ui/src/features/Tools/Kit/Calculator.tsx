@@ -28,7 +28,12 @@ export interface CalculatorProps {
 export function Calculator({ fields, compute, caption }: CalculatorProps) {
   const { t } = useToolTranslation();
   const shared = useSharedState(fields);
-  const [values, setValues] = useState<OptionValues>(shared.values);
+  const [values, setValues] = useState<OptionValues>(() => {
+    // Text handed over by smart paste or "Send to" fills the first free-text field.
+    const target = fields.find((field) => field.kind === 'text' || field.kind === 'decimal')?.key;
+
+    return shared.input !== undefined && target ? { ...shared.values, [target]: shared.input.trim() } : shared.values;
+  });
   const result = compute(values, t);
 
   return (

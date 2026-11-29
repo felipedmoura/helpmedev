@@ -6,7 +6,7 @@ import { registerToolTranslations } from '_features/Tools/registry';
 import { i18n, initI18n } from '_i18n';
 
 // Pages render the full tool list in the sidebar, which is slow in jsdom when many workers run at once.
-configure({ asyncUtilTimeout: 5000 });
+configure({ asyncUtilTimeout: 10_000 });
 
 // jsdom does not implement scrolling (used by ScrollRestoration).
 window.scrollTo = () => undefined;

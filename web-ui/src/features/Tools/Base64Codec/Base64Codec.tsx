@@ -3,6 +3,8 @@ import { ArrowDownUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { decodeBase64, encodeBase64 } from '_utils/base64';
+import { useInitialInput } from '_hooks/app/useInitialInput';
+import { SendTo } from '_features/Tools/Kit/SendTo';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
 import { Button, Checkbox, CopyButton, Fieldset, SegmentedControl, TextArea } from '_ui';
@@ -13,7 +15,8 @@ export default function Base64Codec() {
   const { t } = useToolTranslation();
   const { t: tc } = useTranslation();
   const [mode, setMode] = useState<Mode>('encode');
-  const [input, setInput] = useState('');
+  const initial = useInitialInput();
+  const [input, setInput] = useState(initial ?? '');
   const [urlSafe, setUrlSafe] = useState(false);
 
   const result = useMemo(() => {
@@ -97,7 +100,15 @@ export default function Base64Codec() {
             </p>
           )}
         </ToolPane>
-        <ToolPane title={t('output')} actions={<CopyButton value={result.output} />}>
+        <ToolPane
+          title={t('output')}
+          actions={
+            <>
+              <SendTo text={result.output} />
+              <CopyButton value={result.output} />
+            </>
+          }
+        >
           <TextArea aria-label={t('output')} value={result.output} readOnly />
         </ToolPane>
       </ToolPanes>

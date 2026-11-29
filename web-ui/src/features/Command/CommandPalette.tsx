@@ -8,6 +8,8 @@ import { ResourceSectionInfo, resourceSections } from '_enums/ExternalResource/R
 import { Theme } from '_enums/Theme';
 import { useToolSearch } from '_features/Catalog/useToolSearch';
 import { PaletteContext, shortcutLabel } from '_features/Command/palette-context';
+import { detectTools } from '_features/Tools/Detect/detect';
+import { handoffPath, inputToolIds, MAX_HANDOFF_LENGTH } from '_features/Tools/Detect/input-tools';
 import { findTool } from '_features/Tools/registry';
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
 import { toolPath } from '_hooks/app/links';
@@ -88,7 +90,18 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
   const lists = useToolLists({ recent: 5, frequent: 4 });
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
+  /** Full pasted text: the single-line input would drop its line breaks. */
+  const [pasted, setPasted] = useState<string>();
   const results = useToolSearch(query);
+
+  const source = (pasted ?? query).trim();
+  const detected = useMemo(
+    () =>
+      source.length <= MAX_HANDOFF_LENGTH
+        ? detectTools(source).filter((id) => inputToolIds.includes(id) && findTool(id))
+        : [],
+    [source],
+  );
 
   const groups = useMemo(() => {
     const toolName = (tool: ToolManifest) => t('name', { ns: toolNamespace(tool.id) });
@@ -102,6 +115,25 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
     const unseen = (tools: ToolManifest[]) => tools.filter((tool) => !seen.has(tool.id) && seen.add(tool.id));
     const result: Group[] = [];
     const term = normalizeText(query);
+
+    const detectedItems = detected.flatMap((id): Item[] => {
+      const tool = findTool(id);
+
+      return tool
+        ? [
+            {
+              id: `detected-${id}`,
+              label: t('palette.openWith', { name: toolName(tool) }),
+              icon: tool.icon,
+              run: () => void navigate(handoffPath(toolPath(id), source)),
+            },
+          ]
+        : [];
+    });
+
+    if (detectedItems.length > 0) {
+      result.push({ id: 'detected', label: t('palette.groups.detected'), items: detectedItems });
+    }
 
     if (term) {
       result.push({ id: 'tools', label: t('palette.groups.tools'), items: results.map(toolItem) });
@@ -167,7 +199,22 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
     );
 
     return result.filter((group) => group.items.length > 0);
-  }, [t, i18n, query, results, lists, navigate, currentToolId, theme, setTheme, usage.pinned, togglePin, clearHistory]);
+  }, [
+    t,
+    i18n,
+    query,
+    detected,
+    source,
+    results,
+    lists,
+    navigate,
+    currentToolId,
+    theme,
+    setTheme,
+    usage.pinned,
+    togglePin,
+    clearHistory,
+  ]);
 
   const flat = groups.flatMap((group) => group.items);
   const activeIndex = Math.min(active, Math.max(flat.length - 1, 0));
@@ -215,7 +262,18 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
             spellCheck={false}
             onChange={(event) => {
               setQuery(event.target.value);
+              setPasted(undefined);
               setActive(0);
+            }}
+            onPaste={(event) => {
+              const text = event.clipboardData.getData('text');
+
+              if (text.includes('\n') || text.length > 80) {
+                event.preventDefault();
+                setQuery((text.split('\n')[0] ?? '').slice(0, 80));
+                setPasted(text);
+                setActive(0);
+              }
             }}
             onKeyDown={onKeyDown}
             className="placeholder:text-ink-subtle h-12 min-w-0 flex-1 bg-transparent text-base focus-visible:outline-none"

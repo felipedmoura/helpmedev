@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Clock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { useInitialInput } from '_hooks/app/useInitialInput';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { parseTimestamp, timestampViews, type TimestampViews } from '_features/Tools/TimestampConverter/timestamp';
 import { ToolToolbar } from '_layout/tool';
@@ -30,7 +31,8 @@ export default function TimestampConverter() {
   const { t } = useToolTranslation();
   const { i18n } = useTranslation();
   const now = useNow();
-  const [input, setInput] = useState(() => String(Math.floor(Date.now() / 1000)));
+  const initial = useInitialInput();
+  const [input, setInput] = useState(() => initial ?? String(Math.floor(Date.now() / 1000)));
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   const parsed = useMemo(() => parseTimestamp(input), [input]);

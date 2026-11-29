@@ -56,7 +56,9 @@ function describe(field: CronField, unit: Unit, t: TFunction, language: string):
 export function CronExplainer() {
   const { t, i18n } = useToolTranslation();
   const shared = useSharedState(options);
-  const [values, setValues] = useState(shared.values);
+  const [values, setValues] = useState(() =>
+    shared.input === undefined ? shared.values : { ...shared.values, expression: shared.input.trim() },
+  );
   const expression = asString(values.expression);
   const parsed = parseCron(expression);
   const [now] = useState(() => new Date());

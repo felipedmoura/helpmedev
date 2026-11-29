@@ -12,6 +12,7 @@ import {
   type HashAlgorithm,
 } from '_features/Tools/HashGenerator/hash';
 import { useFileErrorMessage } from '_hooks/ui/useFileErrorMessage';
+import { useInitialInput } from '_hooks/app/useInitialInput';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolToolbar } from '_layout/tool';
 import { Alert, Badge, Button, CopyButton, Field, FilePicker, Input, Output, Select, TextArea } from '_ui';
@@ -27,7 +28,8 @@ interface LoadedFile {
 export default function HashGenerator() {
   const { t } = useToolTranslation();
   const { t: tc } = useTranslation();
-  const [input, setInput] = useState('');
+  const initial = useInitialInput();
+  const [input, setInput] = useState(initial ?? '');
   const [hmacKey, setHmacKey] = useState('');
   const [encoding, setEncoding] = useState<DigestEncoding>('hex');
   const [raw, setRaw] = useState<RawDigests>({});

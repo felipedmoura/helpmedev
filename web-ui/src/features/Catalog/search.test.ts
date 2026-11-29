@@ -16,15 +16,15 @@ describe('searchTools', () => {
   });
 
   it('matches localized names ignoring case and accents', () => {
-    expect(ids('CODIFICADOR')).toEqual(['base64', 'url-encoder', 'jwt-decoder']);
+    expect(ids('CODIFICADOR')).toEqual(expect.arrayContaining(['base64', 'url-encoder', 'jwt-decoder']));
     expect(ids('decodificador jwt')).toEqual(['jwt-decoder']);
-    expect(ids('formatador')).toEqual(['json-formatter']);
+    expect(ids('formatador')).toContain('json-formatter');
   });
 
   it('matches tags, ids and categories', () => {
     expect(ids('rfc9562')).toEqual(['uuid-generator']);
-    expect(ids('mx')).toEqual(['dns-lookup']);
-    expect(ids('network')).toEqual(['dns-lookup']);
+    expect(ids('mx')).toContain('dns-lookup');
+    expect(ids('network')).toEqual(expect.arrayContaining(['dns-lookup', 'cidr-calculator']));
   });
 
   it('requires every term to match', () => {

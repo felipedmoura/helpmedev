@@ -71,6 +71,6 @@ export default defineConfig({
     include: ['app/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}', 'build/**/*.test.ts'],
     restoreMocks: true,
     // The sidebar lists every tool (a product rule), so each rendered page is heavier in jsdom.
-    testTimeout: 15_000,
+    testTimeout: 30_000,
   },
 });

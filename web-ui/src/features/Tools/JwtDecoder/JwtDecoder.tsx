@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { decodeJwt, tokenStatus, type ClaimStatus } from '_features/Tools/JwtDecoder/jwt';
+import { useInitialInput } from '_hooks/app/useInitialInput';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes } from '_layout/tool';
 import { Alert, Badge, type BadgeTone, Button, CopyButton, TextArea } from '_ui';
@@ -14,7 +15,8 @@ const statusTone: Record<ClaimStatus, BadgeTone> = { valid: 'ok', expired: 'dang
 export default function JwtDecoder() {
   const { t } = useToolTranslation();
   const { t: tc, i18n } = useTranslation();
-  const [token, setToken] = useState(SAMPLE);
+  const initial = useInitialInput();
+  const [token, setToken] = useState(initial ?? SAMPLE);
   const result = useMemo(() => (token.trim() ? decodeJwt(token) : null), [token]);
 
   const dateFormat = useMemo(

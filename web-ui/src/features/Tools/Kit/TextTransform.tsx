@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next';
 
 import { OptionControls } from '_features/Tools/Kit/options';
 import { type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
+import { SendTo } from '_features/Tools/Kit/SendTo';
 import { ShareLink } from '_features/Tools/Kit/ShareLink';
 import { useSharedState } from '_features/Tools/Kit/useSharedState';
 import { useToolTranslation } from '_features/Tools/tool-context';
@@ -72,7 +73,15 @@ export function TextTransform({
             }}
           />
         </ToolPane>
-        <ToolPane title={outputTitle} actions={<CopyButton value={output} />}>
+        <ToolPane
+          title={outputTitle}
+          actions={
+            <>
+              <SendTo text={output} />
+              <CopyButton value={output} />
+            </>
+          }
+        >
           <TextArea aria-label={outputTitle} value={output} readOnly className="min-h-64" />
           {typeof result !== 'string' && <Alert tone="danger">{result.error}</Alert>}
         </ToolPane>

@@ -1,0 +1,37 @@
+/**
+ * Tools that can start with text handed to them through the URL fragment (`#_i=…`): the destination of
+ * smart paste in the command palette and of the "Send to" menu. The fragment never reaches a server.
+ */
+export const inputToolIds: readonly string[] = [
+  'json-formatter',
+  'jwt-decoder',
+  'base64',
+  'url-encoder',
+  'hash-generator',
+  'timestamp-converter',
+  'yaml-json',
+  'csv-json',
+  'json-to-types',
+  'jsonpath',
+  'escape-text',
+  'identifier-case',
+  'slugify',
+  'xml-formatter',
+  'sql-formatter',
+  'cpf-validator',
+  'cnpj-validator',
+  'boleto-validator',
+  'nfe-access-key-validator',
+  'pix-decoder',
+  'cns-validator',
+  'cron-explainer',
+  'color-converter',
+  'cidr-calculator',
+  'base-converter',
+];
+
+export const MAX_HANDOFF_LENGTH = 6000;
+
+export function handoffPath(path: string, text: string): string {
+  return `${path}#${new URLSearchParams({ _i: text }).toString()}`;
+}

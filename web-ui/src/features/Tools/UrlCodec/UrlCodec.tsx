@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useInitialInput } from '_hooks/app/useInitialInput';
+import { SendTo } from '_features/Tools/Kit/SendTo';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { decodeUrl, encodeUrl, parseUrl, type UrlEncodeMode } from '_features/Tools/UrlCodec/url';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
@@ -14,7 +16,8 @@ export default function UrlCodec() {
   const [mode, setMode] = useState<Mode>('encode');
   const [encodeMode, setEncodeMode] = useState<UrlEncodeMode>('component');
   const [plusAsSpace, setPlusAsSpace] = useState(true);
-  const [input, setInput] = useState('');
+  const initial = useInitialInput();
+  const [input, setInput] = useState(initial ?? '');
 
   const result = useMemo(() => {
     if (!input) {
@@ -104,7 +107,15 @@ export default function UrlCodec() {
             </p>
           )}
         </ToolPane>
-        <ToolPane title={t('output')} actions={<CopyButton value={result.output} />}>
+        <ToolPane
+          title={t('output')}
+          actions={
+            <>
+              <SendTo text={result.output} />
+              <CopyButton value={result.output} />
+            </>
+          }
+        >
           <TextArea aria-label={t('output')} value={result.output} readOnly className="min-h-40" />
         </ToolPane>
       </ToolPanes>

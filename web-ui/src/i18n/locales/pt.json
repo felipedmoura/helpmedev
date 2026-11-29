@@ -103,7 +103,8 @@
     "pin": "Fixar",
     "pinned": "Fixada",
     "about": "Sobre esta ferramenta",
-    "offline": "Você está offline. Esta ferramenta envia a requisição ao nosso servidor, então precisa de conexão."
+    "offline": "Você está offline. Esta ferramenta envia a requisição ao nosso servidor, então precisa de conexão.",
+    "sendTo": "Enviar para…"
   },
   "theme": {
     "label": "Tema",
@@ -195,7 +196,8 @@
       "tools": "Ferramentas",
       "frequent": "Mais usadas",
       "go": "Ir para",
-      "actions": "Ações"
+      "actions": "Ações",
+      "detected": "Detectado no seu texto"
     },
     "actions": {
       "theme": "Mudar tema para {{theme}}",
@@ -207,7 +209,8 @@
     "hint": {
       "navigate": "navegar",
       "open": "abrir"
-    }
+    },
+    "openWith": "Abrir com este texto · {{name}}"
   },
   "file": {
     "open": "Abrir arquivo",

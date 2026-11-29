@@ -103,7 +103,8 @@
     "pin": "Pin",
     "pinned": "Pinned",
     "about": "About this tool",
-    "offline": "You are offline. This tool sends your request to our server, so it needs a connection."
+    "offline": "You are offline. This tool sends your request to our server, so it needs a connection.",
+    "sendTo": "Send to…"
   },
   "theme": {
     "label": "Theme",
@@ -195,7 +196,8 @@
       "tools": "Tools",
       "frequent": "Most used",
       "go": "Go to",
-      "actions": "Actions"
+      "actions": "Actions",
+      "detected": "Detected in your text"
     },
     "actions": {
       "theme": "Switch theme to {{theme}}",
@@ -207,7 +209,8 @@
     "hint": {
       "navigate": "navigate",
       "open": "open"
-    }
+    },
+    "openWith": "Open with this text · {{name}}"
   },
   "file": {
     "open": "Open file",

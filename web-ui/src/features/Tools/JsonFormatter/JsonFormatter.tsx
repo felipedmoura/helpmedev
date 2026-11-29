@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useInitialInput } from '_hooks/app/useInitialInput';
+import { SendTo } from '_features/Tools/Kit/SendTo';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { formatJson, type JsonIndent } from '_features/Tools/JsonFormatter/format';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
@@ -11,7 +13,8 @@ const SAMPLE = '{"name":"helpmedev","tools":["json","base64","uuid"],"open_sourc
 export default function JsonFormatter() {
   const { t } = useToolTranslation();
   const { t: tc } = useTranslation();
-  const [input, setInput] = useState(SAMPLE);
+  const initial = useInitialInput();
+  const [input, setInput] = useState(initial ?? SAMPLE);
   const [indent, setIndent] = useState<JsonIndent>('2');
   const [sortKeys, setSortKeys] = useState(false);
   const [minify, setMinify] = useState(false);
@@ -95,7 +98,15 @@ export default function JsonFormatter() {
             </p>
           )}
         </ToolPane>
-        <ToolPane title={t('output')} actions={<CopyButton value={output} />}>
+        <ToolPane
+          title={t('output')}
+          actions={
+            <>
+              <SendTo text={output} />
+              <CopyButton value={output} />
+            </>
+          }
+        >
           <TextArea aria-label={t('output')} value={output} readOnly placeholder={t('empty')} />
         </ToolPane>
       </ToolPanes>

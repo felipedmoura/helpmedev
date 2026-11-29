@@ -1,0 +1,47 @@
+import { findTool } from '_features/Tools/registry';
+
+import { detectTools } from './detect';
+import { handoffPath, inputToolIds } from './input-tools';
+
+describe('detectTools', () => {
+  it.each([
+    ['eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc-_', 'jwt-decoder'],
+    ['{"a":1}', 'json-formatter'],
+    ['1700000000', 'timestamp-converter'],
+    ['2026-11-28T10:00:00Z', 'timestamp-converter'],
+    ['529.982.247-25', 'cpf-validator'],
+    ['11.222.333/0001-81', 'cnpj-validator'],
+    ['#3b82f6', 'color-converter'],
+    ['192.168.0.0/24', 'cidr-calculator'],
+    ['*/5 * * * *', 'cron-explainer'],
+    ['@daily', 'cron-explainer'],
+    ['SELECT * FROM users', 'sql-formatter'],
+    ['<root><a/></root>', 'xml-formatter'],
+    ['hello%20world', 'url-encoder'],
+    ['https://example.com/a?b=1', 'url-encoder'],
+    ['SGVsbG8sIHdvcmxkISBIZWxsbw==', 'base64'],
+    ['name: x\nversion: 1', 'yaml-json'],
+  ])('recognizes %j', (text, id) => {
+    expect(detectTools(text)).toContain(id);
+  });
+
+  it('does not react to ordinary search terms or numbers', () => {
+    for (const text of ['json', 'uuid generator', 'cpf', 'hello world', '12345', 'abc', '{not json}']) {
+      expect(detectTools(text)).toEqual([]);
+    }
+  });
+
+  it('ranks the most specific tool first', () => {
+    expect(detectTools('{"a":1}')[0]).toBe('json-formatter');
+  });
+
+  it('only names tools that exist and accept input', () => {
+    for (const id of inputToolIds) {
+      expect(findTool(id), id).toBeDefined();
+    }
+  });
+
+  it('builds a handoff link that keeps the text in the fragment', () => {
+    expect(handoffPath('/tools/json-formatter', '{"a": 1}')).toBe('/tools/json-formatter#_i=%7B%22a%22%3A+1%7D');
+  });
+});

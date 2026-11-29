@@ -10,17 +10,19 @@ describe('Pix tools', () => {
   it('generates a copy-and-paste code that the decoder reads back', async () => {
     renderApp('/tools/pix-generator#key=maria%40example.com&amount=25%2C90');
 
-    const code = (await screen.findByLabelText('Pix copy and paste')).textContent ?? '';
+    const code = (await screen.findByLabelText('Pix copy and paste')).textContent;
     expect(code).toMatch(/^000201.*6304[0-9A-F]{4}$/);
 
     renderApp('/tools/pix-decoder');
     const input = await screen.findAllByRole('textbox', { name: 'Pix code' });
     fireEvent.change(input[input.length - 1] as HTMLElement, { target: { value: code } });
 
-    const output = screen.getAllByRole<HTMLTextAreaElement>('textbox', { name: 'Details' }).at(-1);
-    expect(output?.value).toContain('CRC16: valid');
-    expect(output?.value).toContain('maria@example.com');
-    expect(output?.value).toContain('R$ 25.90');
+    const output = screen
+      .getAllByRole<HTMLTextAreaElement>('textbox', { name: 'Details' })
+      .at(-1) as HTMLTextAreaElement;
+    expect(output.value).toContain('CRC16: valid');
+    expect(output.value).toContain('maria@example.com');
+    expect(output.value).toContain('R$ 25.90');
   });
 });
 

@@ -103,7 +103,8 @@
     "pin": "Épingler",
     "pinned": "Épinglé",
     "about": "À propos de cet outil",
-    "offline": "Vous êtes hors ligne. Cet outil envoie la requête à notre serveur et nécessite donc une connexion."
+    "offline": "Vous êtes hors ligne. Cet outil envoie la requête à notre serveur et nécessite donc une connexion.",
+    "sendTo": "Envoyer vers…"
   },
   "theme": {
     "label": "Thème",
@@ -195,7 +196,8 @@
       "tools": "Outils",
       "frequent": "Les plus utilisés",
       "go": "Aller à",
-      "actions": "Actions"
+      "actions": "Actions",
+      "detected": "Détecté dans votre texte"
     },
     "actions": {
       "theme": "Passer au thème {{theme}}",
@@ -207,7 +209,8 @@
     "hint": {
       "navigate": "naviguer",
       "open": "ouvrir"
-    }
+    },
+    "openWith": "Ouvrir avec ce texte · {{name}}"
   },
   "file": {
     "open": "Ouvrir un fichier",
