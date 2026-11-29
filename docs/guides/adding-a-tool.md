@@ -138,6 +138,21 @@ A **new category** needs: a value in `src/enums/Tool/ToolCategory.ts` (with orde
 make test-web && make lint-web
 ```
 
+## Shared capabilities (what you get, and what to opt into)
+
+- **Permalinks** ([ADR 0013](../adr/0013-shareable-tool-state-in-the-url-fragment.md)): kit tools get "Copy link" for
+  free. Option keys must not start with `_`. Custom tools can reuse `encodeShare`/`decodeShare` from `Kit/share.ts`.
+- **Files**: give an input `TextArea` the `onFileText` prop to accept dropped or opened text files (2 MB cap,
+  binary rejected). Binary inputs use `readBytesFile` (128 MB cap).
+- **Handoff** ([ADR 0016](../adr/0016-smart-paste-and-tool-handoff.md)): to receive text from smart paste and the
+  "Send to…" menu, add the tool id to `Detect/input-tools.ts`, and call `useInitialInput()` if the tool does not
+  use the kit. To be recognized by smart paste, add a rule to `Detect/detect.ts` with a test.
+- **Offline** ([ADR 0015](../adr/0015-offline-first-service-worker.md)) and **SEO**
+  ([ADR 0014](../adr/0014-build-time-seo-prerender.md)) need nothing: chunks are precached and every tool gets a
+  prerendered page from its manifest (write a good English `name` and `description`).
+- **Privacy guard**: `e2e/privacy.spec.ts` visits every client-side tool and fails on any API call (other than the
+  health poll) or third-party request, so a tool declared `Client` cannot silently phone home.
+
 ## Server-side tools
 
 When a tool needs the backend, also:
