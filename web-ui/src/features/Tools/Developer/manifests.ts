@@ -1,12 +1,34 @@
-import { Braces, Code2, Database, FileCode2, Link2, Sheet, Type, Workflow } from 'lucide-react';
+import {
+  Binary,
+  Braces,
+  CalendarClock,
+  Code2,
+  Database,
+  FileCode2,
+  FileDiff,
+  Fingerprint,
+  HardDrive,
+  Link2,
+  Lock,
+  Network,
+  Palette,
+  Search,
+  Sheet,
+  Type,
+  Workflow,
+} from 'lucide-react';
 
 import { ToolCategory } from '_enums/Tool/ToolCategory';
 import { defineKitTool, lazyNamed } from '_features/Tools/Kit/define';
 import { fourLocales } from '_features/Tools/Kit/messages';
 
+import type * as Calculators from './calculators';
 import type * as Components from './components';
+import type * as Ids from './IdGenerators';
 
 const load = (name: keyof typeof Components) => lazyNamed(() => import('./components'), name);
+const loadCalculator = (name: keyof typeof Calculators) => lazyNamed(() => import('./calculators'), name);
+const loadId = (name: keyof typeof Ids) => lazyNamed(() => import('./IdGenerators'), name);
 
 export const yamlJson = defineKitTool({
   id: 'yaml-json',
@@ -382,13 +404,631 @@ export const sqlFormatter = defineKitTool({
   component: load('SqlFormatter'),
 });
 
+/* ------------------------------------------------------------------ batch 2 */
+
+export const textDiff = defineKitTool({
+  id: 'text-diff',
+  category: ToolCategory.Text,
+  icon: FileDiff,
+  tags: ['diff', 'compare', 'difference', 'patch', 'merge', 'git', 'comparar', 'json diff'],
+  name: fourLocales(
+    'Text Diff',
+    'Comparador de Textos (Diff)',
+    'Comparador de Textos (Diff)',
+    'Comparateur de textes (diff)',
+  ),
+  description: fourLocales(
+    'Compare two texts line by line, ignore whitespace or case, sort JSON keys first, and copy the result as a patch.',
+    'Compare dois textos linha a linha, ignore espaços ou maiúsculas, ordene as chaves de JSON antes e copie o resultado como patch.',
+    'Compara dos textos línea a línea, ignora espacios o mayúsculas, ordena las claves de JSON antes y copia el resultado como parche.',
+    'Comparez deux textes ligne par ligne, ignorez espaces ou casse, triez d’abord les clés JSON et copiez le résultat en patch.',
+  ),
+  extra: fourLocales(
+    {
+      original: 'Original',
+      changed: 'Changed',
+      differences: 'Differences',
+      identical: 'The texts are identical.',
+      tooLarge: 'These texts are too large to compare in the browser.',
+      ignoreWhitespace: 'Ignore whitespace',
+      ignoreCase: 'Ignore case',
+      sortJson: 'Sort JSON keys first',
+    },
+    {
+      original: 'Original',
+      changed: 'Alterado',
+      differences: 'Diferenças',
+      identical: 'Os textos são idênticos.',
+      tooLarge: 'Estes textos são grandes demais para comparar no navegador.',
+      ignoreWhitespace: 'Ignorar espaços',
+      ignoreCase: 'Ignorar maiúsculas',
+      sortJson: 'Ordenar chaves de JSON antes',
+    },
+    {
+      original: 'Original',
+      changed: 'Modificado',
+      differences: 'Diferencias',
+      identical: 'Los textos son idénticos.',
+      tooLarge: 'Estos textos son demasiado grandes para compararlos en el navegador.',
+      ignoreWhitespace: 'Ignorar espacios',
+      ignoreCase: 'Ignorar mayúsculas',
+      sortJson: 'Ordenar claves de JSON antes',
+    },
+    {
+      original: 'Original',
+      changed: 'Modifié',
+      differences: 'Différences',
+      identical: 'Les textes sont identiques.',
+      tooLarge: 'Ces textes sont trop volumineux pour être comparés dans le navigateur.',
+      ignoreWhitespace: 'Ignorer les espaces',
+      ignoreCase: 'Ignorer la casse',
+      sortJson: 'Trier d’abord les clés JSON',
+    },
+  ),
+  component: lazyNamed(() => import('./TextDiff'), 'TextDiff'),
+});
+
+const cronUnits = (
+  minute: string,
+  hour: string,
+  dom: string,
+  month: string,
+  dow: string,
+  every: [string, string, string, string, string],
+) => ({
+  unit_minute: minute,
+  unit_hour: hour,
+  unit_dayOfMonth: dom,
+  unit_month: month,
+  unit_dayOfWeek: dow,
+  every_minute: every[0],
+  every_hour: every[1],
+  every_dayOfMonth: every[2],
+  every_month: every[3],
+  every_dayOfWeek: every[4],
+});
+
+export const cronExplainer = defineKitTool({
+  id: 'cron-explainer',
+  category: ToolCategory.DateTime,
+  icon: CalendarClock,
+  tags: ['cron', 'crontab', 'schedule', 'scheduler', 'kubernetes cronjob', 'github actions', 'agendamento'],
+  name: fourLocales(
+    'Cron Expression Explainer',
+    'Explicador de Expressões Cron',
+    'Explicador de Expresiones Cron',
+    'Explication d’expressions cron',
+  ),
+  description: fourLocales(
+    'Explain a 5-field cron expression field by field and list its next five runs in your time zone.',
+    'Explique uma expressão cron de 5 campos campo a campo e veja as próximas cinco execuções no seu fuso horário.',
+    'Explica una expresión cron de 5 campos campo a campo y consulta las próximas cinco ejecuciones en tu zona horaria.',
+    'Expliquez une expression cron à 5 champs champ par champ et voyez les cinq prochaines exécutions dans votre fuseau horaire.',
+  ),
+  extra: fourLocales(
+    {
+      expression: 'Cron expression',
+      hint: 'minute hour day-of-month month day-of-week, or @daily, @hourly…',
+      presets: 'Examples',
+      meaning: 'Meaning',
+      nextRuns: 'Next runs',
+      neverRuns: 'This schedule never runs.',
+      timezoneNote: 'Shown in your browser’s time zone. Servers often run cron in UTC.',
+      error_fields: 'A cron expression needs exactly 5 fields.',
+      error_syntax: 'A field has invalid syntax.',
+      error_range: 'A value is outside the allowed range.',
+      everyN: 'every {{step}} {{unit}}',
+      at: 'at {{value}}',
+      fromTo: 'from {{from}} to {{to}}',
+      atList: 'at {{list}}',
+      ...cronUnits('Minute', 'Hour', 'Day of month', 'Month', 'Day of week', [
+        'every minute',
+        'every hour',
+        'every day',
+        'every month',
+        'every day of the week',
+      ]),
+    },
+    {
+      expression: 'Expressão cron',
+      hint: 'minuto hora dia-do-mês mês dia-da-semana, ou @daily, @hourly…',
+      presets: 'Exemplos',
+      meaning: 'Significado',
+      nextRuns: 'Próximas execuções',
+      neverRuns: 'Este agendamento nunca é executado.',
+      timezoneNote: 'Exibido no fuso horário do navegador. Servidores costumam rodar o cron em UTC.',
+      error_fields: 'Uma expressão cron precisa de exatamente 5 campos.',
+      error_syntax: 'Um campo tem sintaxe inválida.',
+      error_range: 'Um valor está fora do intervalo permitido.',
+      everyN: 'a cada {{step}} {{unit}}',
+      at: 'em {{value}}',
+      fromTo: 'de {{from}} a {{to}}',
+      atList: 'em {{list}}',
+      ...cronUnits('Minuto', 'Hora', 'Dia do mês', 'Mês', 'Dia da semana', [
+        'todo minuto',
+        'toda hora',
+        'todo dia',
+        'todo mês',
+        'todo dia da semana',
+      ]),
+    },
+    {
+      expression: 'Expresión cron',
+      hint: 'minuto hora día-del-mes mes día-de-la-semana, o @daily, @hourly…',
+      presets: 'Ejemplos',
+      meaning: 'Significado',
+      nextRuns: 'Próximas ejecuciones',
+      neverRuns: 'Esta programación nunca se ejecuta.',
+      timezoneNote: 'Se muestra en la zona horaria del navegador. Los servidores suelen ejecutar cron en UTC.',
+      error_fields: 'Una expresión cron necesita exactamente 5 campos.',
+      error_syntax: 'Un campo tiene sintaxis no válida.',
+      error_range: 'Un valor está fuera del rango permitido.',
+      everyN: 'cada {{step}} {{unit}}',
+      at: 'en {{value}}',
+      fromTo: 'de {{from}} a {{to}}',
+      atList: 'en {{list}}',
+      ...cronUnits('Minuto', 'Hora', 'Día del mes', 'Mes', 'Día de la semana', [
+        'cada minuto',
+        'cada hora',
+        'cada día',
+        'cada mes',
+        'cada día de la semana',
+      ]),
+    },
+    {
+      expression: 'Expression cron',
+      hint: 'minute heure jour-du-mois mois jour-de-la-semaine, ou @daily, @hourly…',
+      presets: 'Exemples',
+      meaning: 'Signification',
+      nextRuns: 'Prochaines exécutions',
+      neverRuns: 'Cette planification ne s’exécute jamais.',
+      timezoneNote: 'Affiché dans le fuseau horaire du navigateur. Les serveurs exécutent souvent cron en UTC.',
+      error_fields: 'Une expression cron nécessite exactement 5 champs.',
+      error_syntax: 'Un champ a une syntaxe invalide.',
+      error_range: 'Une valeur est hors de la plage autorisée.',
+      everyN: 'toutes les {{step}} {{unit}}',
+      at: 'à {{value}}',
+      fromTo: 'de {{from}} à {{to}}',
+      atList: 'à {{list}}',
+      ...cronUnits('Minute', 'Heure', 'Jour du mois', 'Mois', 'Jour de la semaine', [
+        'chaque minute',
+        'chaque heure',
+        'chaque jour',
+        'chaque mois',
+        'chaque jour de la semaine',
+      ]),
+    },
+  ),
+  references: [{ label: 'crontab(5)', url: 'https://man7.org/linux/man-pages/man5/crontab.5.html' }],
+  component: lazyNamed(() => import('./CronExplainer'), 'CronExplainer'),
+});
+
+export const colorConverter = defineKitTool({
+  id: 'color-converter',
+  category: ToolCategory.Converters,
+  icon: Palette,
+  tags: ['color', 'colour', 'hex', 'rgb', 'hsl', 'oklch', 'contrast', 'wcag', 'accessibility', 'cor', 'css'],
+  name: fourLocales(
+    'Color Converter & Contrast',
+    'Conversor de Cores e Contraste',
+    'Conversor de Colores y Contraste',
+    'Convertisseur de couleurs et contraste',
+  ),
+  description: fourLocales(
+    'Convert HEX, RGB, HSL and OKLCH, and check WCAG AA/AAA contrast against a background.',
+    'Converta HEX, RGB, HSL e OKLCH e verifique o contraste WCAG AA/AAA contra um fundo.',
+    'Convierte HEX, RGB, HSL y OKLCH y comprueba el contraste WCAG AA/AAA contra un fondo.',
+    'Convertissez HEX, RGB, HSL et OKLCH et vérifiez le contraste WCAG AA/AAA par rapport à un fond.',
+  ),
+  extra: fourLocales(
+    {
+      color: 'Color',
+      background: 'Background color',
+      invalidColor: 'Use HEX (#3b82f6), rgb() or hsl().',
+      contrast: 'Contrast ratio',
+      pass: 'pass',
+      fail: 'fail',
+      normalText: 'normal text',
+      largeText: 'large text',
+      alphaNote: 'Transparency is ignored in the contrast check.',
+    },
+    {
+      color: 'Cor',
+      background: 'Cor de fundo',
+      invalidColor: 'Use HEX (#3b82f6), rgb() ou hsl().',
+      contrast: 'Razão de contraste',
+      pass: 'passa',
+      fail: 'falha',
+      normalText: 'texto normal',
+      largeText: 'texto grande',
+      alphaNote: 'A transparência é ignorada na verificação de contraste.',
+    },
+    {
+      color: 'Color',
+      background: 'Color de fondo',
+      invalidColor: 'Usa HEX (#3b82f6), rgb() o hsl().',
+      contrast: 'Relación de contraste',
+      pass: 'cumple',
+      fail: 'no cumple',
+      normalText: 'texto normal',
+      largeText: 'texto grande',
+      alphaNote: 'La transparencia se ignora en la comprobación de contraste.',
+    },
+    {
+      color: 'Couleur',
+      background: 'Couleur de fond',
+      invalidColor: 'Utilisez HEX (#3b82f6), rgb() ou hsl().',
+      contrast: 'Rapport de contraste',
+      pass: 'réussi',
+      fail: 'échec',
+      normalText: 'texte normal',
+      largeText: 'grand texte',
+      alphaNote: 'La transparence est ignorée dans la vérification du contraste.',
+    },
+  ),
+  references: [{ label: 'WCAG 2.2 · 1.4.3', url: 'https://www.w3.org/TR/WCAG22/#contrast-minimum' }],
+  component: loadCalculator('ColorConverter'),
+});
+
+export const baseConverter = defineKitTool({
+  id: 'base-converter',
+  category: ToolCategory.Converters,
+  icon: Binary,
+  tags: ['base', 'binary', 'hex', 'octal', 'decimal', 'radix', 'bigint', 'binario', 'hexadecimal'],
+  name: fourLocales(
+    'Number Base Converter',
+    'Conversor de Bases Numéricas',
+    'Conversor de Bases Numéricas',
+    'Convertisseur de bases',
+  ),
+  description: fourLocales(
+    'Convert integers of any size between binary, octal, decimal, hexadecimal and bases 32 and 36.',
+    'Converta inteiros de qualquer tamanho entre binário, octal, decimal, hexadecimal e bases 32 e 36.',
+    'Convierte enteros de cualquier tamaño entre binario, octal, decimal, hexadecimal y bases 32 y 36.',
+    'Convertissez des entiers de toute taille entre binaire, octal, décimal, hexadécimal et bases 32 et 36.',
+  ),
+  extra: fourLocales(
+    {
+      value: 'Value',
+      fromBase: 'Input base',
+      invalidDigits: 'The value has digits that do not belong to this base.',
+      binary: 'Binary',
+      octal: 'Octal',
+      decimal: 'Decimal',
+      hexadecimal: 'Hexadecimal',
+    },
+    {
+      value: 'Valor',
+      fromBase: 'Base de entrada',
+      invalidDigits: 'O valor tem dígitos que não pertencem a esta base.',
+      binary: 'Binário',
+      octal: 'Octal',
+      decimal: 'Decimal',
+      hexadecimal: 'Hexadecimal',
+    },
+    {
+      value: 'Valor',
+      fromBase: 'Base de entrada',
+      invalidDigits: 'El valor tiene dígitos que no pertenecen a esta base.',
+      binary: 'Binario',
+      octal: 'Octal',
+      decimal: 'Decimal',
+      hexadecimal: 'Hexadecimal',
+    },
+    {
+      value: 'Valeur',
+      fromBase: 'Base d’entrée',
+      invalidDigits: 'La valeur contient des chiffres qui n’appartiennent pas à cette base.',
+      binary: 'Binaire',
+      octal: 'Octal',
+      decimal: 'Décimal',
+      hexadecimal: 'Hexadécimal',
+    },
+  ),
+  component: loadCalculator('BaseConverter'),
+});
+
+export const dataSizeConverter = defineKitTool({
+  id: 'data-size-converter',
+  category: ToolCategory.Converters,
+  icon: HardDrive,
+  tags: ['bytes', 'kb', 'mb', 'gb', 'kib', 'mib', 'gib', 'storage', 'bits', 'tamanho', 'unit'],
+  name: fourLocales(
+    'Data Size Converter',
+    'Conversor de Tamanho de Dados',
+    'Conversor de Tamaño de Datos',
+    'Convertisseur de taille de données',
+  ),
+  description: fourLocales(
+    'Convert between bits, bytes, decimal units (KB, MB, GB…) and binary units (KiB, MiB, GiB…).',
+    'Converta entre bits, bytes, unidades decimais (KB, MB, GB…) e binárias (KiB, MiB, GiB…).',
+    'Convierte entre bits, bytes, unidades decimales (KB, MB, GB…) y binarias (KiB, MiB, GiB…).',
+    'Convertissez entre bits, octets, unités décimales (KB, MB, GB…) et binaires (KiB, MiB, GiB…).',
+  ),
+  extra: fourLocales(
+    { amount: 'Amount', unit: 'Unit', invalidNumber: 'Enter a non-negative number.' },
+    { amount: 'Quantidade', unit: 'Unidade', invalidNumber: 'Informe um número não negativo.' },
+    { amount: 'Cantidad', unit: 'Unidad', invalidNumber: 'Introduce un número no negativo.' },
+    { amount: 'Quantité', unit: 'Unité', invalidNumber: 'Saisissez un nombre positif ou nul.' },
+  ),
+  component: loadCalculator('DataSizeConverter'),
+});
+
+const permissionLabels = (owner: string, group: string, other: string, read: string, write: string, execute: string) =>
+  Object.fromEntries(
+    (
+      [
+        ['owner', owner],
+        ['group', group],
+        ['other', other],
+      ] as const
+    ).flatMap(([key, name]) =>
+      (
+        [
+          ['read', read],
+          ['write', write],
+          ['execute', execute],
+        ] as const
+      ).map(([bit, word]) => [`${key}_${bit}`, `${name} · ${word}`]),
+    ),
+  );
+
+export const chmodCalculator = defineKitTool({
+  id: 'chmod-calculator',
+  category: ToolCategory.Converters,
+  icon: Lock,
+  tags: ['chmod', 'permissions', 'unix', 'linux', 'octal', 'rwx', 'setuid', 'sticky', 'permissoes'],
+  name: fourLocales('chmod Calculator', 'Calculadora de chmod', 'Calculadora de chmod', 'Calculateur chmod'),
+  description: fourLocales(
+    'Tick the permissions and get the octal mode, the rwx notation and the chmod command.',
+    'Marque as permissões e obtenha o modo octal, a notação rwx e o comando chmod.',
+    'Marca los permisos y obtén el modo octal, la notación rwx y el comando chmod.',
+    'Cochez les permissions et obtenez le mode octal, la notation rwx et la commande chmod.',
+  ),
+  extra: fourLocales(
+    {
+      ...permissionLabels('Owner', 'Group', 'Others', 'read', 'write', 'execute'),
+      setuid: 'setuid',
+      setgid: 'setgid',
+      sticky: 'sticky bit',
+    },
+    {
+      ...permissionLabels('Dono', 'Grupo', 'Outros', 'leitura', 'escrita', 'execução'),
+      setuid: 'setuid',
+      setgid: 'setgid',
+      sticky: 'sticky bit',
+    },
+    {
+      ...permissionLabels('Propietario', 'Grupo', 'Otros', 'lectura', 'escritura', 'ejecución'),
+      setuid: 'setuid',
+      setgid: 'setgid',
+      sticky: 'sticky bit',
+    },
+    {
+      ...permissionLabels('Propriétaire', 'Groupe', 'Autres', 'lecture', 'écriture', 'exécution'),
+      setuid: 'setuid',
+      setgid: 'setgid',
+      sticky: 'sticky bit',
+    },
+  ),
+  component: loadCalculator('ChmodCalculator'),
+});
+
+export const cidrCalculator = defineKitTool({
+  id: 'cidr-calculator',
+  category: ToolCategory.Network,
+  icon: Network,
+  tags: ['cidr', 'subnet', 'netmask', 'ip', 'ipv4', 'ipv6', 'network', 'wildcard', 'broadcast', 'sub-rede'],
+  name: fourLocales(
+    'CIDR / Subnet Calculator',
+    'Calculadora CIDR / Sub-rede',
+    'Calculadora CIDR / Subred',
+    'Calculateur CIDR / sous-réseau',
+  ),
+  description: fourLocales(
+    'Network address, mask, wildcard, broadcast, host range and host count for IPv4 and IPv6 prefixes.',
+    'Endereço de rede, máscara, wildcard, broadcast, faixa de hosts e quantidade de hosts para prefixos IPv4 e IPv6.',
+    'Dirección de red, máscara, wildcard, broadcast, rango de hosts y cantidad de hosts para prefijos IPv4 e IPv6.',
+    'Adresse réseau, masque, wildcard, broadcast, plage d’hôtes et nombre d’hôtes pour les préfixes IPv4 et IPv6.',
+  ),
+  extra: fourLocales(
+    {
+      cidr: 'Address / prefix',
+      invalidCidr: 'Use a valid IPv4 or IPv6 address with an optional /prefix.',
+      network: 'Network',
+      mask: 'Netmask',
+      wildcard: 'Wildcard mask',
+      broadcast: 'Broadcast',
+      firstHost: 'First host',
+      lastHost: 'Last host',
+      totalAddresses: 'Total addresses',
+      usableHosts: 'Usable hosts',
+    },
+    {
+      cidr: 'Endereço / prefixo',
+      invalidCidr: 'Use um endereço IPv4 ou IPv6 válido com /prefixo opcional.',
+      network: 'Rede',
+      mask: 'Máscara',
+      wildcard: 'Máscara wildcard',
+      broadcast: 'Broadcast',
+      firstHost: 'Primeiro host',
+      lastHost: 'Último host',
+      totalAddresses: 'Total de endereços',
+      usableHosts: 'Hosts utilizáveis',
+    },
+    {
+      cidr: 'Dirección / prefijo',
+      invalidCidr: 'Usa una dirección IPv4 o IPv6 válida con /prefijo opcional.',
+      network: 'Red',
+      mask: 'Máscara',
+      wildcard: 'Máscara wildcard',
+      broadcast: 'Broadcast',
+      firstHost: 'Primer host',
+      lastHost: 'Último host',
+      totalAddresses: 'Total de direcciones',
+      usableHosts: 'Hosts utilizables',
+    },
+    {
+      cidr: 'Adresse / préfixe',
+      invalidCidr: 'Utilisez une adresse IPv4 ou IPv6 valide avec /préfixe facultatif.',
+      network: 'Réseau',
+      mask: 'Masque',
+      wildcard: 'Masque wildcard',
+      broadcast: 'Broadcast',
+      firstHost: 'Premier hôte',
+      lastHost: 'Dernier hôte',
+      totalAddresses: 'Total d’adresses',
+      usableHosts: 'Hôtes utilisables',
+    },
+  ),
+  references: [{ label: 'RFC 4632 (CIDR)', url: 'https://www.rfc-editor.org/rfc/rfc4632' }],
+  component: loadCalculator('CidrCalculator'),
+});
+
+const idLabels = fourLocales(
+  {
+    lowercase: 'Lowercase',
+    size: 'Length',
+    alphabet: 'Alphabet',
+    invalidAlphabet: 'The alphabet needs between 2 and 256 distinct characters.',
+  },
+  {
+    lowercase: 'Minúsculas',
+    size: 'Tamanho',
+    alphabet: 'Alfabeto',
+    invalidAlphabet: 'O alfabeto precisa de 2 a 256 caracteres distintos.',
+  },
+  {
+    lowercase: 'Minúsculas',
+    size: 'Longitud',
+    alphabet: 'Alfabeto',
+    invalidAlphabet: 'El alfabeto necesita entre 2 y 256 caracteres distintos.',
+  },
+  {
+    lowercase: 'Minuscules',
+    size: 'Longueur',
+    alphabet: 'Alphabet',
+    invalidAlphabet: 'L’alphabet nécessite entre 2 et 256 caractères distincts.',
+  },
+);
+
+export const ulidGenerator = defineKitTool({
+  id: 'ulid-generator',
+  category: ToolCategory.Generators,
+  icon: Fingerprint,
+  tags: ['ulid', 'id', 'identifier', 'sortable', 'crockford', 'base32', 'unique'],
+  name: fourLocales('ULID Generator', 'Gerador de ULID', 'Generador de ULID', 'Générateur d’ULID'),
+  description: fourLocales(
+    'Generate ULIDs: 26-character identifiers that sort by creation time.',
+    'Gere ULIDs: identificadores de 26 caracteres que ordenam pelo momento de criação.',
+    'Genera ULIDs: identificadores de 26 caracteres que se ordenan por momento de creación.',
+    'Générez des ULID : identifiants de 26 caractères triés par date de création.',
+  ),
+  extra: idLabels,
+  references: [{ label: 'ULID spec', url: 'https://github.com/ulid/spec' }],
+  component: loadId('UlidGenerator'),
+});
+
+export const nanoIdGenerator = defineKitTool({
+  id: 'nanoid-generator',
+  category: ToolCategory.Generators,
+  icon: Fingerprint,
+  tags: ['nanoid', 'id', 'identifier', 'random', 'url-safe', 'short id', 'unique'],
+  name: fourLocales('NanoID Generator', 'Gerador de NanoID', 'Generador de NanoID', 'Générateur de NanoID'),
+  description: fourLocales(
+    'Generate short, URL-safe random identifiers with a custom length and alphabet.',
+    'Gere identificadores aleatórios curtos e seguros para URL, com tamanho e alfabeto personalizados.',
+    'Genera identificadores aleatorios cortos y seguros para URL, con longitud y alfabeto personalizados.',
+    'Générez des identifiants aléatoires courts et sûrs pour les URL, avec longueur et alphabet personnalisés.',
+  ),
+  extra: idLabels,
+  component: loadId('NanoIdGenerator'),
+});
+
+export const ksuidGenerator = defineKitTool({
+  id: 'ksuid-generator',
+  category: ToolCategory.Generators,
+  icon: Fingerprint,
+  tags: ['ksuid', 'id', 'identifier', 'segment', 'sortable', 'base62', 'unique'],
+  name: fourLocales('KSUID Generator', 'Gerador de KSUID', 'Generador de KSUID', 'Générateur de KSUID'),
+  description: fourLocales(
+    'Generate K-sortable unique IDs: 27 Base62 characters with a built-in timestamp.',
+    'Gere IDs únicos ordenáveis (KSUID): 27 caracteres Base62 com timestamp embutido.',
+    'Genera IDs únicos ordenables (KSUID): 27 caracteres Base62 con marca de tiempo integrada.',
+    'Générez des identifiants uniques triables (KSUID) : 27 caractères Base62 avec horodatage intégré.',
+  ),
+  extra: idLabels,
+  component: loadId('KsuidGenerator'),
+});
+
+export const jsonPathQuery = defineKitTool({
+  id: 'jsonpath',
+  category: ToolCategory.Formatters,
+  icon: Search,
+  tags: ['jsonpath', 'json', 'query', 'filter', 'jq', 'extract', 'select'],
+  name: fourLocales('JSONPath Tester', 'Testador de JSONPath', 'Probador de JSONPath', 'Testeur JSONPath'),
+  description: fourLocales(
+    'Run JSONPath queries ($.store.book[?(@.price < 10)].title) against a JSON document.',
+    'Execute consultas JSONPath ($.store.book[?(@.price < 10)].title) em um documento JSON.',
+    'Ejecuta consultas JSONPath ($.store.book[?(@.price < 10)].title) sobre un documento JSON.',
+    'Exécutez des requêtes JSONPath ($.store.book[?(@.price < 10)].title) sur un document JSON.',
+  ),
+  extra: fourLocales(
+    {
+      query: 'JSONPath query',
+      invalidJson: 'Invalid JSON',
+      noMatches: 'No matches.',
+      invalidQuery: 'The query is invalid.',
+      input: 'JSON',
+      output: 'Matches',
+    },
+    {
+      query: 'Consulta JSONPath',
+      invalidJson: 'JSON inválido',
+      noMatches: 'Nenhum resultado.',
+      invalidQuery: 'A consulta é inválida.',
+      input: 'JSON',
+      output: 'Resultados',
+    },
+    {
+      query: 'Consulta JSONPath',
+      invalidJson: 'JSON no válido',
+      noMatches: 'Sin resultados.',
+      invalidQuery: 'La consulta no es válida.',
+      input: 'JSON',
+      output: 'Resultados',
+    },
+    {
+      query: 'Requête JSONPath',
+      invalidJson: 'JSON invalide',
+      noMatches: 'Aucun résultat.',
+      invalidQuery: 'La requête est invalide.',
+      input: 'JSON',
+      output: 'Résultats',
+    },
+  ),
+  references: [{ label: 'RFC 9535 (JSONPath)', url: 'https://www.rfc-editor.org/rfc/rfc9535' }],
+  component: lazyNamed(() => import('./JsonPath'), 'JsonPathQuery'),
+});
+
 export const developerTools = [
   yamlJson,
   csvJson,
   jsonToTypes,
+  jsonPathQuery,
   escapeText,
   identifierCase,
   slugify,
   xmlFormatter,
   sqlFormatter,
+  textDiff,
+  cronExplainer,
+  colorConverter,
+  baseConverter,
+  dataSizeConverter,
+  chmodCalculator,
+  cidrCalculator,
+  ulidGenerator,
+  nanoIdGenerator,
+  ksuidGenerator,
 ];

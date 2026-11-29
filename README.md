@@ -21,6 +21,7 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | JWT Decoder — header, payload, exp/nbf status (no signature verification) | Security | Browser |
 | Hash Generator — MD5, SHA-1/256/384/512, HMAC, files up to 128 MB, checksum verification | Security | Browser |
 | Developer converters — YAML ⇄ JSON, CSV ⇄ JSON, JSON → TypeScript/Zod/Go/PHP/Python types, escape/unescape (HTML, JS, JSON, regex, SQL, shell…), XML and SQL formatters, identifier case and slugs | Converters, Formatters, Encoders, Text | Browser |
+| Developer utilities — text diff (with JSON key sorting and patch output), JSONPath tester, cron explainer with next runs, color converter with WCAG contrast, number base and data size converters, chmod and CIDR/subnet calculators, ULID, NanoID and KSUID generators | Text, Formatters, Converters, Network, Generators | Browser |
 | DNS Lookup — A, AAAA, CNAME, MX, NS, TXT | Network | Server (API → netkit) |
 | Brazilian document generators — CPF, CNPJ (incl. alphanumeric), RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration (26 UFs), civil certificates, CEP, bank accounts, cards | Generators | Browser |
 | Test-data generators — people, companies, resumes, names, nicknames, vehicles, license plates, passwords, random numbers, number draw, Lorem Ipsum, images, fancy letters | Generators | Browser |

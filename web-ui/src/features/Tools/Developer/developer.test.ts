@@ -1,4 +1,10 @@
+import { formatColors, parseColor, contrastRatio, wcagLevels } from './color';
 import { csvToJson, jsonToCsv, jsonToYaml, parseCsv, yamlToJson } from './convert';
+import { explainField, nextRuns, parseCron } from './cron';
+import { diffLines, toUnifiedDiff } from './diff';
+import { ksuid, nanoId, ulid } from './ids';
+import { cidr, formatIpv6, parseIpv6, permissionsToOctal, permissionsToSymbolic, type Permissions } from './network';
+import { convertDataSize, parseInBase, toBase } from './numbers';
 import { escapeText } from './escape';
 import { convertIdentifiers, slugify, toIdentifier } from './identifiers';
 import { formatSql, formatXml } from './markup';
@@ -115,5 +121,194 @@ describe('formatters', () => {
   it('formats SQL with the chosen keyword case', () => {
     expect(output(formatSql('select a from t where x=1', 'sql', true))).toBe('SELECT\n  a\nFROM\n  t\nWHERE\n  x = 1');
     expect(output(formatSql('select a from t', 'sql', false))).toContain('select');
+  });
+});
+
+describe('cron', () => {
+  const at = (iso: string) => new Date(iso);
+
+  it('parses fields, names, steps, ranges and aliases', () => {
+    const parsed = parseCron('*/15 9-17 * JAN,mar mon-fri');
+
+    expect(parsed.ok && parsed.schedule.minute.values).toEqual([0, 15, 30, 45]);
+    expect(parsed.ok && parsed.schedule.hour.values).toEqual([9, 10, 11, 12, 13, 14, 15, 16, 17]);
+    expect(parsed.ok && parsed.schedule.month.values).toEqual([1, 3]);
+    expect(parsed.ok && parsed.schedule.dayOfWeek.values).toEqual([1, 2, 3, 4, 5]);
+    expect(parseCron('@daily').ok).toBe(true);
+    expect(parseCron('* * * * 7').ok && parseCron('* * * * 7')).toMatchObject({
+      schedule: { dayOfWeek: { values: [0] } },
+    });
+  });
+
+  it('rejects malformed expressions', () => {
+    expect(parseCron('* * * *')).toEqual({ ok: false, error: 'fields' });
+    expect(parseCron('61 * * * *')).toEqual({ ok: false, error: 'range' });
+    expect(parseCron('*/0 * * * *')).toEqual({ ok: false, error: 'syntax' });
+    expect(parseCron('a * * * *')).toEqual({ ok: false, error: 'syntax' });
+  });
+
+  it('lists the next runs, using OR when both day fields are restricted', () => {
+    const everyHour = parseCron('0 * * * *');
+    const start = at('2026-03-10T10:20:00');
+
+    expect(everyHour.ok && nextRuns(everyHour.schedule, start, 2).map((d) => d.getHours())).toEqual([11, 12]);
+
+    const orRule = parseCron('0 0 13 * 5');
+
+    // Friday the 13th rule is "13th OR Friday": 2026-03-13 is a Friday, so 03-13 appears once.
+    expect(orRule.ok && nextRuns(orRule.schedule, at('2026-03-10T00:00:00'), 2).map((d) => d.getDate())).toEqual([
+      13, 20,
+    ]);
+
+    const never = parseCron('0 0 30 2 *');
+
+    expect(never.ok && nextRuns(never.schedule, start, 1)).toEqual([]);
+  });
+
+  it('classifies fields for explanations', () => {
+    const parsed = parseCron('*/5 1,2 3-5 * 1');
+
+    expect(parsed.ok && explainField(parsed.schedule.minute)).toEqual({ kind: 'step', step: 5 });
+    expect(parsed.ok && explainField(parsed.schedule.hour)).toEqual({ kind: 'list', list: [1, 2] });
+    expect(parsed.ok && explainField(parsed.schedule.dayOfMonth)).toEqual({ kind: 'range', from: 3, to: 5 });
+    expect(parsed.ok && explainField(parsed.schedule.month)).toEqual({ kind: 'any' });
+    expect(parsed.ok && explainField(parsed.schedule.dayOfWeek)).toEqual({ kind: 'single', from: 1 });
+  });
+});
+
+describe('colors', () => {
+  it('parses hex, rgb and hsl and formats every notation', () => {
+    expect(parseColor('#3b82f6')).toEqual({ r: 59, g: 130, b: 246, a: 1 });
+    expect(parseColor('#fff8')).toEqual({ r: 255, g: 255, b: 255, a: 0.5333333333333333 });
+    expect(parseColor('rgb(10 20 30 / 50%)')).toEqual({ r: 10, g: 20, b: 30, a: 0.5 });
+    expect(parseColor('hsl(0 100% 50%)')).toEqual({ r: 255, g: 0, b: 0, a: 1 });
+    expect(parseColor('nope')).toBeNull();
+
+    const red = formatColors({ r: 255, g: 0, b: 0, a: 1 });
+
+    expect(red.hex).toBe('#ff0000');
+    expect(red.hsl).toBe('hsl(0 100% 50%)');
+    expect(red.oklch).toBe('oklch(62.8% 0.258 29)');
+  });
+
+  it('computes WCAG contrast', () => {
+    const black = { r: 0, g: 0, b: 0, a: 1 };
+    const white = { r: 255, g: 255, b: 255, a: 1 };
+
+    expect(contrastRatio(black, white)).toBeCloseTo(21, 5);
+    expect(wcagLevels(4.6)).toEqual({ aaNormal: true, aaLarge: true, aaaNormal: false, aaaLarge: true });
+  });
+});
+
+describe('numbers', () => {
+  it('converts arbitrarily large integers between bases', () => {
+    expect(parseInBase('0xFF', 16)).toBe(255n);
+    expect(toBase(255n, 2)).toBe('11111111');
+    expect(parseInBase('-1010', 2)).toBe(-10n);
+    expect(parseInBase('zz', 36)).toBe(1295n);
+    expect(parseInBase('12', 2)).toBeNull();
+    expect(toBase(parseInBase('ffffffffffffffffffffffff', 16) ?? 0n, 10)).toBe('79228162514264337593543950335');
+  });
+
+  it('converts data sizes exactly', () => {
+    const result = convertDataSize('1', 'GiB');
+
+    expect(result?.MiB).toBe('1024');
+    expect(result?.B).toBe('1073741824');
+    expect(result?.GB).toBe('1.073741824');
+    expect(convertDataSize('1.5', 'KB')?.B).toBe('1500');
+    expect(convertDataSize('1', 'B')?.bit).toBe('8');
+    expect(convertDataSize('abc', 'B')).toBeNull();
+  });
+});
+
+describe('network', () => {
+  it('calculates IPv4 subnets', () => {
+    expect(cidr('192.168.10.37/22')).toMatchObject({
+      network: '192.168.8.0',
+      broadcast: '192.168.11.255',
+      mask: '255.255.252.0',
+      wildcard: '0.0.3.255',
+      firstHost: '192.168.8.1',
+      lastHost: '192.168.11.254',
+      total: 1024n,
+      usable: 1022n,
+    });
+    expect(cidr('10.0.0.0/31')).toMatchObject({ firstHost: '10.0.0.0', lastHost: '10.0.0.1', usable: 2n });
+    expect(cidr('10.1.2.3')).toMatchObject({ prefix: 32, total: 1n });
+  });
+
+  it('calculates and compresses IPv6 prefixes', () => {
+    expect(cidr('2001:db8:0:0:0:0:0:1/32')).toMatchObject({ network: '2001:db8::', total: 2n ** 96n });
+    expect(parseIpv6('::1')).toBe(1n);
+    expect(formatIpv6(parseIpv6('2001:0db8:0000:0000:0000:ff00:0042:8329') ?? 0n)).toBe('2001:db8::ff00:42:8329');
+  });
+
+  it('rejects invalid addresses and prefixes', () => {
+    expect(cidr('300.1.1.1/8')).toBeNull();
+    expect(cidr('10.0.0.0/33')).toBeNull();
+    expect(cidr('1::2::3')).toBeNull();
+  });
+
+  it('converts chmod permissions', () => {
+    const p = {
+      owner: [true, true, true],
+      group: [true, false, true],
+      other: [true, false, false],
+      setuid: false,
+      setgid: false,
+      sticky: true,
+    } as const;
+    const mutable = { ...p, owner: [...p.owner], group: [...p.group], other: [...p.other] } as unknown as Permissions;
+
+    expect(permissionsToOctal(mutable)).toBe('1754');
+    expect(permissionsToSymbolic(mutable)).toBe('rwxr-xr-T');
+  });
+});
+
+describe('ids', () => {
+  it('generates ULIDs that sort by time', () => {
+    const a = ulid(1_700_000_000_000);
+    const b = ulid(1_700_000_001_000);
+
+    expect(a).toMatch(/^[0-9A-HJKMNP-TV-Z]{26}$/);
+    expect(a.slice(0, 10) < b.slice(0, 10)).toBe(true);
+  });
+
+  it('generates NanoIDs from the alphabet and KSUIDs of fixed length', () => {
+    expect(nanoId(30, 'ab')).toMatch(/^[ab]{30}$/);
+    expect(() => nanoId(5, 'a')).toThrow();
+    expect(ksuid()).toMatch(/^[0-9A-Za-z]{27}$/);
+  });
+});
+
+describe('diff', () => {
+  const off = { ignoreWhitespace: false, ignoreCase: false };
+
+  it('finds added and removed lines with line numbers', () => {
+    const result = diffLines('a\nb\nc', 'a\nc\nd', off);
+
+    expect(result.ok && result.lines.map((l) => `${l.type[0] ?? ''}:${l.text}`)).toEqual(['e:a', 'r:b', 'e:c', 'a:d']);
+    expect(result.ok && [result.added, result.removed]).toEqual([1, 1]);
+    expect(result.ok && result.lines[3]).toMatchObject({ right: 3, left: undefined });
+  });
+
+  it('honors ignore options and reports identical texts', () => {
+    const result = diffLines('Hello  world', 'hello world', { ignoreWhitespace: true, ignoreCase: true });
+
+    expect(result.ok && result.added + result.removed).toBe(0);
+  });
+
+  it('refuses inputs that would need too much memory', () => {
+    const big = Array.from({ length: 3000 }, (_v, i) => `a${String(i)}`).join('\n');
+    const other = Array.from({ length: 3000 }, (_v, i) => `b${String(i)}`).join('\n');
+
+    expect(diffLines(big, other, off)).toEqual({ ok: false, error: 'tooLarge' });
+  });
+
+  it('renders a unified patch with context', () => {
+    const result = diffLines('1\n2\n3\n4\n5\n6\n7\n8\n9', '1\n2\n3\n4\nX\n6\n7\n8\n9', off);
+
+    expect(result.ok && toUnifiedDiff(result.lines, 1)).toBe(' 4\n-5\n+X\n 6\n…');
   });
 });
