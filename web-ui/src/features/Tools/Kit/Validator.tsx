@@ -77,6 +77,7 @@ export function Validator({ options = [], validate, sample, placeholder }: Valid
           <TextArea
             aria-label={t('input')}
             value={input}
+            onFileText={setInput}
             placeholder={placeholder}
             className="min-h-48"
             onChange={(event) => {

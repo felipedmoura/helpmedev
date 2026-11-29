@@ -208,5 +208,12 @@
       "navigate": "navegar",
       "open": "abrir"
     }
+  },
+  "file": {
+    "open": "Abrir arquivo",
+    "dropHint": "ou solte um arquivo de texto aqui",
+    "tooLarge": "O arquivo é maior que {{limit}}.",
+    "binary": "Parece um arquivo binário, não texto.",
+    "unreadable": "Não foi possível ler o arquivo."
   }
 }

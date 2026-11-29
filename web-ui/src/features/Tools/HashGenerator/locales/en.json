@@ -1,6 +1,6 @@
 {
   "name": "Hash Generator",
-  "description": "Compute MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests or HMACs of text.",
+  "description": "Compute MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests or HMACs of text or files, and verify checksums.",
   "input": "Text",
   "placeholder": "Type or paste text…",
   "encoding": "Output",
@@ -11,5 +11,16 @@
   "results": "Digests",
   "unavailable": "Not available for HMAC",
   "weakNotice": "MD5 and SHA-1 are broken for security purposes; use them only for checksums.",
-  "insecureContext": "Your browser only allows hashing on secure pages (HTTPS or localhost)."
+  "insecureContext": "Your browser only allows hashing on secure pages (HTTPS or localhost).",
+  "file": "File",
+  "chooseFile": "Choose a file",
+  "fileHint": "or drop a file here. Hashed locally, up to 128 MB.",
+  "removeFile": "Remove file",
+  "compare": "Compare with a known hash",
+  "comparePlaceholder": "Paste the expected checksum (hex or Base64)…",
+  "match": "Matches {{algorithm}}",
+  "noMatch": "Does not match any digest above.",
+  "source": "Source",
+  "sourceText": "Text",
+  "sourceFile": "File"
 }

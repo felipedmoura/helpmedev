@@ -3,6 +3,7 @@ export * from './badge';
 export * from './button';
 export * from './chip';
 export * from './copy-button';
+export * from './file-picker';
 export * from './form';
 export * from './if';
 export * from './kbd';

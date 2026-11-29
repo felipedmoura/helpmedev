@@ -1,6 +1,6 @@
 {
   "name": "Gerador de Hash",
-  "description": "Calcule resumos MD5, SHA-1, SHA-256, SHA-384 e SHA-512 ou HMACs de um texto.",
+  "description": "Calcule resumos MD5, SHA-1, SHA-256, SHA-384 e SHA-512 ou HMACs de textos e arquivos, e confira checksums.",
   "input": "Texto",
   "placeholder": "Digite ou cole um texto…",
   "encoding": "Saída",
@@ -11,5 +11,16 @@
   "results": "Resumos",
   "unavailable": "Indisponível para HMAC",
   "weakNotice": "MD5 e SHA-1 são inseguros para fins de segurança; use-os apenas como checksum.",
-  "insecureContext": "Seu navegador só permite calcular hashes em páginas seguras (HTTPS ou localhost)."
+  "insecureContext": "Seu navegador só permite calcular hashes em páginas seguras (HTTPS ou localhost).",
+  "file": "Arquivo",
+  "chooseFile": "Escolher arquivo",
+  "fileHint": "ou solte um arquivo aqui. Calculado localmente, até 128 MB.",
+  "removeFile": "Remover arquivo",
+  "compare": "Comparar com um hash conhecido",
+  "comparePlaceholder": "Cole o checksum esperado (hex ou Base64)…",
+  "match": "Confere com {{algorithm}}",
+  "noMatch": "Não confere com nenhum dos digests acima.",
+  "source": "Origem",
+  "sourceText": "Texto",
+  "sourceFile": "Arquivo"
 }

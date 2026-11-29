@@ -83,6 +83,7 @@ export default function JsonFormatter() {
             aria-label={t('input')}
             aria-invalid={error ? true : undefined}
             value={input}
+            onFileText={setInput}
             placeholder={t('placeholder')}
             onChange={(e) => {
               setInput(e.target.value);

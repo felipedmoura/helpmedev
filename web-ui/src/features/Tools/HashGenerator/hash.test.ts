@@ -1,4 +1,4 @@
-import { computeHash, encodeDigest } from '_features/Tools/HashGenerator/hash';
+import { computeHash, encodeDigest, matchingAlgorithms } from '_features/Tools/HashGenerator/hash';
 import { md5 } from '_features/Tools/HashGenerator/md5';
 
 const utf8 = (text: string) => new TextEncoder().encode(text);
@@ -41,5 +41,26 @@ describe('computeHash', () => {
     expect(encodeDigest(bytes, 'hex')).toBe('deadbeef');
     expect(encodeDigest(bytes, 'HEX')).toBe('DEADBEEF');
     expect(encodeDigest(bytes, 'base64')).toBe('3q2+7w==');
+  });
+});
+
+describe('matchingAlgorithms', () => {
+  const sha256 = Uint8Array.from(
+    'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'.match(/../g) ?? [],
+    (pair) => parseInt(pair, 16),
+  );
+
+  it('matches hex in any case, with separators, and Base64', () => {
+    const digests = { 'SHA-256': sha256, MD5: null };
+
+    expect(
+      matchingAlgorithms(' BA:78:16:bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad ', digests),
+    ).toEqual(['SHA-256']);
+    expect(matchingAlgorithms(encodeDigest(sha256, 'base64'), digests)).toEqual(['SHA-256']);
+  });
+
+  it('does not match anything for empty or different values', () => {
+    expect(matchingAlgorithms('', { 'SHA-256': sha256 })).toEqual([]);
+    expect(matchingAlgorithms('deadbeef', { 'SHA-256': sha256 })).toEqual([]);
   });
 });

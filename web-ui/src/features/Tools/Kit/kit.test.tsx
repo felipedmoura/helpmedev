@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { mockApi, renderApp } from '_test/render';
@@ -140,5 +140,40 @@ describe('permalinks', () => {
 
     await user.click(screen.getByRole('button', { name: 'Copy link' }));
     expect(writeText).toHaveBeenLastCalledWith(expect.not.stringContaining('#'));
+  });
+});
+
+describe('file input', () => {
+  it('loads a dropped text file into the input, and rejects binary ones', async () => {
+    renderApp('/tools/remove-accents');
+
+    const input = await screen.findByRole<HTMLTextAreaElement>('textbox', { name: 'Input' });
+    fireEvent.drop(input, { dataTransfer: { files: [new File(['Ação'], 'a.txt')], types: ['Files'] } });
+    await waitFor(() => {
+      expect(input.value).toBe('Ação');
+    });
+
+    fireEvent.drop(input, { dataTransfer: { files: [new File(['a\u0000'], 'a.bin')], types: ['Files'] } });
+    expect(await screen.findByRole('alert')).toHaveTextContent('binary');
+    expect(input.value).toBe('Ação');
+  });
+
+  it('hashes a chosen file and checks it against a known checksum', async () => {
+    const user = userEvent.setup();
+    const { container } = renderApp('/tools/hash-generator');
+
+    await screen.findByRole('button', { name: 'Choose a file' });
+    await user.upload(
+      container.querySelector<HTMLInputElement>('input[type="file"]') as HTMLInputElement,
+      new File(['abc'], 'abc.txt'),
+    );
+
+    expect(await screen.findByText('abc.txt')).toBeInTheDocument();
+    await user.type(
+      screen.getByRole('textbox', { name: 'Compare with a known hash' }),
+      'BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD',
+    );
+
+    expect(await screen.findByText('Matches SHA-256')).toBeInTheDocument();
   });
 });

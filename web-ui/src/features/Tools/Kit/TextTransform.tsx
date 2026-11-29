@@ -65,6 +65,7 @@ export function TextTransform({
           <TextArea
             aria-label={inputTitle}
             value={input}
+            onFileText={setInput}
             className="min-h-64"
             onChange={(event) => {
               setInput(event.target.value);

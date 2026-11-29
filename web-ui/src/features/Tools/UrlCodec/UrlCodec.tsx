@@ -91,6 +91,7 @@ export default function UrlCodec() {
             aria-label={t('input')}
             aria-invalid={result.error ? true : undefined}
             value={input}
+            onFileText={setInput}
             placeholder={t('placeholder')}
             className="min-h-40"
             onChange={(e) => {

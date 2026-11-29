@@ -85,6 +85,7 @@ export default function Base64Codec() {
             aria-label={t('input')}
             aria-invalid={result.error ? true : undefined}
             value={input}
+            onFileText={setInput}
             placeholder={mode === 'encode' ? t('placeholderEncode') : t('placeholderDecode')}
             onChange={(e) => {
               setInput(e.target.value);

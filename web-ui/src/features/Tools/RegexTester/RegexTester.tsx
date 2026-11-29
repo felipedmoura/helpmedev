@@ -88,6 +88,7 @@ export default function RegexTester() {
         <TextArea
           aria-label={t('text')}
           value={text}
+          onFileText={setText}
           className="min-h-32"
           onChange={(e) => {
             setText(e.target.value);

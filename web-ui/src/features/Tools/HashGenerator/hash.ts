@@ -44,3 +44,22 @@ export function encodeDigest(bytes: Uint8Array, encoding: DigestEncoding): strin
 
   return encoding === 'HEX' ? hex.toUpperCase() : hex;
 }
+
+/** Algorithms whose digest equals `expected` (hex in any case, with optional spaces/colons, or Base64). */
+export function matchingAlgorithms(
+  expected: string,
+  digests: Partial<Record<HashAlgorithm, Uint8Array | null>>,
+): HashAlgorithm[] {
+  const hexForm = expected.replace(/[\s:]/g, '').toLowerCase();
+  const base64Form = expected.trim();
+
+  if (!hexForm) {
+    return [];
+  }
+
+  return hashAlgorithms.filter((algorithm) => {
+    const bytes = digests[algorithm];
+
+    return !!bytes && (encodeDigest(bytes, 'hex') === hexForm || encodeDigest(bytes, 'base64') === base64Form);
+  });
+}

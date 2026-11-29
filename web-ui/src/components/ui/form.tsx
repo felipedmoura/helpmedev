@@ -1,7 +1,11 @@
-import { useId, useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { useFlashOnChange } from '_hooks/ui/useFlashOnChange';
+import { useFileErrorMessage } from '_hooks/ui/useFileErrorMessage';
+import { FilePicker } from '_ui/file-picker';
 import { cx } from '_utils/cx';
+import { MAX_TEXT_FILE_BYTES, readTextFile } from '_utils/file';
 
 /**
  * Shared look of text-like controls: a warm "editor" surface, an accent caret and a soft glow on focus.
@@ -18,10 +22,22 @@ export function Input({ className, ...props }: ComponentProps<'input'>) {
  * `className` replaces the default min-height: equal-specificity Tailwind utilities cannot override each other.
  * Read-only textareas (outputs) grow with their content instead of showing a scrollbar; the min-height is kept.
  */
-export function TextArea({ className = 'min-h-64', ref, ...props }: ComponentProps<'textarea'>) {
+export function TextArea({
+  className = 'min-h-64',
+  ref,
+  onFileText,
+  ...props
+}: ComponentProps<'textarea'> & {
+  /** Enables loading a text file by drop or file dialog; receives the file's content (replaces the value). */
+  onFileText?: (text: string) => void;
+}) {
   const flash = useFlashOnChange(props.readOnly ? String(props.value ?? '') : '');
   const element = useRef<HTMLTextAreaElement | null>(null);
   const grow = props.readOnly === true;
+  const { t } = useTranslation();
+  const message = useFileErrorMessage();
+  const [dragging, setDragging] = useState(false);
+  const [error, setError] = useState<string>();
 
   useLayoutEffect(() => {
     const textarea = element.current;
@@ -32,21 +48,76 @@ export function TextArea({ className = 'min-h-64', ref, ...props }: ComponentPro
     }
   }, [grow, props.value]);
 
-  return (
-    <textarea
-      ref={(node) => {
-        element.current = node;
+  const load = async (file: File) => {
+    const result = await readTextFile(file);
 
-        if (typeof ref === 'function') {
-          ref(node);
-        } else if (ref) {
-          ref.current = node;
-        }
-      }}
-      spellCheck={false}
-      className={cx(controlStyles, 'resize-y p-3 leading-relaxed', grow && 'overflow-y-hidden', flash, className)}
-      {...props}
-    />
+    if (result.ok) {
+      setError(undefined);
+      onFileText?.(result.value);
+    } else {
+      setError(message(result.reason, MAX_TEXT_FILE_BYTES));
+    }
+  };
+
+  const hasFiles = (event: React.DragEvent) => event.dataTransfer.types.includes('Files');
+
+  return (
+    <>
+      <textarea
+        ref={(node) => {
+          element.current = node;
+
+          if (typeof ref === 'function') {
+            ref(node);
+          } else if (ref) {
+            ref.current = node;
+          }
+        }}
+        spellCheck={false}
+        className={cx(
+          controlStyles,
+          'resize-y p-3 leading-relaxed',
+          grow && 'overflow-y-hidden',
+          dragging && 'border-accent ring-accent/25 ring-4',
+          flash,
+          className,
+        )}
+        {...props}
+        {...(onFileText && {
+          onDragOver: (event: React.DragEvent<HTMLTextAreaElement>) => {
+            if (hasFiles(event)) {
+              event.preventDefault();
+              setDragging(true);
+            }
+          },
+          onDragLeave: () => {
+            setDragging(false);
+          },
+          onDrop: (event: React.DragEvent<HTMLTextAreaElement>) => {
+            setDragging(false);
+            const file = event.dataTransfer.files[0];
+
+            if (file) {
+              event.preventDefault();
+              void load(file);
+            }
+          },
+        })}
+      />
+      {onFileText && (
+        <div className="-mt-1 flex flex-wrap items-center gap-x-2 text-xs">
+          <FilePicker
+            onFile={(file) => void load(file)}
+            hint={<span className="text-ink-subtle">{t('file.dropHint')}</span>}
+          />
+          {error && (
+            <span role="alert" className="text-danger font-medium">
+              {error}
+            </span>
+          )}
+        </div>
+      )}
+    </>
   );
 }
 

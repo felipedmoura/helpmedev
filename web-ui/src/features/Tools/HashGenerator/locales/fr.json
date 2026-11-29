@@ -1,6 +1,6 @@
 {
   "name": "Générateur de hash",
-  "description": "Calculez des empreintes MD5, SHA-1, SHA-256, SHA-384 et SHA-512 ou des HMAC d’un texte.",
+  "description": "Calculez des empreintes MD5, SHA-1, SHA-256, SHA-384 et SHA-512 ou des HMAC de textes et de fichiers, et vérifiez des sommes de contrôle.",
   "input": "Texte",
   "placeholder": "Saisissez ou collez du texte…",
   "encoding": "Sortie",
@@ -11,5 +11,16 @@
   "results": "Empreintes",
   "unavailable": "Indisponible en HMAC",
   "weakNotice": "MD5 et SHA-1 sont cassés pour la sécurité ; utilisez-les uniquement comme somme de contrôle.",
-  "insecureContext": "Votre navigateur n’autorise le hachage que sur des pages sécurisées (HTTPS ou localhost)."
+  "insecureContext": "Votre navigateur n’autorise le hachage que sur des pages sécurisées (HTTPS ou localhost).",
+  "file": "Fichier",
+  "chooseFile": "Choisir un fichier",
+  "fileHint": "ou déposez un fichier ici. Calculé localement, jusqu'à 128 Mo.",
+  "removeFile": "Retirer le fichier",
+  "compare": "Comparer avec un hash connu",
+  "comparePlaceholder": "Collez la somme de contrôle attendue (hex ou Base64)…",
+  "match": "Correspond à {{algorithm}}",
+  "noMatch": "Ne correspond à aucun digest ci-dessus.",
+  "source": "Source",
+  "sourceText": "Texte",
+  "sourceFile": "Fichier"
 }
