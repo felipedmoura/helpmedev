@@ -1,6 +1,8 @@
 import { ListGenerator } from '_features/Tools/Kit/ListGenerator';
 import { asBoolean, asString, type OptionDef, type OptionValues } from '_features/Tools/Kit/option-values';
 import { times } from '_features/Tools/Kit/random';
+import { Calculator } from '_features/Tools/Kit/Calculator';
+import { TextTransform } from '_features/Tools/Kit/TextTransform';
 import { Validator } from '_features/Tools/Kit/Validator';
 
 import { bankCodes, formatBankAccount, generateBankAccount, validateBankAccount, type BankCode } from './bankAccount';
@@ -10,6 +12,18 @@ import { generateCnh, isValidCnh } from './cnh';
 import { generateCnpj, isValidCnpj } from './cnpj';
 import { generateCpf, isValidCpf } from './cpf';
 import { cardBrandList, formatCardNumber, generateCard, validateCard, type CardBrand } from './creditCard';
+import {
+  buildPix,
+  fiscalModels,
+  generateAccessKey,
+  generateBoleto,
+  generateCns,
+  isValidCns,
+  parseAccessKey,
+  parseBoleto,
+  parsePix,
+  type TlvNode,
+} from './payments';
 import { formatPis, generatePis, isValidPis } from './pis';
 import { generateRenavam, isValidRenavam } from './renavam';
 import { generateRg, isValidRg } from './rg';
@@ -301,6 +315,187 @@ export function StateRegistrationValidator() {
       ]}
       sample={(values) => generateStateRegistration(asString(values.uf), { formatted: true })}
       validate={(value, values) => verdict(isValidStateRegistration(asString(values.uf), value))}
+    />
+  );
+}
+
+/* ------------------------------------------------------------------ Pix, boleto, fiscal key, CNS */
+
+export function PixGenerator() {
+  return (
+    <Calculator
+      fields={[
+        { kind: 'text', key: 'key', label: 'pixKey', default: '', placeholder: 'email, CPF/CNPJ, phone or random key' },
+        { kind: 'text', key: 'name', label: 'receiverName', default: 'Maria Silva' },
+        { kind: 'text', key: 'city', label: 'city', default: 'Sao Paulo' },
+        { kind: 'decimal', key: 'amount', label: 'amountOptional', default: '', placeholder: '0,00' },
+        { kind: 'text', key: 'txid', label: 'txid', default: '', placeholder: '***' },
+        { kind: 'text', key: 'message', label: 'message', default: '' },
+      ]}
+      compute={(values, t) => {
+        if (asString(values.key).trim() === '') {
+          return null;
+        }
+
+        const result = buildPix({
+          key: asString(values.key),
+          name: asString(values.name),
+          city: asString(values.city),
+          amount: asString(values.amount),
+          txid: asString(values.txid),
+          message: asString(values.message),
+        });
+
+        return result.ok
+          ? { rows: [{ label: t('brCode'), value: result.code }], notes: [t('staticNote')] }
+          : { error: t(`error_${result.error}`) };
+      }}
+    />
+  );
+}
+
+const flatten = (nodes: TlvNode[], depth = 0): string[] =>
+  nodes.flatMap((node) => [
+    `${'  '.repeat(depth)}${node.id}: ${node.children ? '' : node.value}`.trimEnd(),
+    ...(node.children ? flatten(node.children, depth + 1) : []),
+  ]);
+
+const pixSample = (() => {
+  const built = buildPix({ key: '+5511999998888', name: 'Maria Silva', city: 'Sao Paulo', amount: '10.00' });
+
+  return built.ok ? built.code : '';
+})();
+
+export function PixDecoder() {
+  return (
+    <TextTransform
+      sample={pixSample}
+      inputLabel="brCode"
+      outputLabel="details"
+      transform={(input, _values, t) => {
+        if (!input.trim()) {
+          return '';
+        }
+
+        const info = parsePix(input);
+
+        if (!info) {
+          return { error: t('invalidCode') };
+        }
+
+        const lines = [
+          `${t('crc')}: ${info.crcValid ? t('crcOk') : t('crcBad')}`,
+          `${t('kind')}: ${info.dynamic ? t('dynamic') : t('static')}`,
+          info.key && `${t('pixKey')}: ${info.key}`,
+          info.url && `URL: ${info.url}`,
+          info.name && `${t('receiverName')}: ${info.name}`,
+          info.city && `${t('city')}: ${info.city}`,
+          info.amount && `${t('amount')}: R$ ${info.amount}`,
+          info.txid && `TXID: ${info.txid}`,
+          info.message && `${t('message')}: ${info.message}`,
+          '',
+          t('rawFields'),
+          ...flatten(info.fields),
+        ].filter((line): line is string => typeof line === 'string');
+
+        return lines.join('\n');
+      }}
+    />
+  );
+}
+
+const money = (cents: number): string =>
+  new Intl.NumberFormat(undefined, { style: 'currency', currency: 'BRL' }).format(cents / 100);
+
+export function BoletoValidator() {
+  return (
+    <Validator
+      sample={generateBoleto}
+      placeholder="00000.00000 00000.000000 00000.000000 0 00000000000000"
+      validate={(value, _values, t) => {
+        const info = parseBoleto(value);
+
+        if (!info) {
+          return { valid: false };
+        }
+
+        const parts = [
+          info.kind === 'bank' ? `${t('bank')} ${info.bank ?? ''}` : t('utility'),
+          info.cents ? money(info.cents) : undefined,
+          info.dueDate
+            ? `${t('dueDate')} ${new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeZone: 'UTC' }).format(info.dueDate)}`
+            : undefined,
+        ];
+
+        return { valid: true, detail: parts.filter(Boolean).join(' · ') };
+      }}
+    />
+  );
+}
+
+export function AccessKeyValidator() {
+  return (
+    <Validator
+      sample={() => generateAccessKey()}
+      placeholder="0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000"
+      validate={(value, _values, t) => {
+        const info = parseAccessKey(value);
+
+        if (!info) {
+          return { valid: false };
+        }
+
+        return {
+          valid: true,
+          detail: [
+            fiscalModels[info.model] ?? `${t('model')} ${info.model}`,
+            info.uf,
+            `${info.year}-${info.month}`,
+            `CNPJ ${info.cnpj}${info.cnpjValid ? '' : ` (${t('cnpjInvalid')})`}`,
+            `${t('series')} ${String(info.series)}`,
+            `Nº ${String(info.number)}`,
+          ].join(' · '),
+        };
+      }}
+    />
+  );
+}
+
+export function AccessKeyGenerator() {
+  return (
+    <ListGenerator
+      options={[
+        { kind: 'select', key: 'uf', label: 'state', default: 'SP', choices: ufChoices(false) },
+        {
+          kind: 'select',
+          key: 'model',
+          label: 'model',
+          default: '55',
+          choices: Object.entries(fiscalModels).map(([value, text]) => ({ value, text })),
+        },
+      ]}
+      generate={(values, count) =>
+        times(count, () => generateAccessKey({ uf: asString(values.uf), model: asString(values.model) }))
+      }
+    />
+  );
+}
+
+export function CnsValidator() {
+  return (
+    <Validator
+      validate={(value) => verdict(isValidCns(value))}
+      sample={() => generateCns()}
+      placeholder="000 0000 0000 0000"
+    />
+  );
+}
+
+export function CnsGenerator() {
+  return (
+    <ListGenerator
+      options={[{ kind: 'checkbox', key: 'definitive', label: 'definitive', default: true }]}
+      generate={(values, count) => times(count, () => generateCns({ definitive: asBoolean(values.definitive) }))}
     />
   );
 }
