@@ -122,4 +122,20 @@ describe('resource directory', () => {
     expect(await screen.findByText('This service is temporarily unavailable. Try again later.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
+
+  it('keeps favorites in this browser and can show only them', async () => {
+    const other = { ...zod, slug: 'other', name: 'Other lib', featured: false };
+
+    mockCatalog(() => ({ status: 200, body: page([zod, other]) }));
+    const user = userEvent.setup();
+    renderApp('/discover');
+
+    await user.click(await screen.findByRole('button', { name: 'Add Zod to favorites' }));
+    expect(screen.getByRole('button', { name: 'Remove Zod from favorites' })).toHaveAttribute('aria-pressed', 'true');
+    expect(JSON.parse(localStorage.getItem('helpmedev.favorites.v1') ?? '[]')).toEqual(['zod']);
+
+    await user.click(screen.getByRole('checkbox', { name: 'Favorites only' }));
+    expect(screen.getByText('Zod')).toBeInTheDocument();
+    expect(screen.queryByText('Other lib')).not.toBeInTheDocument();
+  });
 });

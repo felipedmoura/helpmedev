@@ -185,7 +185,11 @@
     "featured": "Destacado",
     "repository": "Repositorio",
     "license": "Licencia",
-    "opensInNewTab": "se abre en una pestaña nueva"
+    "opensInNewTab": "se abre en una pestaña nueva",
+    "favorite": "Añadir {{name}} a favoritos",
+    "unfavorite": "Quitar {{name}} de favoritos",
+    "favoritesOnly": "Solo favoritos",
+    "favoritesHint": "Guardados solo en este navegador."
   },
   "palette": {
     "trigger": "Buscar",

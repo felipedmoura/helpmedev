@@ -10,7 +10,8 @@ import { ResourceCard } from '_features/Resources/ResourceCard';
 import { useDocumentTitle } from '_hooks/app/useDocumentTitle';
 import { useDebouncedValue } from '_hooks/ui/useDebouncedValue';
 import { LoadingState, MessageState } from '_layout/states';
-import { Button, Chip, Eyebrow, Heading, Input, Text } from '_ui';
+import { useFavorites } from '_state/useFavorites';
+import { Button, Checkbox, Chip, Eyebrow, Heading, Input, Text } from '_ui';
 import { describeApiError } from '_utils/api-errors';
 
 /**
@@ -23,6 +24,8 @@ export function ResourceDirectory({ section }: { section: ResourceSection }) {
   const kind = parseResourceKind(params.get('kind'));
   const tag = params.get('tag') ?? undefined;
   const [query, setQuery] = useState(params.get('q') ?? '');
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const { favorites } = useFavorites();
   const debouncedQuery = useDebouncedValue(query.trim());
   const Icon = ResourceSectionInfo[section].icon;
 
@@ -57,7 +60,8 @@ export function ResourceDirectory({ section }: { section: ResourceSection }) {
 
   const facets = useResourceFacets(section);
   const search = useResourceSearch({ section, kind, tag, q: debouncedQuery || undefined });
-  const resources = search.data?.pages.flatMap((page) => page.data) ?? [];
+  const loaded = search.data?.pages.flatMap((page) => page.data) ?? [];
+  const resources = favoritesOnly ? loaded.filter((resource) => favorites.includes(resource.slug)) : loaded;
   const total = search.data?.pages[0]?.meta.total;
   const filtered = Boolean(kind ?? tag ?? debouncedQuery);
 
@@ -99,6 +103,14 @@ export function ResourceDirectory({ section }: { section: ResourceSection }) {
             }}
           />
         </div>
+
+        <Checkbox
+          label={t('resources.favoritesOnly')}
+          checked={favoritesOnly}
+          onChange={(event) => {
+            setFavoritesOnly(event.target.checked);
+          }}
+        />
 
         {facets.data && (
           <>

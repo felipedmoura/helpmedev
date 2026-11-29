@@ -41,3 +41,11 @@ docker compose exec api php artisan resources:sync   # validates every entry and
 ```
 
 Removing an entry from the file removes it from the database on the next sync.
+
+## Keeping links healthy
+
+`make check-links` (also run weekly by `.github/workflows/links.yml`) requests every `url` and `repository_url` in
+`resources.json` and fails on dead links. Pull requests only validate that URLs are well-formed `https` links.
+
+Visitors can star resources; favorites live only in their browser (`helpmedev.favorites.v1`, see
+[ADR 0010](../adr/0010-local-usage-personalization.md)), never on the server.

@@ -6,7 +6,7 @@ WEB          := $(COMPOSE) exec web-ui
 GO           := docker run --rm -u $(shell id -u):$(shell id -g) -e GOCACHE=/tmp/gocache -e GOPATH=/tmp/gopath -v $(CURDIR)/services/netkit:/src -w /src golang:1.27-alpine
 
 .PHONY: help up down observability logs ps prod-up prod-down secrets \
-        test test-api test-web test-netkit lint lint-api lint-web lint-netkit format e2e check
+        check-links test test-api test-web test-netkit lint lint-api lint-web lint-netkit format e2e check
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -67,5 +67,8 @@ format: ## Apply formatters
 
 e2e: ## Playwright against the running dev stack
 	$(COMPOSE) --profile e2e run --rm e2e
+
+check-links: ## Verify every catalog URL still answers (network)
+	node scripts/check-links.mjs
 
 check: lint test e2e ## Everything CI runs

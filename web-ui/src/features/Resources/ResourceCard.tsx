@@ -1,17 +1,33 @@
-import { ExternalLink, GitBranch } from 'lucide-react';
+import { ExternalLink, GitBranch, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { ExternalResource } from '_models/ExternalResource';
+import { useFavorites } from '_state/useFavorites';
 import { Badge } from '_ui';
+import { cx } from '_utils/cx';
 
 export function ResourceCard({ resource, onTag }: { resource: ExternalResource; onTag: (tag: string) => void }) {
   const { t } = useTranslation();
+  const { favorites, toggle } = useFavorites();
+  const favorite = favorites.includes(resource.slug);
 
   return (
     <li className="bg-paper-raised flex h-full flex-col gap-3 rounded-md p-4">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="muted">{t(`resources.kinds.${resource.kind}`)}</Badge>
         {resource.featured && <Badge tone="accent">{t('resources.featured')}</Badge>}
+        <button
+          type="button"
+          aria-pressed={favorite}
+          aria-label={t(favorite ? 'resources.unfavorite' : 'resources.favorite', { name: resource.name })}
+          title={t(favorite ? 'resources.unfavorite' : 'resources.favorite', { name: resource.name })}
+          onClick={() => {
+            toggle(resource.slug);
+          }}
+          className="text-ink-subtle hover:text-accent-ink ml-auto cursor-pointer rounded-sm p-0.5"
+        >
+          <Star aria-hidden className={cx('size-4', favorite && 'fill-accent text-accent')} />
+        </button>
       </div>
       <h3 className="leading-tight font-semibold tracking-tight">
         <a

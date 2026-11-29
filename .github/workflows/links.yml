@@ -1,0 +1,26 @@
+name: Catalog links
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - api/database/data/resources.json
+      - scripts/check-links.mjs
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Resources and Discover URLs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Pull requests only validate the shape (fast, no flaky third parties); the weekly run hits the network.
+      - name: Check URLs
+        run: node scripts/check-links.mjs ${{ github.event_name == 'pull_request' && '--offline' || '' }}

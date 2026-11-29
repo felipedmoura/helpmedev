@@ -185,7 +185,11 @@
     "featured": "À la une",
     "repository": "Dépôt",
     "license": "Licence",
-    "opensInNewTab": "s’ouvre dans un nouvel onglet"
+    "opensInNewTab": "s’ouvre dans un nouvel onglet",
+    "favorite": "Ajouter {{name}} aux favoris",
+    "unfavorite": "Retirer {{name}} des favoris",
+    "favoritesOnly": "Favoris uniquement",
+    "favoritesHint": "Enregistrés uniquement dans ce navigateur."
   },
   "palette": {
     "trigger": "Rechercher",
