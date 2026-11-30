@@ -24,7 +24,7 @@
   },
   {
     "slug": "llm-toolkit",
-    "status": "in_progress",
+    "status": "done",
     "title": {
       "en": "Tools for working with LLMs",
       "pt": "Ferramentas para trabalhar com LLMs",
@@ -41,7 +41,8 @@
       "ai"
     ],
     "issue_url": null,
-    "position": 1
+    "position": 0,
+    "shipped_on": "2026-11-30"
   },
   {
     "slug": "semantic-search",

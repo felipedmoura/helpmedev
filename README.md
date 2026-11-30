@@ -43,7 +43,8 @@ Tools process your input **locally** whenever possible; the few that need a serv
 | NF-e / NFC-e / CT-e XML viewer — parties, items, taxes, totals, protocol and consistency checks (key, totals, environment) | Validators | Browser |
 | Test-data generators — people, companies, resumes, names, nicknames, vehicles, license plates, passwords, random numbers, number draw, Lorem Ipsum, images, fancy letters | Generators | Browser |
 | Validators — CPF, CNPJ, RG, CNH, PIS/PASEP, RENAVAM, voter ID, state registration, certificates, bank accounts, credit cards (Luhn + brand) | Validators | Browser |
-| Invisible character detector — zero-width, odd spaces, direction marks, control characters and look-alike letters, with a cleaned copy | Text | Browser |
+| Invisible character detector — zero-width, odd spaces, direction marks, control characters, look-alike letters and ASCII hidden in Unicode tag characters, with a cleaned copy | Text | Browser |
+| LLM toolkit — token and cost counter (offline estimate, or exact with your own Anthropic key), tool definition converter (Anthropic, OpenAI, MCP, JSON Schema) with a linter, structured output validator, prompt injection scanner | AI & LLMs | Browser (exact count: your browser → Anthropic) |
 | Text functions — sort, counters, word occurrences, text to HTML, cut, split, character info, reverse, case, number in words, remove accents, `\n` replace, spell checker, custom letters, symbols | Text | Browser |
 | Math — online calculator, percentage, rule of three, remainder, GCD, LCM, factorization, Roman numerals | Math | Browser |
 | Geometry — areas of 13 plane shapes (circle, square, rectangle, triangle, polygons, rhombus, trapezoid, ellipse, annulus, sector…) | Geometry | Browser |
