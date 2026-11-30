@@ -829,6 +829,7 @@ export const invisibleChars = defineKitTool({
       category_bidi: 'Direction mark',
       category_control: 'Control character',
       category_homoglyph: 'Look-alike letter',
+      category_tag: 'Hidden tag text',
       truncated: 'Showing 200 of {{count}}.',
     },
     {
@@ -846,6 +847,7 @@ export const invisibleChars = defineKitTool({
       category_bidi: 'Marca de direção',
       category_control: 'Caractere de controle',
       category_homoglyph: 'Letra parecida',
+      category_tag: 'Texto oculto (tags)',
       truncated: 'Mostrando 200 de {{count}}.',
     },
     {
@@ -863,6 +865,7 @@ export const invisibleChars = defineKitTool({
       category_bidi: 'Marca de dirección',
       category_control: 'Carácter de control',
       category_homoglyph: 'Letra parecida',
+      category_tag: 'Texto oculto (etiquetas)',
       truncated: 'Mostrando 200 de {{count}}.',
     },
     {
@@ -880,6 +883,7 @@ export const invisibleChars = defineKitTool({
       category_bidi: 'Marque de direction',
       category_control: 'Caractère de contrôle',
       category_homoglyph: 'Lettre sosie',
+      category_tag: 'Texte caché (tags)',
       truncated: '200 affichés sur {{count}}.',
     },
   ),

@@ -23,6 +23,7 @@ const tones: Record<SpecialCategory, 'warn' | 'danger' | 'accent' | 'neutral'> =
   bidi: 'danger',
   control: 'danger',
   homoglyph: 'danger',
+  tag: 'danger',
 };
 
 export function InvisibleChars() {

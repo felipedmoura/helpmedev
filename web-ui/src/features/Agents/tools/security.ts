@@ -9,7 +9,7 @@ import {
   type HashAlgorithm,
 } from '_features/Tools/HashGenerator/hash';
 import { decodeJwt, tokenStatus } from '_features/Tools/JwtDecoder/jwt';
-import { cleanText, findSpecialChars } from '_features/Tools/Strings/invisible';
+import { cleanText, findSpecialChars, hiddenTagText } from '_features/Tools/Strings/invisible';
 
 import { AgentToolError, AgentToolGroup, defineAgentTool, type AgentTool } from '../contract';
 import { anyOut, choice, flag, input, list, output, short, stringOut, text } from '../schema';
@@ -251,7 +251,7 @@ const invisibleTool = defineAgentTool<
   name: 'invisible_characters_find',
   title: 'Find invisible and look-alike characters',
   description:
-    'Finds zero-width characters, unusual spaces, bidirectional controls (Trojan Source), control characters and Cyrillic/Greek letters that look Latin, and returns a cleaned copy. Use it when code, identifiers or prompts behave oddly or may hide content.',
+    'Finds zero-width characters, unusual spaces, bidirectional controls (Trojan Source), control characters, Cyrillic/Greek letters that look Latin and Unicode tag characters (invisible ASCII, "ASCII smuggling", decoded in hidden_text), and returns a cleaned copy. Use it when code, identifiers or prompts behave oddly or may hide content.',
   webToolId: 'invisible-characters',
   inputSchema: input(
     { text: text('Text to inspect.'), clean_homoglyphs: flag('Also replace look-alike letters in the cleaned copy.') },
@@ -261,6 +261,7 @@ const invisibleTool = defineAgentTool<
     count: { type: 'integer', description: 'Characters found.' },
     findings: anyOut('{ index (UTF-16 offset), code_point (U+XXXX), name, category, looks_like }, at most 500.'),
     cleaned: stringOut('The text without them.'),
+    hidden_text: anyOut('ASCII text hidden in Unicode tag characters, one string per run (empty when none).'),
   }),
   annotations: pure,
   examples: [{ summary: 'Hidden zero-width space', input: { text: 'admin​' } }],
@@ -277,6 +278,7 @@ const invisibleTool = defineAgentTool<
         ...(item.looksLike ? { looks_like: item.looksLike } : {}),
       })),
       cleaned: cleanText(value, { homoglyphs: clean_homoglyphs }),
+      hidden_text: hiddenTagText(value),
     };
   },
 });

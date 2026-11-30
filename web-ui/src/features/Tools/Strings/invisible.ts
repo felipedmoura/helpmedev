@@ -1,4 +1,4 @@
-export type SpecialCategory = 'zeroWidth' | 'space' | 'bidi' | 'control' | 'homoglyph';
+export type SpecialCategory = 'zeroWidth' | 'space' | 'bidi' | 'control' | 'homoglyph' | 'tag';
 
 export interface SpecialChar {
   /** UTF-16 offset in the text. */
@@ -149,7 +149,9 @@ export function findSpecialChars(text: string): SpecialChar[] {
     const codePoint = char.codePointAt(0) ?? 0;
     let category: SpecialCategory | undefined;
 
-    if (ZERO_WIDTH.has(codePoint)) {
+    if (isTag(codePoint)) {
+      category = 'tag';
+    } else if (ZERO_WIDTH.has(codePoint)) {
       category = 'zeroWidth';
     } else if (BIDI.has(codePoint)) {
       category = 'bidi';
@@ -170,7 +172,13 @@ export function findSpecialChars(text: string): SpecialChar[] {
         char,
         codePoint,
         category,
-        name: NAMES[codePoint] ?? (category === 'homoglyph' ? `LOOK-ALIKE ${hex(codePoint)}` : hex(codePoint)),
+        name:
+          NAMES[codePoint] ??
+          (category === 'homoglyph'
+            ? `LOOK-ALIKE ${hex(codePoint)}`
+            : category === 'tag'
+              ? tagName(codePoint)
+              : hex(codePoint)),
         ...(category === 'homoglyph' && { looksLike: homoglyphs[char] }),
       });
     }
@@ -179,6 +187,48 @@ export function findSpecialChars(text: string): SpecialChar[] {
   }
 
   return found;
+}
+
+/**
+ * Unicode tag characters (U+E0000–U+E007F) mirror ASCII but render as nothing. Text hidden this way ("ASCII
+ * smuggling") is invisible to people and still read by language models.
+ */
+function isTag(codePoint: number): boolean {
+  return codePoint >= 0xe0000 && codePoint <= 0xe007f;
+}
+
+function tagName(codePoint: number): string {
+  if (codePoint === 0xe0001) {
+    return 'LANGUAGE TAG';
+  }
+
+  if (codePoint === 0xe007f) {
+    return 'CANCEL TAG';
+  }
+
+  const ascii = codePoint - 0xe0000;
+
+  return ascii >= 0x20 && ascii < 0x7f ? `TAG ${JSON.stringify(String.fromCharCode(ascii))}` : hex(codePoint);
+}
+
+/** The ASCII text hidden in tag characters, one string per contiguous run (empty when there is none). */
+export function hiddenTagText(text: string): string[] {
+  const runs: string[] = [];
+  let current = '';
+
+  for (const char of text) {
+    const codePoint = char.codePointAt(0) ?? 0;
+    const ascii = codePoint - 0xe0000;
+
+    if (isTag(codePoint) && ascii >= 0x20 && ascii < 0x7f) {
+      current += String.fromCharCode(ascii);
+    } else if (!isTag(codePoint) && current) {
+      runs.push(current);
+      current = '';
+    }
+  }
+
+  return current ? [...runs, current] : runs;
 }
 
 export function codeOf(found: Pick<SpecialChar, 'codePoint'>): string {

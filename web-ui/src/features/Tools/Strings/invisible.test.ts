@@ -1,4 +1,4 @@
-import { cleanText, findSpecialChars, segments } from './invisible';
+import { cleanText, findSpecialChars, hiddenTagText, segments } from './invisible';
 
 describe('invisible characters', () => {
   it('finds zero-width, odd spaces, bidi and control characters with their positions', () => {
@@ -22,6 +22,21 @@ describe('invisible characters', () => {
       ['Ρ', 'P'],
       ['ο', 'o'],
     ]);
+  });
+
+  it('finds Unicode tag characters and decodes the ASCII hidden in them', () => {
+    const hidden = Array.from('hi!', (char) => String.fromCodePoint(0xe0000 + char.charCodeAt(0))).join('');
+    const text = `ok${hidden}.${String.fromCodePoint(0xe0001)}end${hidden}`;
+
+    expect(findSpecialChars(`ok${hidden}`).map((item) => [item.category, item.name])).toEqual([
+      ['tag', 'TAG "h"'],
+      ['tag', 'TAG "i"'],
+      ['tag', 'TAG "!"'],
+    ]);
+    expect(findSpecialChars(`a${String.fromCodePoint(0xe0001)}`)[0]?.name).toBe('LANGUAGE TAG');
+    expect(hiddenTagText(text)).toEqual(['hi!', 'hi!']);
+    expect(hiddenTagText('plain')).toEqual([]);
+    expect(cleanText(text, { homoglyphs: false })).toBe('ok.end');
   });
 
   it('cleans text, keeping line breaks and optionally fixing homoglyphs', () => {
