@@ -1,0 +1,23 @@
+{
+  "name": "@helpmedev/evals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tool-calling benchmark for HelpMeDev's agent tools (ADR 0024): runs the MCP tool catalog against LLMs and grades tool choice, arguments, execution, abstention and prompt-injection resistance.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "eval": "node src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@helpmedev/core": "file:../core",
+    "openai": "^7.65.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "dns_lookup": {
+    "hostname": "example.org",
+    "cached": false,
+    "results": [
+      { "type": "A", "status": "ok", "records": [{ "value": "203.0.113.10", "priority": null }] },
+      { "type": "MX", "status": "ok", "records": [{ "value": "mail.example.org", "priority": 10 }] },
+      { "type": "TXT", "status": "ok", "records": [{ "value": "v=spf1 include:_spf.example.net -all", "priority": null }] }
+    ]
+  },
+  "dns_reverse": { "ip": "203.0.113.10", "status": "ok", "names": [{ "name": "web1.example.org", "confirmed": true }] },
+  "domain_rdap": {
+    "outcome": "found",
+    "domain": "example.org",
+    "registered_at": "1995-08-31T04:00:00Z",
+    "expires_at": "2027-08-30T04:00:00Z",
+    "registrar": "Example Registrar, Inc.",
+    "status": ["client transfer prohibited"],
+    "nameservers": ["a.iana-servers.net", "b.iana-servers.net"]
+  },
+  "web_inspect": {
+    "url": "http://example.org",
+    "final_url": "https://example.org/",
+    "hops": [
+      { "url": "http://example.org", "status": 301, "location": "https://example.org/", "headers": { "location": "https://example.org/" }, "error": null, "tls": null },
+      {
+        "url": "https://example.org/",
+        "status": 200,
+        "location": null,
+        "headers": { "content-type": "text/html", "strict-transport-security": "max-age=31536000", "server": "nginx" },
+        "error": null,
+        "tls": { "protocol": "TLSv1.3", "issuer": "Example CA", "valid_to": "2027-03-01T00:00:00Z" }
+      }
+    ]
+  },
+  "cep_lookup": { "outcome": "found", "cep": "01310-100", "street": "Avenida Paulista", "neighborhood": "Bela Vista", "city": "São Paulo", "state": "SP" },
+  "cnpj_lookup": {
+    "outcome": "found",
+    "cnpj": "00.000.000/0001-91",
+    "legal_name": "BANCO DO BRASIL SA",
+    "trade_name": "DIRECAO GERAL",
+    "status": "ATIVA",
+    "opened_at": "1966-08-01",
+    "city": "BRASILIA",
+    "state": "DF"
+  }
+}

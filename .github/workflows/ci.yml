@@ -101,6 +101,35 @@ jobs:
       - name: Dependency audit
         run: npm audit --omit=dev --audit-level=high
 
+  evals:
+    name: "@helpmedev/evals (tool-calling benchmark harness)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            packages/core/package-lock.json
+            packages/evals/package-lock.json
+      - name: Build @helpmedev/core (the catalog the benchmark uses)
+        working-directory: packages/core
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Install
+        working-directory: packages/evals
+        run: npm ci --no-audit --no-fund
+      - name: Type check
+        working-directory: packages/evals
+        run: npm run typecheck
+      # Dataset consistency, graders and a record/replay run against a local API stub: no key, no cost.
+      - name: Test
+        working-directory: packages/evals
+        run: npm test
+      - name: Dependency audit
+        working-directory: packages/evals
+        run: npm audit --omit=dev --audit-level=high
+
   netkit:
     name: netkit (Go)
     runs-on: ubuntu-latest
