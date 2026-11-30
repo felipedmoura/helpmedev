@@ -29,6 +29,7 @@ RUN npm run build
 # Static files + reverse proxy to the API, running as an unprivileged user.
 FROM nginxinc/nginx-unprivileged:stable-alpine AS production
 COPY docker/nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY docker/nginx/real-ip.conf /etc/nginx/snippets/real-ip.conf
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080
