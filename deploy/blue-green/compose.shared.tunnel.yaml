@@ -1,0 +1,18 @@
+# Blue-green behind the Cloudflare Tunnel: layered after compose.tunnel.yaml and compose.shared.yaml.
+# cloudflared talks to the router, which answers as "web-ui" on the edge network, so the tunnel's public
+# hostname keeps pointing to http://web-ui:8080 in both deployment modes.
+
+services:
+  router:
+    ports: !reset []
+    volumes:
+      # Only cloudflared can reach the router here, so CF-Connecting-IP can be trusted.
+      - ./infra/nginx/real-ip-cloudflare.conf:/etc/nginx/snippets/real-ip.conf:ro
+    networks:
+      edge:
+        aliases: [web-ui]
+
+  cloudflared:
+    depends_on: !override
+      router:
+        condition: service_healthy

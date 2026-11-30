@@ -6,6 +6,7 @@ WEB          := $(COMPOSE) exec web-ui
 GO           := docker run --rm -u $(shell id -u):$(shell id -g) -e GOCACHE=/tmp/gocache -e GOPATH=/tmp/gopath -v $(CURDIR)/services/netkit:/src -w /src golang:1.27-alpine
 
 .PHONY: help up down observability logs ps prod-up prod-down secrets \
+        deploy rollback deploy-status \
         check-links test test-api test-web test-netkit lint lint-api lint-web lint-netkit format e2e check
 
 help: ## List targets
@@ -31,6 +32,15 @@ prod-up: ## Start the production stack (requires secrets in .env)
 
 prod-down: ## Stop the production stack
 	$(COMPOSE_PROD) down
+
+deploy: ## Zero-downtime blue-green deploy of the production stack (ADR 0023)
+	./scripts/deploy.sh deploy
+
+rollback: ## Switch back to the previous blue-green color
+	./scripts/deploy.sh rollback
+
+deploy-status: ## Show the live color and every container
+	./scripts/deploy.sh status
 
 secrets: ## Print fresh production secrets
 	@./scripts/generate-secrets.sh

@@ -1,0 +1,57 @@
+# Blue-green: one color of the application (ADR 0023). Applied on top of compose.yaml and compose.prod.yaml
+# under the project "<name>-<color>" with DEPLOY_COLOR=blue|green. Use scripts/deploy.sh.
+#
+# - Images are tagged per color, so the idle color keeps its own images for an instant rollback.
+# - PostgreSQL and Redis come from the shared project: reached through its backend network ("data" here).
+#   Each color keeps its own backend network for web-ui -> api, so the colors never reach each other.
+# - The web UI publishes no port; the router reaches it on the shared "apps" network as web-ui-<color>.
+
+x-color-api: &color-api
+  image: helpmedev-api:${DEPLOY_COLOR:?DEPLOY_COLOR must be blue or green}
+
+services:
+  web-ui:
+    image: helpmedev-web-ui:${DEPLOY_COLOR:?DEPLOY_COLOR must be blue or green}
+    ports: !reset []
+    volumes:
+      - ./infra/nginx/real-ip-router.conf:/etc/nginx/snippets/real-ip.conf:ro
+    networks: !override
+      backend: {}
+      apps:
+        aliases: ["web-ui-${DEPLOY_COLOR}"]
+
+  api:
+    <<: *color-api
+    networks: [data]
+    depends_on: !override
+      netkit:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  migrate:
+    <<: *color-api
+    networks: !override [data]
+    # The shared stack is started first by scripts/deploy.sh.
+    depends_on: !reset {}
+
+  worker:
+    <<: *color-api
+    networks: [data]
+    # queue:work finishes the current job on SIGTERM.
+    stop_grace_period: 30s
+
+  scheduler:
+    <<: *color-api
+    networks: !override [data]
+
+  netkit:
+    image: helpmedev-netkit:${DEPLOY_COLOR:?DEPLOY_COLOR must be blue or green}
+
+networks:
+  apps:
+    name: ${DEPLOY_PROJECT:-helpmedev}_apps
+    external: true
+  data:
+    name: ${DEPLOY_PROJECT:-helpmedev}_backend
+    external: true
