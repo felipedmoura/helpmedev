@@ -83,6 +83,10 @@
     "datetime": {
       "name": "Fechas",
       "description": "Cuenta y suma días en fechas."
+    },
+    "ai": {
+      "name": "IA y LLMs",
+      "description": "Trabaja con modelos de lenguaje: tokens, definiciones de herramientas, salidas y seguridad de prompts."
     }
   },
   "processing": {
@@ -227,7 +231,7 @@
   "privacy": {
     "eyebrow": "Privacidad",
     "title": "Privacidad y tus datos",
-    "summary": "Sin cuentas, sin analítica, sin peticiones a terceros. Casi todo se ejecuta en tu navegador, y esta página enumera lo poco que se guarda o se envía.",
+    "summary": "Sin cuentas, sin analítica, sin peticiones a terceros, salvo que uses tu propia clave de IA. Casi todo se ejecuta en tu navegador, y esta página lista lo poco que se guarda o se envía.",
     "localTitle": "Lo que se queda en tu navegador",
     "localBody": "El texto que escribes en una herramienta local se procesa en tu navegador. No se guarda a menos que actives el historial de entradas (desactivado por defecto, solo en este navegador). La app recuerda algunas preferencias en el almacenamiento de este navegador:",
     "keys": {
@@ -238,7 +242,9 @@
       "language": "El idioma elegido.",
       "history": "Tus entradas recientes por herramienta, solo si activaste el historial (desactivado por defecto).",
       "voter": "Un identificador aleatorio y los elementos por los que votaste, solo si votaste en la hoja de ruta.",
-      "agents": "Qué pueden usar los agentes de IA del navegador en este sitio, solo si lo cambiaste en la página de agentes."
+      "agents": "Qué pueden usar los agentes de IA del navegador en este sitio, solo si lo cambiaste en la página de agentes.",
+      "ai": "Tus preferencias de IA (modelo, asistente, presupuesto), solo si las cambiaste.",
+      "aiKey": "Tu clave de API de Anthropic, solo si la ingresaste y pediste recordarla (si no, se guarda solo para esta pestaña)."
     },
     "clear": "Borrar datos guardados",
     "cleared": "Datos guardados eliminados de este navegador.",
@@ -252,7 +258,9 @@
     "historyTitle": "Historial de entradas",
     "historyToggle": "Recordar mis entradas recientes en este dispositivo",
     "historyOn": "Historial activado: tus entradas recientes se guardan en este navegador, en texto plano.",
-    "historyOff": "Historial desactivado."
+    "historyOff": "Historial desactivado.",
+    "aiTitle": "Funciones de IA con tu propia clave",
+    "aiBody": "Algunas funciones opcionales (conteo exacto de tokens, el asistente) llaman a Claude con una clave de API de Anthropic que tú proporcionas. Tu navegador envía la clave y el texto que elijas directamente a Anthropic; el servidor de HelpMeDev no ve ninguno de los dos, y el uso se cobra en tu cuenta de Anthropic. No se envía nada hasta que ingreses una clave y pulses el botón que lo indica. \"Borrar datos guardados\" también olvida la clave."
   },
   "history": {
     "title": "Historial",
@@ -430,5 +438,21 @@
       "reproduce": "Reproducir",
       "source": "Conjunto de datos, evaluador y código"
     }
+  },
+  "ai": {
+    "keyBody": "Esta función llama a Claude desde tu navegador con tu propia clave de API de Anthropic. La clave y lo que envíes van solo a Anthropic, nunca a HelpMeDev, y el uso se cobra en tu cuenta.",
+    "keyLabel": "Clave de API de Anthropic",
+    "keyInvalid": "Esto no parece una clave de API de Anthropic (empiezan por sk-ant-).",
+    "remember": "Recordar en este dispositivo",
+    "rememberHint": "Desactivado: la clave se olvida al cerrar esta pestaña. Activado: queda en este navegador hasta que la olvides; quien use este perfil del navegador podrá usarla.",
+    "save": "Usar esta clave",
+    "forget": "Olvidar clave",
+    "active": "Clave de Anthropic configurada ({{where}}).",
+    "whereSession": "solo en esta pestaña",
+    "whereDevice": "recordada en este dispositivo",
+    "getKey": "Obtener una clave de API en Anthropic",
+    "model": "Modelo",
+    "sendsTo": "Envía a Anthropic",
+    "sendsToHint": "Al pulsar se envía el texto a la API de Anthropic con tu clave. No pasa por HelpMeDev."
   }
 }

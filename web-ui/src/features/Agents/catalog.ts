@@ -2,6 +2,7 @@ import { describeTool, type AgentTool, type AgentToolDescriptor } from './contra
 import { brazilTools } from './tools/brazil';
 import { dataTools } from './tools/data';
 import { developerTools } from './tools/developer';
+import { llmTools } from './tools/llm';
 import { networkToolDescriptors } from './tools/network';
 import { securityTools } from './tools/security';
 import { webTools } from './tools/web';
@@ -16,6 +17,7 @@ export const localAgentTools: readonly AgentTool[] = [
   ...developerTools,
   ...webTools,
   ...brazilTools,
+  ...llmTools,
 ];
 
 /** Every tool HelpMeDev offers to agents, local first, in a stable order. */

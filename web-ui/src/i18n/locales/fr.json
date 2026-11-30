@@ -83,6 +83,10 @@
     "datetime": {
       "name": "Dates",
       "description": "Comptez et décalez des dates."
+    },
+    "ai": {
+      "name": "IA et LLM",
+      "description": "Travaillez avec les modèles de langage : tokens, définitions d’outils, sorties et sécurité des prompts."
     }
   },
   "processing": {
@@ -227,7 +231,7 @@
   "privacy": {
     "eyebrow": "Confidentialité",
     "title": "Confidentialité et vos données",
-    "summary": "Pas de compte, pas d’analytique, pas de requête vers des tiers. Presque tout s’exécute dans votre navigateur, et cette page liste le peu qui est conservé ou envoyé.",
+    "summary": "Pas de compte, pas d'analytique, aucune requête à des tiers sauf si vous utilisez votre propre clé IA. Presque tout s'exécute dans votre navigateur, et cette page liste le peu qui est conservé ou envoyé.",
     "localTitle": "Ce qui reste dans votre navigateur",
     "localBody": "Le texte saisi dans un outil local est traité dans votre navigateur. Il n’est conservé que si vous activez l’historique des saisies (désactivé par défaut, enregistré uniquement ici). L’application mémorise quelques préférences dans le stockage de ce navigateur :",
     "keys": {
@@ -238,7 +242,9 @@
       "language": "La langue choisie.",
       "history": "Vos saisies récentes par outil, seulement si vous avez activé l’historique (désactivé par défaut).",
       "voter": "Un identifiant aléatoire et les éléments pour lesquels vous avez voté, seulement si vous avez voté sur la feuille de route.",
-      "agents": "Ce que les agents IA du navigateur peuvent utiliser sur ce site, seulement si vous l'avez modifié sur la page des agents."
+      "agents": "Ce que les agents IA du navigateur peuvent utiliser sur ce site, seulement si vous l'avez modifié sur la page des agents.",
+      "ai": "Vos préférences IA (modèle, assistant, budget), seulement si vous les avez modifiées.",
+      "aiKey": "Votre clé d'API Anthropic, seulement si vous l'avez saisie et demandé à la retenir (sinon elle n'est gardée que pour cet onglet)."
     },
     "clear": "Effacer les données conservées",
     "cleared": "Données conservées supprimées de ce navigateur.",
@@ -252,7 +258,9 @@
     "historyTitle": "Historique des saisies",
     "historyToggle": "Mémoriser mes saisies récentes sur cet appareil",
     "historyOn": "Historique activé : vos saisies récentes sont enregistrées dans ce navigateur, en clair.",
-    "historyOff": "Historique désactivé."
+    "historyOff": "Historique désactivé.",
+    "aiTitle": "Fonctions IA avec votre propre clé",
+    "aiBody": "Quelques fonctions facultatives (comptage exact des tokens, l'assistant) appellent Claude avec une clé d'API Anthropic que vous fournissez. Votre navigateur envoie la clé et le texte choisi directement à Anthropic ; le serveur de HelpMeDev ne voit ni l'un ni l'autre, et l'usage est facturé sur votre compte Anthropic. Rien n'est envoyé tant que vous n'avez pas saisi de clé et appuyé sur le bouton qui l'indique. « Effacer les données » oublie aussi la clé."
   },
   "history": {
     "title": "Historique",
@@ -430,5 +438,21 @@
       "reproduce": "Reproduire",
       "source": "Jeu de données, correcteur et code"
     }
+  },
+  "ai": {
+    "keyBody": "Cette fonction appelle Claude depuis votre navigateur avec votre propre clé d'API Anthropic. La clé et ce que vous envoyez vont uniquement chez Anthropic, jamais chez HelpMeDev, et l'usage est facturé sur votre compte.",
+    "keyLabel": "Clé d'API Anthropic",
+    "keyInvalid": "Cela ne ressemble pas à une clé d'API Anthropic (elles commencent par sk-ant-).",
+    "remember": "Se souvenir sur cet appareil",
+    "rememberHint": "Désactivé : la clé est oubliée à la fermeture de cet onglet. Activé : elle reste dans ce navigateur jusqu'à ce que vous l'oubliiez ; toute personne utilisant ce profil de navigateur pourra s'en servir.",
+    "save": "Utiliser cette clé",
+    "forget": "Oublier la clé",
+    "active": "Clé Anthropic définie ({{where}}).",
+    "whereSession": "cet onglet seulement",
+    "whereDevice": "retenue sur cet appareil",
+    "getKey": "Obtenir une clé d'API chez Anthropic",
+    "model": "Modèle",
+    "sendsTo": "Envoie à Anthropic",
+    "sendsToHint": "Ce bouton envoie le texte à l'API Anthropic avec votre clé. Il ne passe pas par HelpMeDev."
   }
 }

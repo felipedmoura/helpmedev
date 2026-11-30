@@ -2,6 +2,7 @@ import {
   ArrowLeftRight,
   BadgeCheck,
   Binary,
+  Bot,
   Braces,
   Calculator,
   CalendarDays,
@@ -29,6 +30,7 @@ export enum ToolCategory {
   Math = 'math',
   Geometry = 'geometry',
   DateTime = 'datetime',
+  Ai = 'ai',
 }
 
 export const ToolCategoryInfo: Record<ToolCategory, { order: number; icon: LucideIcon }> = {
@@ -43,6 +45,7 @@ export const ToolCategoryInfo: Record<ToolCategory, { order: number; icon: Lucid
   [ToolCategory.Geometry]: { order: 9, icon: Shapes },
   [ToolCategory.DateTime]: { order: 10, icon: CalendarDays },
   [ToolCategory.Network]: { order: 11, icon: Network },
+  [ToolCategory.Ai]: { order: 12, icon: Bot },
 };
 
 /** Sidebar sections that group related categories. */
@@ -59,6 +62,7 @@ export const ToolCategoryGroups: Record<ToolCategoryGroup, readonly ToolCategory
     ToolCategory.Converters,
     ToolCategory.Security,
     ToolCategory.Network,
+    ToolCategory.Ai,
   ],
   [ToolCategoryGroup.TestData]: [ToolCategory.Generators, ToolCategory.Validators],
   [ToolCategoryGroup.TextAndNumbers]: [

@@ -83,6 +83,10 @@
     "datetime": {
       "name": "Datas",
       "description": "Conte e some dias em datas."
+    },
+    "ai": {
+      "name": "IA e LLMs",
+      "description": "Trabalhe com modelos de linguagem: tokens, definições de ferramentas, saídas e segurança de prompts."
     }
   },
   "processing": {
@@ -227,7 +231,7 @@
   "privacy": {
     "eyebrow": "Privacidade",
     "title": "Privacidade e seus dados",
-    "summary": "Sem contas, sem analytics, sem requisições a terceiros. Quase tudo roda no seu navegador, e esta página lista o pouco que é guardado ou enviado.",
+    "summary": "Sem contas, sem analytics, sem requisições a terceiros, a menos que você use a sua própria chave de IA. Quase tudo roda no seu navegador, e esta página lista o pouco que é guardado ou enviado.",
     "localTitle": "O que fica no seu navegador",
     "localBody": "O texto que você digita em uma ferramenta local é processado no navegador. Ele não é guardado, a menos que você ligue o histórico de entradas (desligado por padrão, salvo apenas neste navegador). O app lembra algumas preferências no armazenamento deste navegador:",
     "keys": {
@@ -238,7 +242,9 @@
       "language": "O idioma escolhido.",
       "history": "Suas entradas recentes por ferramenta, somente se você ligou o histórico (desligado por padrão).",
       "voter": "Um identificador aleatório e os itens em que você votou, somente se você votou no roadmap.",
-      "agents": "O que agentes de IA do navegador podem usar neste site, só se você alterou na página de agentes."
+      "agents": "O que agentes de IA do navegador podem usar neste site, só se você alterou na página de agentes.",
+      "ai": "Suas preferências de IA (modelo, assistente, orçamento), só se você as alterou.",
+      "aiKey": "Sua chave de API da Anthropic, só se você a informou e pediu para lembrar (senão fica apenas nesta aba)."
     },
     "clear": "Apagar dados guardados",
     "cleared": "Dados guardados removidos deste navegador.",
@@ -252,7 +258,9 @@
     "historyTitle": "Histórico de entradas",
     "historyToggle": "Lembrar minhas entradas recentes neste dispositivo",
     "historyOn": "Histórico ligado: suas entradas recentes ficam salvas neste navegador, em texto simples.",
-    "historyOff": "Histórico desligado."
+    "historyOff": "Histórico desligado.",
+    "aiTitle": "Recursos de IA com a sua chave",
+    "aiBody": "Alguns recursos opcionais (contagem exata de tokens, o assistente) chamam o Claude com uma chave de API da Anthropic fornecida por você. Seu navegador envia a chave e o texto que você escolher diretamente à Anthropic; o servidor do HelpMeDev não vê nenhum dos dois, e o uso é cobrado na sua conta da Anthropic. Nada é enviado até você informar uma chave e apertar o botão que diz isso. \"Apagar dados guardados\" também esquece a chave."
   },
   "history": {
     "title": "Histórico",
@@ -430,5 +438,21 @@
       "reproduce": "Reproduzir",
       "source": "Conjunto de dados, avaliador e código"
     }
+  },
+  "ai": {
+    "keyBody": "Este recurso chama o Claude a partir do seu navegador com a sua própria chave de API da Anthropic. A chave e o que você enviar vão só para a Anthropic, nunca para o HelpMeDev, e o uso é cobrado na sua conta.",
+    "keyLabel": "Chave de API da Anthropic",
+    "keyInvalid": "Isto não parece uma chave de API da Anthropic (elas começam com sk-ant-).",
+    "remember": "Lembrar neste dispositivo",
+    "rememberHint": "Desligado: a chave é esquecida quando você fecha esta aba. Ligado: ela fica neste navegador até você esquecê-la; quem usar este perfil do navegador poderá usá-la.",
+    "save": "Usar esta chave",
+    "forget": "Esquecer chave",
+    "active": "Chave da Anthropic definida ({{where}}).",
+    "whereSession": "só nesta aba",
+    "whereDevice": "lembrada neste dispositivo",
+    "getKey": "Obter uma chave de API na Anthropic",
+    "model": "Modelo",
+    "sendsTo": "Envia à Anthropic",
+    "sendsToHint": "Apertar aqui envia o texto à API da Anthropic com a sua chave. Ele não passa pelo HelpMeDev."
   }
 }

@@ -83,6 +83,10 @@
     "datetime": {
       "name": "Dates",
       "description": "Count and shift calendar dates."
+    },
+    "ai": {
+      "name": "AI & LLMs",
+      "description": "Work with language models: tokens, tool definitions, outputs and prompt safety."
     }
   },
   "processing": {
@@ -227,7 +231,7 @@
   "privacy": {
     "eyebrow": "Privacy",
     "title": "Privacy and your data",
-    "summary": "No accounts, no analytics, no third-party requests. Almost everything runs in your browser, and this page lists the little that is stored or sent.",
+    "summary": "No accounts, no analytics, no third-party requests unless you bring your own AI key. Almost everything runs in your browser, and this page lists the little that is stored or sent.",
     "localTitle": "What stays in your browser",
     "localBody": "Text you type into a local tool is processed in your browser. It is not stored unless you turn on input history (off by default, saved only in this browser). The app remembers a few preferences in this browser's storage:",
     "keys": {
@@ -238,7 +242,9 @@
       "language": "Your chosen language.",
       "history": "Your recent inputs per tool, only if you turned input history on (off by default).",
       "voter": "A random id and the items you voted for, only if you voted on the roadmap.",
-      "agents": "What in-browser AI agents may use on this site, only if you changed it on the Agents page."
+      "agents": "What in-browser AI agents may use on this site, only if you changed it on the Agents page.",
+      "ai": "Your AI preferences (model, assistant, budget), only if you changed them.",
+      "aiKey": "Your Anthropic API key, only if you entered one and chose to remember it (otherwise it is kept for this tab only)."
     },
     "clear": "Clear stored data",
     "cleared": "Stored data removed from this browser.",
@@ -252,7 +258,9 @@
     "historyTitle": "Input history",
     "historyToggle": "Remember my recent inputs on this device",
     "historyOn": "History is on: your recent inputs are saved in this browser, in plain text.",
-    "historyOff": "History is off."
+    "historyOff": "History is off.",
+    "aiTitle": "AI features with your own key",
+    "aiBody": "A few optional features (exact token counts, the assistant) call Claude with an Anthropic API key you provide. Your browser sends the key and the text you choose straight to Anthropic; HelpMeDev's server never sees either, and usage is billed to your Anthropic account. Nothing is sent until you enter a key and press the button that says so. \"Clear stored data\" also forgets the key."
   },
   "history": {
     "title": "History",
@@ -430,5 +438,21 @@
       "reproduce": "Reproduce",
       "source": "Dataset, grader and code"
     }
+  },
+  "ai": {
+    "keyBody": "This feature calls Claude from your browser with your own Anthropic API key. The key and what you send go to Anthropic only, never to HelpMeDev, and usage is billed to your account.",
+    "keyLabel": "Anthropic API key",
+    "keyInvalid": "This does not look like an Anthropic API key (they start with sk-ant-).",
+    "remember": "Remember on this device",
+    "rememberHint": "Off: the key is forgotten when you close this tab. On: it stays in this browser until you forget it; anyone using this browser profile could use it.",
+    "save": "Use this key",
+    "forget": "Forget key",
+    "active": "Anthropic key set ({{where}}).",
+    "whereSession": "this tab only",
+    "whereDevice": "remembered on this device",
+    "getKey": "Get an API key from Anthropic",
+    "model": "Model",
+    "sendsTo": "Sends to Anthropic",
+    "sendsToHint": "Pressing this sends the text to the Anthropic API with your key. It does not go through HelpMeDev."
   }
 }
