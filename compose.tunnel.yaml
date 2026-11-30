@@ -1,0 +1,32 @@
+# Cloudflare Tunnel in front of the production stack. Nothing is published on the host:
+# cloudflared reaches web-ui over the internal "edge" network, so the origin has no open port.
+#   docker compose -f compose.yaml -f compose.prod.yaml -f compose.tunnel.yaml up -d --build --wait
+# Requires TUNNEL_TOKEN in .env (Cloudflare Zero Trust > Networks > Tunnels). In the tunnel's
+# "Public hostname", point your domain to the service  http://web-ui:8080
+
+services:
+  web-ui:
+    ports: !reset []
+    volumes:
+      # Trust CF-Connecting-IP (only cloudflared can reach this container) for rate limiting and logs.
+      - ./infra/nginx/real-ip-cloudflare.conf:/etc/nginx/snippets/real-ip.conf:ro
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2
+    command: ["tunnel", "--no-autoupdate", "--metrics", "127.0.0.1:2000", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?TUNNEL_TOKEN is required (Cloudflare Zero Trust > Tunnels)}
+    restart: unless-stopped
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    # edge: reach web-ui. egress: outbound to Cloudflare. Not on backend/services: no path to api, redis or postgres.
+    networks: [edge, egress]
+    depends_on:
+      web-ui:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:2000", "ready"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
