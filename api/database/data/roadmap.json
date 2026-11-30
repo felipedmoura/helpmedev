@@ -1,5 +1,115 @@
 [
   {
+    "slug": "tool-calling-benchmark",
+    "status": "done",
+    "title": {
+      "en": "Tool-calling benchmark for AI models",
+      "pt": "Benchmark de uso de ferramentas por modelos de IA",
+      "es": "Benchmark de uso de herramientas por modelos de IA",
+      "fr": "Benchmark d'appel d'outils pour les modèles d'IA"
+    },
+    "summary": {
+      "en": "A public, reproducible benchmark of how well language models pick and call the agent tools, including prompt-injection resistance.",
+      "pt": "Um benchmark público e reproduzível de quão bem os modelos de linguagem escolhem e chamam as ferramentas para agentes, incluindo resistência a prompt injection.",
+      "es": "Un benchmark público y reproducible de qué tan bien los modelos de lenguaje eligen y llaman las herramientas para agentes, incluida la resistencia a prompt injection.",
+      "fr": "Un benchmark public et reproductible de la façon dont les modèles de langage choisissent et appellent les outils pour agents, résistance au prompt injection comprise."
+    },
+    "tags": [
+      "ai",
+      "agents"
+    ],
+    "issue_url": null,
+    "position": 0,
+    "shipped_on": "2026-11-30"
+  },
+  {
+    "slug": "llm-toolkit",
+    "status": "in_progress",
+    "title": {
+      "en": "Tools for working with LLMs",
+      "pt": "Ferramentas para trabalhar com LLMs",
+      "es": "Herramientas para trabajar con LLMs",
+      "fr": "Outils pour travailler avec les LLM"
+    },
+    "summary": {
+      "en": "Token and cost counter, tool definition converter, structured output validator and a prompt-injection scanner, all in the browser.",
+      "pt": "Contador de tokens e custo, conversor de definições de ferramentas, validador de saída estruturada e um detector de prompt injection, tudo no navegador.",
+      "es": "Contador de tokens y costo, conversor de definiciones de herramientas, validador de salida estructurada y un detector de prompt injection, todo en el navegador.",
+      "fr": "Compteur de tokens et de coût, convertisseur de définitions d'outils, validateur de sortie structurée et détecteur de prompt injection, le tout dans le navigateur."
+    },
+    "tags": [
+      "ai"
+    ],
+    "issue_url": null,
+    "position": 1
+  },
+  {
+    "slug": "semantic-search",
+    "status": "planned",
+    "title": {
+      "en": "Search tools by meaning",
+      "pt": "Busca de ferramentas pelo significado",
+      "es": "Búsqueda de herramientas por significado",
+      "fr": "Recherche d'outils par le sens"
+    },
+    "summary": {
+      "en": "Optional semantic search with a small embedding model that runs in your browser: your queries never leave it.",
+      "pt": "Busca semântica opcional com um pequeno modelo de embeddings que roda no seu navegador: suas buscas nunca saem dele.",
+      "es": "Búsqueda semántica opcional con un pequeño modelo de embeddings que se ejecuta en tu navegador: tus búsquedas nunca salen de él.",
+      "fr": "Recherche sémantique facultative avec un petit modèle d'embeddings qui tourne dans votre navigateur : vos requêtes n'en sortent jamais."
+    },
+    "tags": [
+      "ai",
+      "search"
+    ],
+    "issue_url": null,
+    "position": 2
+  },
+  {
+    "slug": "ai-assistant",
+    "status": "planned",
+    "title": {
+      "en": "\"Explain this\" assistant with your own key",
+      "pt": "Assistente \"Explique isto\" com a sua chave",
+      "es": "Asistente \"Explícame esto\" con tu propia clave",
+      "fr": "Assistant « Explique-moi » avec votre propre clé"
+    },
+    "summary": {
+      "en": "Opt-in assistant that explains logs, HAR files and query plans using the site's tools, with your Anthropic key, automatic redaction and spending limits.",
+      "pt": "Assistente opcional que explica logs, HARs e planos de consulta usando as ferramentas do site, com a sua chave da Anthropic, mascaramento automático e limite de gastos.",
+      "es": "Asistente opcional que explica logs, archivos HAR y planes de consulta con las herramientas del sitio, con tu clave de Anthropic, enmascaramiento automático y límite de gasto.",
+      "fr": "Assistant facultatif qui explique logs, fichiers HAR et plans de requête avec les outils du site, votre clé Anthropic, un masquage automatique et un plafond de dépenses."
+    },
+    "tags": [
+      "ai",
+      "agents"
+    ],
+    "issue_url": null,
+    "position": 3
+  },
+  {
+    "slug": "agent-observability",
+    "status": "planned",
+    "title": {
+      "en": "Agent observability",
+      "pt": "Observabilidade de agentes",
+      "es": "Observabilidad de agentes",
+      "fr": "Observabilité des agents"
+    },
+    "summary": {
+      "en": "Traces and metrics of agent tool calls over MCP, with a Grafana dashboard for self-hosted instances.",
+      "pt": "Traces e métricas das chamadas de ferramentas por agentes via MCP, com um painel Grafana para instâncias auto-hospedadas.",
+      "es": "Trazas y métricas de las llamadas de herramientas de agentes por MCP, con un panel de Grafana para instancias autoalojadas.",
+      "fr": "Traces et métriques des appels d'outils des agents via MCP, avec un tableau de bord Grafana pour les instances auto-hébergées."
+    },
+    "tags": [
+      "ai",
+      "observability"
+    ],
+    "issue_url": null,
+    "position": 4
+  },
+  {
     "slug": "first-release",
     "status": "in_progress",
     "title": {
