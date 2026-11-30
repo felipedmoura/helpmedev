@@ -8,6 +8,8 @@ All configuration comes from environment variables. Compose reads them from the 
 | Variable | Default | Description |
 |---|---|---|
 | `WEB_PORT` | `5173` dev, `8080` prod | Host port of the web UI. |
+| `WEB_BIND` | `0.0.0.0` | Production: interface the web UI port is published on (`127.0.0.1` behind a local proxy). |
+| `TUNNEL_TOKEN` | empty | Cloudflare Tunnel token, required by `compose.tunnel.yaml` only. |
 | `API_PORT` | `8000` | Host port of the API (development only). |
 
 ## Secrets (required in production)

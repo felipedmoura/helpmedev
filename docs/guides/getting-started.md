@@ -71,6 +71,29 @@ Optional build argument `VITE_SITE_URL` (for example `https://tools.example.org`
 `sitemap.xml` to the prerendered pages. The web UI registers a service worker in production builds only, so the app
 works offline after the first visit; dev servers are never cached.
 
+### Behind a Cloudflare Tunnel
+
+`compose.tunnel.yaml` adds `cloudflared` and removes the published port, so the server needs no open inbound port.
+
+1. Cloudflare Zero Trust → Networks → Tunnels → create a tunnel (Docker) and copy its token into `.env` as `TUNNEL_TOKEN`.
+2. In the tunnel, add a public hostname (your domain) with service `http://web-ui:8080`.
+3. Set `APP_URL` and `VITE_SITE_URL` to the public `https://` origin in `.env`, then:
+
+```bash
+docker compose -f compose.yaml -f compose.prod.yaml -f compose.tunnel.yaml up -d --build --wait
+```
+
+Notes:
+
+- The tunnel configuration mounts `infra/nginx/real-ip-cloudflare.conf`, so rate limits and logs use the visitor's
+  `CF-Connecting-IP` instead of the container's address. Never mount it when `web-ui` is reachable directly: the header
+  could be forged.
+- `cloudflared` is only on the `edge` network: it cannot reach the API, Redis or PostgreSQL.
+- In the Cloudflare dashboard, turn off Web Analytics auto-injection, Rocket Loader and Auto Minify (the CSP allows
+  only same-origin scripts) and enable "Always Use HTTPS" and HSTS. Add a WAF rate-limiting rule on `/api/*` if the
+  site is attacked; Cloudflare caches nothing under `/api/` by default.
+- Without the tunnel, bind to loopback behind your own proxy with `WEB_BIND=127.0.0.1`.
+
 Upgrading: `git pull && docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait`.
 Migrations and the catalog sync run automatically through the `migrate` service.
 
