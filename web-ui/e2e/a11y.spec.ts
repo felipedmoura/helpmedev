@@ -66,6 +66,15 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`accessibility (${colorScheme})`, () => {
     test.use({ colorScheme });
 
+    // Every page polls the health endpoint from the footer. Two sweeps of the whole catalog would exhaust the API's
+    // per-IP rate limit and make later specs fail with 429, so it is answered locally (as in privacy.spec.ts). The
+    // footer still renders its real "operational" state, which is what axe checks.
+    test.beforeEach(async ({ page }) => {
+      await page.route('**/api/v1/health', (route) =>
+        route.fulfill({ json: { data: { status: 'up', dependencies: [] } } }),
+      );
+    });
+
     test('every page passes axe WCAG 2.2 AA checks', async ({ page }) => {
       const paths = await discoverPaths(page);
 
