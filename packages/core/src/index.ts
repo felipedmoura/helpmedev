@@ -83,3 +83,14 @@ export { executeAgentTool } from '../../../web-ui/src/features/Agents/execute';
 export { agentPrompts, type AgentPrompt } from '../../../web-ui/src/features/Agents/prompts';
 export { validateInput } from '../../../web-ui/src/features/Agents/validate';
 export { createMcpServer, MCP_PROTOCOL_VERSION, MCP_SUPPORTED_VERSIONS, type JsonRpcResponse, type McpServerOptions } from './mcp';
+
+// LLM cost estimates (list prices, see pricingAsOf)
+export {
+  claudeModels,
+  estimateCost,
+  findModelPrice,
+  formatUsd,
+  pricingAsOf,
+  type ModelPrice,
+  type TokenUsage,
+} from '../../../web-ui/src/utils/llm/pricing';
