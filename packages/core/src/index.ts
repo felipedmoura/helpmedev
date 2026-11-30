@@ -94,3 +94,8 @@ export {
   type ModelPrice,
   type TokenUsage,
 } from '../../../web-ui/src/utils/llm/pricing';
+
+// The site's tool search, so benchmarks can use it as the lexical baseline (ADR 0026)
+export { rankTools, searchTools, type SearchableText, type SearchableTool } from '../../../web-ui/src/features/Catalog/search';
+export { rankBm25, tokenize, type Bm25Document } from '../../../web-ui/src/features/Catalog/bm25';
+export { buildCorpus, embeddingText, type Corpus, type CorpusEntry } from '../../../web-ui/src/features/Catalog/corpus';

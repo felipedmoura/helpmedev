@@ -1,4 +1,4 @@
-import { searchTools } from '_features/Catalog/search';
+import { rankTools, searchTools } from '_features/Catalog/search';
 import { tools } from '_features/Tools/registry';
 import type { ToolManifest } from '_features/Tools/types';
 
@@ -27,8 +27,29 @@ describe('searchTools', () => {
     expect(ids('network')).toEqual(expect.arrayContaining(['dns-lookup', 'cidr-calculator']));
   });
 
-  it('requires every term to match', () => {
+  it('keeps the strict set when every term matches', () => {
     expect(ids('json minify')).toEqual(['json-formatter']);
-    expect(ids('json uuid')).toEqual([]);
+    expect(ids('decodificador jwt')).toEqual(['jwt-decoder']);
+  });
+
+  it('orders the strict set by relevance without changing it', () => {
+    const results = ids('cpf');
+
+    expect(results).toEqual(expect.arrayContaining(['cpf-validator', 'cpf-generator']));
+    expect(results.indexOf('cpf-validator')).toBeLessThan(results.indexOf('document-mask'));
+  });
+
+  it('relaxes to relevance ranking when nothing matches every term', () => {
+    expect(ids('json uuid')).toEqual(expect.arrayContaining(['json-formatter', 'uuid-generator']));
+    expect(ids('turn a long docker run command into a compose file')[0]).toBe('docker-compose-converter');
+    expect(ids('quantos dias úteis entre duas datas')).toEqual(expect.arrayContaining(['business-days']));
+  });
+
+  it('matches by prefix while typing and returns nothing for gibberish', () => {
+    expect(rankTools(tools, 'formatt', describe_).map((tool) => tool.id)).toEqual(
+      expect.arrayContaining(['json-formatter', 'xml-formatter']),
+    );
+    expect(ids('zzzxq')).toEqual([]);
+    expect(ids('qwertyuiop asdfgh')).toEqual([]);
   });
 });
