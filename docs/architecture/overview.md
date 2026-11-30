@@ -81,7 +81,7 @@ URLs, domains or headers ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspectio
 `internal/brasilapi`, which calls BrasilAPI over the same public-only dialer. The number is disclosed to BrasilAPI;
 audit events carry only outcome and cached flag ([ADR 0021](../adr/0021-public-brazilian-records-through-brasilapi.md)).
 
-**Agents (WebMCP and MCP).** One catalog in `web-ui/src/features/Agents/` describes 34 local tools and 6 network
+**Agents (WebMCP and MCP).** One catalog in `web-ui/src/features/Agents/` describes the local tools and 6 network
 tools (schemas, annotations, examples, call envelope). In the browser, `WebMcpBridge` lazily registers them with
 `document.modelContext`; network tools only after the person allows them on `/agents`, and then through the same REST
 routes as the pages. `@helpmedev/core` serves the local tools over MCP stdio. `POST /api/v1/mcp` (stateless,

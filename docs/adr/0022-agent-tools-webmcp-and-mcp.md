@@ -15,7 +15,7 @@ needed (ADR 0003), there are no accounts and nothing about users is stored.
 
 ## Decision
 
-- **One catalog** in `web-ui/src/features/Agents/`: 34 local tools plus 6 network tool descriptors, each with a
+- **One catalog** in `web-ui/src/features/Agents/`: local tools (34 at the time of this decision) plus 6 network tool descriptors, each with a
   stable snake_case name, an LLM-oriented description (what, when, limits), JSON Schema 2020-12 input and output,
   annotations (`readOnlyHint`, `idempotentHint`, `openWorldHint`, `untrustedContentHint`), examples and the id of
   the matching web tool. Tools wrap the existing pure functions; no logic is duplicated.

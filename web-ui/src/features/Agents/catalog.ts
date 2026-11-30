@@ -4,6 +4,7 @@ import { dataTools } from './tools/data';
 import { developerTools } from './tools/developer';
 import { networkToolDescriptors } from './tools/network';
 import { securityTools } from './tools/security';
+import { webTools } from './tools/web';
 
 /** Version of the agent catalog contract (names, schemas, envelope). Bump the major on breaking changes. */
 export const agentCatalogVersion = '1.0.0';
@@ -13,6 +14,7 @@ export const localAgentTools: readonly AgentTool[] = [
   ...dataTools,
   ...securityTools,
   ...developerTools,
+  ...webTools,
   ...brazilTools,
 ];
 
@@ -52,6 +54,8 @@ The same tools exist as web pages for people, as WebMCP tools in the browser and
 - Site security review: web_inspect → csp_analyze on the content-security-policy header of the last hop.
 - Share a log safely: redact_sensitive_data → logs_analyze (or the reverse when the log is already private).
 - Opaque token or cookie: decode_layers → jwt_decode when a JWT appears.
+- Slow or broken page load: har_analyze (status errors, then the slowest) → http_status_lookup for unfamiliar
+  codes; use sanitize true before sharing the capture.
 - Supplier check: br_document_validate (kind cnpj) → cnpj_lookup only if valid.
 - API payload to code: json_format (validate) → json_to_types → laravel_scaffold (source json) for a Laravel backend.
 `;

@@ -45,7 +45,7 @@ helpmedev --help
 
 ## For AI agents (MCP)
 
-The package doubles as an MCP server for the 34 local agent tools, with the same schemas and call envelope as the
+The package doubles as an MCP server for every local agent tool, with the same schemas and call envelope as the
 web app's WebMCP tools ([guide](../../docs/guides/agents.md), [ADR 0022](../../docs/adr/0022-agent-tools-webmcp-and-mcp.md)).
 It runs on your machine and never touches the network.
 

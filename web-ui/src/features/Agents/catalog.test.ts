@@ -1,4 +1,5 @@
 import { findTool } from '_features/Tools/registry';
+import { HAR_SAMPLE } from '_features/Tools/Developer/har.samples';
 
 import { agentToolDescriptors, localAgentTools } from './catalog';
 import { executeAgentTool } from './execute';
@@ -169,5 +170,53 @@ describe('local agent tools', () => {
       ok: false,
       error: { code: 'invalid_input', details: [{ path: '/indnet' }] },
     });
+  });
+});
+
+describe('web debugging tools', () => {
+  const call = (name: string, input: unknown) => executeAgentTool(localAgentTools, name, input);
+
+  it('summarizes a HAR without exposing headers and sanitizes on request', async () => {
+    const withSecret = JSON.parse(HAR_SAMPLE) as {
+      log: { entries: { request: { headers: { name: string; value: string }[] } }[] };
+    };
+    withSecret.log.entries[0]?.request.headers.push({ name: 'Authorization', value: 'Bearer top-secret' });
+    const har = JSON.stringify(withSecret);
+    const result = await call('har_analyze', { har, status: 'errors', sanitize: true });
+
+    expect(result.ok).toBe(true);
+    const data = result.ok ? result.data : {};
+
+    expect(data.matched).toBe((data.errors as unknown[]).length);
+    expect(JSON.stringify({ ...data, sanitized_har: undefined })).not.toContain('top-secret');
+    expect(String(data.sanitized_har)).not.toContain('top-secret');
+    expect(data.replaced).toBeGreaterThan(0);
+    await expect(call('har_analyze', { har: '{"log":{}}' })).resolves.toMatchObject({
+      ok: false,
+      error: { code: 'unprocessable' },
+    });
+  });
+
+  it('reads seconds, milliseconds and dates', async () => {
+    await expect(call('timestamp_convert', { value: '1764417600' })).resolves.toMatchObject({
+      ok: true,
+      data: { source: 'seconds', iso: '2025-11-29T12:00:00.000Z', milliseconds: '1764417600000' },
+    });
+    await expect(
+      call('timestamp_convert', { value: '2026-11-29T12:00:00Z', time_zone: 'Mars/Base' }),
+    ).resolves.toMatchObject({
+      ok: false,
+      error: { code: 'invalid_input', details: [{ path: '/time_zone' }] },
+    });
+  });
+
+  it('finds status codes by code, class and words', async () => {
+    await expect(call('http_status_lookup', { query: '429' })).resolves.toMatchObject({
+      ok: true,
+      data: { statuses: [{ code: 429, name: 'Too Many Requests', class: '4xx' }] },
+    });
+    const server = await call('http_status_lookup', { query: '5xx' });
+
+    expect(server.ok && (server.data.statuses as { code: number }[]).every((status) => status.code >= 500)).toBe(true);
   });
 });

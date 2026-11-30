@@ -74,14 +74,14 @@ projects), searchable and filterable, with content maintained in Git.
 
 ## Use it from an AI agent
 
-Humans and agents use the same tools. 40 of them are exposed to agents with JSON Schemas, a predictable
+Humans and agents use the same tools. More than 40 of them are exposed to agents with JSON Schemas, a predictable
 `{ ok, data | error }` envelope and recovery hints ([guide](docs/guides/agents.md),
 [ADR 0022](docs/adr/0022-agent-tools-webmcp-and-mcp.md)):
 
 - **WebMCP** — browser agents discover the tools of every page through `document.modelContext`, with no screen
   reading. Tools that send input to the server stay off until you allow them on `/agents`, which also shows the calls
   made in the tab.
-- **MCP over stdio** — 34 local tools, resources and workflow prompts on your machine, offline:
+- **MCP over stdio** — every local tool, resources and workflow prompts on your machine, offline:
   `claude mcp add helpmedev -- npx -y @helpmedev/core mcp`.
 - **MCP over HTTP** — DNS, reverse DNS, RDAP, HTTP inspection, CEP and CNPJ at `POST /api/v1/mcp` (stateless
   2026-07-28 revision, older clients via `initialize`), sharing validation, cache, audit and rate limits with the REST API.

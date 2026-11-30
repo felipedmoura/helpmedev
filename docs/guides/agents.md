@@ -5,8 +5,8 @@ recovery hints ([ADR 0022](../adr/0022-agent-tools-webmcp-and-mcp.md)). The same
 
 | Channel | Tools | Where data goes | Setup |
 |---|---|---|---|
-| WebMCP (browser agents) | 34 local + 2 page tools; 6 network tools if the person allows them | Local tools: nowhere. Network tools: the HelpMeDev API | None: every page registers them when the browser supports WebMCP |
-| MCP over stdio | 34 local tools, 2 resources, 4 prompts | Nowhere: runs on your machine, works offline | `npx -y @helpmedev/core mcp` |
+| WebMCP (browser agents) | Every local tool + 2 page tools; 6 network tools if the person allows them | Local tools: nowhere. Network tools: the HelpMeDev API | None: every page registers them when the browser supports WebMCP |
+| MCP over stdio | Every local tool, 2 resources, 4 prompts | Nowhere: runs on your machine, works offline | `npx -y @helpmedev/core mcp` |
 | MCP over Streamable HTTP | 6 network tools | The HelpMeDev API (and, for RDAP/CEP/CNPJ, the registry or BrasilAPI) | `POST https://<site>/api/v1/mcp` |
 
 People see the same information, the live WebMCP status, permissions and activity at `/agents`.
@@ -95,6 +95,8 @@ The stdio server ships them as prompts (`review_email_domain`, `prepare_test_fix
   → `email_auth_analyze` for `spf`, `dmarc`, `dkim`.
 - **Site security review**: `web_inspect` → `csp_analyze` on the last hop's `content-security-policy`.
 - **Safe log triage**: `redact_sensitive_data` → `logs_analyze` with `levels: ["error","fatal"]`.
+- **Broken page load**: `har_analyze` with `status: "errors"`, then the slowest requests →
+  `http_status_lookup`; `sanitize: true` returns a copy safe to share.
 - **Supplier check**: `br_document_validate` (`cnpj`) → `cnpj_lookup` only when valid.
 - **Payload to backend**: `json_format` → `json_to_types` → `laravel_scaffold` (`source: "json"`).
 
