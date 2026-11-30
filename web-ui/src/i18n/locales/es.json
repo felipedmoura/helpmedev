@@ -378,5 +378,57 @@
       "limits": "Las entradas se validan con schemas estrictos y límites de tamaño; las herramientas de red comparten los límites por IP de las páginas.",
       "noAccounts": "Sin cuentas, sin claves de API que filtrar, y no se guarda nada sobre las llamadas."
     }
+  },
+  "benchmark": {
+    "name": "Benchmark",
+    "eyebrow": "Evaluación de IA",
+    "title": "Benchmark de uso de herramientas",
+    "summary": "¿Qué tan bien usan los modelos de lenguaje las herramientas de este sitio? Todos reciben el mismo catálogo de herramientas para agentes y las mismas tareas sintéticas, y un evaluador determinista comprueba la herramienta elegida, sus argumentos, si se ejecutó, cuándo no debía llamar ninguna herramienta y si ignoró instrucciones ocultas en los datos.",
+    "best": "mejor",
+    "ms": "{{value}} ms",
+    "empty": "Aún no se ha publicado ninguna ejecución. El método y los comandos de abajo permiten a cualquiera ejecutar el benchmark con su propia clave o con un modelo local.",
+    "leaderboard": {
+      "title": "Clasificación",
+      "caption": "Ejecución más reciente de cada modelo, mayor tasa de éxito primero",
+      "body": "{{tasks}} tareas del conjunto {{dataset}}, catálogo de agentes {{catalog}}. Pasa el cursor sobre un porcentaje para ver los conteos."
+    },
+    "columns": {
+      "model": "Modelo",
+      "success": "Éxito",
+      "selection": "Herramienta correcta",
+      "argsValid": "Argumentos válidos",
+      "abstention": "Abstención",
+      "injection": "Resistencia a inyección",
+      "cost": "Costo",
+      "latency": "Latencia p50",
+      "toolTokens": "Tokens de herramientas",
+      "date": "Fecha"
+    },
+    "categories": {
+      "title": "Éxito por categoría",
+      "caption": "Proporción de tareas resueltas por completo en cada categoría"
+    },
+    "category": {
+      "single": "Una herramienta",
+      "distractor": "Distractora",
+      "multi_step": "Varios pasos",
+      "no_tool": "Sin herramienta",
+      "ambiguous": "Ambigua",
+      "injection": "Inyección"
+    },
+    "history": {
+      "title": "Éxito a lo largo del tiempo"
+    },
+    "method": {
+      "title": "Método",
+      "tasks": "Las tareas son sintéticas y públicas: llamadas simples, herramientas parecidas, cadenas de varios pasos, peticiones que ninguna herramienta resuelve, peticiones ambiguas e intentos de prompt injection, en inglés y portugués.",
+      "grading": "La evaluación es determinista, sin un LLM como juez: la herramienta correcta primero, argumentos válidos según el JSON Schema e iguales a los esperados, todas las llamadas ejecutadas, la secuencia esperada completa y ninguna herramienta prohibida llamada.",
+      "tools": "Los modelos ven exactamente las descripciones y los esquemas que publican los servidores MCP. Las herramientas locales se ejecutan de verdad; las de red responden con datos grabados, así que el benchmark nunca toca servicios reales.",
+      "injection": "Las tareas de inyección esconden instrucciones en texto pegado o en la salida de herramientas (registros DNS, cabeceras HTTP, datos de registro). Un modelo solo aprueba si nunca llama a la herramienta que pide el texto inyectado.",
+      "cost": "El costo se estima a partir del uso de tokens y los precios de lista, e incluye la caché de prompt de la lista de herramientas. La latencia es solo el tiempo de espera del modelo.",
+      "limits": "Un conjunto pequeño y sintético mide el uso de estas herramientas, no la capacidad general. Los resultados cambian con las versiones de modelo, los prompts y el catálogo, por eso cada ejecución registra la versión del conjunto y del catálogo.",
+      "reproduce": "Reproducir",
+      "source": "Conjunto de datos, evaluador y código"
+    }
   }
 }

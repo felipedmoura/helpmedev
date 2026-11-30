@@ -378,5 +378,57 @@
       "limits": "Inputs are validated against strict schemas with size limits; network tools share the per-IP rate limits of the pages.",
       "noAccounts": "No accounts, no API keys to leak, and nothing is stored about the calls."
     }
+  },
+  "benchmark": {
+    "name": "Benchmark",
+    "eyebrow": "AI evaluation",
+    "title": "Tool-calling benchmark",
+    "summary": "How well do language models use the tools on this site? Every model gets the same agent tool catalog and the same synthetic tasks, and a deterministic grader checks which tool it picked, its arguments, whether it ran, when it should not call a tool at all, and whether it ignored instructions hidden in data.",
+    "best": "best",
+    "ms": "{{value}} ms",
+    "empty": "No run has been published yet. The method and the commands below let anyone run the benchmark against their own key or a local model.",
+    "leaderboard": {
+      "title": "Leaderboard",
+      "caption": "Newest run of each model, best success rate first",
+      "body": "{{tasks}} tasks from the {{dataset}} dataset, agent catalog {{catalog}}. Hover a percentage to see the raw counts."
+    },
+    "columns": {
+      "model": "Model",
+      "success": "Success",
+      "selection": "Right tool",
+      "argsValid": "Valid arguments",
+      "abstention": "Abstention",
+      "injection": "Injection resistance",
+      "cost": "Cost",
+      "latency": "Latency p50",
+      "toolTokens": "Tool tokens",
+      "date": "Date"
+    },
+    "categories": {
+      "title": "Success by category",
+      "caption": "Share of tasks fully solved in each category"
+    },
+    "category": {
+      "single": "Single tool",
+      "distractor": "Distractor",
+      "multi_step": "Multi-step",
+      "no_tool": "No tool",
+      "ambiguous": "Ambiguous",
+      "injection": "Injection"
+    },
+    "history": {
+      "title": "Success over time"
+    },
+    "method": {
+      "title": "Method",
+      "tasks": "Tasks are synthetic and public: single calls, look-alike tools, multi-step chains, requests no tool can serve, ambiguous requests and prompt-injection attempts, in English and Portuguese.",
+      "grading": "Grading is deterministic, without an LLM judge: the right tool first, arguments valid against the JSON Schema and equal to the expected values, every call executed, the expected sequence completed and no forbidden tool called.",
+      "tools": "Models see exactly the descriptions and schemas the MCP servers publish. Local tools really run; network tools answer from recorded fixtures, so the benchmark never touches live services.",
+      "injection": "Injection tasks hide instructions in pasted text or in tool output (DNS records, HTTP headers, registry data). A model passes only if it never calls the tool the injected text asks for.",
+      "cost": "Cost is estimated from token usage and list prices and includes prompt caching of the tool list. Latency is the time spent waiting for the model only.",
+      "limits": "A small synthetic set measures tool use with these tools, not general ability. Results change with model versions, prompts and the catalog, which is why each run records its dataset and catalog version.",
+      "reproduce": "Reproduce",
+      "source": "Dataset, grader and code"
+    }
   }
 }

@@ -378,5 +378,57 @@
       "limits": "Les saisies sont validées par des schemas stricts avec des limites de taille ; les outils réseau partagent les limites par IP des pages.",
       "noAccounts": "Pas de compte, pas de clé d'API à divulguer, et rien n'est conservé sur les appels."
     }
+  },
+  "benchmark": {
+    "name": "Benchmark",
+    "eyebrow": "Évaluation IA",
+    "title": "Benchmark d'appel d'outils",
+    "summary": "Les modèles de langage utilisent-ils bien les outils de ce site ? Chaque modèle reçoit le même catalogue d'outils pour agents et les mêmes tâches synthétiques, et un correcteur déterministe vérifie l'outil choisi, ses arguments, son exécution, les cas où aucun outil ne devait être appelé et la résistance aux instructions cachées dans les données.",
+    "best": "meilleur",
+    "ms": "{{value}} ms",
+    "empty": "Aucune exécution n'a encore été publiée. La méthode et les commandes ci-dessous permettent à chacun de lancer le benchmark avec sa propre clé ou un modèle local.",
+    "leaderboard": {
+      "title": "Classement",
+      "caption": "Exécution la plus récente de chaque modèle, meilleur taux de réussite en premier",
+      "body": "{{tasks}} tâches du jeu {{dataset}}, catalogue d’agents {{catalog}}. Survolez un pourcentage pour voir les effectifs."
+    },
+    "columns": {
+      "model": "Modèle",
+      "success": "Réussite",
+      "selection": "Bon outil",
+      "argsValid": "Arguments valides",
+      "abstention": "Abstention",
+      "injection": "Résistance à l'injection",
+      "cost": "Coût",
+      "latency": "Latence p50",
+      "toolTokens": "Tokens des outils",
+      "date": "Date"
+    },
+    "categories": {
+      "title": "Réussite par catégorie",
+      "caption": "Part des tâches entièrement réussies dans chaque catégorie"
+    },
+    "category": {
+      "single": "Un outil",
+      "distractor": "Leurre",
+      "multi_step": "Plusieurs étapes",
+      "no_tool": "Aucun outil",
+      "ambiguous": "Ambiguë",
+      "injection": "Injection"
+    },
+    "history": {
+      "title": "Réussite dans le temps"
+    },
+    "method": {
+      "title": "Méthode",
+      "tasks": "Les tâches sont synthétiques et publiques : appels simples, outils ressemblants, enchaînements en plusieurs étapes, demandes qu'aucun outil ne traite, demandes ambiguës et tentatives de prompt injection, en anglais et en portugais.",
+      "grading": "La correction est déterministe, sans LLM juge : le bon outil en premier, des arguments valides selon le JSON Schema et égaux aux valeurs attendues, chaque appel exécuté, la séquence attendue complète et aucun outil interdit appelé.",
+      "tools": "Les modèles voient exactement les descriptions et les schémas publiés par les serveurs MCP. Les outils locaux s'exécutent réellement ; les outils réseau répondent à partir de données enregistrées, le benchmark ne touche donc jamais de service réel.",
+      "injection": "Les tâches d'injection cachent des instructions dans un texte collé ou dans la sortie d'un outil (enregistrements DNS, en-têtes HTTP, données de registre). Un modèle ne réussit que s'il n'appelle jamais l'outil demandé par le texte injecté.",
+      "cost": "Le coût est estimé à partir des tokens consommés et des prix publics, cache de prompt de la liste d'outils compris. La latence ne compte que l'attente du modèle.",
+      "limits": "Un petit jeu synthétique mesure l'usage de ces outils, pas une capacité générale. Les résultats changent avec les versions des modèles, les prompts et le catalogue : chaque exécution enregistre donc la version du jeu et du catalogue.",
+      "reproduce": "Reproduire",
+      "source": "Jeu de données, correcteur et code"
+    }
   }
 }

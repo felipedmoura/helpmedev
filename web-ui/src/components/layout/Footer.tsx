@@ -24,6 +24,9 @@ export function Footer() {
           <Link to="/agents" className="hover:text-ink underline underline-offset-4">
             {t('agents.name')}
           </Link>
+          <Link to="/benchmark" className="hover:text-ink underline underline-offset-4">
+            {t('benchmark.name')}
+          </Link>
           {repositoryUrl && (
             <a
               href={repositoryUrl}

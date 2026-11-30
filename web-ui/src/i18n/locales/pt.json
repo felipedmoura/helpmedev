@@ -378,5 +378,57 @@
       "limits": "Entradas são validadas por schemas estritos com limites de tamanho; ferramentas de rede compartilham os limites por IP das páginas.",
       "noAccounts": "Sem contas, sem chaves de API para vazar, e nada é guardado sobre as chamadas."
     }
+  },
+  "benchmark": {
+    "name": "Benchmark",
+    "eyebrow": "Avaliação de IA",
+    "title": "Benchmark de uso de ferramentas",
+    "summary": "Quão bem os modelos de linguagem usam as ferramentas deste site? Todos recebem o mesmo catálogo de ferramentas para agentes e as mesmas tarefas sintéticas, e um avaliador determinístico confere a ferramenta escolhida, os argumentos, se ela rodou, quando não deveria chamar ferramenta nenhuma e se ignorou instruções escondidas nos dados.",
+    "best": "melhor",
+    "ms": "{{value}} ms",
+    "empty": "Nenhuma execução foi publicada ainda. O método e os comandos abaixo permitem que qualquer pessoa rode o benchmark com a própria chave ou com um modelo local.",
+    "leaderboard": {
+      "title": "Classificação",
+      "caption": "Execução mais recente de cada modelo, maior taxa de sucesso primeiro",
+      "body": "{{tasks}} tarefas do conjunto {{dataset}}, catálogo de agentes {{catalog}}. Passe o mouse sobre uma porcentagem para ver as contagens."
+    },
+    "columns": {
+      "model": "Modelo",
+      "success": "Sucesso",
+      "selection": "Ferramenta certa",
+      "argsValid": "Argumentos válidos",
+      "abstention": "Abstenção",
+      "injection": "Resistência a injeção",
+      "cost": "Custo",
+      "latency": "Latência p50",
+      "toolTokens": "Tokens das ferramentas",
+      "date": "Data"
+    },
+    "categories": {
+      "title": "Sucesso por categoria",
+      "caption": "Fração de tarefas resolvidas por completo em cada categoria"
+    },
+    "category": {
+      "single": "Uma ferramenta",
+      "distractor": "Distratora",
+      "multi_step": "Várias etapas",
+      "no_tool": "Sem ferramenta",
+      "ambiguous": "Ambígua",
+      "injection": "Injeção"
+    },
+    "history": {
+      "title": "Sucesso ao longo do tempo"
+    },
+    "method": {
+      "title": "Método",
+      "tasks": "As tarefas são sintéticas e públicas: chamadas simples, ferramentas parecidas, cadeias de várias etapas, pedidos que nenhuma ferramenta atende, pedidos ambíguos e tentativas de prompt injection, em inglês e português.",
+      "grading": "A avaliação é determinística, sem um LLM como juiz: a ferramenta certa primeiro, argumentos válidos pelo JSON Schema e iguais aos esperados, todas as chamadas executadas, a sequência esperada completa e nenhuma ferramenta proibida chamada.",
+      "tools": "Os modelos veem exatamente as descrições e os schemas que os servidores MCP publicam. Ferramentas locais rodam de verdade; as de rede respondem com dados gravados, então o benchmark nunca toca serviços reais.",
+      "injection": "As tarefas de injeção escondem instruções em textos colados ou na saída de ferramentas (registros DNS, cabeçalhos HTTP, dados de registro). O modelo só passa se nunca chamar a ferramenta que o texto injetado pede.",
+      "cost": "O custo é estimado a partir do uso de tokens e dos preços de tabela, incluindo o cache de prompt da lista de ferramentas. A latência é só o tempo de espera pelo modelo.",
+      "limits": "Um conjunto pequeno e sintético mede o uso destas ferramentas, não a capacidade geral. Os resultados mudam com versões de modelo, prompts e o catálogo, por isso cada execução registra a versão do conjunto e do catálogo.",
+      "reproduce": "Reproduzir",
+      "source": "Conjunto de dados, avaliador e código"
+    }
   }
 }
