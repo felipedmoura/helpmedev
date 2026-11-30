@@ -1,0 +1,229 @@
+// Tool search benchmark v1 (ADR 0026). One natural query per language and need; "expected" lists acceptable tool ids.
+{"id": "01-jwt-decoder-en", "lang": "en", "query": "what is inside this bearer token with three parts separated by dots", "expected": ["jwt-decoder"]}
+{"id": "01-jwt-decoder-pt", "lang": "pt", "query": "o que tem dentro desse token de autenticação com três partes separadas por ponto", "expected": ["jwt-decoder"]}
+{"id": "01-jwt-decoder-es", "lang": "es", "query": "qué contiene este token de autenticación con tres partes separadas por puntos", "expected": ["jwt-decoder"]}
+{"id": "01-jwt-decoder-fr", "lang": "fr", "query": "que contient ce jeton avec trois parties séparées par des points", "expected": ["jwt-decoder"]}
+{"id": "02-json-formatter-en", "lang": "en", "query": "make this minified json readable", "expected": ["json-formatter"]}
+{"id": "02-json-formatter-pt", "lang": "pt", "query": "deixar esse json minificado legível", "expected": ["json-formatter"]}
+{"id": "02-json-formatter-es", "lang": "es", "query": "hacer legible este json minificado", "expected": ["json-formatter"]}
+{"id": "02-json-formatter-fr", "lang": "fr", "query": "rendre ce json minifié lisible", "expected": ["json-formatter"]}
+{"id": "03-base64-en", "lang": "en", "query": "turn a string into base64 and back", "expected": ["base64"]}
+{"id": "03-base64-pt", "lang": "pt", "query": "transformar um texto em base64 e voltar", "expected": ["base64"]}
+{"id": "03-base64-es", "lang": "es", "query": "convertir un texto a base64 y volver", "expected": ["base64"]}
+{"id": "03-base64-fr", "lang": "fr", "query": "transformer un texte en base64 et inversement", "expected": ["base64"]}
+{"id": "04-url-encoder-en", "lang": "en", "query": "escape special characters in a query string parameter", "expected": ["url-encoder"]}
+{"id": "04-url-encoder-pt", "lang": "pt", "query": "escapar caracteres especiais em um parâmetro de url", "expected": ["url-encoder"]}
+{"id": "04-url-encoder-es", "lang": "es", "query": "escapar caracteres especiales en un parámetro de url", "expected": ["url-encoder"]}
+{"id": "04-url-encoder-fr", "lang": "fr", "query": "échapper les caractères spéciaux dans un paramètre d’url", "expected": ["url-encoder"]}
+{"id": "05-uuid-generator-en", "lang": "en", "query": "random unique identifiers for database rows", "expected": ["uuid-generator", "ulid-generator", "nanoid-generator", "ksuid-generator"]}
+{"id": "05-uuid-generator-pt", "lang": "pt", "query": "identificadores únicos aleatórios para linhas do banco", "expected": ["uuid-generator", "ulid-generator", "nanoid-generator", "ksuid-generator"]}
+{"id": "05-uuid-generator-es", "lang": "es", "query": "identificadores únicos aleatorios para filas de la base de datos", "expected": ["uuid-generator", "ulid-generator", "nanoid-generator", "ksuid-generator"]}
+{"id": "05-uuid-generator-fr", "lang": "fr", "query": "identifiants uniques aléatoires pour des lignes de base de données", "expected": ["uuid-generator", "ulid-generator", "nanoid-generator", "ksuid-generator"]}
+{"id": "06-timestamp-converter-en", "lang": "en", "query": "convert epoch seconds to a human date", "expected": ["timestamp-converter"]}
+{"id": "06-timestamp-converter-pt", "lang": "pt", "query": "converter segundos da época unix em data legível", "expected": ["timestamp-converter"]}
+{"id": "06-timestamp-converter-es", "lang": "es", "query": "convertir segundos epoch a una fecha legible", "expected": ["timestamp-converter"]}
+{"id": "06-timestamp-converter-fr", "lang": "fr", "query": "convertir des secondes epoch en date lisible", "expected": ["timestamp-converter"]}
+{"id": "07-regex-tester-en", "lang": "en", "query": "try a pattern against sample text and see the matches", "expected": ["regex-tester"]}
+{"id": "07-regex-tester-pt", "lang": "pt", "query": "testar um padrão em um texto de exemplo e ver os acertos", "expected": ["regex-tester"]}
+{"id": "07-regex-tester-es", "lang": "es", "query": "probar un patrón con un texto de ejemplo y ver las coincidencias", "expected": ["regex-tester"]}
+{"id": "07-regex-tester-fr", "lang": "fr", "query": "tester un motif sur un texte et voir les correspondances", "expected": ["regex-tester"]}
+{"id": "08-hash-generator-en", "lang": "en", "query": "compute the sha256 checksum of some text", "expected": ["hash-generator"]}
+{"id": "08-hash-generator-pt", "lang": "pt", "query": "calcular o checksum sha256 de um texto", "expected": ["hash-generator"]}
+{"id": "08-hash-generator-es", "lang": "es", "query": "calcular el checksum sha256 de un texto", "expected": ["hash-generator"]}
+{"id": "08-hash-generator-fr", "lang": "fr", "query": "calculer la somme de contrôle sha256 d’un texte", "expected": ["hash-generator"]}
+{"id": "09-cron-explainer-en", "lang": "en", "query": "when does 0 3 * * 1-5 run", "expected": ["cron-explainer"]}
+{"id": "09-cron-explainer-pt", "lang": "pt", "query": "quando roda 0 3 * * 1-5 na agenda do servidor", "expected": ["cron-explainer"]}
+{"id": "09-cron-explainer-es", "lang": "es", "query": "cuándo se ejecuta 0 3 * * 1-5 en el servidor", "expected": ["cron-explainer"]}
+{"id": "09-cron-explainer-fr", "lang": "fr", "query": "quand s’exécute 0 3 * * 1-5 sur le serveur", "expected": ["cron-explainer"]}
+{"id": "10-cidr-calculator-en", "lang": "en", "query": "how many addresses fit in a /22 network", "expected": ["cidr-calculator"]}
+{"id": "10-cidr-calculator-pt", "lang": "pt", "query": "quantos endereços cabem em uma rede /22", "expected": ["cidr-calculator"]}
+{"id": "10-cidr-calculator-es", "lang": "es", "query": "cuántas direcciones caben en una red /22", "expected": ["cidr-calculator"]}
+{"id": "10-cidr-calculator-fr", "lang": "fr", "query": "combien d’adresses tiennent dans un réseau /22", "expected": ["cidr-calculator"]}
+{"id": "11-sql-formatter-en", "lang": "en", "query": "indent a long select query", "expected": ["sql-formatter"]}
+{"id": "11-sql-formatter-pt", "lang": "pt", "query": "indentar uma consulta select comprida", "expected": ["sql-formatter"]}
+{"id": "11-sql-formatter-es", "lang": "es", "query": "sangrar una consulta select larga", "expected": ["sql-formatter"]}
+{"id": "11-sql-formatter-fr", "lang": "fr", "query": "indenter une longue requête select", "expected": ["sql-formatter"]}
+{"id": "12-yaml-json-en", "lang": "en", "query": "convert my kubernetes manifest to json", "expected": ["yaml-json"]}
+{"id": "12-yaml-json-pt", "lang": "pt", "query": "converter meu manifesto do kubernetes para json", "expected": ["yaml-json"]}
+{"id": "12-yaml-json-es", "lang": "es", "query": "convertir mi manifiesto de kubernetes a json", "expected": ["yaml-json"]}
+{"id": "12-yaml-json-fr", "lang": "fr", "query": "convertir mon manifeste kubernetes en json", "expected": ["yaml-json"]}
+{"id": "13-csv-json-en", "lang": "en", "query": "spreadsheet export to an array of objects", "expected": ["csv-json"]}
+{"id": "13-csv-json-pt", "lang": "pt", "query": "exportação de planilha para um array de objetos", "expected": ["csv-json"]}
+{"id": "13-csv-json-es", "lang": "es", "query": "exportación de hoja de cálculo a un array de objetos", "expected": ["csv-json"]}
+{"id": "13-csv-json-fr", "lang": "fr", "query": "export de tableur vers un tableau d’objets", "expected": ["csv-json"]}
+{"id": "14-json-to-types-en", "lang": "en", "query": "generate typescript interfaces from an api response", "expected": ["json-to-types"]}
+{"id": "14-json-to-types-pt", "lang": "pt", "query": "gerar interfaces typescript a partir da resposta de uma api", "expected": ["json-to-types"]}
+{"id": "14-json-to-types-es", "lang": "es", "query": "generar interfaces typescript a partir de la respuesta de una api", "expected": ["json-to-types"]}
+{"id": "14-json-to-types-fr", "lang": "fr", "query": "générer des interfaces typescript à partir d’une réponse d’api", "expected": ["json-to-types"]}
+{"id": "15-json-schema-en", "lang": "en", "query": "check that a payload follows a contract and list what is wrong", "expected": ["json-schema"]}
+{"id": "15-json-schema-pt", "lang": "pt", "query": "verificar se um payload segue um contrato e listar o que está errado", "expected": ["json-schema"]}
+{"id": "15-json-schema-es", "lang": "es", "query": "comprobar que un payload cumple un contrato y listar qué falla", "expected": ["json-schema"]}
+{"id": "15-json-schema-fr", "lang": "fr", "query": "vérifier qu’un payload respecte un contrat et lister les erreurs", "expected": ["json-schema"]}
+{"id": "16-docker-compose-converter-en", "lang": "en", "query": "turn a long docker run command into a compose file", "expected": ["docker-compose-converter"]}
+{"id": "16-docker-compose-converter-pt", "lang": "pt", "query": "transformar um comando docker run comprido em arquivo compose", "expected": ["docker-compose-converter"]}
+{"id": "16-docker-compose-converter-es", "lang": "es", "query": "convertir un comando docker run largo en un archivo compose", "expected": ["docker-compose-converter"]}
+{"id": "16-docker-compose-converter-fr", "lang": "fr", "query": "transformer une longue commande docker run en fichier compose", "expected": ["docker-compose-converter"]}
+{"id": "17-curl-converter-en", "lang": "en", "query": "translate this curl request into fetch code", "expected": ["curl-converter"]}
+{"id": "17-curl-converter-pt", "lang": "pt", "query": "traduzir essa requisição curl para código fetch", "expected": ["curl-converter"]}
+{"id": "17-curl-converter-es", "lang": "es", "query": "traducir esta petición curl a código fetch", "expected": ["curl-converter"]}
+{"id": "17-curl-converter-fr", "lang": "fr", "query": "traduire cette requête curl en code fetch", "expected": ["curl-converter"]}
+{"id": "18-semver-calculator-en", "lang": "en", "query": "does version 2.4.1 satisfy ^2.3", "expected": ["semver-calculator"]}
+{"id": "18-semver-calculator-pt", "lang": "pt", "query": "a versão 2.4.1 satisfaz ^2.3", "expected": ["semver-calculator"]}
+{"id": "18-semver-calculator-es", "lang": "es", "query": "la versión 2.4.1 cumple ^2.3", "expected": ["semver-calculator"]}
+{"id": "18-semver-calculator-fr", "lang": "fr", "query": "la version 2.4.1 satisfait-elle ^2.3", "expected": ["semver-calculator"]}
+{"id": "19-redactor-en", "lang": "en", "query": "hide emails and api keys in a log before sharing it", "expected": ["redactor"]}
+{"id": "19-redactor-pt", "lang": "pt", "query": "esconder e-mails e chaves de api em um log antes de compartilhar", "expected": ["redactor"]}
+{"id": "19-redactor-es", "lang": "es", "query": "ocultar correos y claves de api en un log antes de compartirlo", "expected": ["redactor"]}
+{"id": "19-redactor-fr", "lang": "fr", "query": "masquer e-mails et clés d’api dans un log avant de le partager", "expected": ["redactor"]}
+{"id": "20-decode-anything-en", "lang": "en", "query": "i have an opaque string, maybe base64 and gzip, what is it", "expected": ["decode-anything"]}
+{"id": "20-decode-anything-pt", "lang": "pt", "query": "tenho uma string estranha, talvez base64 com gzip, o que é", "expected": ["decode-anything"]}
+{"id": "20-decode-anything-es", "lang": "es", "query": "tengo una cadena rara, quizá base64 con gzip, qué es", "expected": ["decode-anything"]}
+{"id": "20-decode-anything-fr", "lang": "fr", "query": "j’ai une chaîne opaque, peut-être base64 et gzip, qu’est-ce que c’est", "expected": ["decode-anything"]}
+{"id": "21-invisible-characters-en", "lang": "en", "query": "my string comparison fails because of hidden characters", "expected": ["invisible-characters"]}
+{"id": "21-invisible-characters-pt", "lang": "pt", "query": "minha comparação de texto falha por causa de caracteres escondidos", "expected": ["invisible-characters"]}
+{"id": "21-invisible-characters-es", "lang": "es", "query": "mi comparación de texto falla por caracteres ocultos", "expected": ["invisible-characters"]}
+{"id": "21-invisible-characters-fr", "lang": "fr", "query": "ma comparaison de texte échoue à cause de caractères cachés", "expected": ["invisible-characters"]}
+{"id": "22-text-diff-en", "lang": "en", "query": "see what changed between two versions of a file", "expected": ["text-diff"]}
+{"id": "22-text-diff-pt", "lang": "pt", "query": "ver o que mudou entre duas versões de um arquivo", "expected": ["text-diff"]}
+{"id": "22-text-diff-es", "lang": "es", "query": "ver qué cambió entre dos versiones de un archivo", "expected": ["text-diff"]}
+{"id": "22-text-diff-fr", "lang": "fr", "query": "voir ce qui a changé entre deux versions d’un fichier", "expected": ["text-diff"]}
+{"id": "23-har-analyzer-en", "lang": "en", "query": "why is my page slow, i exported the network recording", "expected": ["har-analyzer"]}
+{"id": "23-har-analyzer-pt", "lang": "pt", "query": "por que minha página está lenta, exportei a gravação de rede", "expected": ["har-analyzer"]}
+{"id": "23-har-analyzer-es", "lang": "es", "query": "por qué mi página va lenta, exporté la grabación de red", "expected": ["har-analyzer"]}
+{"id": "23-har-analyzer-fr", "lang": "fr", "query": "pourquoi ma page est lente, j’ai exporté l’enregistrement réseau", "expected": ["har-analyzer"]}
+{"id": "24-postgres-explain-en", "lang": "en", "query": "understand the query plan of a slow postgres query", "expected": ["postgres-explain"]}
+{"id": "24-postgres-explain-pt", "lang": "pt", "query": "entender o plano de execução de uma consulta lenta no postgres", "expected": ["postgres-explain"]}
+{"id": "24-postgres-explain-es", "lang": "es", "query": "entender el plan de ejecución de una consulta lenta en postgres", "expected": ["postgres-explain"]}
+{"id": "24-postgres-explain-fr", "lang": "fr", "query": "comprendre le plan d’exécution d’une requête postgres lente", "expected": ["postgres-explain"]}
+{"id": "25-log-viewer-en", "lang": "en", "query": "filter errors from json lines application logs", "expected": ["log-viewer"]}
+{"id": "25-log-viewer-pt", "lang": "pt", "query": "filtrar erros de logs de aplicação em json lines", "expected": ["log-viewer"]}
+{"id": "25-log-viewer-es", "lang": "es", "query": "filtrar errores de logs de aplicación en json lines", "expected": ["log-viewer"]}
+{"id": "25-log-viewer-fr", "lang": "fr", "query": "filtrer les erreurs de logs applicatifs en json lines", "expected": ["log-viewer"]}
+{"id": "26-csp-analyzer-en", "lang": "en", "query": "is my content security policy header weak", "expected": ["csp-analyzer"]}
+{"id": "26-csp-analyzer-pt", "lang": "pt", "query": "meu cabeçalho de política de segurança de conteúdo é fraco", "expected": ["csp-analyzer"]}
+{"id": "26-csp-analyzer-es", "lang": "es", "query": "mi cabecera de política de seguridad de contenido es débil", "expected": ["csp-analyzer"]}
+{"id": "26-csp-analyzer-fr", "lang": "fr", "query": "mon en-tête de politique de sécurité du contenu est-il faible", "expected": ["csp-analyzer"]}
+{"id": "27-dns-lookup-en", "lang": "en", "query": "which mail servers does a domain use", "expected": ["dns-lookup"]}
+{"id": "27-dns-lookup-pt", "lang": "pt", "query": "quais servidores de e-mail um domínio usa", "expected": ["dns-lookup"]}
+{"id": "27-dns-lookup-es", "lang": "es", "query": "qué servidores de correo usa un dominio", "expected": ["dns-lookup"]}
+{"id": "27-dns-lookup-fr", "lang": "fr", "query": "quels serveurs de messagerie utilise un domaine", "expected": ["dns-lookup"]}
+{"id": "28-email-auth-check-en", "lang": "en", "query": "why do my emails land in spam, check spf and dkim", "expected": ["email-auth-check"]}
+{"id": "28-email-auth-check-pt", "lang": "pt", "query": "por que meus e-mails caem no spam, conferir spf e dkim", "expected": ["email-auth-check"]}
+{"id": "28-email-auth-check-es", "lang": "es", "query": "por qué mis correos van a spam, revisar spf y dkim", "expected": ["email-auth-check"]}
+{"id": "28-email-auth-check-fr", "lang": "fr", "query": "pourquoi mes e-mails finissent en spam, vérifier spf et dkim", "expected": ["email-auth-check"]}
+{"id": "29-domain-rdap-en", "lang": "en", "query": "who owns this domain and when does it expire", "expected": ["domain-rdap"]}
+{"id": "29-domain-rdap-pt", "lang": "pt", "query": "de quem é esse domínio e quando vence", "expected": ["domain-rdap"]}
+{"id": "29-domain-rdap-es", "lang": "es", "query": "de quién es este dominio y cuándo vence", "expected": ["domain-rdap"]}
+{"id": "29-domain-rdap-fr", "lang": "fr", "query": "à qui appartient ce domaine et quand expire-t-il", "expected": ["domain-rdap"]}
+{"id": "30-http-inspector-en", "lang": "en", "query": "follow redirects and show response headers of a url", "expected": ["http-inspector"]}
+{"id": "30-http-inspector-pt", "lang": "pt", "query": "seguir redirecionamentos e mostrar os cabeçalhos de resposta de uma url", "expected": ["http-inspector"]}
+{"id": "30-http-inspector-es", "lang": "es", "query": "seguir redirecciones y mostrar las cabeceras de respuesta de una url", "expected": ["http-inspector"]}
+{"id": "30-http-inspector-fr", "lang": "fr", "query": "suivre les redirections et afficher les en-têtes de réponse d’une url", "expected": ["http-inspector"]}
+{"id": "31-reverse-dns-en", "lang": "en", "query": "find the hostname behind an ip address", "expected": ["reverse-dns"]}
+{"id": "31-reverse-dns-pt", "lang": "pt", "query": "descobrir o nome de host por trás de um endereço ip", "expected": ["reverse-dns"]}
+{"id": "31-reverse-dns-es", "lang": "es", "query": "averiguar el nombre de host detrás de una dirección ip", "expected": ["reverse-dns"]}
+{"id": "31-reverse-dns-fr", "lang": "fr", "query": "trouver le nom d’hôte derrière une adresse ip", "expected": ["reverse-dns"]}
+{"id": "32-http-status-codes-en", "lang": "en", "query": "what does a 418 response mean", "expected": ["http-status-codes"]}
+{"id": "32-http-status-codes-pt", "lang": "pt", "query": "o que significa uma resposta 418", "expected": ["http-status-codes"]}
+{"id": "32-http-status-codes-es", "lang": "es", "query": "qué significa una respuesta 418", "expected": ["http-status-codes"]}
+{"id": "32-http-status-codes-fr", "lang": "fr", "query": "que signifie une réponse 418", "expected": ["http-status-codes"]}
+{"id": "33-password-generator-en", "lang": "en", "query": "create a strong random password", "expected": ["password-generator"]}
+{"id": "33-password-generator-pt", "lang": "pt", "query": "criar uma senha forte e aleatória", "expected": ["password-generator"]}
+{"id": "33-password-generator-es", "lang": "es", "query": "crear una contraseña fuerte y aleatoria", "expected": ["password-generator"]}
+{"id": "33-password-generator-fr", "lang": "fr", "query": "créer un mot de passe fort et aléatoire", "expected": ["password-generator"]}
+{"id": "34-totp-generator-en", "lang": "en", "query": "two-factor authentication codes from a secret", "expected": ["totp-generator"]}
+{"id": "34-totp-generator-pt", "lang": "pt", "query": "códigos de autenticação em dois fatores a partir de um segredo", "expected": ["totp-generator"]}
+{"id": "34-totp-generator-es", "lang": "es", "query": "códigos de autenticación en dos pasos a partir de un secreto", "expected": ["totp-generator"]}
+{"id": "34-totp-generator-fr", "lang": "fr", "query": "codes d’authentification à deux facteurs à partir d’un secret", "expected": ["totp-generator"]}
+{"id": "35-qr-code-generator-en", "lang": "en", "query": "make a qr code for a link", "expected": ["qr-code-generator"]}
+{"id": "35-qr-code-generator-pt", "lang": "pt", "query": "fazer um qr code para um link", "expected": ["qr-code-generator"]}
+{"id": "35-qr-code-generator-es", "lang": "es", "query": "hacer un código qr para un enlace", "expected": ["qr-code-generator"]}
+{"id": "35-qr-code-generator-fr", "lang": "fr", "query": "faire un code qr pour un lien", "expected": ["qr-code-generator"]}
+{"id": "36-cpf-validator-en", "lang": "en", "query": "is this brazilian taxpayer number real", "expected": ["cpf-validator"]}
+{"id": "36-cpf-validator-pt", "lang": "pt", "query": "esse número de contribuinte brasileiro é verdadeiro", "expected": ["cpf-validator"]}
+{"id": "36-cpf-validator-es", "lang": "es", "query": "este número de contribuyente brasileño es real", "expected": ["cpf-validator"]}
+{"id": "36-cpf-validator-fr", "lang": "fr", "query": "ce numéro de contribuable brésilien est-il valide", "expected": ["cpf-validator"]}
+{"id": "37-cpf-generator-en", "lang": "en", "query": "fake but valid individual taxpayer numbers for tests", "expected": ["cpf-generator"]}
+{"id": "37-cpf-generator-pt", "lang": "pt", "query": "números de pessoa física falsos mas válidos para testes", "expected": ["cpf-generator"]}
+{"id": "37-cpf-generator-es", "lang": "es", "query": "números de persona física falsos pero válidos para pruebas", "expected": ["cpf-generator"]}
+{"id": "37-cpf-generator-fr", "lang": "fr", "query": "faux numéros de contribuable valides pour des tests", "expected": ["cpf-generator"]}
+{"id": "38-cnpj-lookup-en", "lang": "en", "query": "company data from a registration number", "expected": ["cnpj-lookup"]}
+{"id": "38-cnpj-lookup-pt", "lang": "pt", "query": "dados da empresa a partir do número de registro", "expected": ["cnpj-lookup"]}
+{"id": "38-cnpj-lookup-es", "lang": "es", "query": "datos de la empresa a partir del número de registro", "expected": ["cnpj-lookup"]}
+{"id": "38-cnpj-lookup-fr", "lang": "fr", "query": "données de l’entreprise à partir du numéro d’immatriculation", "expected": ["cnpj-lookup"]}
+{"id": "39-cep-lookup-en", "lang": "en", "query": "find the street for a brazilian postal code", "expected": ["cep-lookup"]}
+{"id": "39-cep-lookup-pt", "lang": "pt", "query": "achar a rua de um código postal brasileiro", "expected": ["cep-lookup"]}
+{"id": "39-cep-lookup-es", "lang": "es", "query": "encontrar la calle de un código postal brasileño", "expected": ["cep-lookup"]}
+{"id": "39-cep-lookup-fr", "lang": "fr", "query": "trouver la rue d’un code postal brésilien", "expected": ["cep-lookup"]}
+{"id": "40-pix-decoder-en", "lang": "en", "query": "read the amount and key inside a pix copy and paste code", "expected": ["pix-decoder"]}
+{"id": "40-pix-decoder-pt", "lang": "pt", "query": "ler o valor e a chave dentro de um código pix copia e cola", "expected": ["pix-decoder"]}
+{"id": "40-pix-decoder-es", "lang": "es", "query": "leer el importe y la clave dentro de un código pix copia y pega", "expected": ["pix-decoder"]}
+{"id": "40-pix-decoder-fr", "lang": "fr", "query": "lire le montant et la clé dans un code pix copier-coller", "expected": ["pix-decoder"]}
+{"id": "41-pix-generator-en", "lang": "en", "query": "create a payment code with a fixed amount for instant payments", "expected": ["pix-generator"]}
+{"id": "41-pix-generator-pt", "lang": "pt", "query": "criar um código de pagamento com valor fixo para pagamentos instantâneos", "expected": ["pix-generator"]}
+{"id": "41-pix-generator-es", "lang": "es", "query": "crear un código de pago con importe fijo para pagos instantáneos", "expected": ["pix-generator"]}
+{"id": "41-pix-generator-fr", "lang": "fr", "query": "créer un code de paiement avec montant fixe pour paiements instantanés", "expected": ["pix-generator"]}
+{"id": "42-boleto-validator-en", "lang": "en", "query": "check the digits of a bank payment slip", "expected": ["boleto-validator"]}
+{"id": "42-boleto-validator-pt", "lang": "pt", "query": "conferir os dígitos de um boleto bancário", "expected": ["boleto-validator"]}
+{"id": "42-boleto-validator-es", "lang": "es", "query": "comprobar los dígitos de un boleto bancario", "expected": ["boleto-validator"]}
+{"id": "42-boleto-validator-fr", "lang": "fr", "query": "vérifier les chiffres d’un bordereau de paiement bancaire", "expected": ["boleto-validator"]}
+{"id": "43-nfe-xml-viewer-en", "lang": "en", "query": "open an electronic invoice xml and see its taxes", "expected": ["nfe-xml-viewer"]}
+{"id": "43-nfe-xml-viewer-pt", "lang": "pt", "query": "abrir o xml de uma nota fiscal eletrônica e ver os impostos", "expected": ["nfe-xml-viewer"]}
+{"id": "43-nfe-xml-viewer-es", "lang": "es", "query": "abrir el xml de una factura electrónica y ver sus impuestos", "expected": ["nfe-xml-viewer"]}
+{"id": "43-nfe-xml-viewer-fr", "lang": "fr", "query": "ouvrir le xml d’une facture électronique et voir ses taxes", "expected": ["nfe-xml-viewer"]}
+{"id": "44-business-days-en", "lang": "en", "query": "count working days between two dates skipping holidays", "expected": ["business-days", "add-business-days"]}
+{"id": "44-business-days-pt", "lang": "pt", "query": "contar dias úteis entre duas datas pulando feriados", "expected": ["business-days", "add-business-days"]}
+{"id": "44-business-days-es", "lang": "es", "query": "contar días hábiles entre dos fechas saltando festivos", "expected": ["business-days", "add-business-days"]}
+{"id": "44-business-days-fr", "lang": "fr", "query": "compter les jours ouvrés entre deux dates hors jours fériés", "expected": ["business-days", "add-business-days"]}
+{"id": "45-timezone-converter-en", "lang": "en", "query": "what time is the meeting for my colleague in tokyo", "expected": ["timezone-converter"]}
+{"id": "45-timezone-converter-pt", "lang": "pt", "query": "que horas é a reunião para o meu colega em tóquio", "expected": ["timezone-converter"]}
+{"id": "45-timezone-converter-es", "lang": "es", "query": "a qué hora es la reunión para mi colega en tokio", "expected": ["timezone-converter"]}
+{"id": "45-timezone-converter-fr", "lang": "fr", "query": "à quelle heure est la réunion pour mon collègue à tokyo", "expected": ["timezone-converter"]}
+{"id": "46-laravel-kit-en", "lang": "en", "query": "generate a migration and model from a create table statement", "expected": ["laravel-kit"]}
+{"id": "46-laravel-kit-pt", "lang": "pt", "query": "gerar migration e model a partir de um create table", "expected": ["laravel-kit"]}
+{"id": "46-laravel-kit-es", "lang": "es", "query": "generar migración y modelo a partir de un create table", "expected": ["laravel-kit"]}
+{"id": "46-laravel-kit-fr", "lang": "fr", "query": "générer migration et modèle à partir d’un create table", "expected": ["laravel-kit"]}
+{"id": "47-slugify-en", "lang": "en", "query": "make a url friendly name from a title", "expected": ["slugify"]}
+{"id": "47-slugify-pt", "lang": "pt", "query": "fazer um nome amigável para url a partir de um título", "expected": ["slugify"]}
+{"id": "47-slugify-es", "lang": "es", "query": "hacer un nombre amigable para url a partir de un título", "expected": ["slugify"]}
+{"id": "47-slugify-fr", "lang": "fr", "query": "faire un nom adapté aux urls à partir d’un titre", "expected": ["slugify"]}
+{"id": "48-case-converter-en", "lang": "en", "query": "change camelCase to snake_case", "expected": ["case-converter", "identifier-case"]}
+{"id": "48-case-converter-pt", "lang": "pt", "query": "mudar camelCase para snake_case", "expected": ["case-converter", "identifier-case"]}
+{"id": "48-case-converter-es", "lang": "es", "query": "cambiar camelCase a snake_case", "expected": ["case-converter", "identifier-case"]}
+{"id": "48-case-converter-fr", "lang": "fr", "query": "passer de camelCase à snake_case", "expected": ["case-converter", "identifier-case"]}
+{"id": "49-character-counter-en", "lang": "en", "query": "how many characters and words does my text have", "expected": ["character-counter"]}
+{"id": "49-character-counter-pt", "lang": "pt", "query": "quantos caracteres e palavras tem o meu texto", "expected": ["character-counter"]}
+{"id": "49-character-counter-es", "lang": "es", "query": "cuántos caracteres y palabras tiene mi texto", "expected": ["character-counter"]}
+{"id": "49-character-counter-fr", "lang": "fr", "query": "combien de caractères et de mots contient mon texte", "expected": ["character-counter"]}
+{"id": "50-llm-token-counter-en", "lang": "en", "query": "how many tokens will my prompt use and what will it cost", "expected": ["llm-token-counter"]}
+{"id": "50-llm-token-counter-pt", "lang": "pt", "query": "quantos tokens meu prompt vai usar e quanto vai custar", "expected": ["llm-token-counter"]}
+{"id": "50-llm-token-counter-es", "lang": "es", "query": "cuántos tokens usará mi prompt y cuánto costará", "expected": ["llm-token-counter"]}
+{"id": "50-llm-token-counter-fr", "lang": "fr", "query": "combien de tokens utilisera mon prompt et combien cela coûtera", "expected": ["llm-token-counter"]}
+{"id": "51-prompt-injection-scanner-en", "lang": "en", "query": "is this scraped web page trying to hijack my ai agent", "expected": ["prompt-injection-scanner"]}
+{"id": "51-prompt-injection-scanner-pt", "lang": "pt", "query": "essa página raspada da web está tentando sequestrar meu agente de ia", "expected": ["prompt-injection-scanner"]}
+{"id": "51-prompt-injection-scanner-es", "lang": "es", "query": "esta página extraída de la web intenta secuestrar mi agente de ia", "expected": ["prompt-injection-scanner"]}
+{"id": "51-prompt-injection-scanner-fr", "lang": "fr", "query": "cette page web récupérée essaie-t-elle de détourner mon agent ia", "expected": ["prompt-injection-scanner"]}
+{"id": "52-llm-tool-definitions-en", "lang": "en", "query": "convert function calling schema from claude to openai", "expected": ["llm-tool-definitions"]}
+{"id": "52-llm-tool-definitions-pt", "lang": "pt", "query": "converter o schema de function calling do claude para o openai", "expected": ["llm-tool-definitions"]}
+{"id": "52-llm-tool-definitions-es", "lang": "es", "query": "convertir el esquema de function calling de claude a openai", "expected": ["llm-tool-definitions"]}
+{"id": "52-llm-tool-definitions-fr", "lang": "fr", "query": "convertir le schéma de function calling de claude vers openai", "expected": ["llm-tool-definitions"]}
+{"id": "53-bcrypt-hash-en", "lang": "en", "query": "hash a password with salt rounds and verify it", "expected": ["bcrypt-hash"]}
+{"id": "53-bcrypt-hash-pt", "lang": "pt", "query": "gerar hash de senha com salt e conferir depois", "expected": ["bcrypt-hash"]}
+{"id": "53-bcrypt-hash-es", "lang": "es", "query": "generar hash de contraseña con salt y comprobarlo", "expected": ["bcrypt-hash"]}
+{"id": "53-bcrypt-hash-fr", "lang": "fr", "query": "hacher un mot de passe avec sel et le vérifier", "expected": ["bcrypt-hash"]}
+{"id": "54-color-converter-en", "lang": "en", "query": "is the text color readable on this background", "expected": ["color-converter"]}
+{"id": "54-color-converter-pt", "lang": "pt", "query": "a cor do texto é legível sobre esse fundo", "expected": ["color-converter"]}
+{"id": "54-color-converter-es", "lang": "es", "query": "el color del texto es legible sobre este fondo", "expected": ["color-converter"]}
+{"id": "54-color-converter-fr", "lang": "fr", "query": "la couleur du texte est-elle lisible sur ce fond", "expected": ["color-converter"]}
+{"id": "55-chmod-calculator-en", "lang": "en", "query": "what are the numeric file permissions for rwxr-xr--", "expected": ["chmod-calculator"]}
+{"id": "55-chmod-calculator-pt", "lang": "pt", "query": "quais são as permissões numéricas de arquivo para rwxr-xr--", "expected": ["chmod-calculator"]}
+{"id": "55-chmod-calculator-es", "lang": "es", "query": "cuáles son los permisos numéricos de archivo para rwxr-xr--", "expected": ["chmod-calculator"]}
+{"id": "55-chmod-calculator-fr", "lang": "fr", "query": "quelles sont les permissions numériques de fichier pour rwxr-xr--", "expected": ["chmod-calculator"]}
+{"id": "56-number-to-words-en", "lang": "en", "query": "write a number out in words for a check", "expected": ["number-to-words"]}
+{"id": "56-number-to-words-pt", "lang": "pt", "query": "escrever um número por extenso para um cheque", "expected": ["number-to-words"]}
+{"id": "56-number-to-words-es", "lang": "es", "query": "escribir un número en letras para un cheque", "expected": ["number-to-words"]}
+{"id": "56-number-to-words-fr", "lang": "fr", "query": "écrire un nombre en toutes lettres pour un chèque", "expected": ["number-to-words"]}
+{"id": "57-lorem-ipsum-generator-en", "lang": "en", "query": "placeholder text for a layout mockup", "expected": ["lorem-ipsum-generator"]}
+{"id": "57-lorem-ipsum-generator-pt", "lang": "pt", "query": "texto de preenchimento para um mockup de layout", "expected": ["lorem-ipsum-generator"]}
+{"id": "57-lorem-ipsum-generator-es", "lang": "es", "query": "texto de relleno para una maqueta de diseño", "expected": ["lorem-ipsum-generator"]}
+{"id": "57-lorem-ipsum-generator-fr", "lang": "fr", "query": "texte de remplissage pour une maquette de mise en page", "expected": ["lorem-ipsum-generator"]}

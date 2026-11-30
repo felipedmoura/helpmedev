@@ -1,0 +1,121 @@
+// Short keyword queries (ADR 0026): the style the site search was built for. Semantic search must not make these worse.
+{"id": "k01-json-formatter-en", "lang": "en", "query": "json", "expected": ["json-formatter"]}
+{"id": "k01-json-formatter-pt", "lang": "pt", "query": "json", "expected": ["json-formatter"]}
+{"id": "k01-json-formatter-es", "lang": "es", "query": "json", "expected": ["json-formatter"]}
+{"id": "k01-json-formatter-fr", "lang": "fr", "query": "json", "expected": ["json-formatter"]}
+{"id": "k02-base64-en", "lang": "en", "query": "base64", "expected": ["base64"]}
+{"id": "k02-base64-pt", "lang": "pt", "query": "base64", "expected": ["base64"]}
+{"id": "k02-base64-es", "lang": "es", "query": "base64", "expected": ["base64"]}
+{"id": "k02-base64-fr", "lang": "fr", "query": "base64", "expected": ["base64"]}
+{"id": "k03-jwt-decoder-en", "lang": "en", "query": "jwt", "expected": ["jwt-decoder"]}
+{"id": "k03-jwt-decoder-pt", "lang": "pt", "query": "jwt", "expected": ["jwt-decoder"]}
+{"id": "k03-jwt-decoder-es", "lang": "es", "query": "jwt", "expected": ["jwt-decoder"]}
+{"id": "k03-jwt-decoder-fr", "lang": "fr", "query": "jwt", "expected": ["jwt-decoder"]}
+{"id": "k04-regex-tester-en", "lang": "en", "query": "regex", "expected": ["regex-tester"]}
+{"id": "k04-regex-tester-pt", "lang": "pt", "query": "regex", "expected": ["regex-tester"]}
+{"id": "k04-regex-tester-es", "lang": "es", "query": "regex", "expected": ["regex-tester"]}
+{"id": "k04-regex-tester-fr", "lang": "fr", "query": "regex", "expected": ["regex-tester"]}
+{"id": "k05-hash-generator-en", "lang": "en", "query": "sha256", "expected": ["hash-generator"]}
+{"id": "k05-hash-generator-pt", "lang": "pt", "query": "sha256", "expected": ["hash-generator"]}
+{"id": "k05-hash-generator-es", "lang": "es", "query": "sha256", "expected": ["hash-generator"]}
+{"id": "k05-hash-generator-fr", "lang": "fr", "query": "sha256", "expected": ["hash-generator"]}
+{"id": "k06-cron-explainer-en", "lang": "en", "query": "cron", "expected": ["cron-explainer"]}
+{"id": "k06-cron-explainer-pt", "lang": "pt", "query": "cron", "expected": ["cron-explainer"]}
+{"id": "k06-cron-explainer-es", "lang": "es", "query": "cron", "expected": ["cron-explainer"]}
+{"id": "k06-cron-explainer-fr", "lang": "fr", "query": "cron", "expected": ["cron-explainer"]}
+{"id": "k07-cidr-calculator-en", "lang": "en", "query": "cidr", "expected": ["cidr-calculator"]}
+{"id": "k07-cidr-calculator-pt", "lang": "pt", "query": "cidr", "expected": ["cidr-calculator"]}
+{"id": "k07-cidr-calculator-es", "lang": "es", "query": "cidr", "expected": ["cidr-calculator"]}
+{"id": "k07-cidr-calculator-fr", "lang": "fr", "query": "cidr", "expected": ["cidr-calculator"]}
+{"id": "k08-sql-formatter-en", "lang": "en", "query": "sql", "expected": ["sql-formatter"]}
+{"id": "k08-sql-formatter-pt", "lang": "pt", "query": "sql", "expected": ["sql-formatter"]}
+{"id": "k08-sql-formatter-es", "lang": "es", "query": "sql", "expected": ["sql-formatter"]}
+{"id": "k08-sql-formatter-fr", "lang": "fr", "query": "sql", "expected": ["sql-formatter"]}
+{"id": "k09-yaml-json-en", "lang": "en", "query": "yaml", "expected": ["yaml-json"]}
+{"id": "k09-yaml-json-pt", "lang": "pt", "query": "yaml", "expected": ["yaml-json"]}
+{"id": "k09-yaml-json-es", "lang": "es", "query": "yaml", "expected": ["yaml-json"]}
+{"id": "k09-yaml-json-fr", "lang": "fr", "query": "yaml", "expected": ["yaml-json"]}
+{"id": "k10-curl-converter-en", "lang": "en", "query": "curl", "expected": ["curl-converter"]}
+{"id": "k10-curl-converter-pt", "lang": "pt", "query": "curl", "expected": ["curl-converter"]}
+{"id": "k10-curl-converter-es", "lang": "es", "query": "curl", "expected": ["curl-converter"]}
+{"id": "k10-curl-converter-fr", "lang": "fr", "query": "curl", "expected": ["curl-converter"]}
+{"id": "k11-semver-calculator-en", "lang": "en", "query": "semver", "expected": ["semver-calculator"]}
+{"id": "k11-semver-calculator-pt", "lang": "pt", "query": "semver", "expected": ["semver-calculator"]}
+{"id": "k11-semver-calculator-es", "lang": "es", "query": "semver", "expected": ["semver-calculator"]}
+{"id": "k11-semver-calculator-fr", "lang": "fr", "query": "semver", "expected": ["semver-calculator"]}
+{"id": "k12-csp-analyzer-en", "lang": "en", "query": "csp", "expected": ["csp-analyzer"]}
+{"id": "k12-csp-analyzer-pt", "lang": "pt", "query": "csp", "expected": ["csp-analyzer"]}
+{"id": "k12-csp-analyzer-es", "lang": "es", "query": "csp", "expected": ["csp-analyzer"]}
+{"id": "k12-csp-analyzer-fr", "lang": "fr", "query": "csp", "expected": ["csp-analyzer"]}
+{"id": "k13-dns-lookup-en", "lang": "en", "query": "dns", "expected": ["dns-lookup"]}
+{"id": "k13-dns-lookup-pt", "lang": "pt", "query": "dns", "expected": ["dns-lookup"]}
+{"id": "k13-dns-lookup-es", "lang": "es", "query": "dns", "expected": ["dns-lookup"]}
+{"id": "k13-dns-lookup-fr", "lang": "fr", "query": "dns", "expected": ["dns-lookup"]}
+{"id": "k14-domain-rdap-en", "lang": "en", "query": "whois", "expected": ["domain-rdap"]}
+{"id": "k14-domain-rdap-pt", "lang": "pt", "query": "whois", "expected": ["domain-rdap"]}
+{"id": "k14-domain-rdap-es", "lang": "es", "query": "whois", "expected": ["domain-rdap"]}
+{"id": "k14-domain-rdap-fr", "lang": "fr", "query": "whois", "expected": ["domain-rdap"]}
+{"id": "k15-cpf-validator-en", "lang": "en", "query": "cpf", "expected": ["cpf-validator", "cpf-generator"]}
+{"id": "k15-cpf-validator-pt", "lang": "pt", "query": "cpf", "expected": ["cpf-validator", "cpf-generator"]}
+{"id": "k15-cpf-validator-es", "lang": "es", "query": "cpf", "expected": ["cpf-validator", "cpf-generator"]}
+{"id": "k15-cpf-validator-fr", "lang": "fr", "query": "cpf", "expected": ["cpf-validator", "cpf-generator"]}
+{"id": "k16-cnpj-validator-en", "lang": "en", "query": "cnpj", "expected": ["cnpj-validator", "cnpj-lookup", "cnpj-generator"]}
+{"id": "k16-cnpj-validator-pt", "lang": "pt", "query": "cnpj", "expected": ["cnpj-validator", "cnpj-lookup", "cnpj-generator"]}
+{"id": "k16-cnpj-validator-es", "lang": "es", "query": "cnpj", "expected": ["cnpj-validator", "cnpj-lookup", "cnpj-generator"]}
+{"id": "k16-cnpj-validator-fr", "lang": "fr", "query": "cnpj", "expected": ["cnpj-validator", "cnpj-lookup", "cnpj-generator"]}
+{"id": "k17-cep-lookup-en", "lang": "en", "query": "cep", "expected": ["cep-lookup", "cep-generator"]}
+{"id": "k17-cep-lookup-pt", "lang": "pt", "query": "cep", "expected": ["cep-lookup", "cep-generator"]}
+{"id": "k17-cep-lookup-es", "lang": "es", "query": "cep", "expected": ["cep-lookup", "cep-generator"]}
+{"id": "k17-cep-lookup-fr", "lang": "fr", "query": "cep", "expected": ["cep-lookup", "cep-generator"]}
+{"id": "k18-pix-generator-en", "lang": "en", "query": "pix", "expected": ["pix-generator", "pix-decoder"]}
+{"id": "k18-pix-generator-pt", "lang": "pt", "query": "pix", "expected": ["pix-generator", "pix-decoder"]}
+{"id": "k18-pix-generator-es", "lang": "es", "query": "pix", "expected": ["pix-generator", "pix-decoder"]}
+{"id": "k18-pix-generator-fr", "lang": "fr", "query": "pix", "expected": ["pix-generator", "pix-decoder"]}
+{"id": "k19-boleto-validator-en", "lang": "en", "query": "boleto", "expected": ["boleto-validator"]}
+{"id": "k19-boleto-validator-pt", "lang": "pt", "query": "boleto", "expected": ["boleto-validator"]}
+{"id": "k19-boleto-validator-es", "lang": "es", "query": "boleto", "expected": ["boleto-validator"]}
+{"id": "k19-boleto-validator-fr", "lang": "fr", "query": "boleto", "expected": ["boleto-validator"]}
+{"id": "k20-uuid-generator-en", "lang": "en", "query": "uuid", "expected": ["uuid-generator"]}
+{"id": "k20-uuid-generator-pt", "lang": "pt", "query": "uuid", "expected": ["uuid-generator"]}
+{"id": "k20-uuid-generator-es", "lang": "es", "query": "uuid", "expected": ["uuid-generator"]}
+{"id": "k20-uuid-generator-fr", "lang": "fr", "query": "uuid", "expected": ["uuid-generator"]}
+{"id": "k21-qr-code-generator-en", "lang": "en", "query": "qr code", "expected": ["qr-code-generator"]}
+{"id": "k21-qr-code-generator-pt", "lang": "pt", "query": "qr code", "expected": ["qr-code-generator"]}
+{"id": "k21-qr-code-generator-es", "lang": "es", "query": "código qr", "expected": ["qr-code-generator"]}
+{"id": "k21-qr-code-generator-fr", "lang": "fr", "query": "code qr", "expected": ["qr-code-generator"]}
+{"id": "k22-password-generator-en", "lang": "en", "query": "password", "expected": ["password-generator"]}
+{"id": "k22-password-generator-pt", "lang": "pt", "query": "senha", "expected": ["password-generator"]}
+{"id": "k22-password-generator-es", "lang": "es", "query": "contraseña", "expected": ["password-generator"]}
+{"id": "k22-password-generator-fr", "lang": "fr", "query": "mot de passe", "expected": ["password-generator"]}
+{"id": "k23-timezone-converter-en", "lang": "en", "query": "time zone", "expected": ["timezone-converter"]}
+{"id": "k23-timezone-converter-pt", "lang": "pt", "query": "fuso horário", "expected": ["timezone-converter"]}
+{"id": "k23-timezone-converter-es", "lang": "es", "query": "zona horaria", "expected": ["timezone-converter"]}
+{"id": "k23-timezone-converter-fr", "lang": "fr", "query": "fuseau horaire", "expected": ["timezone-converter"]}
+{"id": "k24-lorem-ipsum-generator-en", "lang": "en", "query": "lorem ipsum", "expected": ["lorem-ipsum-generator"]}
+{"id": "k24-lorem-ipsum-generator-pt", "lang": "pt", "query": "lorem ipsum", "expected": ["lorem-ipsum-generator"]}
+{"id": "k24-lorem-ipsum-generator-es", "lang": "es", "query": "lorem ipsum", "expected": ["lorem-ipsum-generator"]}
+{"id": "k24-lorem-ipsum-generator-fr", "lang": "fr", "query": "lorem ipsum", "expected": ["lorem-ipsum-generator"]}
+{"id": "k25-slugify-en", "lang": "en", "query": "slug", "expected": ["slugify"]}
+{"id": "k25-slugify-pt", "lang": "pt", "query": "slug", "expected": ["slugify"]}
+{"id": "k25-slugify-es", "lang": "es", "query": "slug", "expected": ["slugify"]}
+{"id": "k25-slugify-fr", "lang": "fr", "query": "slug", "expected": ["slugify"]}
+{"id": "k26-xml-formatter-en", "lang": "en", "query": "xml", "expected": ["xml-formatter"]}
+{"id": "k26-xml-formatter-pt", "lang": "pt", "query": "xml", "expected": ["xml-formatter"]}
+{"id": "k26-xml-formatter-es", "lang": "es", "query": "xml", "expected": ["xml-formatter"]}
+{"id": "k26-xml-formatter-fr", "lang": "fr", "query": "xml", "expected": ["xml-formatter"]}
+{"id": "k27-har-analyzer-en", "lang": "en", "query": "har", "expected": ["har-analyzer"]}
+{"id": "k27-har-analyzer-pt", "lang": "pt", "query": "har", "expected": ["har-analyzer"]}
+{"id": "k27-har-analyzer-es", "lang": "es", "query": "har", "expected": ["har-analyzer"]}
+{"id": "k27-har-analyzer-fr", "lang": "fr", "query": "har", "expected": ["har-analyzer"]}
+{"id": "k28-http-status-codes-en", "lang": "en", "query": "http status", "expected": ["http-status-codes"]}
+{"id": "k28-http-status-codes-pt", "lang": "pt", "query": "status http", "expected": ["http-status-codes"]}
+{"id": "k28-http-status-codes-es", "lang": "es", "query": "estado http", "expected": ["http-status-codes"]}
+{"id": "k28-http-status-codes-fr", "lang": "fr", "query": "statut http", "expected": ["http-status-codes"]}
+{"id": "k29-chmod-calculator-en", "lang": "en", "query": "chmod", "expected": ["chmod-calculator"]}
+{"id": "k29-chmod-calculator-pt", "lang": "pt", "query": "chmod", "expected": ["chmod-calculator"]}
+{"id": "k29-chmod-calculator-es", "lang": "es", "query": "chmod", "expected": ["chmod-calculator"]}
+{"id": "k29-chmod-calculator-fr", "lang": "fr", "query": "chmod", "expected": ["chmod-calculator"]}
+{"id": "k30-bcrypt-hash-en", "lang": "en", "query": "bcrypt", "expected": ["bcrypt-hash"]}
+{"id": "k30-bcrypt-hash-pt", "lang": "pt", "query": "bcrypt", "expected": ["bcrypt-hash"]}
+{"id": "k30-bcrypt-hash-es", "lang": "es", "query": "bcrypt", "expected": ["bcrypt-hash"]}
+{"id": "k30-bcrypt-hash-fr", "lang": "fr", "query": "bcrypt", "expected": ["bcrypt-hash"]}

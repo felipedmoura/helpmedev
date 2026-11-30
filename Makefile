@@ -6,7 +6,7 @@ WEB          := $(COMPOSE) exec web-ui
 GO           := docker run --rm -u $(shell id -u):$(shell id -g) -e GOCACHE=/tmp/gocache -e GOPATH=/tmp/gopath -v $(CURDIR)/services/netkit:/src -w /src golang:1.27-alpine
 
 .PHONY: help up down observability logs ps prod-up prod-down secrets \
-        deploy rollback deploy-status evals eval \
+        deploy rollback deploy-status evals eval search-eval \
         check-links test test-api test-web test-netkit lint lint-api lint-web lint-netkit format e2e check
 
 help: ## List targets
@@ -87,6 +87,10 @@ evals: ## Benchmark harness tests (no API calls)
 
 eval: ## Run the tool-calling benchmark: make eval ARGS="--model claude-sonnet-5-5 --limit 20"
 	cd packages/evals && npm run eval -- $(ARGS)
+
+search-eval: ## Tool search benchmark tests (no model download)
+	cd packages/core && npm ci --no-audit --no-fund && npm run build
+	cd packages/search-eval && npm ci --no-audit --no-fund && npm run typecheck && npm test
 
 check-links: ## Verify every catalog URL still answers (network)
 	node scripts/check-links.mjs

@@ -1,0 +1,3808 @@
+{
+ "schema": 1,
+ "categories": {
+  "formatters": {
+   "en": "Formatters",
+   "pt": "Formatadores",
+   "es": "Formateadores",
+   "fr": "Formateurs"
+  },
+  "encoders": {
+   "en": "Encoders",
+   "pt": "Codificadores",
+   "es": "Codificadores",
+   "fr": "Encodeurs"
+  },
+  "generators": {
+   "en": "Generators",
+   "pt": "Geradores",
+   "es": "Generadores",
+   "fr": "Générateurs"
+  },
+  "converters": {
+   "en": "Converters",
+   "pt": "Conversores",
+   "es": "Conversores",
+   "fr": "Convertisseurs"
+  },
+  "text": {
+   "en": "Text",
+   "pt": "Texto",
+   "es": "Texto",
+   "fr": "Texte"
+  },
+  "security": {
+   "en": "Security",
+   "pt": "Segurança",
+   "es": "Seguridad",
+   "fr": "Sécurité"
+  },
+  "network": {
+   "en": "Network",
+   "pt": "Rede",
+   "es": "Red",
+   "fr": "Réseau"
+  },
+  "validators": {
+   "en": "Validators",
+   "pt": "Validadores",
+   "es": "Validadores",
+   "fr": "Validateurs"
+  },
+  "math": {
+   "en": "Math",
+   "pt": "Matemática",
+   "es": "Matemáticas",
+   "fr": "Mathématiques"
+  },
+  "geometry": {
+   "en": "Geometry",
+   "pt": "Geometria",
+   "es": "Geometría",
+   "fr": "Géométrie"
+  },
+  "datetime": {
+   "en": "Dates",
+   "pt": "Datas",
+   "es": "Fechas",
+   "fr": "Dates"
+  },
+  "ai": {
+   "en": "AI & LLMs",
+   "pt": "IA e LLMs",
+   "es": "IA y LLMs",
+   "fr": "IA et LLM"
+  }
+ },
+ "tools": [
+  {
+   "id": "json-formatter",
+   "category": "formatters",
+   "tags": [
+    "json",
+    "pretty print",
+    "beautify",
+    "minify",
+    "validate",
+    "lint"
+   ],
+   "name": {
+    "en": "JSON Formatter",
+    "pt": "Formatador de JSON",
+    "es": "Formateador de JSON",
+    "fr": "Formateur JSON"
+   },
+   "description": {
+    "en": "Pretty-print, minify and validate JSON. Keys can be sorted; numbers are kept exactly as written.",
+    "pt": "Formate, minifique e valide JSON. As chaves podem ser ordenadas; os números são mantidos exatamente como escritos.",
+    "es": "Formatea, minifica y valida JSON. Las claves se pueden ordenar; los números se mantienen tal como están escritos.",
+    "fr": "Indentez, minifiez et validez du JSON. Les clés peuvent être triées ; les nombres restent exactement tels qu’écrits."
+   }
+  },
+  {
+   "id": "base64",
+   "category": "encoders",
+   "tags": [
+    "base64",
+    "base64url",
+    "encode",
+    "decode",
+    "utf-8",
+    "rfc4648"
+   ],
+   "name": {
+    "en": "Base64 Encoder / Decoder",
+    "pt": "Codificador / Decodificador Base64",
+    "es": "Codificador / Decodificador Base64",
+    "fr": "Encodeur / Décodeur Base64"
+   },
+   "description": {
+    "en": "Encode text to Base64 or decode it back, with UTF-8 and URL-safe support.",
+    "pt": "Codifique texto em Base64 ou decodifique de volta, com suporte a UTF-8 e URL-safe.",
+    "es": "Codifica texto en Base64 o decodifícalo, con soporte para UTF-8 y URL-safe.",
+    "fr": "Encodez du texte en Base64 ou décodez-le, avec prise en charge d’UTF-8 et du format URL-safe."
+   }
+  },
+  {
+   "id": "url-encoder",
+   "category": "encoders",
+   "tags": [
+    "url",
+    "uri",
+    "percent-encoding",
+    "urlencode",
+    "query string",
+    "rfc3986"
+   ],
+   "name": {
+    "en": "URL Encoder / Decoder",
+    "pt": "Codificador / Decodificador de URL",
+    "es": "Codificador / Decodificador de URL",
+    "fr": "Encodeur / Décodeur d’URL"
+   },
+   "description": {
+    "en": "Percent-encode or decode URLs and query values, and inspect a URL's parts and parameters.",
+    "pt": "Codifique ou decodifique URLs e valores de query com percent-encoding e inspecione as partes e parâmetros de uma URL.",
+    "es": "Codifica o decodifica URLs y valores de query con percent-encoding e inspecciona las partes y parámetros de una URL.",
+    "fr": "Encodez ou décodez des URL et des valeurs de requête (percent-encoding) et inspectez les parties et paramètres d’une URL."
+   }
+  },
+  {
+   "id": "uuid-generator",
+   "category": "generators",
+   "tags": [
+    "uuid",
+    "guid",
+    "v4",
+    "v7",
+    "random",
+    "identifier",
+    "rfc9562"
+   ],
+   "name": {
+    "en": "UUID Generator",
+    "pt": "Gerador de UUID",
+    "es": "Generador de UUID",
+    "fr": "Générateur d’UUID"
+   },
+   "description": {
+    "en": "Generate random (v4) or time-ordered (v7) UUIDs in bulk.",
+    "pt": "Gere UUIDs aleatórios (v4) ou ordenados por tempo (v7) em lote.",
+    "es": "Genera UUID aleatorios (v4) u ordenados por tiempo (v7) en lote.",
+    "fr": "Générez des UUID aléatoires (v4) ou ordonnés dans le temps (v7) en lot."
+   }
+  },
+  {
+   "id": "timestamp-converter",
+   "category": "converters",
+   "tags": [
+    "timestamp",
+    "unix",
+    "epoch",
+    "date",
+    "time",
+    "iso 8601",
+    "utc",
+    "timezone"
+   ],
+   "name": {
+    "en": "Timestamp Converter",
+    "pt": "Conversor de Timestamp",
+    "es": "Conversor de Timestamp",
+    "fr": "Convertisseur de timestamp"
+   },
+   "description": {
+    "en": "Convert Unix timestamps (seconds or milliseconds) and dates between ISO 8601, UTC and your local time.",
+    "pt": "Converta timestamps Unix (segundos ou milissegundos) e datas entre ISO 8601, UTC e o seu horário local.",
+    "es": "Convierte timestamps Unix (segundos o milisegundos) y fechas entre ISO 8601, UTC y tu hora local.",
+    "fr": "Convertissez des timestamps Unix (secondes ou millisecondes) et des dates entre ISO 8601, UTC et votre heure locale."
+   }
+  },
+  {
+   "id": "regex-tester",
+   "category": "text",
+   "tags": [
+    "regex",
+    "regexp",
+    "regular expression",
+    "match",
+    "replace",
+    "pattern",
+    "capture group"
+   ],
+   "name": {
+    "en": "Regex Tester",
+    "pt": "Testador de Regex",
+    "es": "Probador de Regex",
+    "fr": "Testeur de regex"
+   },
+   "description": {
+    "en": "Test JavaScript regular expressions with live highlighting, capture groups and replacement preview.",
+    "pt": "Teste expressões regulares JavaScript com destaque em tempo real, grupos de captura e prévia de substituição.",
+    "es": "Prueba expresiones regulares de JavaScript con resaltado en vivo, grupos de captura y vista previa de reemplazo.",
+    "fr": "Testez des expressions régulières JavaScript avec surlignage en direct, groupes de capture et aperçu du remplacement."
+   }
+  },
+  {
+   "id": "jwt-decoder",
+   "category": "security",
+   "tags": [
+    "jwt",
+    "jws",
+    "token",
+    "bearer",
+    "claims",
+    "oauth",
+    "rfc7519"
+   ],
+   "name": {
+    "en": "JWT Decoder",
+    "pt": "Decodificador de JWT",
+    "es": "Decodificador de JWT",
+    "fr": "Décodeur JWT"
+   },
+   "description": {
+    "en": "Decode a JSON Web Token's header and payload, and check its expiry. The signature is not verified.",
+    "pt": "Decodifique o cabeçalho e o payload de um JSON Web Token e verifique a expiração. A assinatura não é validada.",
+    "es": "Decodifica la cabecera y el payload de un JSON Web Token y comprueba su expiración. La firma no se verifica.",
+    "fr": "Décodez l’en-tête et la charge utile d’un JSON Web Token et vérifiez son expiration. La signature n’est pas vérifiée."
+   }
+  },
+  {
+   "id": "hash-generator",
+   "category": "security",
+   "tags": [
+    "hash",
+    "digest",
+    "checksum",
+    "md5",
+    "sha1",
+    "sha256",
+    "sha512",
+    "hmac"
+   ],
+   "name": {
+    "en": "Hash Generator",
+    "pt": "Gerador de Hash",
+    "es": "Generador de Hash",
+    "fr": "Générateur de hash"
+   },
+   "description": {
+    "en": "Compute MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests or HMACs of text or files, and verify checksums.",
+    "pt": "Calcule resumos MD5, SHA-1, SHA-256, SHA-384 e SHA-512 ou HMACs de textos e arquivos, e confira checksums.",
+    "es": "Calcula resúmenes MD5, SHA-1, SHA-256, SHA-384 y SHA-512 o HMAC de textos y archivos, y verifica checksums.",
+    "fr": "Calculez des empreintes MD5, SHA-1, SHA-256, SHA-384 et SHA-512 ou des HMAC de textes et de fichiers, et vérifiez des sommes de contrôle."
+   }
+  },
+  {
+   "id": "yaml-json",
+   "category": "converters",
+   "tags": [
+    "yaml",
+    "yml",
+    "json",
+    "convert",
+    "config",
+    "kubernetes",
+    "docker compose"
+   ],
+   "name": {
+    "en": "YAML ⇄ JSON",
+    "pt": "YAML ⇄ JSON",
+    "es": "YAML ⇄ JSON",
+    "fr": "YAML ⇄ JSON"
+   },
+   "description": {
+    "en": "Convert YAML to JSON and JSON to YAML, with parse errors that point to the problem.",
+    "pt": "Converta YAML em JSON e JSON em YAML, com erros de leitura que apontam o problema.",
+    "es": "Convierte YAML a JSON y JSON a YAML, con errores de lectura que señalan el problema.",
+    "fr": "Convertissez YAML en JSON et JSON en YAML, avec des erreurs de lecture qui indiquent le problème."
+   }
+  },
+  {
+   "id": "csv-json",
+   "category": "converters",
+   "tags": [
+    "csv",
+    "json",
+    "convert",
+    "spreadsheet",
+    "tsv",
+    "excel",
+    "planilha"
+   ],
+   "name": {
+    "en": "CSV ⇄ JSON",
+    "pt": "CSV ⇄ JSON",
+    "es": "CSV ⇄ JSON",
+    "fr": "CSV ⇄ JSON"
+   },
+   "description": {
+    "en": "Convert CSV to a JSON array and back. Handles quotes, line breaks in cells, any delimiter and nested JSON (flattened to dotted columns).",
+    "pt": "Converta CSV em um array JSON e vice-versa. Trata aspas, quebras de linha em células, qualquer delimitador e JSON aninhado (achatado em colunas com ponto).",
+    "es": "Convierte CSV en un array JSON y viceversa. Admite comillas, saltos de línea en celdas, cualquier delimitador y JSON anidado (aplanado en columnas con punto).",
+    "fr": "Convertissez du CSV en tableau JSON et inversement. Gère guillemets, sauts de ligne dans les cellules, tout séparateur et JSON imbriqué (aplati en colonnes à points)."
+   }
+  },
+  {
+   "id": "json-to-types",
+   "category": "converters",
+   "tags": [
+    "json",
+    "typescript",
+    "interface",
+    "zod",
+    "go",
+    "struct",
+    "php",
+    "dto",
+    "python",
+    "dataclass",
+    "types",
+    "schema"
+   ],
+   "name": {
+    "en": "JSON to Types",
+    "pt": "JSON para Tipos",
+    "es": "JSON a Tipos",
+    "fr": "JSON vers types"
+   },
+   "description": {
+    "en": "Generate TypeScript interfaces, Zod schemas, Go structs, PHP DTOs or Python dataclasses from a JSON sample.",
+    "pt": "Gere interfaces TypeScript, schemas Zod, structs Go, DTOs PHP ou dataclasses Python a partir de um JSON de exemplo.",
+    "es": "Genera interfaces TypeScript, esquemas Zod, structs Go, DTOs PHP o dataclasses Python a partir de un JSON de ejemplo.",
+    "fr": "Générez des interfaces TypeScript, schémas Zod, structs Go, DTO PHP ou dataclasses Python à partir d’un exemple JSON."
+   }
+  },
+  {
+   "id": "json-schema",
+   "category": "validators",
+   "tags": [
+    "json schema",
+    "schema",
+    "validate",
+    "validator",
+    "generate",
+    "draft 2020-12",
+    "openapi",
+    "contract",
+    "validar",
+    "esquema"
+   ],
+   "name": {
+    "en": "JSON Schema Generator & Validator",
+    "pt": "Gerador e Validador de JSON Schema",
+    "es": "Generador y Validador de JSON Schema",
+    "fr": "Générateur et validateur JSON Schema"
+   },
+   "description": {
+    "en": "Generate a JSON Schema (draft 2020-12) from a sample payload, or validate JSON against a schema with the path of every error.",
+    "pt": "Gere um JSON Schema (draft 2020-12) a partir de um payload de exemplo, ou valide um JSON contra um schema com o caminho de cada erro.",
+    "es": "Genera un JSON Schema (draft 2020-12) a partir de un payload de ejemplo, o valida un JSON contra un schema con la ruta de cada error.",
+    "fr": "Générez un JSON Schema (draft 2020-12) à partir d’un exemple, ou validez un JSON avec un schéma et le chemin de chaque erreur."
+   }
+  },
+  {
+   "id": "laravel-kit",
+   "category": "converters",
+   "tags": [
+    "laravel",
+    "php",
+    "eloquent",
+    "migration",
+    "model",
+    "form request",
+    "resource",
+    "factory",
+    "artisan",
+    "create table",
+    "scaffold",
+    "gerador"
+   ],
+   "name": {
+    "en": "Laravel Kit: Migration, Model, Request, Resource & Factory",
+    "pt": "Kit Laravel: Migration, Model, Request, Resource e Factory",
+    "es": "Kit Laravel: Migración, Modelo, Request, Resource y Factory",
+    "fr": "Kit Laravel : migration, modèle, Request, Resource et Factory"
+   },
+   "description": {
+    "en": "Turn a CREATE TABLE or a sample JSON record into a Laravel migration, Eloquent model, FormRequest, API Resource and Factory.",
+    "pt": "Transforme um CREATE TABLE ou um JSON de exemplo em migration, model Eloquent, FormRequest, API Resource e Factory do Laravel.",
+    "es": "Convierte un CREATE TABLE o un JSON de ejemplo en migración, modelo Eloquent, FormRequest, API Resource y Factory de Laravel.",
+    "fr": "Transformez un CREATE TABLE ou un JSON d’exemple en migration, modèle Eloquent, FormRequest, API Resource et Factory Laravel."
+   }
+  },
+  {
+   "id": "jsonpath",
+   "category": "formatters",
+   "tags": [
+    "jsonpath",
+    "json",
+    "query",
+    "filter",
+    "jq",
+    "extract",
+    "select"
+   ],
+   "name": {
+    "en": "JSONPath Tester",
+    "pt": "Testador de JSONPath",
+    "es": "Probador de JSONPath",
+    "fr": "Testeur JSONPath"
+   },
+   "description": {
+    "en": "Run JSONPath queries ($.store.book[?(@.price < 10)].title) against a JSON document.",
+    "pt": "Execute consultas JSONPath ($.store.book[?(@.price < 10)].title) em um documento JSON.",
+    "es": "Ejecuta consultas JSONPath ($.store.book[?(@.price < 10)].title) sobre un documento JSON.",
+    "fr": "Exécutez des requêtes JSONPath ($.store.book[?(@.price < 10)].title) sur un document JSON."
+   }
+  },
+  {
+   "id": "escape-text",
+   "category": "encoders",
+   "tags": [
+    "escape",
+    "unescape",
+    "html entities",
+    "javascript",
+    "json string",
+    "unicode",
+    "regex",
+    "sql quote",
+    "shell quote",
+    "csv"
+   ],
+   "name": {
+    "en": "Escape / Unescape",
+    "pt": "Escapar / Desfazer Escape",
+    "es": "Escapar / Deshacer Escape",
+    "fr": "Échapper / Annuler l’échappement"
+   },
+   "description": {
+    "en": "Escape or unescape text for HTML, JavaScript, JSON, Unicode, regex, SQL, CSV and shell.",
+    "pt": "Escape ou desfaça o escape de texto para HTML, JavaScript, JSON, Unicode, regex, SQL, CSV e shell.",
+    "es": "Escapa o deshace el escape de texto para HTML, JavaScript, JSON, Unicode, regex, SQL, CSV y shell.",
+    "fr": "Échappez ou annulez l’échappement du texte pour HTML, JavaScript, JSON, Unicode, regex, SQL, CSV et shell."
+   }
+  },
+  {
+   "id": "identifier-case",
+   "category": "text",
+   "tags": [
+    "camelcase",
+    "snake_case",
+    "kebab-case",
+    "pascalcase",
+    "constant_case",
+    "rename",
+    "variable",
+    "identifier",
+    "naming"
+   ],
+   "name": {
+    "en": "Identifier Case Converter",
+    "pt": "Conversor de Case de Identificadores",
+    "es": "Conversor de Case de Identificadores",
+    "fr": "Convertisseur de casse d’identifiants"
+   },
+   "description": {
+    "en": "Convert variable and column names between camelCase, snake_case, kebab-case, PascalCase and more, one per line.",
+    "pt": "Converta nomes de variáveis e colunas entre camelCase, snake_case, kebab-case, PascalCase e outros, um por linha.",
+    "es": "Convierte nombres de variables y columnas entre camelCase, snake_case, kebab-case, PascalCase y más, uno por línea.",
+    "fr": "Convertissez des noms de variables et de colonnes entre camelCase, snake_case, kebab-case, PascalCase et plus, un par ligne."
+   }
+  },
+  {
+   "id": "slugify",
+   "category": "text",
+   "tags": [
+    "slug",
+    "url",
+    "permalink",
+    "seo",
+    "kebab",
+    "ascii"
+   ],
+   "name": {
+    "en": "Slug Generator",
+    "pt": "Gerador de Slug",
+    "es": "Generador de Slug",
+    "fr": "Générateur de slug"
+   },
+   "description": {
+    "en": "Turn titles into URL-friendly slugs: lowercase, accents removed, symbols collapsed.",
+    "pt": "Transforme títulos em slugs para URL: minúsculas, sem acentos e sem símbolos.",
+    "es": "Convierte títulos en slugs para URL: minúsculas, sin acentos y sin símbolos.",
+    "fr": "Transformez des titres en slugs pour URL : minuscules, sans accents ni symboles."
+   }
+  },
+  {
+   "id": "xml-formatter",
+   "category": "formatters",
+   "tags": [
+    "xml",
+    "format",
+    "pretty",
+    "minify",
+    "beautify",
+    "soap",
+    "nfe",
+    "svg"
+   ],
+   "name": {
+    "en": "XML Formatter",
+    "pt": "Formatador de XML",
+    "es": "Formateador de XML",
+    "fr": "Formateur XML"
+   },
+   "description": {
+    "en": "Pretty-print or minify XML and see well-formedness errors.",
+    "pt": "Formate ou minifique XML e veja erros de boa formação.",
+    "es": "Formatea o minimiza XML y ve los errores de buena formación.",
+    "fr": "Formatez ou minifiez du XML et voyez les erreurs de bonne formation."
+   }
+  },
+  {
+   "id": "sql-formatter",
+   "category": "formatters",
+   "tags": [
+    "sql",
+    "format",
+    "beautify",
+    "query",
+    "mysql",
+    "postgresql",
+    "sqlite",
+    "mariadb",
+    "oracle",
+    "sql server"
+   ],
+   "name": {
+    "en": "SQL Formatter",
+    "pt": "Formatador de SQL",
+    "es": "Formateador de SQL",
+    "fr": "Formateur SQL"
+   },
+   "description": {
+    "en": "Format SQL queries for standard SQL, MySQL, PostgreSQL, SQLite, MariaDB, SQL Server and Oracle.",
+    "pt": "Formate consultas SQL para SQL padrão, MySQL, PostgreSQL, SQLite, MariaDB, SQL Server e Oracle.",
+    "es": "Formatea consultas SQL para SQL estándar, MySQL, PostgreSQL, SQLite, MariaDB, SQL Server y Oracle.",
+    "fr": "Formatez des requêtes SQL pour SQL standard, MySQL, PostgreSQL, SQLite, MariaDB, SQL Server et Oracle."
+   }
+  },
+  {
+   "id": "postgres-explain",
+   "category": "formatters",
+   "tags": [
+    "explain",
+    "analyze",
+    "postgres",
+    "postgresql",
+    "query plan",
+    "slow query",
+    "index",
+    "seq scan",
+    "performance",
+    "sql",
+    "plano de execução"
+   ],
+   "name": {
+    "en": "PostgreSQL EXPLAIN Visualizer",
+    "pt": "Visualizador de EXPLAIN do PostgreSQL",
+    "es": "Visor de EXPLAIN de PostgreSQL",
+    "fr": "Visualiseur EXPLAIN PostgreSQL"
+   },
+   "description": {
+    "en": "Paste an EXPLAIN (ANALYZE) plan, text or JSON, and see where the time goes: per-node time, bad estimates, Seq Scans, sorts on disk.",
+    "pt": "Cole um plano do EXPLAIN (ANALYZE), em texto ou JSON, e veja para onde vai o tempo: tempo por nó, estimativas ruins, Seq Scans, sort em disco.",
+    "es": "Pega un plan de EXPLAIN (ANALYZE), en texto o JSON, y mira a dónde va el tiempo: tiempo por nodo, malas estimaciones, Seq Scans, ordenación en disco.",
+    "fr": "Collez un plan EXPLAIN (ANALYZE), texte ou JSON, et voyez où part le temps : temps par nœud, mauvaises estimations, Seq Scans, tris sur disque."
+   }
+  },
+  {
+   "id": "log-viewer",
+   "category": "formatters",
+   "tags": [
+    "logs",
+    "ndjson",
+    "json lines",
+    "jsonl",
+    "monolog",
+    "laravel.log",
+    "slog",
+    "pino",
+    "winston",
+    "logfmt",
+    "stack trace",
+    "log viewer",
+    "visualizar logs"
+   ],
+   "name": {
+    "en": "Log Viewer (NDJSON, Laravel, logfmt)",
+    "pt": "Visualizador de Logs (NDJSON, Laravel, logfmt)",
+    "es": "Visor de Logs (NDJSON, Laravel, logfmt)",
+    "fr": "Visionneuse de logs (NDJSON, Laravel, logfmt)"
+   },
+   "description": {
+    "en": "Paste JSON lines, a laravel.log or logfmt and read them as a table: levels, fields, stack traces, filters and the most frequent messages.",
+    "pt": "Cole linhas JSON, um laravel.log ou logfmt e leia como tabela: níveis, campos, stack traces, filtros e as mensagens mais frequentes.",
+    "es": "Pega líneas JSON, un laravel.log o logfmt y léelos como tabla: niveles, campos, stack traces, filtros y los mensajes más frecuentes.",
+    "fr": "Collez des lignes JSON, un laravel.log ou du logfmt et lisez-les en tableau : niveaux, champs, stack traces, filtres et messages fréquents."
+   }
+  },
+  {
+   "id": "text-diff",
+   "category": "text",
+   "tags": [
+    "diff",
+    "compare",
+    "difference",
+    "patch",
+    "merge",
+    "git",
+    "comparar",
+    "json diff"
+   ],
+   "name": {
+    "en": "Text Diff",
+    "pt": "Comparador de Textos (Diff)",
+    "es": "Comparador de Textos (Diff)",
+    "fr": "Comparateur de textes (diff)"
+   },
+   "description": {
+    "en": "Compare two texts line by line, ignore whitespace or case, sort JSON keys first, and copy the result as a patch.",
+    "pt": "Compare dois textos linha a linha, ignore espaços ou maiúsculas, ordene as chaves de JSON antes e copie o resultado como patch.",
+    "es": "Compara dos textos línea a línea, ignora espacios o mayúsculas, ordena las claves de JSON antes y copia el resultado como parche.",
+    "fr": "Comparez deux textes ligne par ligne, ignorez espaces ou casse, triez d’abord les clés JSON et copiez le résultat en patch."
+   }
+  },
+  {
+   "id": "cron-explainer",
+   "category": "datetime",
+   "tags": [
+    "cron",
+    "crontab",
+    "schedule",
+    "scheduler",
+    "kubernetes cronjob",
+    "github actions",
+    "agendamento"
+   ],
+   "name": {
+    "en": "Cron Expression Explainer",
+    "pt": "Explicador de Expressões Cron",
+    "es": "Explicador de Expresiones Cron",
+    "fr": "Explication d’expressions cron"
+   },
+   "description": {
+    "en": "Explain a 5-field cron expression field by field and list its next five runs in your time zone.",
+    "pt": "Explique uma expressão cron de 5 campos campo a campo e veja as próximas cinco execuções no seu fuso horário.",
+    "es": "Explica una expresión cron de 5 campos campo a campo y consulta las próximas cinco ejecuciones en tu zona horaria.",
+    "fr": "Expliquez une expression cron à 5 champs champ par champ et voyez les cinq prochaines exécutions dans votre fuseau horaire."
+   }
+  },
+  {
+   "id": "color-converter",
+   "category": "converters",
+   "tags": [
+    "color",
+    "colour",
+    "hex",
+    "rgb",
+    "hsl",
+    "oklch",
+    "contrast",
+    "wcag",
+    "accessibility",
+    "cor",
+    "css"
+   ],
+   "name": {
+    "en": "Color Converter & Contrast",
+    "pt": "Conversor de Cores e Contraste",
+    "es": "Conversor de Colores y Contraste",
+    "fr": "Convertisseur de couleurs et contraste"
+   },
+   "description": {
+    "en": "Convert HEX, RGB, HSL and OKLCH, and check WCAG AA/AAA contrast against a background.",
+    "pt": "Converta HEX, RGB, HSL e OKLCH e verifique o contraste WCAG AA/AAA contra um fundo.",
+    "es": "Convierte HEX, RGB, HSL y OKLCH y comprueba el contraste WCAG AA/AAA contra un fondo.",
+    "fr": "Convertissez HEX, RGB, HSL et OKLCH et vérifiez le contraste WCAG AA/AAA par rapport à un fond."
+   }
+  },
+  {
+   "id": "base-converter",
+   "category": "converters",
+   "tags": [
+    "base",
+    "binary",
+    "hex",
+    "octal",
+    "decimal",
+    "radix",
+    "bigint",
+    "binario",
+    "hexadecimal"
+   ],
+   "name": {
+    "en": "Number Base Converter",
+    "pt": "Conversor de Bases Numéricas",
+    "es": "Conversor de Bases Numéricas",
+    "fr": "Convertisseur de bases"
+   },
+   "description": {
+    "en": "Convert integers of any size between binary, octal, decimal, hexadecimal and bases 32 and 36.",
+    "pt": "Converta inteiros de qualquer tamanho entre binário, octal, decimal, hexadecimal e bases 32 e 36.",
+    "es": "Convierte enteros de cualquier tamaño entre binario, octal, decimal, hexadecimal y bases 32 y 36.",
+    "fr": "Convertissez des entiers de toute taille entre binaire, octal, décimal, hexadécimal et bases 32 et 36."
+   }
+  },
+  {
+   "id": "data-size-converter",
+   "category": "converters",
+   "tags": [
+    "bytes",
+    "kb",
+    "mb",
+    "gb",
+    "kib",
+    "mib",
+    "gib",
+    "storage",
+    "bits",
+    "tamanho",
+    "unit"
+   ],
+   "name": {
+    "en": "Data Size Converter",
+    "pt": "Conversor de Tamanho de Dados",
+    "es": "Conversor de Tamaño de Datos",
+    "fr": "Convertisseur de taille de données"
+   },
+   "description": {
+    "en": "Convert between bits, bytes, decimal units (KB, MB, GB…) and binary units (KiB, MiB, GiB…).",
+    "pt": "Converta entre bits, bytes, unidades decimais (KB, MB, GB…) e binárias (KiB, MiB, GiB…).",
+    "es": "Convierte entre bits, bytes, unidades decimales (KB, MB, GB…) y binarias (KiB, MiB, GiB…).",
+    "fr": "Convertissez entre bits, octets, unités décimales (KB, MB, GB…) et binaires (KiB, MiB, GiB…)."
+   }
+  },
+  {
+   "id": "chmod-calculator",
+   "category": "converters",
+   "tags": [
+    "chmod",
+    "permissions",
+    "unix",
+    "linux",
+    "octal",
+    "rwx",
+    "setuid",
+    "sticky",
+    "permissoes"
+   ],
+   "name": {
+    "en": "chmod Calculator",
+    "pt": "Calculadora de chmod",
+    "es": "Calculadora de chmod",
+    "fr": "Calculateur chmod"
+   },
+   "description": {
+    "en": "Tick the permissions and get the octal mode, the rwx notation and the chmod command.",
+    "pt": "Marque as permissões e obtenha o modo octal, a notação rwx e o comando chmod.",
+    "es": "Marca los permisos y obtén el modo octal, la notación rwx y el comando chmod.",
+    "fr": "Cochez les permissions et obtenez le mode octal, la notation rwx et la commande chmod."
+   }
+  },
+  {
+   "id": "cidr-calculator",
+   "category": "network",
+   "tags": [
+    "cidr",
+    "subnet",
+    "netmask",
+    "ip",
+    "ipv4",
+    "ipv6",
+    "network",
+    "wildcard",
+    "broadcast",
+    "sub-rede"
+   ],
+   "name": {
+    "en": "CIDR / Subnet Calculator",
+    "pt": "Calculadora CIDR / Sub-rede",
+    "es": "Calculadora CIDR / Subred",
+    "fr": "Calculateur CIDR / sous-réseau"
+   },
+   "description": {
+    "en": "Network address, mask, wildcard, broadcast, host range and host count for IPv4 and IPv6 prefixes.",
+    "pt": "Endereço de rede, máscara, wildcard, broadcast, faixa de hosts e quantidade de hosts para prefixos IPv4 e IPv6.",
+    "es": "Dirección de red, máscara, wildcard, broadcast, rango de hosts y cantidad de hosts para prefijos IPv4 e IPv6.",
+    "fr": "Adresse réseau, masque, wildcard, broadcast, plage d’hôtes et nombre d’hôtes pour les préfixes IPv4 et IPv6."
+   }
+  },
+  {
+   "id": "ulid-generator",
+   "category": "generators",
+   "tags": [
+    "ulid",
+    "id",
+    "identifier",
+    "sortable",
+    "crockford",
+    "base32",
+    "unique"
+   ],
+   "name": {
+    "en": "ULID Generator",
+    "pt": "Gerador de ULID",
+    "es": "Generador de ULID",
+    "fr": "Générateur d’ULID"
+   },
+   "description": {
+    "en": "Generate ULIDs: 26-character identifiers that sort by creation time.",
+    "pt": "Gere ULIDs: identificadores de 26 caracteres que ordenam pelo momento de criação.",
+    "es": "Genera ULIDs: identificadores de 26 caracteres que se ordenan por momento de creación.",
+    "fr": "Générez des ULID : identifiants de 26 caractères triés par date de création."
+   }
+  },
+  {
+   "id": "nanoid-generator",
+   "category": "generators",
+   "tags": [
+    "nanoid",
+    "id",
+    "identifier",
+    "random",
+    "url-safe",
+    "short id",
+    "unique"
+   ],
+   "name": {
+    "en": "NanoID Generator",
+    "pt": "Gerador de NanoID",
+    "es": "Generador de NanoID",
+    "fr": "Générateur de NanoID"
+   },
+   "description": {
+    "en": "Generate short, URL-safe random identifiers with a custom length and alphabet.",
+    "pt": "Gere identificadores aleatórios curtos e seguros para URL, com tamanho e alfabeto personalizados.",
+    "es": "Genera identificadores aleatorios cortos y seguros para URL, con longitud y alfabeto personalizados.",
+    "fr": "Générez des identifiants aléatoires courts et sûrs pour les URL, avec longueur et alphabet personnalisés."
+   }
+  },
+  {
+   "id": "ksuid-generator",
+   "category": "generators",
+   "tags": [
+    "ksuid",
+    "id",
+    "identifier",
+    "segment",
+    "sortable",
+    "base62",
+    "unique"
+   ],
+   "name": {
+    "en": "KSUID Generator",
+    "pt": "Gerador de KSUID",
+    "es": "Generador de KSUID",
+    "fr": "Générateur de KSUID"
+   },
+   "description": {
+    "en": "Generate K-sortable unique IDs: 27 Base62 characters with a built-in timestamp.",
+    "pt": "Gere IDs únicos ordenáveis (KSUID): 27 caracteres Base62 com timestamp embutido.",
+    "es": "Genera IDs únicos ordenables (KSUID): 27 caracteres Base62 con marca de tiempo integrada.",
+    "fr": "Générez des identifiants uniques triables (KSUID) : 27 caractères Base62 avec horodatage intégré."
+   }
+  },
+  {
+   "id": "qr-code-generator",
+   "category": "generators",
+   "tags": [
+    "qr",
+    "qrcode",
+    "qr code",
+    "barcode",
+    "wifi",
+    "url",
+    "svg",
+    "png",
+    "codigo qr"
+   ],
+   "name": {
+    "en": "QR Code Generator",
+    "pt": "Gerador de QR Code",
+    "es": "Generador de Código QR",
+    "fr": "Générateur de QR code"
+   },
+   "description": {
+    "en": "Create QR codes for links or text, with error correction, size and colors, and download them as SVG or PNG.",
+    "pt": "Crie QR codes para links ou textos, com correção de erro, tamanho e cores, e baixe em SVG ou PNG.",
+    "es": "Crea códigos QR para enlaces o textos, con corrección de errores, tamaño y colores, y descárgalos en SVG o PNG.",
+    "fr": "Créez des QR codes pour des liens ou du texte, avec correction d’erreurs, taille et couleurs, et téléchargez-les en SVG ou PNG."
+   }
+  },
+  {
+   "id": "totp-generator",
+   "category": "security",
+   "tags": [
+    "totp",
+    "otp",
+    "2fa",
+    "mfa",
+    "authenticator",
+    "google authenticator",
+    "rfc 6238",
+    "hotp",
+    "otpauth"
+   ],
+   "name": {
+    "en": "TOTP (2FA) Generator",
+    "pt": "Gerador de TOTP (2FA)",
+    "es": "Generador de TOTP (2FA)",
+    "fr": "Générateur TOTP (2FA)"
+   },
+   "description": {
+    "en": "Generate one-time codes (RFC 6238) from a Base32 secret to test two-factor flows, with an otpauth:// URI and QR code.",
+    "pt": "Gere códigos de uso único (RFC 6238) a partir de um segredo Base32 para testar fluxos de dois fatores, com URI otpauth:// e QR code.",
+    "es": "Genera códigos de un solo uso (RFC 6238) a partir de un secreto Base32 para probar flujos de dos factores, con URI otpauth:// y código QR.",
+    "fr": "Générez des codes à usage unique (RFC 6238) à partir d’un secret Base32 pour tester l’authentification à deux facteurs, avec URI otpauth:// et QR code."
+   }
+  },
+  {
+   "id": "curl-converter",
+   "category": "converters",
+   "tags": [
+    "curl",
+    "fetch",
+    "axios",
+    "python requests",
+    "php",
+    "laravel http",
+    "go",
+    "http client",
+    "postman",
+    "devtools"
+   ],
+   "name": {
+    "en": "cURL Converter",
+    "pt": "Conversor de cURL",
+    "es": "Conversor de cURL",
+    "fr": "Convertisseur cURL"
+   },
+   "description": {
+    "en": "Turn a curl command (from DevTools “Copy as cURL”) into fetch, axios, Python requests, Laravel Http or Go code.",
+    "pt": "Transforme um comando curl (do “Copy as cURL” do DevTools) em código fetch, axios, Python requests, Laravel Http ou Go.",
+    "es": "Convierte un comando curl (de “Copy as cURL” en DevTools) en código fetch, axios, Python requests, Laravel Http o Go.",
+    "fr": "Transformez une commande curl (« Copy as cURL » des DevTools) en code fetch, axios, Python requests, Laravel Http ou Go."
+   }
+  },
+  {
+   "id": "har-analyzer",
+   "category": "network",
+   "tags": [
+    "har",
+    "http archive",
+    "network",
+    "waterfall",
+    "devtools",
+    "performance",
+    "requests",
+    "ttfb",
+    "rede",
+    "análise"
+   ],
+   "name": {
+    "en": "HAR Analyzer",
+    "pt": "Analisador de HAR",
+    "es": "Analizador de HAR",
+    "fr": "Analyseur HAR"
+   },
+   "description": {
+    "en": "Open a HAR file from the browser DevTools: waterfall, slowest and largest requests, errors, filters, and a sanitized copy to share.",
+    "pt": "Abra um HAR exportado do DevTools: cascata, requisições mais lentas e maiores, erros, filtros e uma cópia sanitizada para compartilhar.",
+    "es": "Abre un HAR exportado de las DevTools: cascada, peticiones más lentas y pesadas, errores, filtros y una copia saneada para compartir.",
+    "fr": "Ouvrez un HAR exporté des DevTools : cascade, requêtes les plus lentes et lourdes, erreurs, filtres et une copie nettoyée à partager."
+   }
+  },
+  {
+   "id": "csp-analyzer",
+   "category": "security",
+   "tags": [
+    "csp",
+    "content security policy",
+    "headers",
+    "xss",
+    "security headers",
+    "unsafe-inline",
+    "nonce"
+   ],
+   "name": {
+    "en": "CSP Analyzer",
+    "pt": "Analisador de CSP",
+    "es": "Analizador de CSP",
+    "fr": "Analyseur de CSP"
+   },
+   "description": {
+    "en": "Paste a Content-Security-Policy header and see weak sources and missing hardening directives.",
+    "pt": "Cole um cabeçalho Content-Security-Policy e veja fontes fracas e diretivas de proteção ausentes.",
+    "es": "Pega una cabecera Content-Security-Policy y consulta fuentes débiles y directivas de protección ausentes.",
+    "fr": "Collez un en-tête Content-Security-Policy et repérez les sources faibles et les directives de durcissement manquantes."
+   }
+  },
+  {
+   "id": "http-status-codes",
+   "category": "network",
+   "tags": [
+    "http",
+    "status",
+    "status code",
+    "404",
+    "500",
+    "301",
+    "302",
+    "rest",
+    "api",
+    "codigos http"
+   ],
+   "name": {
+    "en": "HTTP Status Codes",
+    "pt": "Códigos de Status HTTP",
+    "es": "Códigos de Estado HTTP",
+    "fr": "Codes de statut HTTP"
+   },
+   "description": {
+    "en": "Search HTTP status codes by number, class (4xx) or words, with a plain-language meaning.",
+    "pt": "Pesquise códigos de status HTTP por número, classe (4xx) ou palavras, com o significado em linguagem simples.",
+    "es": "Busca códigos de estado HTTP por número, clase (4xx) o palabras, con su significado en lenguaje sencillo.",
+    "fr": "Recherchez des codes de statut HTTP par numéro, classe (4xx) ou mots, avec leur sens en langage clair."
+   }
+  },
+  {
+   "id": "bcrypt-hash",
+   "category": "security",
+   "tags": [
+    "bcrypt",
+    "password hash",
+    "hash",
+    "verify",
+    "cost",
+    "blowfish",
+    "laravel",
+    "senha"
+   ],
+   "name": {
+    "en": "Bcrypt Hash & Verify",
+    "pt": "Hash e Verificação Bcrypt",
+    "es": "Hash y Verificación Bcrypt",
+    "fr": "Hash et vérification Bcrypt"
+   },
+   "description": {
+    "en": "Hash passwords with bcrypt at a chosen cost and check a password against an existing hash, all in your browser.",
+    "pt": "Gere hashes bcrypt de senhas com o custo escolhido e confira uma senha contra um hash existente, tudo no navegador.",
+    "es": "Genera hashes bcrypt de contraseñas con el coste elegido y comprueba una contraseña contra un hash existente, todo en el navegador.",
+    "fr": "Hachez des mots de passe avec bcrypt au coût choisi et vérifiez un mot de passe contre un hash existant, le tout dans le navigateur."
+   }
+  },
+  {
+   "id": "semver-calculator",
+   "category": "converters",
+   "tags": [
+    "semver",
+    "version",
+    "range",
+    "npm",
+    "composer",
+    "caret",
+    "tilde",
+    "package.json",
+    "composer.json",
+    "dependencies"
+   ],
+   "name": {
+    "en": "Semver Range Calculator",
+    "pt": "Calculadora de Semver",
+    "es": "Calculadora de Semver",
+    "fr": "Calculateur de plages semver"
+   },
+   "description": {
+    "en": "Check which versions satisfy an npm or Composer constraint (^, ~, ranges, ||) and find the newest one that fits.",
+    "pt": "Veja quais versões satisfazem uma restrição do npm ou do Composer (^, ~, intervalos, ||) e a mais nova que serve.",
+    "es": "Comprueba qué versiones cumplen una restricción de npm o Composer (^, ~, rangos, ||) y la más nueva que encaja.",
+    "fr": "Vérifiez quelles versions satisfont une contrainte npm ou Composer (^, ~, plages, ||) et trouvez la plus récente qui convient."
+   }
+  },
+  {
+   "id": "docker-compose-converter",
+   "category": "converters",
+   "tags": [
+    "docker",
+    "docker run",
+    "compose",
+    "docker-compose",
+    "yaml",
+    "container",
+    "convert"
+   ],
+   "name": {
+    "en": "docker run ⇄ Compose",
+    "pt": "docker run ⇄ Compose",
+    "es": "docker run ⇄ Compose",
+    "fr": "docker run ⇄ Compose"
+   },
+   "description": {
+    "en": "Turn a docker run command into a Compose service, or a Compose file into docker run commands, and see what has no equivalent.",
+    "pt": "Transforme um docker run em serviço do Compose, ou um arquivo Compose em comandos docker run, e veja o que não tem equivalente.",
+    "es": "Convierte un docker run en un servicio de Compose, o un archivo Compose en comandos docker run, y consulta lo que no tiene equivalente.",
+    "fr": "Transformez un docker run en service Compose, ou un fichier Compose en commandes docker run, et voyez ce qui n’a pas d’équivalent."
+   }
+  },
+  {
+   "id": "redactor",
+   "category": "security",
+   "tags": [
+    "redact",
+    "mask",
+    "anonymize",
+    "secrets",
+    "pii",
+    "lgpd",
+    "gdpr",
+    "logs",
+    "tokens",
+    "mascarar",
+    "dados sensiveis"
+   ],
+   "name": {
+    "en": "Sensitive Data Redactor",
+    "pt": "Mascarador de Dados Sensíveis",
+    "es": "Enmascarador de Datos Sensibles",
+    "fr": "Masqueur de données sensibles"
+   },
+   "description": {
+    "en": "Mask tokens, keys, passwords, e-mails, IPs, cards, CPF/CNPJ and phones in logs or configs before you share them.",
+    "pt": "Mascare tokens, chaves, senhas, e-mails, IPs, cartões, CPF/CNPJ e telefones em logs ou configs antes de compartilhar.",
+    "es": "Enmascara tokens, claves, contraseñas, correos, IP, tarjetas, CPF/CNPJ y teléfonos en logs o configuraciones antes de compartirlos.",
+    "fr": "Masquez jetons, clés, mots de passe, e-mails, IP, cartes, CPF/CNPJ et téléphones dans des logs ou configs avant de les partager."
+   }
+  },
+  {
+   "id": "decode-anything",
+   "category": "encoders",
+   "tags": [
+    "decode",
+    "base64",
+    "hex",
+    "gzip",
+    "deflate",
+    "zlib",
+    "url decode",
+    "jwt",
+    "cyberchef",
+    "decodificar",
+    "magic"
+   ],
+   "name": {
+    "en": "Decode Anything",
+    "pt": "Decodificar Qualquer Coisa",
+    "es": "Decodificar Cualquier Cosa",
+    "fr": "Tout décoder"
+   },
+   "description": {
+    "en": "Paste an encoded blob and peel its layers automatically: Base64, hex, URL encoding, gzip/zlib, JWT and JSON.",
+    "pt": "Cole um blob codificado e descasque as camadas automaticamente: Base64, hex, URL, gzip/zlib, JWT e JSON.",
+    "es": "Pega un blob codificado y quita sus capas automáticamente: Base64, hex, URL, gzip/zlib, JWT y JSON.",
+    "fr": "Collez un blob encodé et retirez ses couches automatiquement : Base64, hex, URL, gzip/zlib, JWT et JSON."
+   }
+  },
+  {
+   "id": "document-mask",
+   "category": "text",
+   "tags": [
+    "cpf",
+    "cnpj",
+    "cep",
+    "mask",
+    "mascara",
+    "format",
+    "formatar",
+    "remover pontuacao",
+    "strip",
+    "lote",
+    "batch"
+   ],
+   "name": {
+    "en": "CPF / CNPJ / CEP Mask",
+    "pt": "Máscara de CPF / CNPJ / CEP",
+    "es": "Máscara de CPF / CNPJ / CEP",
+    "fr": "Masque CPF / CNPJ / CEP"
+   },
+   "description": {
+    "en": "Add or remove the punctuation of many CPF, CNPJ (including alphanumeric) and CEP numbers at once, one per line.",
+    "pt": "Adicione ou remova a pontuação de vários CPF, CNPJ (inclusive alfanumérico) e CEP de uma vez, um por linha.",
+    "es": "Añade o quita la puntuación de muchos CPF, CNPJ (incluido alfanumérico) y CEP a la vez, uno por línea.",
+    "fr": "Ajoutez ou retirez la ponctuation de nombreux CPF, CNPJ (y compris alphanumériques) et CEP d’un coup, un par ligne."
+   }
+  },
+  {
+   "id": "pix-generator",
+   "category": "generators",
+   "tags": [
+    "pix",
+    "br code",
+    "copia e cola",
+    "qr",
+    "pagamento",
+    "payment",
+    "brcode",
+    "bacen",
+    "emv"
+   ],
+   "name": {
+    "en": "Pix \"Copia e Cola\" Generator",
+    "pt": "Gerador de Pix Copia e Cola",
+    "es": "Generador de Pix Copia y Pega",
+    "fr": "Générateur Pix « copier-coller »"
+   },
+   "description": {
+    "en": "Build a static Pix BR Code (copy and paste) with a valid CRC16 from a key, name, city and optional amount.",
+    "pt": "Monte um BR Code Pix estático (copia e cola) com CRC16 válido a partir de chave, nome, cidade e valor opcional.",
+    "es": "Crea un BR Code Pix estático (copia y pega) con CRC16 válido a partir de clave, nombre, ciudad y valor opcional.",
+    "fr": "Construisez un BR Code Pix statique (copier-coller) avec un CRC16 valide à partir de la clé, du nom, de la ville et d’un montant facultatif."
+   }
+  },
+  {
+   "id": "pix-decoder",
+   "category": "validators",
+   "tags": [
+    "pix",
+    "br code",
+    "copia e cola",
+    "decode",
+    "decodificar",
+    "crc16",
+    "validator",
+    "emv"
+   ],
+   "name": {
+    "en": "Pix BR Code Decoder",
+    "pt": "Decodificador de Pix Copia e Cola",
+    "es": "Decodificador de Pix Copia y Pega",
+    "fr": "Décodeur de BR Code Pix"
+   },
+   "description": {
+    "en": "Read a Pix copy-and-paste code: key, receiver, city, amount, TXID, CRC16 check and the raw EMV fields.",
+    "pt": "Leia um Pix copia e cola: chave, recebedor, cidade, valor, TXID, verificação do CRC16 e os campos EMV brutos.",
+    "es": "Lee un Pix copia y pega: clave, receptor, ciudad, importe, TXID, verificación del CRC16 y los campos EMV en bruto.",
+    "fr": "Lisez un code Pix copier-coller : clé, bénéficiaire, ville, montant, TXID, contrôle CRC16 et champs EMV bruts."
+   }
+  },
+  {
+   "id": "boleto-validator",
+   "category": "validators",
+   "tags": [
+    "boleto",
+    "linha digitavel",
+    "codigo de barras",
+    "febraban",
+    "bancario",
+    "convenio",
+    "validator"
+   ],
+   "name": {
+    "en": "Boleto Validator",
+    "pt": "Validador de Boleto",
+    "es": "Validador de Boleto",
+    "fr": "Validateur de boleto"
+   },
+   "description": {
+    "en": "Validate the check digits of a boleto (bank 47 digits or utility 48 digits) and read its bank, amount and due date.",
+    "pt": "Valide os dígitos verificadores de um boleto (bancário de 47 dígitos ou de convênio de 48) e leia banco, valor e vencimento.",
+    "es": "Valida los dígitos verificadores de un boleto (bancario de 47 dígitos o de convenio de 48) y lee banco, importe y vencimiento.",
+    "fr": "Validez les chiffres de contrôle d’un boleto (bancaire de 47 chiffres ou de convention de 48) et lisez banque, montant et échéance."
+   }
+  },
+  {
+   "id": "nfe-access-key-validator",
+   "category": "validators",
+   "tags": [
+    "nfe",
+    "nf-e",
+    "nfce",
+    "cte",
+    "mdfe",
+    "chave de acesso",
+    "access key",
+    "danfe",
+    "fiscal",
+    "validator"
+   ],
+   "name": {
+    "en": "NF-e / CT-e Access Key Validator",
+    "pt": "Validador de Chave de Acesso NF-e/CT-e",
+    "es": "Validador de Clave de Acceso NF-e/CT-e",
+    "fr": "Validateur de clé d’accès NF-e/CT-e"
+   },
+   "description": {
+    "en": "Validate the 44-character access key of NF-e, NFC-e, CT-e and MDF-e and break it into state, month, CNPJ, series and number.",
+    "pt": "Valide a chave de acesso de 44 caracteres de NF-e, NFC-e, CT-e e MDF-e e separe UF, mês, CNPJ, série e número.",
+    "es": "Valida la clave de acceso de 44 caracteres de NF-e, NFC-e, CT-e y MDF-e y sepárala en estado, mes, CNPJ, serie y número.",
+    "fr": "Validez la clé d’accès de 44 caractères des NF-e, NFC-e, CT-e et MDF-e et décomposez-la en état, mois, CNPJ, série et numéro."
+   }
+  },
+  {
+   "id": "nfe-access-key-generator",
+   "category": "generators",
+   "tags": [
+    "nfe",
+    "nf-e",
+    "nfce",
+    "cte",
+    "chave de acesso",
+    "access key",
+    "fiscal",
+    "gerador",
+    "test data"
+   ],
+   "name": {
+    "en": "NF-e Access Key Generator",
+    "pt": "Gerador de Chave de Acesso NF-e",
+    "es": "Generador de Clave de Acceso NF-e",
+    "fr": "Générateur de clé d’accès NF-e"
+   },
+   "description": {
+    "en": "Generate 44-digit access keys with a valid check digit for tests (not real documents).",
+    "pt": "Gere chaves de acesso de 44 dígitos com dígito verificador válido para testes (não são documentos reais).",
+    "es": "Genera claves de acceso de 44 dígitos con dígito verificador válido para pruebas (no son documentos reales).",
+    "fr": "Générez des clés d’accès de 44 chiffres avec chiffre de contrôle valide pour des tests (documents fictifs)."
+   }
+  },
+  {
+   "id": "nfe-xml-viewer",
+   "category": "validators",
+   "tags": [
+    "nfe",
+    "nf-e",
+    "nfce",
+    "cte",
+    "ct-e",
+    "xml",
+    "danfe",
+    "dacte",
+    "nota fiscal",
+    "sefaz",
+    "fiscal",
+    "invoice",
+    "viewer",
+    "visualizar"
+   ],
+   "name": {
+    "en": "NF-e / CT-e XML Viewer",
+    "pt": "Visualizador de XML de NF-e/CT-e",
+    "es": "Visor de XML de NF-e/CT-e",
+    "fr": "Visionneuse XML NF-e/CT-e"
+   },
+   "description": {
+    "en": "Open an NF-e, NFC-e or CT-e XML and read it like a DANFE: parties, items, taxes, totals, protocol and consistency checks.",
+    "pt": "Abra o XML de uma NF-e, NFC-e ou CT-e e leia como um DANFE: emitente, destinatário, itens, impostos, totais, protocolo e checagens.",
+    "es": "Abre el XML de una NF-e, NFC-e o CT-e y léelo como un DANFE: partes, artículos, impuestos, totales, protocolo y verificaciones.",
+    "fr": "Ouvrez le XML d’une NF-e, NFC-e ou CT-e et lisez-le comme un DANFE : parties, articles, taxes, totaux, protocole et contrôles."
+   }
+  },
+  {
+   "id": "cns-validator",
+   "category": "validators",
+   "tags": [
+    "cns",
+    "cartao sus",
+    "cartao nacional de saude",
+    "sus",
+    "validator",
+    "validador"
+   ],
+   "name": {
+    "en": "CNS (SUS Card) Validator",
+    "pt": "Validador de CNS (Cartão SUS)",
+    "es": "Validador de CNS (Tarjeta SUS)",
+    "fr": "Validateur de CNS (carte SUS)"
+   },
+   "description": {
+    "en": "Check whether Brazilian National Health Card (CNS) numbers are valid, definitive or provisional.",
+    "pt": "Verifique se números do Cartão Nacional de Saúde (CNS) são válidos, definitivos ou provisórios.",
+    "es": "Comprueba si los números de la Tarjeta Nacional de Salud (CNS) son válidos, definitivos o provisionales.",
+    "fr": "Vérifiez si les numéros de la carte nationale de santé (CNS) sont valides, définitifs ou provisoires."
+   }
+  },
+  {
+   "id": "cns-generator",
+   "category": "generators",
+   "tags": [
+    "cns",
+    "cartao sus",
+    "cartao nacional de saude",
+    "sus",
+    "gerador",
+    "generator",
+    "test data"
+   ],
+   "name": {
+    "en": "CNS (SUS Card) Generator",
+    "pt": "Gerador de CNS (Cartão SUS)",
+    "es": "Generador de CNS (Tarjeta SUS)",
+    "fr": "Générateur de CNS (carte SUS)"
+   },
+   "description": {
+    "en": "Generate valid definitive or provisional CNS numbers for tests.",
+    "pt": "Gere números de CNS válidos, definitivos ou provisórios, para testes.",
+    "es": "Genera números de CNS válidos, definitivos o provisionales, para pruebas.",
+    "fr": "Générez des numéros CNS valides, définitifs ou provisoires, pour des tests."
+   }
+  },
+  {
+   "id": "cpf-generator",
+   "category": "generators",
+   "tags": [
+    "cpf",
+    "gerador",
+    "generator",
+    "brazil",
+    "documento",
+    "tax id"
+   ],
+   "name": {
+    "en": "CPF Generator",
+    "pt": "Gerador de CPF",
+    "es": "Generador de CPF",
+    "fr": "Générateur de CPF"
+   },
+   "description": {
+    "en": "Generate valid CPF numbers for testing, optionally for a given state.",
+    "pt": "Gere números de CPF válidos para testes, opcionalmente de um estado.",
+    "es": "Genera números de CPF válidos para pruebas, opcionalmente de un estado.",
+    "fr": "Générez des numéros de CPF valides pour vos tests, éventuellement pour un État."
+   }
+  },
+  {
+   "id": "cnpj-generator",
+   "category": "generators",
+   "tags": [
+    "cnpj",
+    "gerador",
+    "generator",
+    "brazil",
+    "empresa",
+    "company",
+    "alphanumeric"
+   ],
+   "name": {
+    "en": "CNPJ Generator",
+    "pt": "Gerador de CNPJ",
+    "es": "Generador de CNPJ",
+    "fr": "Générateur de CNPJ"
+   },
+   "description": {
+    "en": "Generate valid CNPJ numbers, including the alphanumeric format.",
+    "pt": "Gere números de CNPJ válidos, inclusive no formato alfanumérico.",
+    "es": "Genera números de CNPJ válidos, incluido el formato alfanumérico.",
+    "fr": "Générez des numéros de CNPJ valides, y compris au format alphanumérique."
+   }
+  },
+  {
+   "id": "rg-generator",
+   "category": "generators",
+   "tags": [
+    "rg",
+    "identidade",
+    "identity",
+    "gerador",
+    "generator",
+    "brazil"
+   ],
+   "name": {
+    "en": "RG Generator",
+    "pt": "Gerador de RG",
+    "es": "Generador de RG",
+    "fr": "Générateur de RG"
+   },
+   "description": {
+    "en": "Generate RG numbers (São Paulo format with check digit).",
+    "pt": "Gere números de RG (formato de São Paulo com dígito verificador).",
+    "es": "Genera números de RG (formato de São Paulo con dígito verificador).",
+    "fr": "Générez des numéros de RG (format de São Paulo avec chiffre de contrôle)."
+   }
+  },
+  {
+   "id": "cnh-generator",
+   "category": "generators",
+   "tags": [
+    "cnh",
+    "carteira",
+    "habilitacao",
+    "driver license",
+    "gerador",
+    "generator",
+    "brazil"
+   ],
+   "name": {
+    "en": "Driver License (CNH) Generator",
+    "pt": "Gerador de CNH",
+    "es": "Generador de CNH",
+    "fr": "Générateur de CNH"
+   },
+   "description": {
+    "en": "Generate valid CNH (Brazilian driver license) numbers.",
+    "pt": "Gere números de CNH (carteira de habilitação) válidos.",
+    "es": "Genera números de CNH (licencia de conducir brasileña) válidos.",
+    "fr": "Générez des numéros de CNH (permis de conduire brésilien) valides."
+   }
+  },
+  {
+   "id": "pis-pasep-generator",
+   "category": "generators",
+   "tags": [
+    "pis",
+    "pasep",
+    "nis",
+    "nit",
+    "gerador",
+    "generator",
+    "brazil"
+   ],
+   "name": {
+    "en": "PIS/PASEP Generator",
+    "pt": "Gerador de PIS/PASEP",
+    "es": "Generador de PIS/PASEP",
+    "fr": "Générateur de PIS/PASEP"
+   },
+   "description": {
+    "en": "Generate valid PIS/PASEP numbers.",
+    "pt": "Gere números de PIS/PASEP válidos.",
+    "es": "Genera números de PIS/PASEP válidos.",
+    "fr": "Générez des numéros PIS/PASEP valides."
+   }
+  },
+  {
+   "id": "renavam-generator",
+   "category": "generators",
+   "tags": [
+    "renavam",
+    "gerador",
+    "generator",
+    "veiculo",
+    "vehicle",
+    "brazil"
+   ],
+   "name": {
+    "en": "RENAVAM Generator",
+    "pt": "Gerador de RENAVAM",
+    "es": "Generador de RENAVAM",
+    "fr": "Générateur de RENAVAM"
+   },
+   "description": {
+    "en": "Generate valid RENAVAM vehicle registration numbers.",
+    "pt": "Gere números de RENAVAM válidos.",
+    "es": "Genera números de RENAVAM válidos.",
+    "fr": "Générez des numéros RENAVAM valides."
+   }
+  },
+  {
+   "id": "voter-id-generator",
+   "category": "generators",
+   "tags": [
+    "titulo",
+    "eleitor",
+    "voter",
+    "gerador",
+    "generator",
+    "brazil"
+   ],
+   "name": {
+    "en": "Voter ID Generator",
+    "pt": "Gerador de Título de Eleitor",
+    "es": "Generador de Título de Elector",
+    "fr": "Générateur de carte d'électeur"
+   },
+   "description": {
+    "en": "Generate valid voter registration numbers, optionally for a state.",
+    "pt": "Gere números de título de eleitor válidos, opcionalmente de um estado.",
+    "es": "Genera números de título de elector válidos, opcionalmente de un estado.",
+    "fr": "Générez des numéros d'électeur valides, éventuellement pour un État."
+   }
+  },
+  {
+   "id": "state-registration-generator",
+   "category": "generators",
+   "tags": [
+    "inscricao estadual",
+    "ie",
+    "icms",
+    "state registration",
+    "gerador",
+    "generator",
+    "brazil"
+   ],
+   "name": {
+    "en": "State Registration (IE) Generator",
+    "pt": "Gerador de Inscrição Estadual",
+    "es": "Generador de Inscripción Estatal",
+    "fr": "Générateur d'inscription d'État (IE)"
+   },
+   "description": {
+    "en": "Generate valid ICMS state registration numbers for most Brazilian states.",
+    "pt": "Gere inscrições estaduais (ICMS) válidas para a maioria dos estados.",
+    "es": "Genera inscripciones estatales (ICMS) válidas para la mayoría de los estados.",
+    "fr": "Générez des inscriptions d'État (ICMS) valides pour la plupart des États."
+   }
+  },
+  {
+   "id": "certificate-generator",
+   "category": "generators",
+   "tags": [
+    "certidao",
+    "certificate",
+    "nascimento",
+    "casamento",
+    "obito",
+    "birth",
+    "marriage",
+    "death",
+    "gerador",
+    "generator"
+   ],
+   "name": {
+    "en": "Certificate Generator",
+    "pt": "Gerador de Certidões",
+    "es": "Generador de Certificados",
+    "fr": "Générateur d'actes civils"
+   },
+   "description": {
+    "en": "Generate 32-digit civil registry numbers for birth, marriage and death certificates.",
+    "pt": "Gere números de matrícula de 32 dígitos para certidões de nascimento, casamento e óbito.",
+    "es": "Genera números de matrícula de 32 dígitos para actas de nacimiento, matrimonio y defunción.",
+    "fr": "Générez des numéros d'état civil à 32 chiffres pour les actes de naissance, mariage et décès."
+   }
+  },
+  {
+   "id": "cep-generator",
+   "category": "generators",
+   "tags": [
+    "cep",
+    "postal code",
+    "zip",
+    "gerador",
+    "generator",
+    "brazil"
+   ],
+   "name": {
+    "en": "CEP Generator",
+    "pt": "Gerador de CEP",
+    "es": "Generador de CEP",
+    "fr": "Générateur de CEP"
+   },
+   "description": {
+    "en": "Generate postal codes inside the real range of each Brazilian state.",
+    "pt": "Gere CEPs dentro da faixa real de cada estado brasileiro.",
+    "es": "Genera códigos postales dentro del rango real de cada estado brasileño.",
+    "fr": "Générez des codes postaux dans la plage réelle de chaque État brésilien."
+   }
+  },
+  {
+   "id": "bank-account-generator",
+   "category": "generators",
+   "tags": [
+    "conta",
+    "bancaria",
+    "bank account",
+    "agencia",
+    "banco",
+    "gerador",
+    "generator",
+    "brazil"
+   ],
+   "name": {
+    "en": "Bank Account Generator",
+    "pt": "Gerador de Conta Bancária",
+    "es": "Generador de Cuenta Bancaria",
+    "fr": "Générateur de compte bancaire"
+   },
+   "description": {
+    "en": "Generate agency and account numbers with valid check digits (Banco do Brasil, Bradesco, Itaú).",
+    "pt": "Gere agência e conta com dígitos verificadores válidos (Banco do Brasil, Bradesco, Itaú).",
+    "es": "Genera agencia y cuenta con dígitos verificadores válidos (Banco do Brasil, Bradesco, Itaú).",
+    "fr": "Générez agence et compte avec des chiffres de contrôle valides (Banco do Brasil, Bradesco, Itaú)."
+   }
+  },
+  {
+   "id": "credit-card-generator",
+   "category": "generators",
+   "tags": [
+    "credit card",
+    "cartao",
+    "luhn",
+    "visa",
+    "mastercard",
+    "amex",
+    "elo",
+    "gerador",
+    "generator",
+    "test"
+   ],
+   "name": {
+    "en": "Credit Card Generator",
+    "pt": "Gerador de Cartão de Crédito",
+    "es": "Generador de Tarjeta de Crédito",
+    "fr": "Générateur de carte bancaire"
+   },
+   "description": {
+    "en": "Generate Luhn-valid card numbers with expiry and CVV for test environments. They are not real accounts.",
+    "pt": "Gere números de cartão válidos (Luhn) com validade e CVV para ambientes de teste. Não são contas reais.",
+    "es": "Genera números de tarjeta válidos (Luhn) con vencimiento y CVV para entornos de prueba. No son cuentas reales.",
+    "fr": "Générez des numéros de carte valides (Luhn) avec expiration et CVV pour des tests. Ce ne sont pas de vrais comptes."
+   }
+  },
+  {
+   "id": "cpf-validator",
+   "category": "validators",
+   "tags": [
+    "cpf",
+    "validador",
+    "validator",
+    "brazil",
+    "check"
+   ],
+   "name": {
+    "en": "CPF Validator",
+    "pt": "Validador de CPF",
+    "es": "Validador de CPF",
+    "fr": "Validateur de CPF"
+   },
+   "description": {
+    "en": "Check whether CPF numbers are valid (check digits and format).",
+    "pt": "Verifique se números de CPF são válidos (dígitos verificadores e formato).",
+    "es": "Comprueba si los números de CPF son válidos (dígitos verificadores y formato).",
+    "fr": "Vérifiez si des numéros de CPF sont valides (chiffres de contrôle et format)."
+   }
+  },
+  {
+   "id": "cnpj-validator",
+   "category": "validators",
+   "tags": [
+    "cnpj",
+    "validador",
+    "validator",
+    "brazil",
+    "check",
+    "alphanumeric"
+   ],
+   "name": {
+    "en": "CNPJ Validator",
+    "pt": "Validador de CNPJ",
+    "es": "Validador de CNPJ",
+    "fr": "Validateur de CNPJ"
+   },
+   "description": {
+    "en": "Check whether CNPJ numbers are valid, numeric or alphanumeric.",
+    "pt": "Verifique se números de CNPJ são válidos, numéricos ou alfanuméricos.",
+    "es": "Comprueba si los números de CNPJ son válidos, numéricos o alfanuméricos.",
+    "fr": "Vérifiez si des numéros de CNPJ sont valides, numériques ou alphanumériques."
+   }
+  },
+  {
+   "id": "rg-validator",
+   "category": "validators",
+   "tags": [
+    "rg",
+    "identidade",
+    "identity",
+    "validador",
+    "validator",
+    "brazil"
+   ],
+   "name": {
+    "en": "RG Validator",
+    "pt": "Validador de RG",
+    "es": "Validador de RG",
+    "fr": "Validateur de RG"
+   },
+   "description": {
+    "en": "Check RG numbers against the São Paulo check-digit rule (other states have no public rule).",
+    "pt": "Valide RGs pela regra de dígito verificador de São Paulo (outros estados não têm regra pública).",
+    "es": "Valida RG con la regla de dígito verificador de São Paulo (otros estados no tienen regla pública).",
+    "fr": "Validez des RG avec la règle de São Paulo (les autres États n’ont pas de règle publique)."
+   }
+  },
+  {
+   "id": "cnh-validator",
+   "category": "validators",
+   "tags": [
+    "cnh",
+    "carteira",
+    "habilitacao",
+    "driver license",
+    "validador",
+    "validator",
+    "brazil"
+   ],
+   "name": {
+    "en": "Driver License (CNH) Validator",
+    "pt": "Validador de CNH",
+    "es": "Validador de CNH",
+    "fr": "Validateur de CNH"
+   },
+   "description": {
+    "en": "Check whether CNH numbers are valid.",
+    "pt": "Verifique se números de CNH são válidos.",
+    "es": "Comprueba si los números de CNH son válidos.",
+    "fr": "Vérifiez si des numéros de CNH sont valides."
+   }
+  },
+  {
+   "id": "pis-pasep-validator",
+   "category": "validators",
+   "tags": [
+    "pis",
+    "pasep",
+    "nis",
+    "validador",
+    "validator",
+    "brazil"
+   ],
+   "name": {
+    "en": "PIS/PASEP Validator",
+    "pt": "Validador de PIS/PASEP",
+    "es": "Validador de PIS/PASEP",
+    "fr": "Validateur de PIS/PASEP"
+   },
+   "description": {
+    "en": "Check whether PIS/PASEP numbers are valid.",
+    "pt": "Verifique se números de PIS/PASEP são válidos.",
+    "es": "Comprueba si los números de PIS/PASEP son válidos.",
+    "fr": "Vérifiez si des numéros PIS/PASEP sont valides."
+   }
+  },
+  {
+   "id": "renavam-validator",
+   "category": "validators",
+   "tags": [
+    "renavam",
+    "validador",
+    "validator",
+    "veiculo",
+    "vehicle",
+    "brazil"
+   ],
+   "name": {
+    "en": "RENAVAM Validator",
+    "pt": "Validador de RENAVAM",
+    "es": "Validador de RENAVAM",
+    "fr": "Validateur de RENAVAM"
+   },
+   "description": {
+    "en": "Check whether RENAVAM numbers are valid (9 or 11 digits).",
+    "pt": "Verifique se números de RENAVAM são válidos (9 ou 11 dígitos).",
+    "es": "Comprueba si los números de RENAVAM son válidos (9 u 11 dígitos).",
+    "fr": "Vérifiez si des numéros RENAVAM sont valides (9 ou 11 chiffres)."
+   }
+  },
+  {
+   "id": "voter-id-validator",
+   "category": "validators",
+   "tags": [
+    "titulo",
+    "eleitor",
+    "voter",
+    "validador",
+    "validator",
+    "brazil"
+   ],
+   "name": {
+    "en": "Voter ID Validator",
+    "pt": "Validador de Título de Eleitor",
+    "es": "Validador de Título de Elector",
+    "fr": "Validateur de carte d'électeur"
+   },
+   "description": {
+    "en": "Check whether voter registration numbers are valid.",
+    "pt": "Verifique se números de título de eleitor são válidos.",
+    "es": "Comprueba si los números de título de elector son válidos.",
+    "fr": "Vérifiez si des numéros d'électeur sont valides."
+   }
+  },
+  {
+   "id": "state-registration-validator",
+   "category": "validators",
+   "tags": [
+    "inscricao estadual",
+    "ie",
+    "icms",
+    "state registration",
+    "validador",
+    "validator",
+    "brazil"
+   ],
+   "name": {
+    "en": "State Registration (IE) Validator",
+    "pt": "Validador de Inscrição Estadual",
+    "es": "Validador de Inscripción Estatal",
+    "fr": "Validateur d'inscription d'État (IE)"
+   },
+   "description": {
+    "en": "Check ICMS state registration numbers for the selected state.",
+    "pt": "Verifique inscrições estaduais (ICMS) do estado selecionado.",
+    "es": "Comprueba inscripciones estatales (ICMS) del estado seleccionado.",
+    "fr": "Vérifiez les inscriptions d'État (ICMS) de l'État choisi."
+   }
+  },
+  {
+   "id": "certificate-validator",
+   "category": "validators",
+   "tags": [
+    "certidao",
+    "certificate",
+    "nascimento",
+    "casamento",
+    "obito",
+    "validador",
+    "validator"
+   ],
+   "name": {
+    "en": "Certificate Validator",
+    "pt": "Validador de Certidões",
+    "es": "Validador de Certificados",
+    "fr": "Validateur d'actes civils"
+   },
+   "description": {
+    "en": "Check the check digits of 32-digit civil registry numbers.",
+    "pt": "Verifique os dígitos verificadores de matrículas de certidões de 32 dígitos.",
+    "es": "Comprueba los dígitos verificadores de matrículas de 32 dígitos.",
+    "fr": "Vérifiez les chiffres de contrôle des numéros d'état civil à 32 chiffres."
+   }
+  },
+  {
+   "id": "bank-account-validator",
+   "category": "validators",
+   "tags": [
+    "conta",
+    "bancaria",
+    "bank account",
+    "agencia",
+    "banco",
+    "validador",
+    "validator"
+   ],
+   "name": {
+    "en": "Bank Account Validator",
+    "pt": "Validador de Conta Bancária",
+    "es": "Validador de Cuenta Bancaria",
+    "fr": "Validateur de compte bancaire"
+   },
+   "description": {
+    "en": "Check agency and account check digits (Banco do Brasil, Bradesco, Itaú).",
+    "pt": "Verifique os dígitos de agência e conta (Banco do Brasil, Bradesco, Itaú).",
+    "es": "Comprueba los dígitos de agencia y cuenta (Banco do Brasil, Bradesco, Itaú).",
+    "fr": "Vérifiez les chiffres d'agence et de compte (Banco do Brasil, Bradesco, Itaú)."
+   }
+  },
+  {
+   "id": "credit-card-validator",
+   "category": "validators",
+   "tags": [
+    "credit card",
+    "cartao",
+    "luhn",
+    "visa",
+    "mastercard",
+    "validador",
+    "validator"
+   ],
+   "name": {
+    "en": "Credit Card Validator",
+    "pt": "Validador de Cartão de Crédito",
+    "es": "Validador de Tarjeta de Crédito",
+    "fr": "Validateur de carte bancaire"
+   },
+   "description": {
+    "en": "Check the Luhn checksum and length of card numbers and detect the brand. Nothing leaves your browser.",
+    "pt": "Verifique o checksum Luhn e o tamanho de números de cartão e detecte a bandeira. Nada sai do seu navegador.",
+    "es": "Comprueba el checksum Luhn y la longitud de números de tarjeta y detecta la marca. Nada sale de tu navegador.",
+    "fr": "Vérifiez la somme de contrôle Luhn et la longueur des numéros de carte et détectez la marque. Rien ne quitte votre navigateur."
+   }
+  },
+  {
+   "id": "person-generator",
+   "category": "generators",
+   "tags": [
+    "pessoa",
+    "person",
+    "fake",
+    "profile",
+    "perfil",
+    "cpf",
+    "rg",
+    "gerador",
+    "generator",
+    "test data"
+   ],
+   "name": {
+    "en": "Person Generator",
+    "pt": "Gerador de Pessoas",
+    "es": "Generador de Personas",
+    "fr": "Générateur de personnes"
+   },
+   "description": {
+    "en": "Generate complete fake people with valid CPF, address, contacts and more, for test data.",
+    "pt": "Gere pessoas fictícias completas com CPF válido, endereço, contatos e mais, para dados de teste.",
+    "es": "Genera personas ficticias completas con CPF válido, dirección, contactos y más, para datos de prueba.",
+    "fr": "Générez des personnes fictives complètes avec CPF valide, adresse, contacts et plus, pour vos données de test."
+   }
+  },
+  {
+   "id": "company-generator",
+   "category": "generators",
+   "tags": [
+    "empresa",
+    "company",
+    "cnpj",
+    "razao social",
+    "fake",
+    "gerador",
+    "generator",
+    "test data"
+   ],
+   "name": {
+    "en": "Company Generator",
+    "pt": "Gerador de Empresas",
+    "es": "Generador de Empresas",
+    "fr": "Générateur d'entreprises"
+   },
+   "description": {
+    "en": "Generate fake companies with valid CNPJ, state registration, address and contacts.",
+    "pt": "Gere empresas fictícias com CNPJ e inscrição estadual válidos, endereço e contatos.",
+    "es": "Genera empresas ficticias con CNPJ e inscripción estatal válidos, dirección y contactos.",
+    "fr": "Générez des entreprises fictives avec CNPJ et inscription d'État valides, adresse et contacts."
+   }
+  },
+  {
+   "id": "resume-generator",
+   "category": "generators",
+   "tags": [
+    "curriculo",
+    "resume",
+    "cv",
+    "fake",
+    "gerador",
+    "generator",
+    "test data"
+   ],
+   "name": {
+    "en": "Resume Generator",
+    "pt": "Gerador de Currículo",
+    "es": "Generador de Currículum",
+    "fr": "Générateur de CV"
+   },
+   "description": {
+    "en": "Generate a fictional resume (profile, experience, education, skills) to use as sample content.",
+    "pt": "Gere um currículo fictício (perfil, experiência, formação, habilidades) para usar como conteúdo de exemplo.",
+    "es": "Genera un currículum ficticio (perfil, experiencia, formación, habilidades) para usar como contenido de ejemplo.",
+    "fr": "Générez un CV fictif (profil, expérience, formation, compétences) comme contenu exemple."
+   }
+  },
+  {
+   "id": "name-generator",
+   "category": "generators",
+   "tags": [
+    "nome",
+    "name",
+    "generator",
+    "gerador",
+    "fake",
+    "sobrenome",
+    "surname"
+   ],
+   "name": {
+    "en": "Name Generator",
+    "pt": "Gerador de Nomes",
+    "es": "Generador de Nombres",
+    "fr": "Générateur de noms"
+   },
+   "description": {
+    "en": "Generate random Brazilian full names, by gender and number of surnames.",
+    "pt": "Gere nomes completos brasileiros aleatórios, por gênero e quantidade de sobrenomes.",
+    "es": "Genera nombres completos brasileños aleatorios, por género y cantidad de apellidos.",
+    "fr": "Générez des noms complets brésiliens aléatoires, par genre et nombre de noms de famille."
+   }
+  },
+  {
+   "id": "nickname-generator",
+   "category": "generators",
+   "tags": [
+    "nick",
+    "nickname",
+    "username",
+    "gamer",
+    "apelido",
+    "gerador",
+    "generator",
+    "leet"
+   ],
+   "name": {
+    "en": "Nickname Generator",
+    "pt": "Gerador de Nicks",
+    "es": "Generador de Nicks",
+    "fr": "Générateur de pseudos"
+   },
+   "description": {
+    "en": "Generate gamer-style nicknames and usernames, with numbers and leet speak.",
+    "pt": "Gere nicks e nomes de usuário no estilo gamer, com números e leet speak.",
+    "es": "Genera nicks y nombres de usuario estilo gamer, con números y leet speak.",
+    "fr": "Générez des pseudos et noms d'utilisateur style gamer, avec chiffres et leet speak."
+   }
+  },
+  {
+   "id": "vehicle-generator",
+   "category": "generators",
+   "tags": [
+    "veiculo",
+    "vehicle",
+    "carro",
+    "car",
+    "placa",
+    "plate",
+    "chassi",
+    "vin",
+    "renavam",
+    "gerador",
+    "generator"
+   ],
+   "name": {
+    "en": "Vehicle Generator",
+    "pt": "Gerador de Veículos",
+    "es": "Generador de Vehículos",
+    "fr": "Générateur de véhicules"
+   },
+   "description": {
+    "en": "Generate fake vehicles with plate, RENAVAM and a VIN with a valid check digit.",
+    "pt": "Gere veículos fictícios com placa, RENAVAM e chassi com dígito verificador válido.",
+    "es": "Genera vehículos ficticios con placa, RENAVAM y VIN con dígito verificador válido.",
+    "fr": "Générez des véhicules fictifs avec plaque, RENAVAM et VIN avec chiffre de contrôle valide."
+   }
+  },
+  {
+   "id": "license-plate-generator",
+   "category": "generators",
+   "tags": [
+    "placa",
+    "plate",
+    "license plate",
+    "mercosul",
+    "mercosur",
+    "veiculo",
+    "gerador",
+    "generator"
+   ],
+   "name": {
+    "en": "License Plate Generator",
+    "pt": "Gerador de Placa de Veículos",
+    "es": "Generador de Placas de Vehículos",
+    "fr": "Générateur de plaques d'immatriculation"
+   },
+   "description": {
+    "en": "Generate Brazilian license plates in the Mercosur (ABC1D23) and legacy (ABC-1234) formats.",
+    "pt": "Gere placas brasileiras no padrão Mercosul (ABC1D23) e no antigo (ABC-1234).",
+    "es": "Genera placas brasileñas en formato Mercosur (ABC1D23) y antiguo (ABC-1234).",
+    "fr": "Générez des plaques brésiliennes au format Mercosur (ABC1D23) et ancien (ABC-1234)."
+   }
+  },
+  {
+   "id": "password-generator",
+   "category": "generators",
+   "tags": [
+    "password",
+    "senha",
+    "secure",
+    "random",
+    "entropy",
+    "gerador",
+    "generator"
+   ],
+   "name": {
+    "en": "Password Generator",
+    "pt": "Gerador de Senha",
+    "es": "Generador de Contraseñas",
+    "fr": "Générateur de mots de passe"
+   },
+   "description": {
+    "en": "Generate strong random passwords with the browser’s cryptographic random source.",
+    "pt": "Gere senhas fortes e aleatórias com a fonte criptográfica do navegador.",
+    "es": "Genera contraseñas fuertes y aleatorias con la fuente criptográfica del navegador.",
+    "fr": "Générez des mots de passe forts et aléatoires avec la source cryptographique du navigateur."
+   }
+  },
+  {
+   "id": "random-number-generator",
+   "category": "generators",
+   "tags": [
+    "random",
+    "aleatorio",
+    "number",
+    "numero",
+    "dice",
+    "range",
+    "gerador",
+    "generator"
+   ],
+   "name": {
+    "en": "Random Number Generator",
+    "pt": "Gerador de Números Aleatórios",
+    "es": "Generador de Números Aleatorios",
+    "fr": "Générateur de nombres aléatoires"
+   },
+   "description": {
+    "en": "Generate random integers or decimals within a range, with or without repetition.",
+    "pt": "Gere inteiros ou decimais aleatórios em um intervalo, com ou sem repetição.",
+    "es": "Genera enteros o decimales aleatorios en un rango, con o sin repetición.",
+    "fr": "Générez des entiers ou décimaux aléatoires dans une plage, avec ou sans répétition."
+   }
+  },
+  {
+   "id": "number-draw",
+   "category": "generators",
+   "tags": [
+    "sorteio",
+    "sorteador",
+    "draw",
+    "raffle",
+    "lottery",
+    "loteria",
+    "numbers",
+    "unique"
+   ],
+   "name": {
+    "en": "Number Draw",
+    "pt": "Sorteador de Números",
+    "es": "Sorteador de Números",
+    "fr": "Tirage de nombres"
+   },
+   "description": {
+    "en": "Draw unique numbers from a range, like a raffle or a lottery ticket.",
+    "pt": "Sorteie números únicos de um intervalo, como em um sorteio ou aposta de loteria.",
+    "es": "Sortea números únicos de un rango, como en un sorteo o una apuesta de lotería.",
+    "fr": "Tirez des nombres uniques dans une plage, comme pour une tombola ou un ticket de loterie."
+   }
+  },
+  {
+   "id": "lorem-ipsum-generator",
+   "category": "generators",
+   "tags": [
+    "lorem",
+    "ipsum",
+    "placeholder",
+    "dummy text",
+    "texto",
+    "gerador",
+    "generator",
+    "filler"
+   ],
+   "name": {
+    "en": "Lorem Ipsum Generator",
+    "pt": "Gerador de Lorem Ipsum",
+    "es": "Generador de Lorem Ipsum",
+    "fr": "Générateur de Lorem Ipsum"
+   },
+   "description": {
+    "en": "Generate placeholder text as paragraphs, sentences or words, optionally wrapped in HTML.",
+    "pt": "Gere texto de preenchimento em parágrafos, frases ou palavras, opcionalmente em HTML.",
+    "es": "Genera texto de relleno en párrafos, frases o palabras, opcionalmente en HTML.",
+    "fr": "Générez du texte factice en paragraphes, phrases ou mots, éventuellement en HTML."
+   }
+  },
+  {
+   "id": "image-generator",
+   "category": "generators",
+   "tags": [
+    "image",
+    "imagem",
+    "placeholder",
+    "png",
+    "jpeg",
+    "webp",
+    "canvas",
+    "dummy",
+    "gerador",
+    "generator"
+   ],
+   "name": {
+    "en": "Image Generator",
+    "pt": "Gerador de Imagem",
+    "es": "Generador de Imágenes",
+    "fr": "Générateur d'images"
+   },
+   "description": {
+    "en": "Create placeholder images of any size and color and download them as PNG, JPEG or WebP.",
+    "pt": "Crie imagens de preenchimento de qualquer tamanho e cor e baixe em PNG, JPEG ou WebP.",
+    "es": "Crea imágenes de relleno de cualquier tamaño y color y descárgalas en PNG, JPEG o WebP.",
+    "fr": "Créez des images d'espace réservé de toute taille et couleur et téléchargez-les en PNG, JPEG ou WebP."
+   }
+  },
+  {
+   "id": "fancy-letters-generator",
+   "category": "generators",
+   "tags": [
+    "letras",
+    "fancy",
+    "unicode",
+    "fonts",
+    "bold",
+    "italic",
+    "cursive",
+    "bio",
+    "instagram",
+    "diferentes"
+   ],
+   "name": {
+    "en": "Fancy Letters Generator",
+    "pt": "Gerador de Letras Diferentes",
+    "es": "Generador de Letras Diferentes",
+    "fr": "Générateur de lettres originales"
+   },
+   "description": {
+    "en": "Turn your text into dozens of Unicode letter styles you can paste anywhere.",
+    "pt": "Transforme seu texto em dezenas de estilos de letras Unicode para colar em qualquer lugar.",
+    "es": "Convierte tu texto en decenas de estilos de letras Unicode para pegar en cualquier lugar.",
+    "fr": "Transformez votre texte en dizaines de styles de lettres Unicode à coller partout."
+   }
+  },
+  {
+   "id": "custom-letters",
+   "category": "text",
+   "tags": [
+    "letras",
+    "personalizadas",
+    "custom",
+    "unicode",
+    "underline",
+    "strikethrough",
+    "sublinhado",
+    "tachado"
+   ],
+   "name": {
+    "en": "Custom Letters",
+    "pt": "Letras Personalizadas",
+    "es": "Letras Personalizadas",
+    "fr": "Lettres personnalisées"
+   },
+   "description": {
+    "en": "Pick a letter style and add underline, strikethrough or other decorations to your text.",
+    "pt": "Escolha um estilo de letra e adicione sublinhado, tachado ou outras decorações ao texto.",
+    "es": "Elige un estilo de letra y añade subrayado, tachado u otras decoraciones al texto.",
+    "fr": "Choisissez un style de lettres et ajoutez soulignement, barré ou autres décorations."
+   }
+  },
+  {
+   "id": "symbols-to-copy",
+   "category": "text",
+   "tags": [
+    "symbols",
+    "simbolos",
+    "unicode",
+    "emoji",
+    "arrows",
+    "setas",
+    "copy",
+    "copiar",
+    "special characters"
+   ],
+   "name": {
+    "en": "Symbols to Copy",
+    "pt": "Símbolos para Copiar",
+    "es": "Símbolos para Copiar",
+    "fr": "Symboles à copier"
+   },
+   "description": {
+    "en": "Click symbols (arrows, stars, hearts, math, currency…) to build a text and copy it.",
+    "pt": "Clique em símbolos (setas, estrelas, corações, matemática, moedas…) para montar um texto e copiar.",
+    "es": "Haz clic en símbolos (flechas, estrellas, corazones, matemáticas, monedas…) para armar un texto y copiarlo.",
+    "fr": "Cliquez sur des symboles (flèches, étoiles, cœurs, maths, devises…) pour composer un texte et le copier."
+   }
+  },
+  {
+   "id": "spell-checker",
+   "category": "text",
+   "tags": [
+    "spell",
+    "ortografia",
+    "corretor",
+    "ortografico",
+    "grammar",
+    "typos",
+    "dictionary"
+   ],
+   "name": {
+    "en": "Spell Checker",
+    "pt": "Corretor Ortográfico",
+    "es": "Corrector Ortográfico",
+    "fr": "Correcteur orthographique"
+   },
+   "description": {
+    "en": "Check spelling in Portuguese, English, Spanish or French using your browser’s built-in dictionary.",
+    "pt": "Verifique a ortografia em português, inglês, espanhol ou francês com o dicionário do seu navegador.",
+    "es": "Revisa la ortografía en portugués, inglés, español o francés con el diccionario de tu navegador.",
+    "fr": "Vérifiez l'orthographe en portugais, anglais, espagnol ou français avec le dictionnaire de votre navigateur."
+   }
+  },
+  {
+   "id": "alphabetical-sort",
+   "category": "text",
+   "tags": [
+    "sort",
+    "ordenar",
+    "alfabetica",
+    "alphabetical",
+    "order",
+    "a-z",
+    "list",
+    "lista",
+    "duplicates"
+   ],
+   "name": {
+    "en": "Alphabetical Order",
+    "pt": "Colocar em Ordem Alfabética",
+    "es": "Ordenar Alfabéticamente",
+    "fr": "Tri alphabétique"
+   },
+   "description": {
+    "en": "Sort lines or words alphabetically (accent-aware), with numeric order and duplicate removal.",
+    "pt": "Ordene linhas ou palavras alfabeticamente (respeitando acentos), com ordem numérica e remoção de duplicados.",
+    "es": "Ordena líneas o palabras alfabéticamente (con acentos), con orden numérico y eliminación de duplicados.",
+    "fr": "Triez des lignes ou des mots par ordre alphabétique (avec accents), ordre numérique et suppression des doublons."
+   }
+  },
+  {
+   "id": "character-counter",
+   "category": "text",
+   "tags": [
+    "count",
+    "contador",
+    "characters",
+    "caracteres",
+    "words",
+    "palavras",
+    "bytes",
+    "length",
+    "reading time"
+   ],
+   "name": {
+    "en": "Character Counter",
+    "pt": "Contador de Caracteres",
+    "es": "Contador de Caracteres",
+    "fr": "Compteur de caractères"
+   },
+   "description": {
+    "en": "Count characters, words, lines, sentences, paragraphs and bytes, and estimate reading time.",
+    "pt": "Conte caracteres, palavras, linhas, frases, parágrafos e bytes, e estime o tempo de leitura.",
+    "es": "Cuenta caracteres, palabras, líneas, frases, párrafos y bytes, y estima el tiempo de lectura.",
+    "fr": "Comptez caractères, mots, lignes, phrases, paragraphes et octets, et estimez le temps de lecture."
+   }
+  },
+  {
+   "id": "word-occurrence-counter",
+   "category": "text",
+   "tags": [
+    "occurrences",
+    "ocorrencias",
+    "frequency",
+    "frequencia",
+    "word count",
+    "palavra",
+    "repeated",
+    "search"
+   ],
+   "name": {
+    "en": "Word Occurrence Counter",
+    "pt": "Contador de Ocorrência de Palavra",
+    "es": "Contador de Ocurrencias de Palabras",
+    "fr": "Compteur d'occurrences de mots"
+   },
+   "description": {
+    "en": "Find how many times each word appears in a text, or count a specific word or phrase.",
+    "pt": "Veja quantas vezes cada palavra aparece em um texto, ou conte uma palavra ou frase específica.",
+    "es": "Descubre cuántas veces aparece cada palabra en un texto, o cuenta una palabra o frase concreta.",
+    "fr": "Voyez combien de fois chaque mot apparaît dans un texte, ou comptez un mot ou une phrase précise."
+   }
+  },
+  {
+   "id": "text-to-html",
+   "category": "text",
+   "tags": [
+    "html",
+    "text to html",
+    "texto",
+    "converter",
+    "escape",
+    "entities",
+    "paragraph",
+    "br"
+   ],
+   "name": {
+    "en": "Convert Text to HTML",
+    "pt": "Converter Texto para HTML",
+    "es": "Convertir Texto a HTML",
+    "fr": "Convertir un texte en HTML"
+   },
+   "description": {
+    "en": "Escape text for HTML and wrap it in paragraphs or line breaks, with optional numeric entities.",
+    "pt": "Escape o texto para HTML e envolva em parágrafos ou quebras de linha, com entidades numéricas opcionais.",
+    "es": "Escapa el texto para HTML y envuélvelo en párrafos o saltos de línea, con entidades numéricas opcionales.",
+    "fr": "Échappez le texte pour HTML et enveloppez-le en paragraphes ou sauts de ligne, avec entités numériques facultatives."
+   }
+  },
+  {
+   "id": "text-cutter",
+   "category": "text",
+   "tags": [
+    "cut",
+    "cortar",
+    "substring",
+    "trim",
+    "slice",
+    "first",
+    "last",
+    "characters"
+   ],
+   "name": {
+    "en": "Cut Text",
+    "pt": "Cortar Textos",
+    "es": "Cortar Textos",
+    "fr": "Couper du texte"
+   },
+   "description": {
+    "en": "Keep the first or last characters, a range, or what comes before or after a marker.",
+    "pt": "Mantenha os primeiros ou últimos caracteres, um intervalo, ou o que vem antes ou depois de um marcador.",
+    "es": "Conserva los primeros o últimos caracteres, un rango, o lo que va antes o después de un marcador.",
+    "fr": "Gardez les premiers ou derniers caractères, une plage, ou ce qui précède ou suit un marqueur."
+   }
+  },
+  {
+   "id": "string-splitter",
+   "category": "text",
+   "tags": [
+    "split",
+    "dividir",
+    "separator",
+    "delimiter",
+    "explode",
+    "regex",
+    "csv",
+    "chunks"
+   ],
+   "name": {
+    "en": "Split String",
+    "pt": "Dividir String",
+    "es": "Dividir Cadena",
+    "fr": "Diviser une chaîne"
+   },
+   "description": {
+    "en": "Split text by a separator or a regular expression, or into chunks of N characters.",
+    "pt": "Divida o texto por um separador ou expressão regular, ou em blocos de N caracteres.",
+    "es": "Divide el texto por un separador o expresión regular, o en bloques de N caracteres.",
+    "fr": "Découpez le texte par séparateur ou expression régulière, ou en blocs de N caractères."
+   }
+  },
+  {
+   "id": "character-info",
+   "category": "text",
+   "tags": [
+    "unicode",
+    "code point",
+    "utf-8",
+    "utf-16",
+    "ascii",
+    "character",
+    "caractere",
+    "entity",
+    "escape"
+   ],
+   "name": {
+    "en": "Character Information",
+    "pt": "Informações de Caracter",
+    "es": "Información de Caracteres",
+    "fr": "Informations sur les caractères"
+   },
+   "description": {
+    "en": "See the Unicode code point, UTF-8 and UTF-16 bytes, HTML entity and JavaScript escape of each character.",
+    "pt": "Veja o code point Unicode, bytes UTF-8 e UTF-16, entidade HTML e escape JavaScript de cada caractere.",
+    "es": "Consulta el punto de código Unicode, bytes UTF-8 y UTF-16, entidad HTML y escape JavaScript de cada carácter.",
+    "fr": "Consultez le point de code Unicode, les octets UTF-8 et UTF-16, l'entité HTML et l'échappement JavaScript de chaque caractère."
+   }
+  },
+  {
+   "id": "text-reverser",
+   "category": "text",
+   "tags": [
+    "reverse",
+    "inverter",
+    "mirror",
+    "backwards",
+    "palindrome",
+    "text"
+   ],
+   "name": {
+    "en": "Reverse Text",
+    "pt": "Inverter Texto",
+    "es": "Invertir Texto",
+    "fr": "Inverser le texte"
+   },
+   "description": {
+    "en": "Reverse the characters, the order of words, the letters of each word or the order of lines.",
+    "pt": "Inverta os caracteres, a ordem das palavras, as letras de cada palavra ou a ordem das linhas.",
+    "es": "Invierte los caracteres, el orden de las palabras, las letras de cada palabra o el orden de las líneas.",
+    "fr": "Inversez les caractères, l'ordre des mots, les lettres de chaque mot ou l'ordre des lignes."
+   }
+  },
+  {
+   "id": "case-converter",
+   "category": "text",
+   "tags": [
+    "case",
+    "maiusculas",
+    "minusculas",
+    "uppercase",
+    "lowercase",
+    "camelcase",
+    "snake_case",
+    "kebab-case",
+    "title case"
+   ],
+   "name": {
+    "en": "Uppercase and Lowercase",
+    "pt": "Maiúsculas e Minúsculas",
+    "es": "Mayúsculas y Minúsculas",
+    "fr": "Majuscules et minuscules"
+   },
+   "description": {
+    "en": "Convert text to upper, lower, title or sentence case, and to camelCase, snake_case and more.",
+    "pt": "Converta texto para maiúsculas, minúsculas, título ou frase, e para camelCase, snake_case e outros.",
+    "es": "Convierte texto a mayúsculas, minúsculas, título o frase, y a camelCase, snake_case y más.",
+    "fr": "Convertissez le texte en majuscules, minuscules, titre ou phrase, et en camelCase, snake_case, etc."
+   }
+  },
+  {
+   "id": "number-to-words",
+   "category": "text",
+   "tags": [
+    "extenso",
+    "number to words",
+    "numero",
+    "currency",
+    "reais",
+    "cheque",
+    "spell number",
+    "written"
+   ],
+   "name": {
+    "en": "Number in Words",
+    "pt": "Número por Extenso",
+    "es": "Número en Letras",
+    "fr": "Nombre en lettres"
+   },
+   "description": {
+    "en": "Write numbers and amounts of money out in words, in Portuguese or English.",
+    "pt": "Escreva números e valores em reais por extenso, em português ou inglês.",
+    "es": "Escribe números e importes de dinero en palabras, en portugués o inglés.",
+    "fr": "Écrivez des nombres et des montants en toutes lettres, en portugais ou en anglais."
+   }
+  },
+  {
+   "id": "remove-accents",
+   "category": "text",
+   "tags": [
+    "accents",
+    "acentos",
+    "diacritics",
+    "normalize",
+    "slug",
+    "ascii",
+    "remover"
+   ],
+   "name": {
+    "en": "Remove Accents",
+    "pt": "Remover Acentos do Texto",
+    "es": "Quitar Acentos del Texto",
+    "fr": "Supprimer les accents"
+   },
+   "description": {
+    "en": "Strip accents and diacritics from text (ação → acao), optionally dropping special characters.",
+    "pt": "Remova acentos e diacríticos do texto (ação → acao), opcionalmente descartando caracteres especiais.",
+    "es": "Quita acentos y diacríticos del texto (ação → acao), opcionalmente descartando caracteres especiales.",
+    "fr": "Supprimez accents et diacritiques du texte (ação → acao), en retirant éventuellement les caractères spéciaux."
+   }
+  },
+  {
+   "id": "replace-newlines",
+   "category": "text",
+   "tags": [
+    "newline",
+    "line break",
+    "quebra de linha",
+    "\\n",
+    "crlf",
+    "replace",
+    "trocar",
+    "join lines"
+   ],
+   "name": {
+    "en": "Remove or Replace \\n",
+    "pt": "Remover ou Trocar \\n",
+    "es": "Quitar o Reemplazar \\n",
+    "fr": "Supprimer ou remplacer \\n"
+   },
+   "description": {
+    "en": "Remove line breaks, replace them with another text, or turn a delimiter into line breaks.",
+    "pt": "Remova quebras de linha, troque por outro texto, ou transforme um delimitador em quebras de linha.",
+    "es": "Quita saltos de línea, reemplázalos por otro texto, o convierte un delimitador en saltos de línea.",
+    "fr": "Supprimez les sauts de ligne, remplacez-les par un autre texte, ou transformez un délimiteur en sauts de ligne."
+   }
+  },
+  {
+   "id": "invisible-characters",
+   "category": "text",
+   "tags": [
+    "invisible",
+    "zero width",
+    "zwsp",
+    "nbsp",
+    "bom",
+    "unicode",
+    "homoglyph",
+    "bidi",
+    "caracteres invisiveis",
+    "whitespace"
+   ],
+   "name": {
+    "en": "Invisible Character Detector",
+    "pt": "Detector de Caracteres Invisíveis",
+    "es": "Detector de Caracteres Invisibles",
+    "fr": "Détecteur de caractères invisibles"
+   },
+   "description": {
+    "en": "Find zero-width spaces, odd blanks, direction marks, control characters and look-alike letters, and clean them.",
+    "pt": "Encontre espaços de largura zero, brancos estranhos, marcas de direção, caracteres de controle e letras parecidas, e limpe-os.",
+    "es": "Encuentra espacios de ancho cero, blancos extraños, marcas de dirección, caracteres de control y letras parecidas, y límpialos.",
+    "fr": "Trouvez espaces de largeur nulle, blancs étranges, marques de direction, caractères de contrôle et lettres sosies, et nettoyez-les."
+   }
+  },
+  {
+   "id": "online-calculator",
+   "category": "math",
+   "tags": [
+    "calculator",
+    "calculadora",
+    "scientific",
+    "cientifica",
+    "expression",
+    "sin",
+    "cos",
+    "sqrt",
+    "math"
+   ],
+   "name": {
+    "en": "Online Calculator",
+    "pt": "Calculadora Online",
+    "es": "Calculadora Online",
+    "fr": "Calculatrice en ligne"
+   },
+   "description": {
+    "en": "A scientific calculator that evaluates whole expressions: powers, roots, trigonometry, logarithms and factorials.",
+    "pt": "Uma calculadora científica que resolve expressões inteiras: potências, raízes, trigonometria, logaritmos e fatoriais.",
+    "es": "Una calculadora científica que resuelve expresiones completas: potencias, raíces, trigonometría, logaritmos y factoriales.",
+    "fr": "Une calculatrice scientifique qui évalue des expressions entières : puissances, racines, trigonométrie, logarithmes et factorielles."
+   }
+  },
+  {
+   "id": "percentage-calculator",
+   "category": "math",
+   "tags": [
+    "percentage",
+    "porcentagem",
+    "percent",
+    "%",
+    "discount",
+    "desconto",
+    "increase",
+    "acrescimo",
+    "variation"
+   ],
+   "name": {
+    "en": "Percentage Calculator",
+    "pt": "Porcentagem",
+    "es": "Porcentaje",
+    "fr": "Pourcentage"
+   },
+   "description": {
+    "en": "Calculate a percentage of a value, what percent one number is of another, increases, discounts and variation.",
+    "pt": "Calcule porcentagem de um valor, quanto um número representa de outro, acréscimos, descontos e variação.",
+    "es": "Calcula el porcentaje de un valor, qué porcentaje es un número de otro, aumentos, descuentos y variación.",
+    "fr": "Calculez le pourcentage d'une valeur, ce qu'un nombre représente d'un autre, hausses, remises et variation."
+   }
+  },
+  {
+   "id": "rule-of-three",
+   "category": "math",
+   "tags": [
+    "rule of three",
+    "regra de tres",
+    "proportion",
+    "proporcao",
+    "direct",
+    "inverse",
+    "direta",
+    "inversa"
+   ],
+   "name": {
+    "en": "Simple Rule of Three",
+    "pt": "Regra de 3 Simples",
+    "es": "Regla de Tres Simple",
+    "fr": "Règle de trois simple"
+   },
+   "description": {
+    "en": "Solve direct and inverse proportions: if A corresponds to B, what corresponds to C?",
+    "pt": "Resolva proporções diretas e inversas: se A corresponde a B, o que corresponde a C?",
+    "es": "Resuelve proporciones directas e inversas: si A corresponde a B, ¿a qué corresponde C?",
+    "fr": "Résolvez des proportions directes et inverses : si A correspond à B, à quoi correspond C ?"
+   }
+  },
+  {
+   "id": "division-remainder",
+   "category": "math",
+   "tags": [
+    "remainder",
+    "resto",
+    "modulo",
+    "mod",
+    "division",
+    "divisao",
+    "quotient",
+    "quociente"
+   ],
+   "name": {
+    "en": "Division Remainder",
+    "pt": "Resto da Divisão",
+    "es": "Resto de la División",
+    "fr": "Reste de la division"
+   },
+   "description": {
+    "en": "Get the quotient, remainder and modulo of a division.",
+    "pt": "Obtenha o quociente, o resto e o módulo de uma divisão.",
+    "es": "Obtén el cociente, el resto y el módulo de una división.",
+    "fr": "Obtenez le quotient, le reste et le modulo d'une division."
+   }
+  },
+  {
+   "id": "gcd-calculator",
+   "category": "math",
+   "tags": [
+    "gcd",
+    "mdc",
+    "greatest common divisor",
+    "maximo divisor comum",
+    "euclid",
+    "euclides"
+   ],
+   "name": {
+    "en": "GCD (Greatest Common Divisor)",
+    "pt": "MDC (Máximo Divisor Comum)",
+    "es": "MCD (Máximo Común Divisor)",
+    "fr": "PGCD (Plus Grand Commun Diviseur)"
+   },
+   "description": {
+    "en": "Find the greatest common divisor of two or more numbers, with the Euclidean steps.",
+    "pt": "Calcule o máximo divisor comum de dois ou mais números, com os passos de Euclides.",
+    "es": "Calcula el máximo común divisor de dos o más números, con los pasos de Euclides.",
+    "fr": "Calculez le plus grand commun diviseur de deux nombres ou plus, avec les étapes d'Euclide."
+   }
+  },
+  {
+   "id": "lcm-calculator",
+   "category": "math",
+   "tags": [
+    "lcm",
+    "mmc",
+    "least common multiple",
+    "minimo multiplo comum",
+    "multiple"
+   ],
+   "name": {
+    "en": "LCM (Least Common Multiple)",
+    "pt": "MMC (Mínimo Múltiplo Comum)",
+    "es": "MCM (Mínimo Común Múltiplo)",
+    "fr": "PPCM (Plus Petit Commun Multiple)"
+   },
+   "description": {
+    "en": "Find the least common multiple of two or more numbers.",
+    "pt": "Calcule o mínimo múltiplo comum de dois ou mais números.",
+    "es": "Calcula el mínimo común múltiplo de dos o más números.",
+    "fr": "Calculez le plus petit commun multiple de deux nombres ou plus."
+   }
+  },
+  {
+   "id": "factorize-number",
+   "category": "math",
+   "tags": [
+    "factor",
+    "fatorar",
+    "prime",
+    "primo",
+    "divisors",
+    "divisores",
+    "factorization",
+    "fatoracao"
+   ],
+   "name": {
+    "en": "Factor a Number",
+    "pt": "Fatorar Número",
+    "es": "Factorizar Número",
+    "fr": "Factoriser un nombre"
+   },
+   "description": {
+    "en": "Break a number into prime factors, check whether it is prime and list all its divisors.",
+    "pt": "Decomponha um número em fatores primos, veja se é primo e liste todos os seus divisores.",
+    "es": "Descompón un número en factores primos, comprueba si es primo y lista todos sus divisores.",
+    "fr": "Décomposez un nombre en facteurs premiers, vérifiez s’il est premier et listez tous ses diviseurs."
+   }
+  },
+  {
+   "id": "roman-numerals",
+   "category": "math",
+   "tags": [
+    "roman",
+    "romanos",
+    "numerals",
+    "algarismos",
+    "xiv",
+    "converter"
+   ],
+   "name": {
+    "en": "Roman Numeral Converter",
+    "pt": "Conversor de Números Romanos",
+    "es": "Conversor de Números Romanos",
+    "fr": "Convertisseur de chiffres romains"
+   },
+   "description": {
+    "en": "Convert Arabic numbers to Roman numerals and back, from 1 to 3999.",
+    "pt": "Converta números arábicos em romanos e vice-versa, de 1 a 3999.",
+    "es": "Convierte números arábigos a romanos y viceversa, del 1 al 3999.",
+    "fr": "Convertissez les nombres arabes en chiffres romains et inversement, de 1 à 3999."
+   }
+  },
+  {
+   "id": "area-circle",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "circle",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Circle",
+    "pt": "Área do Círculo",
+    "es": "Área del Círculo",
+    "fr": "Aire d'un cercle"
+   },
+   "description": {
+    "en": "Area and circumference of a circle from its radius.",
+    "pt": "Área e circunferência de um círculo a partir do raio.",
+    "es": "Área y circunferencia de un círculo a partir del radio.",
+    "fr": "Aire et circonférence d'un cercle à partir du rayon."
+   }
+  },
+  {
+   "id": "area-square",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "square",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Square",
+    "pt": "Área do Quadrado",
+    "es": "Área del Cuadrado",
+    "fr": "Aire d'un carré"
+   },
+   "description": {
+    "en": "Area and perimeter of a square from its side.",
+    "pt": "Área e perímetro de um quadrado a partir do lado.",
+    "es": "Área y perímetro de un cuadrado a partir del lado.",
+    "fr": "Aire et périmètre d'un carré à partir du côté."
+   }
+  },
+  {
+   "id": "area-rectangle",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "rectangle",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Rectangle",
+    "pt": "Área do Retângulo",
+    "es": "Área del Rectángulo",
+    "fr": "Aire d'un rectangle"
+   },
+   "description": {
+    "en": "Area and perimeter of a rectangle from base and height.",
+    "pt": "Área e perímetro de um retângulo a partir da base e altura.",
+    "es": "Área y perímetro de un rectángulo a partir de la base y la altura.",
+    "fr": "Aire et périmètre d'un rectangle à partir de la base et de la hauteur."
+   }
+  },
+  {
+   "id": "area-triangle",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "triangle",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Triangle",
+    "pt": "Área do Triângulo",
+    "es": "Área del Triángulo",
+    "fr": "Aire d'un triangle"
+   },
+   "description": {
+    "en": "Area and perimeter of a triangle from its three sides (Heron’s formula).",
+    "pt": "Área e perímetro de um triângulo a partir dos três lados (fórmula de Heron).",
+    "es": "Área y perímetro de un triángulo a partir de sus tres lados (fórmula de Herón).",
+    "fr": "Aire et périmètre d'un triangle à partir de ses trois côtés (formule de Héron)."
+   }
+  },
+  {
+   "id": "area-pentagon",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "pentagon",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Pentagon",
+    "pt": "Área do Pentágono",
+    "es": "Área del Pentágono",
+    "fr": "Aire d'un pentagone"
+   },
+   "description": {
+    "en": "Area and perimeter of a regular pentagon from its side.",
+    "pt": "Área e perímetro de um pentágono regular a partir do lado.",
+    "es": "Área y perímetro de un pentágono regular a partir del lado.",
+    "fr": "Aire et périmètre d'un pentagone régulier à partir du côté."
+   }
+  },
+  {
+   "id": "area-hexagon",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "hexagon",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Hexagon",
+    "pt": "Área do Hexágono",
+    "es": "Área del Hexágono",
+    "fr": "Aire d'un hexagone"
+   },
+   "description": {
+    "en": "Area and perimeter of a regular hexagon from its side.",
+    "pt": "Área e perímetro de um hexágono regular a partir do lado.",
+    "es": "Área y perímetro de un hexágono regular a partir del lado.",
+    "fr": "Aire et périmètre d'un hexagone régulier à partir du côté."
+   }
+  },
+  {
+   "id": "area-regular-polygon",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "regular polygon",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Regular Polygon",
+    "pt": "Área do Polígono Regular",
+    "es": "Área del Polígono Regular",
+    "fr": "Aire d'un polygone régulier"
+   },
+   "description": {
+    "en": "Area and perimeter of any regular polygon from its number of sides and side length.",
+    "pt": "Área e perímetro de qualquer polígono regular a partir do número de lados e do lado.",
+    "es": "Área y perímetro de cualquier polígono regular a partir del número de lados y del lado.",
+    "fr": "Aire et périmètre de tout polygone régulier à partir du nombre de côtés et du côté."
+   }
+  },
+  {
+   "id": "area-rhombus",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "rhombus",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Rhombus",
+    "pt": "Área do Losango",
+    "es": "Área del Rombo",
+    "fr": "Aire d'un losange"
+   },
+   "description": {
+    "en": "Area and perimeter of a rhombus from its diagonals.",
+    "pt": "Área e perímetro de um losango a partir das diagonais.",
+    "es": "Área y perímetro de un rombo a partir de las diagonales.",
+    "fr": "Aire et périmètre d'un losange à partir des diagonales."
+   }
+  },
+  {
+   "id": "area-trapezoid",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "trapezoid",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Trapezoid",
+    "pt": "Área do Trapézio",
+    "es": "Área del Trapecio",
+    "fr": "Aire d'un trapèze"
+   },
+   "description": {
+    "en": "Area of a trapezoid from its bases and height.",
+    "pt": "Área de um trapézio a partir das bases e da altura.",
+    "es": "Área de un trapecio a partir de las bases y la altura.",
+    "fr": "Aire d'un trapèze à partir des bases et de la hauteur."
+   }
+  },
+  {
+   "id": "area-parallelogram",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "parallelogram",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Parallelogram",
+    "pt": "Área do Paralelogramo",
+    "es": "Área del Paralelogramo",
+    "fr": "Aire d'un parallélogramme"
+   },
+   "description": {
+    "en": "Area of a parallelogram from base and height.",
+    "pt": "Área de um paralelogramo a partir da base e da altura.",
+    "es": "Área de un paralelogramo a partir de la base y la altura.",
+    "fr": "Aire d'un parallélogramme à partir de la base et de la hauteur."
+   }
+  },
+  {
+   "id": "area-ellipse",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "ellipse",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of an Ellipse",
+    "pt": "Área da Elipse",
+    "es": "Área de la Elipse",
+    "fr": "Aire d'une ellipse"
+   },
+   "description": {
+    "en": "Area and approximate perimeter of an ellipse from its semi-axes.",
+    "pt": "Área e perímetro aproximado de uma elipse a partir dos semieixos.",
+    "es": "Área y perímetro aproximado de una elipse a partir de los semiejes.",
+    "fr": "Aire et périmètre approché d'une ellipse à partir des demi-axes."
+   }
+  },
+  {
+   "id": "area-annulus",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "annulus",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of an Annulus",
+    "pt": "Área da Coroa Circular",
+    "es": "Área de la Corona Circular",
+    "fr": "Aire d'une couronne circulaire"
+   },
+   "description": {
+    "en": "Area of the ring between two concentric circles.",
+    "pt": "Área do anel entre dois círculos concêntricos.",
+    "es": "Área del anillo entre dos círculos concéntricos.",
+    "fr": "Aire de l'anneau entre deux cercles concentriques."
+   }
+  },
+  {
+   "id": "area-circular-sector",
+   "category": "geometry",
+   "tags": [
+    "area",
+    "área",
+    "geometry",
+    "geometria",
+    "circular sector",
+    "perimeter",
+    "perimetro",
+    "formula"
+   ],
+   "name": {
+    "en": "Area of a Circular Sector",
+    "pt": "Área do Setor Circular",
+    "es": "Área del Sector Circular",
+    "fr": "Aire d'un secteur circulaire"
+   },
+   "description": {
+    "en": "Area and perimeter of a circular sector from radius and angle.",
+    "pt": "Área e perímetro de um setor circular a partir do raio e do ângulo.",
+    "es": "Área y perímetro de un sector circular a partir del radio y del ángulo.",
+    "fr": "Aire et périmètre d'un secteur circulaire à partir du rayon et de l'angle."
+   }
+  },
+  {
+   "id": "days-between-dates",
+   "category": "datetime",
+   "tags": [
+    "dates",
+    "datas",
+    "days between",
+    "dias entre datas",
+    "difference",
+    "diferenca",
+    "business days",
+    "dias uteis",
+    "age"
+   ],
+   "name": {
+    "en": "Days Between Dates",
+    "pt": "Contador de Dias entre Datas",
+    "es": "Contador de Días entre Fechas",
+    "fr": "Jours entre deux dates"
+   },
+   "description": {
+    "en": "Count the days, weeks, months, years and business days between two dates.",
+    "pt": "Conte os dias, semanas, meses, anos e dias úteis entre duas datas.",
+    "es": "Cuenta los días, semanas, meses, años y días hábiles entre dos fechas.",
+    "fr": "Comptez les jours, semaines, mois, années et jours ouvrés entre deux dates."
+   }
+  },
+  {
+   "id": "add-days-to-date",
+   "category": "datetime",
+   "tags": [
+    "add",
+    "somar",
+    "days",
+    "dias",
+    "date",
+    "data",
+    "deadline",
+    "prazo",
+    "future"
+   ],
+   "name": {
+    "en": "Add Days to a Date",
+    "pt": "Somar Dias em Datas",
+    "es": "Sumar Días a una Fecha",
+    "fr": "Ajouter des jours à une date"
+   },
+   "description": {
+    "en": "Add days, weeks, months or years to a date and see the resulting day of the week.",
+    "pt": "Some dias, semanas, meses ou anos a uma data e veja o dia da semana resultante.",
+    "es": "Suma días, semanas, meses o años a una fecha y consulta el día de la semana resultante.",
+    "fr": "Ajoutez des jours, semaines, mois ou années à une date et voyez le jour de la semaine obtenu."
+   }
+  },
+  {
+   "id": "subtract-days-from-date",
+   "category": "datetime",
+   "tags": [
+    "subtract",
+    "subtrair",
+    "days",
+    "dias",
+    "date",
+    "data",
+    "ago",
+    "atras",
+    "past"
+   ],
+   "name": {
+    "en": "Subtract Days from a Date",
+    "pt": "Subtrair Dias em Datas",
+    "es": "Restar Días a una Fecha",
+    "fr": "Soustraire des jours d'une date"
+   },
+   "description": {
+    "en": "Subtract days, weeks, months or years from a date and see the resulting day of the week.",
+    "pt": "Subtraia dias, semanas, meses ou anos de uma data e veja o dia da semana resultante.",
+    "es": "Resta días, semanas, meses o años a una fecha y consulta el día de la semana resultante.",
+    "fr": "Soustrayez des jours, semaines, mois ou années d'une date et voyez le jour de la semaine obtenu."
+   }
+  },
+  {
+   "id": "business-days",
+   "category": "datetime",
+   "tags": [
+    "business days",
+    "working days",
+    "dias uteis",
+    "weekdays",
+    "holidays",
+    "feriados",
+    "brazil"
+   ],
+   "name": {
+    "en": "Business Days Calculator",
+    "pt": "Calculadora de Dias Úteis",
+    "es": "Calculadora de Días Hábiles",
+    "fr": "Calculateur de jours ouvrés"
+   },
+   "description": {
+    "en": "Count business days between two dates, skipping weekends and Brazilian national holidays.",
+    "pt": "Conte os dias úteis entre duas datas, ignorando fins de semana e feriados nacionais do Brasil.",
+    "es": "Cuenta los días hábiles entre dos fechas, omitiendo fines de semana y festivos nacionales de Brasil.",
+    "fr": "Comptez les jours ouvrés entre deux dates, hors week-ends et jours fériés nationaux brésiliens."
+   }
+  },
+  {
+   "id": "add-business-days",
+   "category": "datetime",
+   "tags": [
+    "business days",
+    "working days",
+    "dias uteis",
+    "deadline",
+    "prazo",
+    "add",
+    "somar",
+    "holidays"
+   ],
+   "name": {
+    "en": "Add Business Days",
+    "pt": "Somar Dias Úteis a uma Data",
+    "es": "Sumar Días Hábiles a una Fecha",
+    "fr": "Ajouter des jours ouvrés"
+   },
+   "description": {
+    "en": "Find the date that falls N business days after (or before) a date, skipping weekends and Brazilian national holidays.",
+    "pt": "Descubra a data que cai N dias úteis depois (ou antes) de uma data, ignorando fins de semana e feriados nacionais.",
+    "es": "Encuentra la fecha que cae N días hábiles después (o antes) de una fecha, omitiendo fines de semana y festivos nacionales.",
+    "fr": "Trouvez la date située N jours ouvrés après (ou avant) une date, hors week-ends et jours fériés nationaux."
+   }
+  },
+  {
+   "id": "brazilian-holidays",
+   "category": "datetime",
+   "tags": [
+    "feriados",
+    "holidays",
+    "brazil",
+    "carnaval",
+    "pascoa",
+    "easter",
+    "corpus christi",
+    "calendar"
+   ],
+   "name": {
+    "en": "Brazilian National Holidays",
+    "pt": "Feriados Nacionais do Brasil",
+    "es": "Festivos Nacionales de Brasil",
+    "fr": "Jours fériés nationaux du Brésil"
+   },
+   "description": {
+    "en": "List the national holidays of any year, with Carnival, Good Friday and Corpus Christi computed from Easter.",
+    "pt": "Liste os feriados nacionais de qualquer ano, com Carnaval, Sexta-feira Santa e Corpus Christi calculados a partir da Páscoa.",
+    "es": "Lista los festivos nacionales de cualquier año, con Carnaval, Viernes Santo y Corpus Christi calculados a partir de Pascua.",
+    "fr": "Listez les jours fériés nationaux de n’importe quelle année, avec Carnaval, Vendredi saint et Fête-Dieu calculés à partir de Pâques."
+   }
+  },
+  {
+   "id": "timezone-converter",
+   "category": "datetime",
+   "tags": [
+    "timezone",
+    "time zone",
+    "fuso horario",
+    "utc",
+    "gmt",
+    "dst",
+    "horario de verao",
+    "meeting",
+    "reuniao",
+    "world clock"
+   ],
+   "name": {
+    "en": "Time Zone Converter",
+    "pt": "Conversor de Fuso Horário",
+    "es": "Conversor de Zona Horaria",
+    "fr": "Convertisseur de fuseaux horaires"
+   },
+   "description": {
+    "en": "See one moment in several time zones at once, with UTC offsets, daylight-saving time and day changes.",
+    "pt": "Veja um momento em vários fusos de uma vez, com diferença para UTC, horário de verão e mudança de dia.",
+    "es": "Consulta un momento en varias zonas horarias a la vez, con diferencia UTC, horario de verano y cambio de día.",
+    "fr": "Voyez un instant dans plusieurs fuseaux à la fois, avec décalage UTC, heure d’été et changement de jour."
+   }
+  },
+  {
+   "id": "dns-lookup",
+   "category": "network",
+   "tags": [
+    "dns",
+    "nslookup",
+    "dig",
+    "a",
+    "aaaa",
+    "cname",
+    "mx",
+    "ns",
+    "txt",
+    "domain"
+   ],
+   "name": {
+    "en": "DNS Lookup",
+    "pt": "Consulta DNS",
+    "es": "Consulta DNS",
+    "fr": "Recherche DNS"
+   },
+   "description": {
+    "en": "Query A, AAAA, CNAME, MX, NS and TXT records of a public domain.",
+    "pt": "Consulte registros A, AAAA, CNAME, MX, NS e TXT de um domínio público.",
+    "es": "Consulta registros A, AAAA, CNAME, MX, NS y TXT de un dominio público.",
+    "fr": "Interrogez les enregistrements A, AAAA, CNAME, MX, NS et TXT d’un domaine public."
+   }
+  },
+  {
+   "id": "email-auth-check",
+   "category": "network",
+   "tags": [
+    "spf",
+    "dkim",
+    "dmarc",
+    "email",
+    "deliverability",
+    "spoofing",
+    "mx",
+    "txt",
+    "autenticacao"
+   ],
+   "name": {
+    "en": "Email Authentication Check (SPF, DKIM, DMARC)",
+    "pt": "Verificação de Autenticação de E-mail (SPF, DKIM, DMARC)",
+    "es": "Verificación de Autenticación de Correo (SPF, DKIM, DMARC)",
+    "fr": "Vérification d’authentification e-mail (SPF, DKIM, DMARC)"
+   },
+   "description": {
+    "en": "Check a domain’s SPF, DMARC and DKIM records and get plain-language findings.",
+    "pt": "Verifique os registros SPF, DMARC e DKIM de um domínio e leia os achados em linguagem simples.",
+    "es": "Comprueba los registros SPF, DMARC y DKIM de un dominio y lee los hallazgos en lenguaje sencillo.",
+    "fr": "Vérifiez les enregistrements SPF, DMARC et DKIM d’un domaine et lisez les constats en langage clair."
+   }
+  },
+  {
+   "id": "http-inspector",
+   "category": "network",
+   "tags": [
+    "http",
+    "headers",
+    "redirect",
+    "redirects",
+    "tls",
+    "ssl",
+    "certificate",
+    "certificado",
+    "hsts",
+    "security headers",
+    "curl -I",
+    "status"
+   ],
+   "name": {
+    "en": "HTTP Headers, Redirects & TLS Inspector",
+    "pt": "Inspetor de Cabeçalhos HTTP, Redirects e TLS",
+    "es": "Inspector de Cabeceras HTTP, Redirecciones y TLS",
+    "fr": "Inspecteur d’en-têtes HTTP, redirections et TLS"
+   },
+   "description": {
+    "en": "Follow a URL’s redirect chain and see each response’s status, headers and TLS certificate.",
+    "pt": "Siga a cadeia de redirects de uma URL e veja status, cabeçalhos e certificado TLS de cada resposta.",
+    "es": "Sigue la cadena de redirecciones de una URL y consulta estado, cabeceras y certificado TLS de cada respuesta.",
+    "fr": "Suivez la chaîne de redirections d’une URL et voyez statut, en-têtes et certificat TLS de chaque réponse."
+   }
+  },
+  {
+   "id": "domain-rdap",
+   "category": "network",
+   "tags": [
+    "whois",
+    "rdap",
+    "domain",
+    "dominio",
+    "registrar",
+    "registro.br",
+    "expiry",
+    "expiration",
+    "nameservers",
+    "dnssec",
+    "owner"
+   ],
+   "name": {
+    "en": "Domain Registration Lookup (RDAP / WHOIS)",
+    "pt": "Consulta de Registro de Domínio (RDAP / WHOIS)",
+    "es": "Consulta de Registro de Dominio (RDAP / WHOIS)",
+    "fr": "Consultation d’enregistrement de domaine (RDAP / WHOIS)"
+   },
+   "description": {
+    "en": "See who registered a domain: registrar, status, creation and expiry dates, name servers and DNSSEC.",
+    "pt": "Veja quem registrou um domínio: registrador, status, datas de criação e expiração, servidores de nomes e DNSSEC.",
+    "es": "Consulta quién registró un dominio: registrador, estado, fechas de creación y vencimiento, servidores de nombres y DNSSEC.",
+    "fr": "Voyez qui a enregistré un domaine : bureau d’enregistrement, statut, dates de création et d’expiration, serveurs de noms et DNSSEC."
+   }
+  },
+  {
+   "id": "cep-lookup",
+   "category": "validators",
+   "tags": [
+    "cep",
+    "endereco",
+    "endereço",
+    "address",
+    "postal code",
+    "zip",
+    "correios",
+    "logradouro",
+    "brasilapi",
+    "viacep"
+   ],
+   "name": {
+    "en": "CEP Lookup (Brazilian postal code)",
+    "pt": "Consulta de CEP",
+    "es": "Consulta de CEP (código postal de Brasil)",
+    "fr": "Recherche de CEP (code postal brésilien)"
+   },
+   "description": {
+    "en": "Find the street, neighborhood, city and state of a Brazilian CEP, with IBGE code and coordinates when available.",
+    "pt": "Descubra logradouro, bairro, cidade e UF de um CEP, com código IBGE e coordenadas quando disponíveis.",
+    "es": "Encuentra calle, barrio, ciudad y estado de un CEP brasileño, con código IBGE y coordenadas cuando existan.",
+    "fr": "Trouvez la rue, le quartier, la ville et l’État d’un CEP brésilien, avec le code IBGE et les coordonnées si disponibles."
+   }
+  },
+  {
+   "id": "cnpj-lookup",
+   "category": "validators",
+   "tags": [
+    "cnpj",
+    "empresa",
+    "company",
+    "receita federal",
+    "razao social",
+    "razão social",
+    "cnae",
+    "qsa",
+    "socios",
+    "simples",
+    "mei",
+    "brasilapi"
+   ],
+   "name": {
+    "en": "CNPJ Lookup (company registration)",
+    "pt": "Consulta de CNPJ",
+    "es": "Consulta de CNPJ (registro de empresas de Brasil)",
+    "fr": "Recherche de CNPJ (registre des entreprises brésiliennes)"
+   },
+   "description": {
+    "en": "See the public Receita Federal record of a CNPJ: legal name, status, CNAE activities, address, Simples/MEI and partners.",
+    "pt": "Veja o cadastro público de um CNPJ na Receita Federal: razão social, situação, CNAEs, endereço, Simples/MEI e sócios.",
+    "es": "Consulta el registro público de un CNPJ en la Receita Federal: razón social, situación, CNAE, dirección, Simples/MEI y socios.",
+    "fr": "Consultez la fiche publique d’un CNPJ à la Receita Federal : raison sociale, situation, CNAE, adresse, Simples/MEI et associés."
+   }
+  },
+  {
+   "id": "reverse-dns",
+   "category": "network",
+   "tags": [
+    "ptr",
+    "reverse dns",
+    "rdns",
+    "dns reverso",
+    "ip",
+    "fcrdns",
+    "mail",
+    "dig -x",
+    "nslookup"
+   ],
+   "name": {
+    "en": "Reverse DNS (PTR) Lookup",
+    "pt": "Consulta de DNS Reverso (PTR)",
+    "es": "Consulta de DNS Inverso (PTR)",
+    "fr": "Résolution DNS inverse (PTR)"
+   },
+   "description": {
+    "en": "Find the host name an IP address points back to, and check that it resolves to the same address.",
+    "pt": "Descubra para qual nome um endereço IP aponta e confira se esse nome resolve de volta ao mesmo endereço.",
+    "es": "Descubre a qué nombre apunta una dirección IP y comprueba que ese nombre resuelve de vuelta a la misma dirección.",
+    "fr": "Trouvez le nom vers lequel pointe une adresse IP et vérifiez que ce nom se résout bien vers la même adresse."
+   }
+  },
+  {
+   "id": "llm-token-counter",
+   "category": "ai",
+   "tags": [
+    "tokens",
+    "llm",
+    "claude",
+    "cost",
+    "pricing",
+    "context window",
+    "prompt",
+    "tokenizer",
+    "custo"
+   ],
+   "name": {
+    "en": "LLM Token & Cost Counter",
+    "pt": "Contador de Tokens e Custo de LLM",
+    "es": "Contador de Tokens y Costo de LLM",
+    "fr": "Compteur de tokens et de coût LLM"
+   },
+   "description": {
+    "en": "Estimate the tokens of a prompt and what it costs on each Claude model, or count them exactly with your own API key.",
+    "pt": "Estime os tokens de um prompt e quanto custam em cada modelo Claude, ou conte com exatidão usando a sua chave de API.",
+    "es": "Estima los tokens de un prompt y su costo en cada modelo Claude, o cuéntalos con exactitud con tu propia clave de API.",
+    "fr": "Estimez les tokens d'un prompt et leur coût sur chaque modèle Claude, ou comptez-les exactement avec votre propre clé d'API."
+   }
+  },
+  {
+   "id": "llm-tool-definitions",
+   "category": "ai",
+   "tags": [
+    "function calling",
+    "tool use",
+    "mcp",
+    "openai",
+    "anthropic",
+    "claude",
+    "json schema",
+    "agents",
+    "llm"
+   ],
+   "name": {
+    "en": "LLM Tool Definition Converter",
+    "pt": "Conversor de Definições de Ferramentas para LLM",
+    "es": "Conversor de Definiciones de Herramientas para LLM",
+    "fr": "Convertisseur de définitions d'outils LLM"
+   },
+   "description": {
+    "en": "Convert function/tool definitions between Anthropic, OpenAI, MCP and JSON Schema, and review what makes them hard for a model to use.",
+    "pt": "Converta definições de funções/ferramentas entre Anthropic, OpenAI, MCP e JSON Schema, e revise o que dificulta o uso por um modelo.",
+    "es": "Convierte definiciones de funciones/herramientas entre Anthropic, OpenAI, MCP y JSON Schema, y revisa lo que dificulta su uso por un modelo.",
+    "fr": "Convertissez des définitions de fonctions/outils entre Anthropic, OpenAI, MCP et JSON Schema, et repérez ce qui les rend difficiles à utiliser pour un modèle."
+   }
+  },
+  {
+   "id": "llm-structured-output",
+   "category": "ai",
+   "tags": [
+    "structured output",
+    "json mode",
+    "json schema",
+    "llm",
+    "validate",
+    "response format",
+    "parsing"
+   ],
+   "name": {
+    "en": "LLM Structured Output Validator",
+    "pt": "Validador de Saída Estruturada de LLM",
+    "es": "Validador de Salida Estructurada de LLM",
+    "fr": "Validateur de sortie structurée LLM"
+   },
+   "description": {
+    "en": "Check a model's JSON answer against the schema it was asked to follow, even when it is wrapped in prose or code fences.",
+    "pt": "Confira a resposta JSON de um modelo contra o schema que ele deveria seguir, mesmo quando vem cercada de texto ou blocos de código.",
+    "es": "Comprueba la respuesta JSON de un modelo contra el esquema que debía seguir, aunque venga rodeada de texto o bloques de código.",
+    "fr": "Vérifiez la réponse JSON d'un modèle par rapport au schéma demandé, même entourée de texte ou de blocs de code."
+   }
+  },
+  {
+   "id": "prompt-injection-scanner",
+   "category": "ai",
+   "tags": [
+    "prompt injection",
+    "jailbreak",
+    "llm",
+    "security",
+    "ascii smuggling",
+    "unicode tags",
+    "agents",
+    "rag",
+    "sanitize"
+   ],
+   "name": {
+    "en": "Prompt Injection Scanner",
+    "pt": "Detector de Prompt Injection",
+    "es": "Detector de Prompt Injection",
+    "fr": "Détecteur de prompt injection"
+   },
+   "description": {
+    "en": "Scan text before it reaches an LLM for hidden Unicode text, instruction overrides, exfiltration links and encoded payloads, then sanitize and delimit it.",
+    "pt": "Verifique um texto antes de chegar a um LLM: texto Unicode oculto, sobrescrita de instruções, links de vazamento e payloads codificados; depois limpe e delimite.",
+    "es": "Analiza un texto antes de que llegue a un LLM: texto Unicode oculto, anulación de instrucciones, enlaces de filtración y payloads codificados; luego límpialo y delimítalo.",
+    "fr": "Analysez un texte avant qu'il n'atteigne un LLM : texte Unicode caché, contournement d'instructions, liens d'exfiltration et charges encodées, puis nettoyez-le et délimitez-le."
+   }
+  }
+ ]
+}

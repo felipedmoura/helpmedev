@@ -1,0 +1,24 @@
+{
+  "name": "@helpmedev/search-eval",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Retrieval benchmark for HelpMeDev's tool search (ADR 0026): compares the site's lexical search, BM25 and embedding models on queries in four languages.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "search": "node src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@helpmedev/core": "file:../core",
+    "@huggingface/transformers": "4.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "~6.0.3"
+  }
+}

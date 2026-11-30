@@ -1,0 +1,349 @@
+{
+  "dataset": "tool-search-keywords.v1",
+  "queries": 120,
+  "tools": 142,
+  "rows": [
+    {
+      "method": "site-v0",
+      "overall": {
+        "recallAt1": 0.9,
+        "recallAt5": 1,
+        "mrr": 0.95,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 0.9,
+          "recallAt5": 1,
+          "mrr": 0.95,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.9,
+          "recallAt5": 1,
+          "mrr": 0.95,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.9,
+          "recallAt5": 1,
+          "mrr": 0.95,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.9,
+          "recallAt5": 1,
+          "mrr": 0.95,
+          "queries": 30
+        }
+      },
+      "queryMs": null,
+      "setupMs": null,
+      "downloadMb": null
+    },
+    {
+      "method": "site",
+      "overall": {
+        "recallAt1": 0.9666666666666667,
+        "recallAt5": 1,
+        "mrr": 0.975,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.975,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.975,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.975,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.975,
+          "queries": 30
+        }
+      },
+      "queryMs": null,
+      "setupMs": null,
+      "downloadMb": null
+    },
+    {
+      "method": "bm25",
+      "overall": {
+        "recallAt1": 0.9666666666666667,
+        "recallAt5": 1,
+        "mrr": 0.975,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.975,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.975,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.975,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.975,
+          "queries": 30
+        }
+      },
+      "queryMs": null,
+      "setupMs": null,
+      "downloadMb": null
+    },
+    {
+      "method": "minilm-en",
+      "overall": {
+        "recallAt1": 0.9416666666666667,
+        "recallAt5": 1,
+        "mrr": 0.9694444444444444,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.9833333333333333,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.9,
+          "recallAt5": 1,
+          "mrr": 0.95,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.9833333333333333,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.9333333333333333,
+          "recallAt5": 1,
+          "mrr": 0.961111111111111,
+          "queries": 30
+        }
+      },
+      "queryMs": 2,
+      "setupMs": 6910,
+      "downloadMb": 23.7
+    },
+    {
+      "method": "e5-small",
+      "overall": {
+        "recallAt1": 0.925,
+        "recallAt5": 1,
+        "mrr": 0.9625,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.9833333333333333,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.9,
+          "recallAt5": 1,
+          "mrr": 0.95,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.9,
+          "recallAt5": 1,
+          "mrr": 0.95,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.9333333333333333,
+          "recallAt5": 1,
+          "mrr": 0.9666666666666667,
+          "queries": 30
+        }
+      },
+      "queryMs": 5,
+      "setupMs": 12917,
+      "downloadMb": 135.4
+    },
+    {
+      "method": "paraphrase-ml",
+      "overall": {
+        "recallAt1": 0.575,
+        "recallAt5": 0.7416666666666667,
+        "mrr": 0.6569397219294323,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 0.6333333333333333,
+          "recallAt5": 0.7333333333333333,
+          "mrr": 0.6965567280949386,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.5333333333333333,
+          "recallAt5": 0.7333333333333333,
+          "mrr": 0.6189998904680585,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.5666666666666667,
+          "recallAt5": 0.7333333333333333,
+          "mrr": 0.642066758777285,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.5666666666666667,
+          "recallAt5": 0.7666666666666667,
+          "mrr": 0.6701355103774458,
+          "queries": 30
+        }
+      },
+      "queryMs": 4,
+      "setupMs": 12931,
+      "downloadMb": 135.4
+    },
+    {
+      "method": "hybrid:minilm-en",
+      "overall": {
+        "recallAt1": 0.9583333333333334,
+        "recallAt5": 1,
+        "mrr": 0.9791666666666666,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.9833333333333333,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.9833333333333333,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.9833333333333333,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.9333333333333333,
+          "recallAt5": 1,
+          "mrr": 0.9666666666666667,
+          "queries": 30
+        }
+      },
+      "queryMs": 2,
+      "setupMs": 6910,
+      "downloadMb": 23.7
+    },
+    {
+      "method": "hybrid:e5-small",
+      "overall": {
+        "recallAt1": 0.9666666666666667,
+        "recallAt5": 1,
+        "mrr": 0.9819444444444444,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 1,
+          "recallAt5": 1,
+          "mrr": 1,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.9333333333333333,
+          "recallAt5": 1,
+          "mrr": 0.9666666666666667,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.9833333333333333,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.9666666666666667,
+          "recallAt5": 1,
+          "mrr": 0.9777777777777777,
+          "queries": 30
+        }
+      },
+      "queryMs": 5,
+      "setupMs": 12917,
+      "downloadMb": 135.4
+    },
+    {
+      "method": "hybrid:paraphrase-ml",
+      "overall": {
+        "recallAt1": 0.8583333333333333,
+        "recallAt5": 0.9916666666666667,
+        "mrr": 0.9175000000000001,
+        "queries": 120
+      },
+      "byLanguage": {
+        "en": {
+          "recallAt1": 0.9,
+          "recallAt5": 1,
+          "mrr": 0.94,
+          "queries": 30
+        },
+        "pt": {
+          "recallAt1": 0.8666666666666667,
+          "recallAt5": 0.9666666666666667,
+          "mrr": 0.9166666666666666,
+          "queries": 30
+        },
+        "es": {
+          "recallAt1": 0.8333333333333334,
+          "recallAt5": 1,
+          "mrr": 0.9066666666666666,
+          "queries": 30
+        },
+        "fr": {
+          "recallAt1": 0.8333333333333334,
+          "recallAt5": 1,
+          "mrr": 0.9066666666666666,
+          "queries": 30
+        }
+      },
+      "queryMs": 4,
+      "setupMs": 12931,
+      "downloadMb": 135.4
+    }
+  ]
+}

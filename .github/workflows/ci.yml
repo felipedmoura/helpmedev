@@ -130,6 +130,32 @@ jobs:
         working-directory: packages/evals
         run: npm audit --omit=dev --audit-level=high
 
+  search-eval:
+    name: "@helpmedev/search-eval (tool search benchmark)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            packages/core/package-lock.json
+            packages/search-eval/package-lock.json
+      - name: Build @helpmedev/core (the search the site ships)
+        working-directory: packages/core
+        run: npm ci --no-audit --no-fund && npm run build
+      # The tests need no model, but the type check needs the embedding library's types.
+      - name: Install
+        working-directory: packages/search-eval
+        run: npm ci --no-audit --no-fund
+      - name: Type check
+        working-directory: packages/search-eval
+        run: npm run typecheck
+      - name: Test
+        working-directory: packages/search-eval
+        run: npm test
+
   netkit:
     name: netkit (Go)
     runs-on: ubuntu-latest
