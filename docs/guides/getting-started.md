@@ -94,7 +94,9 @@ Notes:
   site is attacked; Cloudflare caches nothing under `/api/` by default.
 - Without the tunnel, bind to loopback behind your own proxy with `WEB_BIND=127.0.0.1`.
 
-Upgrading: `git pull && docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait`.
+For deploys without downtime, use the blue-green setup instead: [blue-green-deployment.md](blue-green-deployment.md).
+
+Upgrading (single stack, restarts the application): `git pull && docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait`.
 Migrations and the catalog sync run automatically through the `migrate` service.
 
 ## Troubleshooting

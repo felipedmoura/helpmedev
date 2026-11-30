@@ -118,6 +118,8 @@ Open http://localhost:5173 (web UI) — the API answers on http://localhost:8000
 
 Production: see [docs/guides/getting-started.md](docs/guides/getting-started.md#production). Set `VITE_SITE_URL` at build
 time to get canonical links and `sitemap.xml`.
+Deploys without downtime: `./scripts/deploy.sh` (blue-green, see
+[docs/guides/blue-green-deployment.md](docs/guides/blue-green-deployment.md)).
 
 ## Architecture
 

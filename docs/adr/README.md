@@ -29,5 +29,6 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0020](0020-roadmap-board-and-anonymous-votes.md) | A public roadmap board with anonymous votes | Accepted |
 | [0021](0021-public-brazilian-records-through-brasilapi.md) | Public Brazilian records (CEP, CNPJ) are looked up through BrasilAPI | Accepted |
 | [0022](0022-agent-tools-webmcp-and-mcp.md) | One agent tool catalog, served through WebMCP, MCP over stdio and MCP over HTTP | Accepted |
+| [0023](0023-blue-green-deployments.md) | Zero-downtime deploys with blue-green colors behind a router | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

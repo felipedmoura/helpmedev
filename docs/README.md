@@ -5,6 +5,7 @@
 | Architecture overview, components, request flows | [architecture/overview.md](architecture/overview.md) |
 | Repository structure | [architecture/structure.md](architecture/structure.md) |
 | Install and run with Docker | [guides/getting-started.md](guides/getting-started.md) |
+| Zero-downtime deploys (blue-green) | [guides/blue-green-deployment.md](guides/blue-green-deployment.md), [adr/0023](adr/0023-blue-green-deployments.md) |
 | Environment variables | [guides/configuration.md](guides/configuration.md) |
 | Add a new tool | [guides/adding-a-tool.md](guides/adding-a-tool.md) |
 | Update the public roadmap | [guides/updating-the-roadmap.md](guides/updating-the-roadmap.md) |

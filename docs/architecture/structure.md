@@ -59,12 +59,14 @@
 │   └── core/                     @helpmedev/core: library, CLI and MCP stdio server built from the web UI's logic (ADR 0018, 0022)
 ├── services/
 │   └── netkit/                   Go network service (cmd/, internal/{dns,netguard,webinspect,rdap,brasilapi,httpapi}, api/openapi.yaml)
-├── infra/                        Redis start script, Postgres dev init (testing database)
+├── infra/                        Redis start script, Postgres dev init, nginx real-ip snippets
+├── deploy/blue-green/            Blue-green router and Compose overrides (ADR 0023)
 ├── docs/                         Architecture, guides, ADRs, API contract
-├── scripts/                      Helper scripts (secrets, catalog link check)
+├── scripts/                      Helper scripts (secrets, blue-green deploy, catalog link check)
 ├── .github/workflows/            CI (ci.yml) and the weekly catalog link check (links.yml)
 ├── compose.yaml                  Base services and networks
 ├── compose.override.yaml         Development (auto-loaded)
 ├── compose.prod.yaml             Production overrides
+├── compose.tunnel.yaml           Optional Cloudflare Tunnel (single stack)
 └── Makefile                      Shortcuts (make help)
 ```

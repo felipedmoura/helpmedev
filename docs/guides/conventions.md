@@ -19,6 +19,9 @@ The binding rules are in [AGENTS.md](../../AGENTS.md), [ai/ARCHITECTURE.md](../a
 - Errors: throw an `ApiException` subclass; never build error JSON by hand.
 - Named arguments when calling services from controllers (`data:`).
 - Format with Pint; PHPStan level 8 must pass without baseline.
+- Deploys overlap two releases ([ADR 0023](../adr/0023-blue-green-deployments.md)): migrations are expand/contract
+  (no rename or drop of anything the previous release uses), a changed cached payload gets a new `CacheKey`
+  namespace, and queued jobs stay compatible for one release.
 
 ## Frontend (`web-ui/`)
 
