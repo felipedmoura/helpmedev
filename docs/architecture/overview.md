@@ -126,7 +126,8 @@ heartbeat in Redis → `GET /api/v1/health` reads them ([ADR 0009](../adr/0009-o
   never for credential tools; [ADR 0019](../adr/0019-opt-in-input-history.md)).
 - Local-first: tools marked `Client` never call the API; `web-ui/e2e/privacy.spec.ts` enforces it. Shared links keep
   state in the URL fragment, which is never sent to a server ([ADR 0013](../adr/0013-shareable-tool-state-in-the-url-fragment.md)).
-- Browser: strict CSP (`default-src 'self'`, no inline scripts), `X-Frame-Options: DENY`,
+- Browser: strict CSP (`default-src 'self'`, no inline scripts; `connect-src` also allows `https://api.anthropic.com` for the
+  optional bring-your-own-key AI features, [ADR 0025](../adr/0025-ai-features-with-the-users-own-key.md)), `X-Frame-Options: DENY`,
   `Referrer-Policy: no-referrer`; React escapes all output (no `dangerouslySetInnerHTML`).
 - Agents: every tool is read-only; browser agents get server tools only with the person's permission; network
   results are flagged as untrusted content; the MCP endpoint validates `Origin` and keeps no session

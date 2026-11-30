@@ -5,6 +5,8 @@ export const localStorageKeys = [
   { key: 'helpmedev.history.v1', purpose: 'history' },
   { key: 'helpmedev.voter.v1', purpose: 'voter' },
   { key: 'helpmedev.agents.v1', purpose: 'agents' },
+  { key: 'helpmedev.ai.v1', purpose: 'ai' },
+  { key: 'helpmedev.ai.key', purpose: 'aiKey' },
   { key: 'helpmedev.theme', purpose: 'theme' },
   { key: 'helpmedev.sidebar', purpose: 'sidebar' },
   { key: 'i18nextLng', purpose: 'language' },
@@ -13,5 +15,12 @@ export const localStorageKeys = [
 export function clearLocalData(storage: Pick<Storage, 'removeItem'> = localStorage): void {
   for (const { key } of localStorageKeys) {
     storage.removeItem(key);
+  }
+
+  // The AI key normally lives in sessionStorage (this tab only); clearing means clearing it too.
+  try {
+    sessionStorage.removeItem('helpmedev.ai.key');
+  } catch {
+    // Blocked storage: nothing to remove.
   }
 }
