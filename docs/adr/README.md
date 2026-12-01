@@ -32,5 +32,6 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0023](0023-blue-green-deployments.md) | Zero-downtime deploys with blue-green colors behind a router | Accepted |
 | [0024](0024-tool-calling-benchmark.md) | A reproducible tool-calling benchmark for the agent tools | Accepted |
 | [0025](0025-ai-features-with-the-users-own-key.md) | AI features with the person's own Anthropic key | Accepted |
+| [0026](0026-tool-search-bm25-and-optional-semantic-search.md) | Tool search: relevance ranking by default, optional semantic search in the browser | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

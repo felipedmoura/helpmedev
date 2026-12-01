@@ -57,7 +57,8 @@
 │   └── docker/                   nginx config, dev entrypoint
 ├── packages/
 │   ├── core/                     @helpmedev/core: library, CLI and MCP stdio server built from the web UI's logic (ADR 0018, 0022)
-│   └── evals/                    Tool-calling benchmark of the agent tools: datasets, graders, providers (ADR 0024)
+│   ├── evals/                    Tool-calling benchmark of the agent tools: datasets, graders, providers (ADR 0024)
+│   └── search-eval/              Retrieval benchmark of the tool search: datasets, baselines, embedding models (ADR 0026)
 ├── services/
 │   └── netkit/                   Go network service (cmd/, internal/{dns,netguard,webinspect,rdap,brasilapi,httpapi}, api/openapi.yaml)
 ├── infra/                        Redis start script, Postgres dev init, nginx real-ip snippets
