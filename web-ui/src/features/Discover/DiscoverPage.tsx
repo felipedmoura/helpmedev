@@ -8,9 +8,12 @@ import { ResourceDirectory } from '_features/Resources/ResourceDirectory';
 import { useDocumentTitle } from '_hooks/app/useDocumentTitle';
 import { Eyebrow, Heading, SegmentedControl, Text } from '_ui';
 
-import { FeedView } from './FeedView';
+import { usePersonalization } from '_state/usePersonalization';
 
-type View = 'feed' | 'directory';
+import { FeedView } from './FeedView';
+import { ForYouView } from './ForYouView';
+
+type View = 'foryou' | 'feed' | 'directory';
 
 /**
  * Discover: what is new (found automatically from public sources) and the curated directory of libraries, frameworks,
@@ -21,7 +24,9 @@ export function DiscoverPage() {
   const [params, setParams] = useSearchParams();
   const directoryLink =
     params.get('view') === 'directory' || params.has('tag') || parseResourceKind(params.get('kind'));
-  const view: View = directoryLink ? 'directory' : 'feed';
+  const { enabled } = usePersonalization();
+  // "For you" is chosen on purpose, never the default: the page keeps the same shape for everyone.
+  const view: View = directoryLink ? 'directory' : params.get('view') === 'foryou' ? 'foryou' : 'feed';
 
   useDocumentTitle(t('resources.sections.discover.name'));
 
@@ -41,18 +46,23 @@ export function DiscoverPage() {
             label={t('discover.views.label')}
             value={view}
             options={[
+              ...(enabled || view === 'foryou'
+                ? [{ value: 'foryou' as const, label: t('discover.views.forYou') }]
+                : []),
               { value: 'feed', label: t('discover.views.feed') },
               { value: 'directory', label: t('discover.views.directory') },
             ]}
             onChange={(value) => {
               // Each view has its own filters: switching starts that view clean.
-              setParams(value === 'directory' ? { view: 'directory' } : {});
+              setParams(value === 'feed' ? {} : { view: value });
             }}
           />
         </div>
       </header>
 
-      {view === 'feed' ? (
+      {view === 'foryou' ? (
+        <ForYouView />
+      ) : view === 'feed' ? (
         <FeedView />
       ) : (
         <ResourceDirectory

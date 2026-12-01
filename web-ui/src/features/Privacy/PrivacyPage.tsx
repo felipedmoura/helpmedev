@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useDocumentTitle } from '_hooks/app/useDocumentTitle';
 import { Container } from '_layout/page';
 import { useHistory } from '_state/useHistory';
+import { usePersonalization } from '_state/usePersonalization';
 import { Alert, Button, Checkbox, Eyebrow, Heading, Text } from '_ui';
 
 import { clearLocalData, localStorageKeys } from './privacy-data';
@@ -13,6 +14,8 @@ export function PrivacyPage() {
   const { t } = useTranslation();
   const [cleared, setCleared] = useState(false);
   const history = useHistory();
+  const personalization = usePersonalization();
+  const [profileReset, setProfileReset] = useState(false);
 
   useDocumentTitle(t('privacy.title'));
 
@@ -69,6 +72,36 @@ export function PrivacyPage() {
         <Text muted className="text-sm">
           {history.enabled ? t('privacy.historyOn') : t('privacy.historyOff')}
         </Text>
+      </section>
+
+      <section aria-labelledby="privacy-personalization" className="flex max-w-3xl flex-col gap-3">
+        <Heading level={2} id="privacy-personalization">
+          {t('privacy.personalization.title')}
+        </Heading>
+        <Text>{t('privacy.personalization.body')}</Text>
+        <Checkbox
+          label={t('privacy.personalization.toggle')}
+          checked={personalization.enabled}
+          onChange={(event) => {
+            personalization.setEnabled(event.target.checked);
+          }}
+        />
+        <Text muted className="text-sm">
+          {t('privacy.personalization.events', { count: personalization.events.length })}
+        </Text>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            onClick={() => {
+              personalization.reset();
+              setProfileReset(true);
+            }}
+          >
+            {t('personalization.panel.reset')}
+          </Button>
+          <span aria-live="polite" className="text-ok text-sm">
+            {profileReset && t('personalization.panel.resetDone')}
+          </span>
+        </div>
       </section>
 
       <section aria-labelledby="privacy-server" className="flex max-w-3xl flex-col gap-3">

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { tools } from '_features/Tools/registry';
+import { toolCategoryTopics } from '_state/interest-model';
+import { recordActivity } from '_state/personalization';
 import { UsageContext, usageStorageKey } from '_state/usage-context';
 import {
   emptyUsage,
@@ -72,6 +74,13 @@ export function UsageProvider({ children }: { children: ReactNode }) {
 
       last.current = { id: toolId, at: now };
       update((state) => recordOpen(state, toolId, now));
+
+      // Only the tool's subject, never what was typed into it.
+      const category = tools.find((tool) => tool.id === toolId)?.category;
+
+      if (category) {
+        recordActivity('tool_opened', toolCategoryTopics[category], now);
+      }
     },
     [update],
   );

@@ -282,7 +282,9 @@
       "agents": "What in-browser AI agents may use on this site, only if you changed it on the Agents page.",
       "ai": "Your AI preferences (model, assistant, budget), only if you changed them.",
       "aiKey": "Your Anthropic API key, only if you entered one and chose to remember it (otherwise it is kept for this tab only).",
-      "search": "Whether you turned on smart search (off by default)."
+      "search": "Whether you turned on smart search (off by default).",
+      "activity": "Which topics you explored: the kind of action and its topics, up to 500 actions for 90 days. Never what you typed or searched.",
+      "personalization": "Whether personalization is on, and the topics you follow or muted."
     },
     "clear": "Clear stored data",
     "cleared": "Stored data removed from this browser.",
@@ -300,7 +302,14 @@
     "aiTitle": "AI features with your own key",
     "aiBody": "A few optional features (exact token counts, the assistant) call Claude with an Anthropic API key you provide. Your browser sends the key and the text you choose straight to Anthropic; HelpMeDev's server never sees either, and usage is billed to your Anthropic account. Nothing is sent until you enter a key and press the button that says so. \"Clear stored data\" also forgets the key. The assistant masks secrets and personal data before sending and asks before any call to this site’s server.",
     "searchTitle": "Smart search (optional)",
-    "searchBody": "If you turn on smart search, your browser downloads a language model of about 150 MB from this site, once, and keeps it in its cache storage. It runs locally: what you search for is never sent to a server, and no other site is contacted. \"Clear stored data\" and the \"Turn off\" button on the home page remove it."
+    "searchBody": "If you turn on smart search, your browser downloads a language model of about 150 MB from this site, once, and keeps it in its cache storage. It runs locally: what you search for is never sent to a server, and no other site is contacted. \"Clear stored data\" and the \"Turn off\" button on the home page remove it.",
+    "personalization": {
+      "title": "Personalization",
+      "body": "HelpMeDev can adapt to what you use: which topics you read about and which tools you open. It keeps only the topic and the kind of action, never what you typed, searched or pasted, and everything stays in this browser: the server ranks nothing per person.",
+      "toggle": "Personalize what I see",
+      "events_one": "{{count}} action is kept here (90 days at most).",
+      "events_other": "{{count}} actions are kept here (90 days at most)."
+    }
   },
   "history": {
     "title": "History",
@@ -575,7 +584,8 @@
     "views": {
       "label": "View",
       "feed": "What's new",
-      "directory": "Directory"
+      "directory": "Directory",
+      "forYou": "For you"
     },
     "search": {
       "label": "Search discoveries",
@@ -655,6 +665,34 @@
       "paper": "Paper",
       "model": "Model",
       "question": "Question"
+    }
+  },
+  "personalization": {
+    "forYou": "For you",
+    "because": "Because you follow or read about {{topics}}",
+    "intro": "Ordered by quality and recency, and by the topics you follow or read about in this browser. Until it knows your interests it is simply the best of the last two weeks.",
+    "off": {
+      "title": "Personalization is off",
+      "body": "Nothing is recorded and nothing is reordered. Turn it on to get a feed that follows your interests, worked out only in this browser.",
+      "action": "Turn on"
+    },
+    "panel": {
+      "title": "Your interests",
+      "help": "Worked out from what you open in this browser and never sent anywhere. Follow a topic to prioritize it, mute it to hide it. Recent activity counts more than old.",
+      "follow": "Follow",
+      "following": "Following",
+      "mute": "Mute",
+      "muted": "Muted",
+      "inferred": "From your activity",
+      "none": "No activity yet",
+      "reset": "Reset my profile",
+      "resetDone": "Profile reset.",
+      "privacy": "Privacy and stored data",
+      "turnOff": "Turn off personalization"
+    },
+    "home": {
+      "title": "Picked for your interests",
+      "note": "Based on what you open in this browser. Change it in Privacy."
     }
   }
 }

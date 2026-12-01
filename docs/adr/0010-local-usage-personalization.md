@@ -1,6 +1,6 @@
 # 0010. Local-only usage personalization
 
-- Status: Accepted; amended by [0019](0019-opt-in-input-history.md) (an opt-in, off-by-default input history)
+- Status: Accepted; amended by [0019](0019-opt-in-input-history.md) (an opt-in, off-by-default input history); extended by [0033](0033-local-interest-model.md) (an interest profile for discovered content)
 - Date: 2026-11-28
 
 ## Context

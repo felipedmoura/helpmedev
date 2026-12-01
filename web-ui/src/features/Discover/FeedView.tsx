@@ -7,6 +7,7 @@ import { useContentSearch } from '_api/hooks/content';
 import { contentKinds, parseContentKind, type ContentKind } from '_enums/Content/ContentKind';
 import { ContentSort, parseContentSort } from '_enums/Content/ContentSort';
 import { parseContentTopic, type ContentTopic } from '_enums/Content/ContentTopic';
+import { recordActivity } from '_state/personalization';
 import { useDebouncedValue } from '_hooks/ui/useDebouncedValue';
 import { LoadingState, MessageState } from '_layout/states';
 import { Button, Chip, Input, SegmentedControl, Text } from '_ui';
@@ -68,6 +69,10 @@ export function FeedView() {
   const filtered = topics.length > 0 || Boolean(kind) || Boolean(debouncedQuery);
 
   const toggleTopic = (topic: ContentTopic) => {
+    if (!topics.includes(topic)) {
+      recordActivity('topic_explored', [topic]);
+    }
+
     update((next) => {
       const id: string = topic;
       const current = next.getAll('topic');

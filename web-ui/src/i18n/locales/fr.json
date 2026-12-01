@@ -282,7 +282,9 @@
       "agents": "Ce que les agents IA du navigateur peuvent utiliser sur ce site, seulement si vous l'avez modifié sur la page des agents.",
       "ai": "Vos préférences IA (modèle, assistant, budget), seulement si vous les avez modifiées.",
       "aiKey": "Votre clé d'API Anthropic, seulement si vous l'avez saisie et demandé à la retenir (sinon elle n'est gardée que pour cet onglet).",
-      "search": "Si vous avez activé la recherche intelligente (désactivée par défaut)."
+      "search": "Si vous avez activé la recherche intelligente (désactivée par défaut).",
+      "activity": "Les sujets explorés : le type d’action et ses sujets, jusqu’à 500 actions pendant 90 jours. Jamais ce que vous avez saisi ou recherché.",
+      "personalization": "Si la personnalisation est active, et les sujets que vous suivez ou masquez."
     },
     "clear": "Effacer les données conservées",
     "cleared": "Données conservées supprimées de ce navigateur.",
@@ -300,7 +302,14 @@
     "aiTitle": "Fonctions IA avec votre propre clé",
     "aiBody": "Quelques fonctions facultatives (comptage exact des tokens, l'assistant) appellent Claude avec une clé d'API Anthropic que vous fournissez. Votre navigateur envoie la clé et le texte choisi directement à Anthropic ; le serveur de HelpMeDev ne voit ni l'un ni l'autre, et l'usage est facturé sur votre compte Anthropic. Rien n'est envoyé tant que vous n'avez pas saisi de clé et appuyé sur le bouton qui l'indique. « Effacer les données » oublie aussi la clé. L’assistant masque secrets et données personnelles avant l’envoi et demande avant tout appel au serveur de ce site.",
     "searchTitle": "Recherche intelligente (facultative)",
-    "searchBody": "Si vous activez la recherche intelligente, votre navigateur télécharge depuis ce site un modèle de langage d'environ 150 Mo, une seule fois, et le garde dans son stockage de cache. Il s'exécute localement : ce que vous cherchez n'est jamais envoyé à un serveur et aucun autre site n'est contacté. « Effacer les données » et le bouton « Désactiver » de la page d'accueil le suppriment."
+    "searchBody": "Si vous activez la recherche intelligente, votre navigateur télécharge depuis ce site un modèle de langage d'environ 150 Mo, une seule fois, et le garde dans son stockage de cache. Il s'exécute localement : ce que vous cherchez n'est jamais envoyé à un serveur et aucun autre site n'est contacté. « Effacer les données » et le bouton « Désactiver » de la page d'accueil le suppriment.",
+    "personalization": {
+      "title": "Personnalisation",
+      "body": "HelpMeDev peut s’adapter à ce que vous utilisez : les sujets que vous lisez et les outils que vous ouvrez. Il ne garde que le sujet et le type d’action, jamais ce que vous avez saisi, recherché ou collé, et tout reste dans ce navigateur : le serveur ne classe rien par personne.",
+      "toggle": "Personnaliser ce que je vois",
+      "events_one": "{{count}} action est conservée ici (90 jours au maximum).",
+      "events_other": "{{count}} actions sont conservées ici (90 jours au maximum)."
+    }
   },
   "history": {
     "title": "Historique",
@@ -575,7 +584,8 @@
     "views": {
       "label": "Affichage",
       "feed": "Nouveautés",
-      "directory": "Annuaire"
+      "directory": "Annuaire",
+      "forYou": "Pour vous"
     },
     "search": {
       "label": "Rechercher dans les découvertes",
@@ -655,6 +665,34 @@
       "paper": "Article scientifique",
       "model": "Modèle",
       "question": "Question"
+    }
+  },
+  "personalization": {
+    "forYou": "Pour vous",
+    "because": "Parce que vous suivez ou lisez des contenus sur {{topics}}",
+    "intro": "Classé par qualité, récence et par les sujets que vous suivez ou lisez dans ce navigateur. Tant qu’il ne connaît pas vos centres d’intérêt, ce sont simplement les meilleurs des deux dernières semaines.",
+    "off": {
+      "title": "La personnalisation est désactivée",
+      "body": "Rien n’est enregistré et rien n’est réordonné. Activez-la pour un fil qui suit vos centres d’intérêt, calculé uniquement dans ce navigateur.",
+      "action": "Activer"
+    },
+    "panel": {
+      "title": "Vos centres d’intérêt",
+      "help": "Calculés à partir de ce que vous ouvrez dans ce navigateur et jamais envoyés nulle part. Suivez un sujet pour le prioriser, masquez-le pour le cacher. L’activité récente compte plus que l’ancienne.",
+      "follow": "Suivre",
+      "following": "Suivi",
+      "mute": "Masquer",
+      "muted": "Masqué",
+      "inferred": "De votre activité",
+      "none": "Pas encore d’activité",
+      "reset": "Réinitialiser mon profil",
+      "resetDone": "Profil réinitialisé.",
+      "privacy": "Confidentialité et données stockées",
+      "turnOff": "Désactiver la personnalisation"
+    },
+    "home": {
+      "title": "Choisis pour vos centres d’intérêt",
+      "note": "D’après ce que vous ouvrez dans ce navigateur. Modifiez-le dans Confidentialité."
     }
   }
 }

@@ -4,6 +4,8 @@ import { modelCacheName } from '_features/Search/semantic/model';
 export const localStorageKeys = [
   { key: 'helpmedev.usage.v1', purpose: 'usage' },
   { key: 'helpmedev.favorites.v1', purpose: 'favorites' },
+  { key: 'helpmedev.activity.v1', purpose: 'activity' },
+  { key: 'helpmedev.personalization.v1', purpose: 'personalization' },
   { key: 'helpmedev.history.v1', purpose: 'history' },
   { key: 'helpmedev.voter.v1', purpose: 'voter' },
   { key: 'helpmedev.agents.v1', purpose: 'agents' },

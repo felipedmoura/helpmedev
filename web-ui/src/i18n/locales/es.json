@@ -282,7 +282,9 @@
       "agents": "Qué pueden usar los agentes de IA del navegador en este sitio, solo si lo cambiaste en la página de agentes.",
       "ai": "Tus preferencias de IA (modelo, asistente, presupuesto), solo si las cambiaste.",
       "aiKey": "Tu clave de API de Anthropic, solo si la ingresaste y pediste recordarla (si no, se guarda solo para esta pestaña).",
-      "search": "Si activaste la búsqueda inteligente (desactivada por defecto)."
+      "search": "Si activaste la búsqueda inteligente (desactivada por defecto).",
+      "activity": "Qué temas exploraste: el tipo de acción y sus temas, hasta 500 acciones durante 90 días. Nunca lo que escribiste o buscaste.",
+      "personalization": "Si la personalización está activa y los temas que sigues o silenciaste."
     },
     "clear": "Borrar datos guardados",
     "cleared": "Datos guardados eliminados de este navegador.",
@@ -300,7 +302,14 @@
     "aiTitle": "Funciones de IA con tu propia clave",
     "aiBody": "Algunas funciones opcionales (conteo exacto de tokens, el asistente) llaman a Claude con una clave de API de Anthropic que tú proporcionas. Tu navegador envía la clave y el texto que elijas directamente a Anthropic; el servidor de HelpMeDev no ve ninguno de los dos, y el uso se cobra en tu cuenta de Anthropic. No se envía nada hasta que ingreses una clave y pulses el botón que lo indica. \"Borrar datos guardados\" también olvida la clave. El asistente enmascara secretos y datos personales antes de enviar y pregunta antes de cualquier llamada al servidor de este sitio.",
     "searchTitle": "Búsqueda inteligente (opcional)",
-    "searchBody": "Si activas la búsqueda inteligente, tu navegador descarga de este sitio un modelo de lenguaje de unos 150 MB, una sola vez, y lo guarda en su almacenamiento de caché. Se ejecuta localmente: lo que buscas nunca se envía a un servidor y no se contacta ningún otro sitio. \"Borrar datos guardados\" y el botón \"Desactivar\" de la página de inicio lo eliminan."
+    "searchBody": "Si activas la búsqueda inteligente, tu navegador descarga de este sitio un modelo de lenguaje de unos 150 MB, una sola vez, y lo guarda en su almacenamiento de caché. Se ejecuta localmente: lo que buscas nunca se envía a un servidor y no se contacta ningún otro sitio. \"Borrar datos guardados\" y el botón \"Desactivar\" de la página de inicio lo eliminan.",
+    "personalization": {
+      "title": "Personalización",
+      "body": "HelpMeDev puede adaptarse a lo que usas: sobre qué temas lees y qué herramientas abres. Solo guarda el tema y el tipo de acción, nunca lo que escribiste, buscaste o pegaste, y todo queda en este navegador: el servidor no ordena nada por persona.",
+      "toggle": "Personalizar lo que veo",
+      "events_one": "{{count}} acción se guarda aquí (90 días como máximo).",
+      "events_other": "{{count}} acciones se guardan aquí (90 días como máximo)."
+    }
   },
   "history": {
     "title": "Historial",
@@ -575,7 +584,8 @@
     "views": {
       "label": "Vista",
       "feed": "Novedades",
-      "directory": "Directorio"
+      "directory": "Directorio",
+      "forYou": "Para ti"
     },
     "search": {
       "label": "Buscar descubrimientos",
@@ -655,6 +665,34 @@
       "paper": "Artículo científico",
       "model": "Modelo",
       "question": "Pregunta"
+    }
+  },
+  "personalization": {
+    "forYou": "Para ti",
+    "because": "Porque sigues o lees sobre {{topics}}",
+    "intro": "Ordenado por calidad, actualidad y por los temas que sigues o lees en este navegador. Hasta conocer tus intereses, son simplemente lo mejor de las últimas dos semanas.",
+    "off": {
+      "title": "La personalización está desactivada",
+      "body": "No se registra nada ni se reordena nada. Actívala para tener un feed que sigue tus intereses, calculado solo en este navegador.",
+      "action": "Activar"
+    },
+    "panel": {
+      "title": "Tus intereses",
+      "help": "Calculado a partir de lo que abres en este navegador y nunca enviado a ningún sitio. Sigue un tema para priorizarlo, siléncialo para ocultarlo. La actividad reciente cuenta más que la antigua.",
+      "follow": "Seguir",
+      "following": "Siguiendo",
+      "mute": "Silenciar",
+      "muted": "Silenciado",
+      "inferred": "De tu actividad",
+      "none": "Sin actividad aún",
+      "reset": "Restablecer mi perfil",
+      "resetDone": "Perfil restablecido.",
+      "privacy": "Privacidad y datos guardados",
+      "turnOff": "Desactivar la personalización"
+    },
+    "home": {
+      "title": "Elegidas para tus intereses",
+      "note": "Según lo que abres en este navegador. Cámbialo en Privacidad."
     }
   }
 }

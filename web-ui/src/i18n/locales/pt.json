@@ -282,7 +282,9 @@
       "agents": "O que agentes de IA do navegador podem usar neste site, só se você alterou na página de agentes.",
       "ai": "Suas preferências de IA (modelo, assistente, orçamento), só se você as alterou.",
       "aiKey": "Sua chave de API da Anthropic, só se você a informou e pediu para lembrar (senão fica apenas nesta aba).",
-      "search": "Se você ligou a busca inteligente (desligada por padrão)."
+      "search": "Se você ligou a busca inteligente (desligada por padrão).",
+      "activity": "Quais tópicos você explorou: o tipo de ação e seus tópicos, até 500 ações por 90 dias. Nunca o que você digitou ou buscou.",
+      "personalization": "Se a personalização está ativa e os tópicos que você segue ou silenciou."
     },
     "clear": "Apagar dados guardados",
     "cleared": "Dados guardados removidos deste navegador.",
@@ -300,7 +302,14 @@
     "aiTitle": "Recursos de IA com a sua chave",
     "aiBody": "Alguns recursos opcionais (contagem exata de tokens, o assistente) chamam o Claude com uma chave de API da Anthropic fornecida por você. Seu navegador envia a chave e o texto que você escolher diretamente à Anthropic; o servidor do HelpMeDev não vê nenhum dos dois, e o uso é cobrado na sua conta da Anthropic. Nada é enviado até você informar uma chave e apertar o botão que diz isso. \"Apagar dados guardados\" também esquece a chave. O assistente mascara segredos e dados pessoais antes de enviar e pergunta antes de qualquer chamada ao servidor deste site.",
     "searchTitle": "Busca inteligente (opcional)",
-    "searchBody": "Se você ligar a busca inteligente, o navegador baixa deste site um modelo de linguagem de cerca de 150 MB, uma única vez, e o guarda no armazenamento de cache. Ele roda localmente: o que você busca nunca é enviado a um servidor, e nenhum outro site é contatado. \"Apagar dados guardados\" e o botão \"Desligar\" da página inicial o removem."
+    "searchBody": "Se você ligar a busca inteligente, o navegador baixa deste site um modelo de linguagem de cerca de 150 MB, uma única vez, e o guarda no armazenamento de cache. Ele roda localmente: o que você busca nunca é enviado a um servidor, e nenhum outro site é contatado. \"Apagar dados guardados\" e o botão \"Desligar\" da página inicial o removem.",
+    "personalization": {
+      "title": "Personalização",
+      "body": "O HelpMeDev pode se adaptar ao que você usa: sobre quais tópicos você lê e quais ferramentas abre. Guarda apenas o tópico e o tipo de ação, nunca o que você digitou, buscou ou colou, e tudo fica neste navegador: o servidor não ordena nada por pessoa.",
+      "toggle": "Personalizar o que eu vejo",
+      "events_one": "{{count}} ação é guardada aqui (no máximo 90 dias).",
+      "events_other": "{{count}} ações são guardadas aqui (no máximo 90 dias)."
+    }
   },
   "history": {
     "title": "Histórico",
@@ -575,7 +584,8 @@
     "views": {
       "label": "Visualização",
       "feed": "Novidades",
-      "directory": "Diretório"
+      "directory": "Diretório",
+      "forYou": "Para você"
     },
     "search": {
       "label": "Buscar descobertas",
@@ -655,6 +665,34 @@
       "paper": "Artigo científico",
       "model": "Modelo",
       "question": "Pergunta"
+    }
+  },
+  "personalization": {
+    "forYou": "Para você",
+    "because": "Porque você segue ou lê sobre {{topics}}",
+    "intro": "Ordenado por qualidade, recência e pelos tópicos que você segue ou lê neste navegador. Até conhecer seus interesses, são simplesmente os melhores das últimas duas semanas.",
+    "off": {
+      "title": "A personalização está desativada",
+      "body": "Nada é registrado e nada é reordenado. Ative para ter um feed que segue seus interesses, calculado apenas neste navegador.",
+      "action": "Ativar"
+    },
+    "panel": {
+      "title": "Seus interesses",
+      "help": "Calculado a partir do que você abre neste navegador e nunca enviado a lugar nenhum. Siga um tópico para priorizá-lo, silencie para ocultá-lo. A atividade recente conta mais que a antiga.",
+      "follow": "Seguir",
+      "following": "Seguindo",
+      "mute": "Silenciar",
+      "muted": "Silenciado",
+      "inferred": "Da sua atividade",
+      "none": "Sem atividade ainda",
+      "reset": "Redefinir meu perfil",
+      "resetDone": "Perfil redefinido.",
+      "privacy": "Privacidade e dados guardados",
+      "turnOff": "Desativar a personalização"
+    },
+    "home": {
+      "title": "Escolhidas para seus interesses",
+      "note": "Com base no que você abre neste navegador. Mude em Privacidade."
     }
   }
 }

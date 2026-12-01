@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { ContentTopic } from '_enums/Content/ContentTopic';
 import type { ContentItem } from '_models/Content';
+import { recordActivity } from '_state/personalization';
 import { Badge } from '_ui';
 
 import { compactNumber, relativeTime } from './relative-time';
@@ -19,16 +20,27 @@ export function FeedItem({
   now,
   activeTopics,
   onTopic,
+  reasons = [],
 }: {
   item: ContentItem;
   now: Date;
   activeTopics: readonly ContentTopic[];
   onTopic: (topic: ContentTopic) => void;
+  /** Interests that put this item here, for "because...". */
+  reasons?: readonly ContentTopic[];
 }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? 'en';
   const others = item.sources.filter((entry) => entry.source && entry.source.slug !== item.source?.slug);
   const own = item.sources.find((entry) => entry.source?.slug === item.source?.slug);
+
+  // Opening an item teaches the profile its topics (and only its topics). Following a recommendation counts a bit more.
+  const opened = () => {
+    recordActivity(
+      reasons.length > 0 ? 'recommendation_clicked' : 'item_opened',
+      item.topics.map((topic) => topic.id),
+    );
+  };
 
   const figures = (metrics: Record<string, number> | undefined) =>
     metricKeys
@@ -51,6 +63,8 @@ export function FeedItem({
           href={item.url}
           target="_blank"
           rel="noopener noreferrer nofollow ugc"
+          onClick={opened}
+          onAuxClick={opened}
           className="hover:text-accent-ink inline-flex items-baseline gap-1.5 underline-offset-4 hover:underline"
         >
           {item.title}
@@ -84,6 +98,12 @@ export function FeedItem({
           <p className="text-ink-subtle font-mono text-xs">{item.technologies.map((tech) => tech.name).join(' · ')}</p>
         )}
       </div>
+
+      {reasons.length > 0 && (
+        <p className="text-accent-ink text-xs">
+          {t('personalization.because', { topics: reasons.map((topic) => t(`content.topics.${topic}`)).join(', ') })}
+        </p>
+      )}
 
       {others.length > 0 && (
         <p className="text-ink-muted text-xs">
