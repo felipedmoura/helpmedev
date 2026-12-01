@@ -31,13 +31,20 @@ export function applyMeta(template: string, meta: PageMeta, siteUrl?: string, si
     `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="${siteUrl ? 'summary_large_image' : 'summary'}" />`,
   ];
 
   if (url) {
+    // Social previews need an absolute image URL, so the image is only added when the site URL is known.
+    const image = `${siteUrl}/og.png`;
+
     tags.push(
       `<link rel="canonical" href="${escapeHtml(url)}" />`,
       `<meta property="og:url" content="${escapeHtml(url)}" />`,
+      `<meta property="og:image" content="${escapeHtml(image)}" />`,
+      `<meta property="og:image:width" content="1200" />`,
+      `<meta property="og:image:height" content="630" />`,
+      `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
     );
   }
 

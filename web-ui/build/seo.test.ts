@@ -25,6 +25,8 @@ describe('applyMeta', () => {
     expect(html).toContain('"url":"https://example.org/tools/json-formatter"');
     expect(html).not.toContain('</script><script>alert');
     expect(html).toContain('<noscript><h1>JSON Formatter</h1>');
+    expect(html).toContain('<meta property="og:image" content="https://example.org/og.png" />');
+    expect(html).toContain('content="summary_large_image"');
   });
 
   it('omits canonical links without a site URL and keeps the home title as is', () => {
