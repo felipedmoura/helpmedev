@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { defaultClientConditions } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 import { agentFilesInDev, prerender } from './build/prerender';
@@ -29,7 +30,13 @@ const alias = {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), prerender({ alias, siteUrl: process.env.VITE_SITE_URL }), agentFilesInDev(), pwa()],
-  resolve: { alias },
+  resolve: {
+    alias,
+    // onnxruntime-web (smart search, ADR 0026): use the build that expects its WebAssembly binary from outside. The
+    // default build makes the bundler emit a 14 MB .wasm into assets/, which the service worker would precache for
+    // everyone; here the binary is only ever downloaded when someone turns the feature on.
+    conditions: [...defaultClientConditions, 'onnxruntime-web-use-extern-wasm'],
+  },
   server: {
     host: '0.0.0.0',
     port: 5173,

@@ -30,7 +30,23 @@
     "placeholder": "Rechercher : json, uuid, dns…",
     "clear": "Effacer la recherche",
     "results_one": "{{count}} outil",
-    "results_other": "{{count}} outils"
+    "results_other": "{{count}} outils",
+    "semantic": {
+      "title": "Recherche intelligente",
+      "toggle": "Recherche intelligente (télécharge environ {{size}} Mo une fois)",
+      "hint": "Comprend ce que vous décrivez, pas seulement des mots-clés, dans les quatre langues. Le modèle tourne dans votre navigateur et se télécharge depuis ce site ; vos recherches ne le quittent jamais.",
+      "ready": "Activée",
+      "progress": "Téléchargement du modèle de recherche, {{percent}} pour cent",
+      "downloading": "Téléchargement de {{loaded}} sur {{total}} Mo. Vous pouvez continuer à utiliser le site.",
+      "preparing": "Préparation…",
+      "local": "S'exécute dans votre navigateur ; vos recherches ne sont envoyées nulle part.",
+      "remove": "Désactiver et supprimer le téléchargement",
+      "retry": "Réessayer",
+      "error_unavailable": "Ce site a été déployé sans le modèle de recherche.",
+      "error_network": "Le téléchargement a été interrompu. Vérifiez votre connexion et réessayez.",
+      "error_integrity": "Le fichier téléchargé ne correspondait pas à celui attendu et a été écarté. Réessayez.",
+      "error_unsupported": "Ce navigateur ne peut pas exécuter le modèle de recherche (WebAssembly et Cache Storage requis)."
+    }
   },
   "home": {
     "title": "De petits outils pour le quotidien des devs.",
@@ -244,7 +260,8 @@
       "voter": "Un identifiant aléatoire et les éléments pour lesquels vous avez voté, seulement si vous avez voté sur la feuille de route.",
       "agents": "Ce que les agents IA du navigateur peuvent utiliser sur ce site, seulement si vous l'avez modifié sur la page des agents.",
       "ai": "Vos préférences IA (modèle, assistant, budget), seulement si vous les avez modifiées.",
-      "aiKey": "Votre clé d'API Anthropic, seulement si vous l'avez saisie et demandé à la retenir (sinon elle n'est gardée que pour cet onglet)."
+      "aiKey": "Votre clé d'API Anthropic, seulement si vous l'avez saisie et demandé à la retenir (sinon elle n'est gardée que pour cet onglet).",
+      "search": "Si vous avez activé la recherche intelligente (désactivée par défaut)."
     },
     "clear": "Effacer les données conservées",
     "cleared": "Données conservées supprimées de ce navigateur.",
@@ -260,7 +277,9 @@
     "historyOn": "Historique activé : vos saisies récentes sont enregistrées dans ce navigateur, en clair.",
     "historyOff": "Historique désactivé.",
     "aiTitle": "Fonctions IA avec votre propre clé",
-    "aiBody": "Quelques fonctions facultatives (comptage exact des tokens, l'assistant) appellent Claude avec une clé d'API Anthropic que vous fournissez. Votre navigateur envoie la clé et le texte choisi directement à Anthropic ; le serveur de HelpMeDev ne voit ni l'un ni l'autre, et l'usage est facturé sur votre compte Anthropic. Rien n'est envoyé tant que vous n'avez pas saisi de clé et appuyé sur le bouton qui l'indique. « Effacer les données » oublie aussi la clé."
+    "aiBody": "Quelques fonctions facultatives (comptage exact des tokens, l'assistant) appellent Claude avec une clé d'API Anthropic que vous fournissez. Votre navigateur envoie la clé et le texte choisi directement à Anthropic ; le serveur de HelpMeDev ne voit ni l'un ni l'autre, et l'usage est facturé sur votre compte Anthropic. Rien n'est envoyé tant que vous n'avez pas saisi de clé et appuyé sur le bouton qui l'indique. « Effacer les données » oublie aussi la clé.",
+    "searchTitle": "Recherche intelligente (facultative)",
+    "searchBody": "Si vous activez la recherche intelligente, votre navigateur télécharge depuis ce site un modèle de langage d'environ 150 Mo, une seule fois, et le garde dans son stockage de cache. Il s'exécute localement : ce que vous cherchez n'est jamais envoyé à un serveur et aucun autre site n'est contacté. « Effacer les données » et le bouton « Désactiver » de la page d'accueil le suppriment."
   },
   "history": {
     "title": "Historique",

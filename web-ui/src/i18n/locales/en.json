@@ -30,7 +30,23 @@
     "placeholder": "Search: json, uuid, dns…",
     "clear": "Clear search",
     "results_one": "{{count}} tool",
-    "results_other": "{{count}} tools"
+    "results_other": "{{count}} tools",
+    "semantic": {
+      "title": "Smart search",
+      "toggle": "Smart search (downloads about {{size}} MB once)",
+      "hint": "Understands what you describe, not only keywords, in any of the four languages. The model runs in your browser and is downloaded from this site; your searches never leave it.",
+      "ready": "On",
+      "progress": "Downloading the search model, {{percent}} percent",
+      "downloading": "Downloading {{loaded}} of {{total}} MB. You can keep using the site.",
+      "preparing": "Preparing…",
+      "local": "Runs in your browser; your searches are not sent anywhere.",
+      "remove": "Turn off and remove the download",
+      "retry": "Try again",
+      "error_unavailable": "This site was deployed without the search model.",
+      "error_network": "The download was interrupted. Check your connection and try again.",
+      "error_integrity": "The downloaded file did not match the expected one, so it was discarded. Try again.",
+      "error_unsupported": "This browser cannot run the search model (it needs WebAssembly and Cache Storage)."
+    }
   },
   "home": {
     "title": "Small tools for everyday dev work.",
@@ -244,7 +260,8 @@
       "voter": "A random id and the items you voted for, only if you voted on the roadmap.",
       "agents": "What in-browser AI agents may use on this site, only if you changed it on the Agents page.",
       "ai": "Your AI preferences (model, assistant, budget), only if you changed them.",
-      "aiKey": "Your Anthropic API key, only if you entered one and chose to remember it (otherwise it is kept for this tab only)."
+      "aiKey": "Your Anthropic API key, only if you entered one and chose to remember it (otherwise it is kept for this tab only).",
+      "search": "Whether you turned on smart search (off by default)."
     },
     "clear": "Clear stored data",
     "cleared": "Stored data removed from this browser.",
@@ -260,7 +277,9 @@
     "historyOn": "History is on: your recent inputs are saved in this browser, in plain text.",
     "historyOff": "History is off.",
     "aiTitle": "AI features with your own key",
-    "aiBody": "A few optional features (exact token counts, the assistant) call Claude with an Anthropic API key you provide. Your browser sends the key and the text you choose straight to Anthropic; HelpMeDev's server never sees either, and usage is billed to your Anthropic account. Nothing is sent until you enter a key and press the button that says so. \"Clear stored data\" also forgets the key."
+    "aiBody": "A few optional features (exact token counts, the assistant) call Claude with an Anthropic API key you provide. Your browser sends the key and the text you choose straight to Anthropic; HelpMeDev's server never sees either, and usage is billed to your Anthropic account. Nothing is sent until you enter a key and press the button that says so. \"Clear stored data\" also forgets the key.",
+    "searchTitle": "Smart search (optional)",
+    "searchBody": "If you turn on smart search, your browser downloads a language model of about 150 MB from this site, once, and keeps it in its cache storage. It runs locally: what you search for is never sent to a server, and no other site is contacted. \"Clear stored data\" and the \"Turn off\" button on the home page remove it."
   },
   "history": {
     "title": "History",

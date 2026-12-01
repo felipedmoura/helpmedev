@@ -8,3 +8,6 @@ export const apiTimeoutMs = 10_000;
 export const healthPollMs = 60_000;
 
 export const repositoryUrl: string | undefined = import.meta.env.VITE_REPOSITORY_URL || undefined;
+
+/** Whether this deployment serves the optional semantic search model (ADR 0026). Builds without it set `VITE_SEMANTIC_SEARCH=false`. */
+export const semanticSearchAvailable: boolean = import.meta.env.VITE_SEMANTIC_SEARCH !== 'false';

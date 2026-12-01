@@ -30,7 +30,23 @@
     "placeholder": "Buscar: json, uuid, dns…",
     "clear": "Limpar busca",
     "results_one": "{{count}} ferramenta",
-    "results_other": "{{count}} ferramentas"
+    "results_other": "{{count}} ferramentas",
+    "semantic": {
+      "title": "Busca inteligente",
+      "toggle": "Busca inteligente (baixa cerca de {{size}} MB uma vez)",
+      "hint": "Entende o que você descreve, não só palavras-chave, nos quatro idiomas. O modelo roda no seu navegador e é baixado deste site; suas buscas nunca saem dele.",
+      "ready": "Ativa",
+      "progress": "Baixando o modelo de busca, {{percent}} por cento",
+      "downloading": "Baixando {{loaded}} de {{total}} MB. Você pode continuar usando o site.",
+      "preparing": "Preparando…",
+      "local": "Roda no seu navegador; suas buscas não são enviadas a lugar nenhum.",
+      "remove": "Desligar e remover o download",
+      "retry": "Tentar de novo",
+      "error_unavailable": "Este site foi publicado sem o modelo de busca.",
+      "error_network": "O download foi interrompido. Confira sua conexão e tente de novo.",
+      "error_integrity": "O arquivo baixado não correspondia ao esperado e foi descartado. Tente de novo.",
+      "error_unsupported": "Este navegador não consegue rodar o modelo de busca (precisa de WebAssembly e Cache Storage)."
+    }
   },
   "home": {
     "title": "Pequenas ferramentas para o dia a dia do dev.",
@@ -244,7 +260,8 @@
       "voter": "Um identificador aleatório e os itens em que você votou, somente se você votou no roadmap.",
       "agents": "O que agentes de IA do navegador podem usar neste site, só se você alterou na página de agentes.",
       "ai": "Suas preferências de IA (modelo, assistente, orçamento), só se você as alterou.",
-      "aiKey": "Sua chave de API da Anthropic, só se você a informou e pediu para lembrar (senão fica apenas nesta aba)."
+      "aiKey": "Sua chave de API da Anthropic, só se você a informou e pediu para lembrar (senão fica apenas nesta aba).",
+      "search": "Se você ligou a busca inteligente (desligada por padrão)."
     },
     "clear": "Apagar dados guardados",
     "cleared": "Dados guardados removidos deste navegador.",
@@ -260,7 +277,9 @@
     "historyOn": "Histórico ligado: suas entradas recentes ficam salvas neste navegador, em texto simples.",
     "historyOff": "Histórico desligado.",
     "aiTitle": "Recursos de IA com a sua chave",
-    "aiBody": "Alguns recursos opcionais (contagem exata de tokens, o assistente) chamam o Claude com uma chave de API da Anthropic fornecida por você. Seu navegador envia a chave e o texto que você escolher diretamente à Anthropic; o servidor do HelpMeDev não vê nenhum dos dois, e o uso é cobrado na sua conta da Anthropic. Nada é enviado até você informar uma chave e apertar o botão que diz isso. \"Apagar dados guardados\" também esquece a chave."
+    "aiBody": "Alguns recursos opcionais (contagem exata de tokens, o assistente) chamam o Claude com uma chave de API da Anthropic fornecida por você. Seu navegador envia a chave e o texto que você escolher diretamente à Anthropic; o servidor do HelpMeDev não vê nenhum dos dois, e o uso é cobrado na sua conta da Anthropic. Nada é enviado até você informar uma chave e apertar o botão que diz isso. \"Apagar dados guardados\" também esquece a chave.",
+    "searchTitle": "Busca inteligente (opcional)",
+    "searchBody": "Se você ligar a busca inteligente, o navegador baixa deste site um modelo de linguagem de cerca de 150 MB, uma única vez, e o guarda no armazenamento de cache. Ele roda localmente: o que você busca nunca é enviado a um servidor, e nenhum outro site é contatado. \"Apagar dados guardados\" e o botão \"Desligar\" da página inicial o removem."
   },
   "history": {
     "title": "Histórico",

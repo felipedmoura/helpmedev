@@ -1,8 +1,9 @@
-import { readdir, writeFile } from 'node:fs/promises';
+import { readdir, stat, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 
 import type { Plugin } from 'vite';
 
+import { oversizedPrecache } from './precache-guard';
 import { buildServiceWorker } from './sw';
 
 async function listFiles(dir: string): Promise<string[]> {
@@ -29,6 +30,16 @@ export function pwa(): Plugin {
       const assets = (await listFiles(join(outDir, 'assets'))).map(
         (file) => `/${relative(outDir, file).split(sep).join('/')}`,
       );
+
+      const offenders = oversizedPrecache(
+        await Promise.all(assets.map(async (path) => ({ path, size: (await stat(join(outDir, path))).size }))),
+      );
+
+      if (offenders.length > 0) {
+        throw new Error(
+          `These would be precached for every visitor; keep them out of assets/ (ADR 0026): ${offenders.join(', ')}`,
+        );
+      }
 
       await writeFile(
         join(outDir, 'sw.js'),

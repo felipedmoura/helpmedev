@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 
 import { CategoryHeading } from '_features/Catalog/CategoryHeading';
 import { SearchField } from '_features/Catalog/SearchField';
+import { SemanticSearchControl } from '_features/Search/SemanticSearchControl';
 import { ToolGrid } from '_features/Catalog/ToolGrid';
 import { useToolSearch } from '_features/Catalog/useToolSearch';
 import { categoriesInUse, toolsInCategory } from '_features/Tools/registry';
@@ -38,6 +39,7 @@ export function Home() {
           )}
         </div>
         <SearchField />
+        <SemanticSearchControl />
       </section>
 
       {query ? (

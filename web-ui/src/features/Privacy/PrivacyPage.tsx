@@ -78,6 +78,13 @@ export function PrivacyPage() {
         <Text>{t('privacy.serverBody')}</Text>
       </section>
 
+      <section aria-labelledby="privacy-search" className="flex max-w-3xl flex-col gap-3">
+        <Heading level={2} id="privacy-search">
+          {t('privacy.searchTitle')}
+        </Heading>
+        <Text>{t('privacy.searchBody')}</Text>
+      </section>
+
       <section aria-labelledby="privacy-ai" className="flex max-w-3xl flex-col gap-3">
         <Heading level={2} id="privacy-ai">
           {t('privacy.aiTitle')}
