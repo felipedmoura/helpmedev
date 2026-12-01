@@ -11,11 +11,19 @@ updates:
     groups:
       react: { patterns: ["react", "react-dom", "@types/react*", "react-router"] }
       tooling: { patterns: ["eslint*", "@eslint/*", "typescript*", "prettier*", "vite*", "vitest", "@vitejs/*"] }
+  # The packages share the web UI's code but have their own lockfiles.
+  - package-ecosystem: npm
+    directories: [/packages/core, /packages/evals, /packages/search-eval]
+    schedule: { interval: weekly }
   - package-ecosystem: gomod
     directory: /services/netkit
     schedule: { interval: weekly }
   - package-ecosystem: docker
     directories: [/api, /web-ui, /services/netkit]
+    schedule: { interval: weekly }
+  # Images pinned in the Compose files (postgres, redis, jaeger, cloudflared, collector, prometheus, grafana).
+  - package-ecosystem: docker-compose
+    directories: [/, /deploy/blue-green]
     schedule: { interval: weekly }
   - package-ecosystem: github-actions
     directory: /
