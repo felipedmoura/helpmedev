@@ -410,5 +410,507 @@
     ],
     "repository_url": "https://github.com/open-meteo/open-meteo",
     "license": "AGPL-3.0"
+  },
+  {
+    "slug": "tldr-pages",
+    "kind": "cheatsheet",
+    "name": "tldr pages",
+    "url": "https://tldr.sh/",
+    "description": {
+      "en": "Community-written, example-first summaries of command-line tools, much shorter than man pages.",
+      "pt": "Resumos de ferramentas de linha de comando escritos pela comunidade, com exemplos primeiro e bem mais curtos que as páginas man.",
+      "es": "Resúmenes de herramientas de línea de comandos escritos por la comunidad, con ejemplos primero y mucho más cortos que las páginas man.",
+      "fr": "Résumés d'outils en ligne de commande écrits par la communauté, centrés sur des exemples et bien plus courts que les pages man."
+    },
+    "tags": [
+      "cli",
+      "shell",
+      "linux"
+    ],
+    "repository_url": "https://github.com/tldr-pages/tldr",
+    "license": "CC-BY-4.0",
+    "featured": true
+  },
+  {
+    "slug": "devhints",
+    "kind": "cheatsheet",
+    "name": "Devhints",
+    "url": "https://devhints.io/",
+    "description": {
+      "en": "A large collection of one-page cheat sheets for languages, tools and frameworks.",
+      "pt": "Uma grande coleção de cheat sheets de uma página para linguagens, ferramentas e frameworks.",
+      "es": "Una gran colección de hojas de referencia de una página para lenguajes, herramientas y frameworks.",
+      "fr": "Une grande collection d'aide-mémoire d'une page pour langages, outils et frameworks."
+    },
+    "tags": [
+      "cheatsheet",
+      "web",
+      "cli"
+    ],
+    "repository_url": "https://github.com/rstacruz/cheatsheets"
+  },
+  {
+    "slug": "devdocs",
+    "kind": "cheatsheet",
+    "name": "DevDocs",
+    "url": "https://devdocs.io/",
+    "description": {
+      "en": "Fast, searchable documentation of many languages and libraries in one place, usable offline.",
+      "pt": "Documentação rápida e pesquisável de várias linguagens e bibliotecas num só lugar, com uso offline.",
+      "es": "Documentación rápida y con búsqueda de muchos lenguajes y bibliotecas en un solo lugar, con uso sin conexión.",
+      "fr": "Documentation rapide et consultable de nombreux langages et bibliothèques au même endroit, utilisable hors ligne."
+    },
+    "tags": [
+      "documentation",
+      "web",
+      "search"
+    ],
+    "repository_url": "https://github.com/freeCodeCamp/devdocs",
+    "license": "MPL-2.0",
+    "featured": true
+  },
+  {
+    "slug": "ecmascript-spec",
+    "kind": "specification",
+    "name": "ECMAScript Language Specification",
+    "url": "https://tc39.es/ecma262/",
+    "description": {
+      "en": "The living specification of JavaScript, maintained by TC39.",
+      "pt": "A especificação viva do JavaScript, mantida pelo TC39.",
+      "es": "La especificación viva de JavaScript, mantenida por TC39.",
+      "fr": "La spécification vivante de JavaScript, maintenue par le TC39."
+    },
+    "tags": [
+      "javascript",
+      "standards"
+    ],
+    "repository_url": "https://github.com/tc39/ecma262"
+  },
+  {
+    "slug": "whatwg-html",
+    "kind": "specification",
+    "name": "HTML Living Standard",
+    "url": "https://html.spec.whatwg.org/",
+    "description": {
+      "en": "The authoritative, continuously updated definition of HTML and its browser APIs.",
+      "pt": "A definição oficial e continuamente atualizada do HTML e de suas APIs de navegador.",
+      "es": "La definición oficial y en continua actualización de HTML y de sus APIs de navegador.",
+      "fr": "La définition officielle et continuellement mise à jour du HTML et de ses API de navigateur."
+    },
+    "tags": [
+      "html",
+      "web",
+      "standards"
+    ],
+    "repository_url": "https://github.com/whatwg/html",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "slug": "openapi-specification",
+    "kind": "specification",
+    "name": "OpenAPI Specification",
+    "url": "https://spec.openapis.org/oas/latest.html",
+    "description": {
+      "en": "The standard format for describing HTTP APIs so people and tools can understand them.",
+      "pt": "O formato padrão para descrever APIs HTTP de modo que pessoas e ferramentas as entendam.",
+      "es": "El formato estándar para describir APIs HTTP de modo que personas y herramientas las entiendan.",
+      "fr": "Le format standard pour décrire les API HTTP afin que personnes et outils les comprennent."
+    },
+    "tags": [
+      "api",
+      "openapi",
+      "standards"
+    ],
+    "repository_url": "https://github.com/OAI/OpenAPI-Specification",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "json-schema",
+    "kind": "specification",
+    "name": "JSON Schema",
+    "url": "https://json-schema.org/",
+    "description": {
+      "en": "A vocabulary to describe and validate the structure of JSON data.",
+      "pt": "Um vocabulário para descrever e validar a estrutura de dados JSON.",
+      "es": "Un vocabulario para describir y validar la estructura de datos JSON.",
+      "fr": "Un vocabulaire pour décrire et valider la structure des données JSON."
+    },
+    "tags": [
+      "json",
+      "validation",
+      "standards"
+    ],
+    "repository_url": "https://github.com/json-schema-org/json-schema-spec"
+  },
+  {
+    "slug": "semantic-versioning",
+    "kind": "specification",
+    "name": "Semantic Versioning",
+    "url": "https://semver.org/",
+    "description": {
+      "en": "The MAJOR.MINOR.PATCH convention that says what a version number promises.",
+      "pt": "A convenção MAJOR.MINOR.PATCH que define o que um número de versão promete.",
+      "es": "La convención MAJOR.MINOR.PATCH que define lo que promete un número de versión.",
+      "fr": "La convention MAJOR.MINOR.PATCH qui définit ce que promet un numéro de version."
+    },
+    "tags": [
+      "versioning",
+      "release",
+      "standards"
+    ],
+    "repository_url": "https://github.com/semver/semver",
+    "license": "CC-BY-3.0"
+  },
+  {
+    "slug": "conventional-commits",
+    "kind": "specification",
+    "name": "Conventional Commits",
+    "url": "https://www.conventionalcommits.org/en/v1.0.0/",
+    "description": {
+      "en": "A lightweight convention for commit messages that tools can read to build changelogs and versions.",
+      "pt": "Uma convenção leve para mensagens de commit que ferramentas leem para gerar changelogs e versões.",
+      "es": "Una convención ligera para mensajes de commit que las herramientas leen para generar changelogs y versiones.",
+      "fr": "Une convention légère pour les messages de commit, lisible par les outils pour produire changelogs et versions."
+    },
+    "tags": [
+      "git",
+      "release",
+      "standards"
+    ]
+  },
+  {
+    "slug": "keep-a-changelog",
+    "kind": "specification",
+    "name": "Keep a Changelog",
+    "url": "https://keepachangelog.com/en/1.1.0/",
+    "description": {
+      "en": "A format and guiding principles for writing changelogs people can actually read.",
+      "pt": "Um formato e princípios para escrever changelogs que as pessoas realmente conseguem ler.",
+      "es": "Un formato y principios para escribir changelogs que las personas realmente puedan leer.",
+      "fr": "Un format et des principes pour écrire des changelogs que les gens peuvent vraiment lire."
+    },
+    "tags": [
+      "release",
+      "documentation",
+      "standards"
+    ],
+    "repository_url": "https://github.com/olivierlacan/keep-a-changelog"
+  },
+  {
+    "slug": "commonmark-spec",
+    "kind": "specification",
+    "name": "CommonMark Spec",
+    "url": "https://spec.commonmark.org/",
+    "description": {
+      "en": "The precise, testable definition of Markdown syntax used by most modern tools.",
+      "pt": "A definição precisa e testável da sintaxe Markdown usada pela maioria das ferramentas modernas.",
+      "es": "La definición precisa y verificable de la sintaxis Markdown usada por la mayoría de herramientas modernas.",
+      "fr": "La définition précise et testable de la syntaxe Markdown utilisée par la plupart des outils modernes."
+    },
+    "tags": [
+      "markdown",
+      "documentation",
+      "standards"
+    ],
+    "repository_url": "https://github.com/commonmark/commonmark-spec",
+    "license": "CC-BY-SA-4.0"
+  },
+  {
+    "slug": "wai-aria-practices",
+    "kind": "specification",
+    "name": "WAI-ARIA Authoring Practices Guide",
+    "url": "https://www.w3.org/WAI/ARIA/apg/",
+    "description": {
+      "en": "Patterns and examples for building accessible widgets such as dialogs, menus and tabs.",
+      "pt": "Padrões e exemplos para construir componentes acessíveis, como diálogos, menus e abas.",
+      "es": "Patrones y ejemplos para construir componentes accesibles, como diálogos, menús y pestañas.",
+      "fr": "Modèles et exemples pour créer des composants accessibles, comme dialogues, menus et onglets."
+    },
+    "tags": [
+      "accessibility",
+      "web",
+      "standards"
+    ],
+    "repository_url": "https://github.com/w3c/aria-practices"
+  },
+  {
+    "slug": "mcp-specification",
+    "kind": "specification",
+    "name": "Model Context Protocol Specification",
+    "url": "https://modelcontextprotocol.io/specification",
+    "description": {
+      "en": "The protocol that lets AI applications connect to tools and data through a common interface.",
+      "pt": "O protocolo que permite a aplicações de IA se conectarem a ferramentas e dados por uma interface comum.",
+      "es": "El protocolo que permite a las aplicaciones de IA conectarse a herramientas y datos mediante una interfaz común.",
+      "fr": "Le protocole qui permet aux applications d'IA de se connecter à des outils et des données via une interface commune."
+    },
+    "tags": [
+      "mcp",
+      "ai",
+      "standards"
+    ],
+    "repository_url": "https://github.com/modelcontextprotocol/modelcontextprotocol"
+  },
+  {
+    "slug": "php-fig-psr",
+    "kind": "specification",
+    "name": "PHP-FIG Standards (PSR)",
+    "url": "https://www.php-fig.org/psr/",
+    "description": {
+      "en": "The interoperability standards shared by PHP frameworks and libraries, such as PSR-12 and PSR-4.",
+      "pt": "Os padrões de interoperabilidade compartilhados por frameworks e bibliotecas PHP, como PSR-12 e PSR-4.",
+      "es": "Los estándares de interoperabilidad compartidos por frameworks y bibliotecas PHP, como PSR-12 y PSR-4.",
+      "fr": "Les standards d'interopérabilité partagés par les frameworks et bibliothèques PHP, comme PSR-12 et PSR-4."
+    },
+    "tags": [
+      "php",
+      "standards"
+    ],
+    "repository_url": "https://github.com/php-fig/fig-standards"
+  },
+  {
+    "slug": "compiler-explorer",
+    "kind": "playground",
+    "name": "Compiler Explorer",
+    "url": "https://godbolt.org/",
+    "description": {
+      "en": "Write code in many languages and see the compiler output side by side, live.",
+      "pt": "Escreva código em várias linguagens e veja a saída do compilador ao lado, em tempo real.",
+      "es": "Escribe código en muchos lenguajes y mira la salida del compilador al lado, en vivo.",
+      "fr": "Écrivez du code dans de nombreux langages et voyez la sortie du compilateur à côté, en direct."
+    },
+    "tags": [
+      "compilers",
+      "c++",
+      "rust",
+      "go"
+    ],
+    "repository_url": "https://github.com/compiler-explorer/compiler-explorer",
+    "license": "BSD-2-Clause",
+    "featured": true
+  },
+  {
+    "slug": "mermaid-live-editor",
+    "kind": "playground",
+    "name": "Mermaid Live Editor",
+    "url": "https://mermaid.live/",
+    "description": {
+      "en": "Draw flowcharts, sequence diagrams and more from text and export them.",
+      "pt": "Desenhe fluxogramas, diagramas de sequência e mais a partir de texto e exporte-os.",
+      "es": "Dibuja diagramas de flujo, de secuencia y más a partir de texto y expórtalos.",
+      "fr": "Dessinez organigrammes, diagrammes de séquence et plus à partir de texte et exportez-les."
+    },
+    "tags": [
+      "diagrams",
+      "documentation",
+      "markdown"
+    ],
+    "repository_url": "https://github.com/mermaid-js/mermaid-live-editor",
+    "license": "MIT"
+  },
+  {
+    "slug": "go-playground",
+    "kind": "playground",
+    "name": "Go Playground",
+    "url": "https://go.dev/play/",
+    "description": {
+      "en": "Run and share Go snippets in the browser, from the Go project itself.",
+      "pt": "Execute e compartilhe trechos de Go no navegador, mantido pelo próprio projeto Go.",
+      "es": "Ejecuta y comparte fragmentos de Go en el navegador, mantenido por el propio proyecto Go.",
+      "fr": "Exécutez et partagez des extraits Go dans le navigateur, proposé par le projet Go lui-même."
+    },
+    "tags": [
+      "go"
+    ]
+  },
+  {
+    "slug": "rust-playground",
+    "kind": "playground",
+    "name": "Rust Playground",
+    "url": "https://play.rust-lang.org/",
+    "description": {
+      "en": "Run Rust code in the browser, with stable, beta and nightly toolchains and common tools.",
+      "pt": "Execute código Rust no navegador, com toolchains stable, beta e nightly e ferramentas comuns.",
+      "es": "Ejecuta código Rust en el navegador, con toolchains stable, beta y nightly y herramientas comunes.",
+      "fr": "Exécutez du code Rust dans le navigateur, avec les toolchains stable, beta et nightly et des outils courants."
+    },
+    "tags": [
+      "rust"
+    ],
+    "repository_url": "https://github.com/rust-lang/rust-playground",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "typescript-playground",
+    "kind": "playground",
+    "name": "TypeScript Playground",
+    "url": "https://www.typescriptlang.org/play",
+    "description": {
+      "en": "Try TypeScript in the browser, inspect the emitted JavaScript and switch compiler options.",
+      "pt": "Experimente TypeScript no navegador, veja o JavaScript gerado e troque opções do compilador.",
+      "es": "Prueba TypeScript en el navegador, mira el JavaScript generado y cambia opciones del compilador.",
+      "fr": "Essayez TypeScript dans le navigateur, consultez le JavaScript produit et changez les options du compilateur."
+    },
+    "tags": [
+      "typescript",
+      "javascript"
+    ],
+    "repository_url": "https://github.com/microsoft/TypeScript-Website"
+  },
+  {
+    "slug": "3v4l",
+    "kind": "playground",
+    "name": "3v4l",
+    "url": "https://3v4l.org/",
+    "description": {
+      "en": "Run a PHP snippet on many PHP versions at once and compare the output.",
+      "pt": "Execute um trecho de PHP em várias versões do PHP de uma vez e compare a saída.",
+      "es": "Ejecuta un fragmento de PHP en muchas versiones de PHP a la vez y compara la salida.",
+      "fr": "Exécutez un extrait PHP sur de nombreuses versions de PHP à la fois et comparez la sortie."
+    },
+    "tags": [
+      "php",
+      "versions"
+    ]
+  },
+  {
+    "slug": "regex101",
+    "kind": "playground",
+    "name": "regex101",
+    "url": "https://regex101.com/",
+    "description": {
+      "en": "Build and debug regular expressions with live explanation, for several regex flavors.",
+      "pt": "Monte e depure expressões regulares com explicação ao vivo, para vários dialetos de regex.",
+      "es": "Construye y depura expresiones regulares con explicación en vivo, para varios dialectos de regex.",
+      "fr": "Construisez et déboguez des expressions régulières avec explication en direct, pour plusieurs dialectes."
+    },
+    "tags": [
+      "regex",
+      "testing"
+    ]
+  },
+  {
+    "slug": "explainshell",
+    "kind": "playground",
+    "name": "explainshell",
+    "url": "https://explainshell.com/",
+    "description": {
+      "en": "Paste a shell command and see what each part of it means, from the man pages.",
+      "pt": "Cole um comando de shell e veja o que cada parte significa, a partir das páginas man.",
+      "es": "Pega un comando de shell y mira qué significa cada parte, a partir de las páginas man.",
+      "fr": "Collez une commande shell et voyez ce que signifie chaque partie, à partir des pages man."
+    },
+    "tags": [
+      "shell",
+      "cli",
+      "linux"
+    ],
+    "repository_url": "https://github.com/idank/explainshell",
+    "license": "GPL-3.0"
+  },
+  {
+    "slug": "git-documentation",
+    "kind": "cli",
+    "name": "Git Documentation",
+    "url": "https://git-scm.com/docs",
+    "description": {
+      "en": "Reference for every Git command, plus the Pro Git book.",
+      "pt": "Referência de todos os comandos do Git, além do livro Pro Git.",
+      "es": "Referencia de todos los comandos de Git, además del libro Pro Git.",
+      "fr": "Référence de toutes les commandes Git, ainsi que le livre Pro Git."
+    },
+    "tags": [
+      "git",
+      "cli"
+    ],
+    "repository_url": "https://github.com/git/git"
+  },
+  {
+    "slug": "docker-cli-reference",
+    "kind": "cli",
+    "name": "Docker CLI Reference",
+    "url": "https://docs.docker.com/reference/cli/docker/",
+    "description": {
+      "en": "Every docker command and option, with usage and examples.",
+      "pt": "Todos os comandos e opções do docker, com uso e exemplos.",
+      "es": "Todos los comandos y opciones de docker, con uso y ejemplos.",
+      "fr": "Toutes les commandes et options de docker, avec usage et exemples."
+    },
+    "tags": [
+      "docker",
+      "containers",
+      "cli"
+    ],
+    "repository_url": "https://github.com/docker/docs",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "kubectl-quick-reference",
+    "kind": "cli",
+    "name": "kubectl Quick Reference",
+    "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+    "description": {
+      "en": "The most used kubectl commands grouped by task, from the Kubernetes docs.",
+      "pt": "Os comandos kubectl mais usados, agrupados por tarefa, na documentação do Kubernetes.",
+      "es": "Los comandos kubectl más usados, agrupados por tarea, en la documentación de Kubernetes.",
+      "fr": "Les commandes kubectl les plus utilisées, regroupées par tâche, dans la documentation Kubernetes."
+    },
+    "tags": [
+      "kubernetes",
+      "containers",
+      "cli"
+    ],
+    "repository_url": "https://github.com/kubernetes/website",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "slug": "jq-manual",
+    "kind": "cli",
+    "name": "jq Manual",
+    "url": "https://jqlang.org/manual/",
+    "description": {
+      "en": "The manual of jq, the command-line tool to filter and transform JSON.",
+      "pt": "O manual do jq, a ferramenta de linha de comando para filtrar e transformar JSON.",
+      "es": "El manual de jq, la herramienta de línea de comandos para filtrar y transformar JSON.",
+      "fr": "Le manuel de jq, l'outil en ligne de commande pour filtrer et transformer du JSON."
+    },
+    "tags": [
+      "json",
+      "cli"
+    ],
+    "repository_url": "https://github.com/jqlang/jq"
+  },
+  {
+    "slug": "curl-manual",
+    "kind": "cli",
+    "name": "curl Man Page",
+    "url": "https://curl.se/docs/manpage.html",
+    "description": {
+      "en": "Every curl option explained, from the maintainers.",
+      "pt": "Todas as opções do curl explicadas, pelos próprios mantenedores.",
+      "es": "Todas las opciones de curl explicadas, por sus propios mantenedores.",
+      "fr": "Toutes les options de curl expliquées, par les mainteneurs eux-mêmes."
+    },
+    "tags": [
+      "http",
+      "cli"
+    ],
+    "repository_url": "https://github.com/curl/curl"
+  },
+  {
+    "slug": "linux-man-pages",
+    "kind": "cli",
+    "name": "Linux man-pages Online",
+    "url": "https://man7.org/linux/man-pages/",
+    "description": {
+      "en": "The Linux man pages for system calls, library functions and commands, online.",
+      "pt": "As páginas man do Linux para chamadas de sistema, funções de biblioteca e comandos, online.",
+      "es": "Las páginas man de Linux para llamadas al sistema, funciones de biblioteca y comandos, en línea.",
+      "fr": "Les pages man de Linux pour les appels système, fonctions de bibliothèque et commandes, en ligne."
+    },
+    "tags": [
+      "linux",
+      "cli"
+    ]
   }
 ]

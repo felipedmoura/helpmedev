@@ -1,5 +1,8 @@
 <?php
 
+use App\Enums\ExternalResource\ResourceKind;
+use App\Enums\ExternalResource\ResourceSection;
+use App\Enums\Locale;
 use App\Events\ExternalResource\ExternalResourceCreated;
 use App\Events\ExternalResource\ExternalResourceDeleted;
 use App\Events\ExternalResource\ExternalResourceUpdated;
@@ -84,4 +87,20 @@ it('ships a valid catalog', function () {
     $this->artisan('resources:sync')->assertSuccessful();
 
     expect(ExternalResource::query()->count())->toBeGreaterThan(10);
+});
+
+it('ships workbench references of every kind, each translated and linked to its source', function () {
+    $this->artisan('resources:sync')->assertSuccessful();
+
+    $workbench = ExternalResource::query()->whereIn('kind', array_map(
+        static fn (ResourceKind $kind): string => $kind->value,
+        ResourceSection::Workbench->kinds(),
+    ))->get();
+
+    expect($workbench->pluck('kind')->unique()->count())->toBe(count(ResourceSection::Workbench->kinds()));
+
+    foreach ($workbench as $resource) {
+        expect($resource->url)->toStartWith('https://')
+            ->and(array_keys($resource->description))->toEqualCanonicalizing(Locale::values());
+    }
 });

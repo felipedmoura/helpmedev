@@ -209,6 +209,11 @@
         "name": "Discover",
         "eyebrow": "What is new in technology",
         "description": "Releases, security advisories, articles, open-source projects and research, found automatically from public sources and always linked to the original. Plus a directory of libraries, frameworks and APIs."
+      },
+      "workbench": {
+        "name": "Workbench",
+        "eyebrow": "Look things up while you work",
+        "description": "Cheat sheets, specifications, online playgrounds and command-line references, each linked to its original source."
       }
     },
     "kinds": {
@@ -219,7 +224,11 @@
       "library": "Library",
       "framework": "Framework",
       "api": "API",
-      "project": "Project"
+      "project": "Project",
+      "cheatsheet": "Cheat sheet",
+      "specification": "Specification",
+      "playground": "Playground",
+      "cli": "Command line"
     },
     "filters": "Filters",
     "kind": "Type",

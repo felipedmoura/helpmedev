@@ -47,6 +47,40 @@ function mockCatalog(search: (url: URL) => { status: number; body: unknown }) {
 }
 
 describe('resource directory', () => {
+  it('opens the workbench with its own kinds and keeps every entry linked to its source', async () => {
+    const tldr = {
+      slug: 'tldr-pages',
+      kind: 'cheatsheet',
+      section: 'workbench',
+      name: 'tldr pages',
+      url: 'https://tldr.sh/',
+      description: 'Short command-line summaries.',
+      tags: ['cli'],
+      repository_url: 'https://github.com/tldr-pages/tldr',
+      license: 'CC-BY-4.0',
+      featured: false,
+    };
+
+    mockApi((raw) => {
+      const url = new URL(raw, 'http://localhost');
+
+      if (url.pathname === '/api/v1/resources/facets') {
+        return {
+          status: 200,
+          body: { data: { kinds: [{ kind: 'cheatsheet', section: 'workbench', count: 1 }], tags: [] } },
+        };
+      }
+
+      return url.pathname === '/api/v1/resources' ? { status: 200, body: page([tldr]) } : undefined;
+    });
+    renderApp('/workbench');
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Workbench' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /tldr pages/ })).toHaveAttribute('href', 'https://tldr.sh/');
+    expect(screen.getByText('License: CC-BY-4.0')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Cheat sheet/ })).toBeInTheDocument();
+  });
+
   it('lists the section with localized kinds, links and facets', async () => {
     const fetchMock = mockCatalog(() => ({ status: 200, body: page([zod]) }));
     renderApp('/discover?view=directory');

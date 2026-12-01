@@ -73,6 +73,10 @@ Plus **Resources** (curated documentation and references) and **Discover**: a fe
 (below), and a curated directory of libraries, frameworks, public APIs and projects, searchable and filterable, with
 the directory maintained in Git.
 
+And the **Workbench**: a curated index of cheat sheets, specifications, online playgrounds and command-line
+references to use while working. Every entry links to its original source (nothing is copied) and states the content's
+license when it has one.
+
 ## What is new, found automatically
 
 Discover is not edited by hand. [39 sources](docs/guides/content-sources.md) (project and vendor blogs, release feeds,

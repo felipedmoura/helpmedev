@@ -209,6 +209,11 @@
         "name": "Descubrir",
         "eyebrow": "Qué hay de nuevo en tecnología",
         "description": "Lanzamientos, avisos de seguridad, artículos, proyectos de código abierto e investigación, encontrados automáticamente en fuentes públicas y siempre con enlace al original. Además, un directorio de bibliotecas, frameworks y APIs."
+      },
+      "workbench": {
+        "name": "Banco de trabajo",
+        "eyebrow": "Consulta mientras trabajas",
+        "description": "Hojas de referencia, especificaciones, playgrounds en línea y referencias de línea de comandos, cada uno enlazado a su fuente original."
       }
     },
     "kinds": {
@@ -219,7 +224,11 @@
       "library": "Biblioteca",
       "framework": "Framework",
       "api": "API",
-      "project": "Proyecto"
+      "project": "Proyecto",
+      "cheatsheet": "Hoja de referencia",
+      "specification": "Especificación",
+      "playground": "Playground",
+      "cli": "Línea de comandos"
     },
     "filters": "Filtros",
     "kind": "Tipo",

@@ -10,6 +10,10 @@ export enum ResourceKind {
   Framework = 'framework',
   Api = 'api',
   Project = 'project',
+  Cheatsheet = 'cheatsheet',
+  Specification = 'specification',
+  Playground = 'playground',
+  Cli = 'cli',
 }
 
 export const ResourceKindInfo: Record<ResourceKind, { section: ResourceSection }> = {
@@ -21,6 +25,10 @@ export const ResourceKindInfo: Record<ResourceKind, { section: ResourceSection }
   [ResourceKind.Framework]: { section: ResourceSection.Discover },
   [ResourceKind.Api]: { section: ResourceSection.Discover },
   [ResourceKind.Project]: { section: ResourceSection.Discover },
+  [ResourceKind.Cheatsheet]: { section: ResourceSection.Workbench },
+  [ResourceKind.Specification]: { section: ResourceSection.Workbench },
+  [ResourceKind.Playground]: { section: ResourceSection.Workbench },
+  [ResourceKind.Cli]: { section: ResourceSection.Workbench },
 };
 
 const kindsByValue = new Map<string, ResourceKind>(Object.values(ResourceKind).map((kind) => [kind, kind]));

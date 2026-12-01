@@ -209,6 +209,11 @@
         "name": "Découvrir",
         "eyebrow": "Les nouveautés de la technologie",
         "description": "Versions, avis de sécurité, articles, projets open source et recherche, trouvés automatiquement dans des sources publiques et toujours liés à l’original. Plus un annuaire de bibliothèques, frameworks et API."
+      },
+      "workbench": {
+        "name": "Établi",
+        "eyebrow": "Consultez en travaillant",
+        "description": "Aide-mémoire, spécifications, playgrounds en ligne et références de ligne de commande, chacun lié à sa source originale."
       }
     },
     "kinds": {
@@ -219,7 +224,11 @@
       "library": "Bibliothèque",
       "framework": "Framework",
       "api": "API",
-      "project": "Projet"
+      "project": "Projet",
+      "cheatsheet": "Aide-mémoire",
+      "specification": "Spécification",
+      "playground": "Playground",
+      "cli": "Ligne de commande"
     },
     "filters": "Filtres",
     "kind": "Type",

@@ -35,7 +35,9 @@ interface Locale {
   privacy: { title: string; summary: string };
   roadmap: { title: string; intro: string };
   learn: { title: string; summary: string };
-  resources: { sections: { discover: { name: string; description: string } } };
+  resources: {
+    sections: { discover: { name: string; description: string }; workbench: { name: string; description: string } };
+  };
   agents: { title: string; summary: string };
   benchmark: { title: string; summary: string };
   assistant: { title: string; summary: string };
@@ -196,6 +198,17 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
                 '@type': 'CollectionPage',
                 name: messages.resources.sections.discover.name,
                 description: messages.resources.sections.discover.description,
+                inLanguage: locale,
+              },
+            }),
+            page('/workbench', {
+              title: messages.resources.sections.workbench.name,
+              description: messages.resources.sections.workbench.description,
+              heading: messages.resources.sections.workbench.name,
+              jsonLd: {
+                '@type': 'CollectionPage',
+                name: messages.resources.sections.workbench.name,
+                description: messages.resources.sections.workbench.description,
                 inLanguage: locale,
               },
             }),

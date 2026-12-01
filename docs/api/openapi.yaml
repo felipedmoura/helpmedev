@@ -64,7 +64,7 @@ paths:
         `description` is localized by `Accept-Language` with an English fallback.
       operationId: searchResources
       parameters:
-        - { name: section, in: query, schema: { type: string, enum: [resources, discover] } }
+        - { name: section, in: query, schema: { type: string, enum: [resources, discover, workbench] } }
         - { name: kind, in: query, schema: { $ref: "#/components/schemas/ResourceKind" } }
         - { name: tag, in: query, schema: { type: string, maxLength: 40 }, description: Case-insensitive exact tag. }
         - { name: q, in: query, schema: { type: string, maxLength: 100 }, description: Matches name, localized/English description and tags. }
@@ -98,7 +98,7 @@ paths:
       summary: Filter options with counts
       operationId: showResourceFacets
       parameters:
-        - { name: section, in: query, schema: { type: string, enum: [resources, discover] } }
+        - { name: section, in: query, schema: { type: string, enum: [resources, discover, workbench] } }
       responses:
         "200":
           description: Kinds with at least one entry and the most used tags (up to 24).
@@ -119,7 +119,7 @@ paths:
                           required: [kind, section, count]
                           properties:
                             kind: { $ref: "#/components/schemas/ResourceKind" }
-                            section: { type: string, enum: [resources, discover] }
+                            section: { type: string, enum: [resources, discover, workbench] }
                             count: { type: integer }
                       tags:
                         type: array
@@ -753,14 +753,14 @@ components:
     ResourceKind:
       type: string
       description: "`documentation`, `reference`, `learning`, `tool` belong to the Resources section; the others to Discover."
-      enum: [documentation, reference, learning, tool, library, framework, api, project]
+      enum: [documentation, reference, learning, tool, library, framework, api, project, cheatsheet, specification, playground, cli]
     ExternalResource:
       type: object
       required: [slug, kind, section, name, url, description, tags, repository_url, license, featured]
       properties:
         slug: { type: string }
         kind: { $ref: "#/components/schemas/ResourceKind" }
-        section: { type: string, enum: [resources, discover] }
+        section: { type: string, enum: [resources, discover, workbench] }
         name: { type: string }
         url: { type: string, format: uri }
         description: { type: string }

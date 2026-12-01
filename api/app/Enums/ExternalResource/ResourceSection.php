@@ -6,7 +6,7 @@ use App\Enums\Concerns\Collectable;
 
 /**
  * Top-level areas of the catalog: references to learn from (Resources) and
- * building blocks to use (Discover).
+ * building blocks to use (Discover) and quick references to work with (Workbench).
  */
 enum ResourceSection: string
 {
@@ -14,6 +14,7 @@ enum ResourceSection: string
 
     case Resources = 'resources';
     case Discover = 'discover';
+    case Workbench = 'workbench';
 
     /**
      * @return list<ResourceKind>

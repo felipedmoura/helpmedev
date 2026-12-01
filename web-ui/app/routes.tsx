@@ -8,6 +8,7 @@ import { AssistantRoute } from '_app/assistant';
 import { BenchmarkRoute } from '_app/benchmark';
 import { CategoryRoute } from '_app/categories/[categoryId]';
 import { DiscoverRoute } from '_app/discover';
+import { WorkbenchRoute } from '_app/workbench';
 import { HomeRoute } from '_app/index';
 import { LearnRoute } from '_app/learn';
 import { PrivacyRoute } from '_app/privacy';
@@ -26,6 +27,7 @@ export const routes: RouteObject[] = [
       { path: 'tools/:toolId', element: <ToolRoute /> },
       { path: 'resources', element: <ResourcesRoute /> },
       { path: 'discover', element: <DiscoverRoute /> },
+      { path: 'workbench', element: <WorkbenchRoute /> },
       { path: 'privacy', element: <PrivacyRoute /> },
       { path: 'learn', element: <LearnRoute /> },
       { path: 'roadmap', element: <RoadmapRoute /> },

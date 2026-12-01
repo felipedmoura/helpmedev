@@ -56,6 +56,7 @@ async function discoverPaths(page: Page): Promise<string[]> {
     '/resources',
     '/discover',
     '/discover?view=directory',
+    '/workbench',
     '/privacy',
     '/roadmap',
     '/agents',

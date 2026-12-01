@@ -18,11 +18,17 @@ enum ResourceKind: string
     case Api = 'api';
     case Project = 'project';
 
+    case Cheatsheet = 'cheatsheet';
+    case Specification = 'specification';
+    case Playground = 'playground';
+    case Cli = 'cli';
+
     public function section(): ResourceSection
     {
         return match ($this) {
             self::Documentation, self::Reference, self::Learning, self::Tool => ResourceSection::Resources,
             self::Library, self::Framework, self::Api, self::Project => ResourceSection::Discover,
+            self::Cheatsheet, self::Specification, self::Playground, self::Cli => ResourceSection::Workbench,
         };
     }
 }
