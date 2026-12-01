@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use HelpMeDev\Laravel\Rules\Boleto;
 use HelpMeDev\Laravel\Rules\Cnpj;
 use HelpMeDev\Laravel\Rules\Cpf;
 use Illuminate\Support\Facades\App;
@@ -40,4 +41,11 @@ it('defines every translation key in all four locales', function () {
     foreach (['pt', 'es', 'fr'] as $locale) {
         expect(array_keys(require __DIR__."/../../lang/{$locale}/validation.php"))->toBe($keys);
     }
+});
+
+it('validates boleto lines and explains the failure', function () {
+    $validator = Validator::make(['line' => '123'], ['line' => [new Boleto]]);
+
+    expect($validator->fails())->toBeTrue()
+        ->and($validator->errors()->first('line'))->toBe('The line must be a valid boleto line.');
 });

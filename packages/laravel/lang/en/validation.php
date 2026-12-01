@@ -8,4 +8,5 @@ return [
     'renavam' => 'The :attribute must be a valid RENAVAM number.',
     'cep' => 'The :attribute must be a valid CEP.',
     'voter_id' => 'The :attribute must be a valid voter registration number.',
+    'boleto' => 'The :attribute must be a valid boleto line.',
 ];

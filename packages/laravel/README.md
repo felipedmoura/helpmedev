@@ -57,6 +57,30 @@ DocumentMask::strip('529.982.247-25');             // '52998224725'
 
 Generated numbers are valid but synthetic: **use them for tests and fixtures only**. They come from `random_int()`.
 
+## Pix, boleto, holidays and business days
+
+```php
+use HelpMeDev\Laravel\Payments\{Boleto, Pix, PixPayment};
+use HelpMeDev\Laravel\Dates\{BrazilianHolidays, BusinessDays};
+
+$code = Pix::build(new PixPayment(key: 'fulano@example.com', name: 'José da Silva', city: 'São Paulo', amount: '12.50'));
+$info = Pix::parse($code);            // PixInfo: crcValid, key, name, city, amount, txid, dynamic, url…
+Pix::parse($code)?->crcValid;         // false when the code was edited or corrupted
+
+Boleto::isValid($line);               // 47 (bank) or 48 (utility) digits, every check digit
+Boleto::parse($line)?->cents;         // bank, face value in cents, due date, barcode
+
+BrazilianHolidays::of(2026);          // list<Holiday>, with the ones that move with Easter
+BusinessDays::between($from, $to);    // start excluded, end included; negative when reversed
+BusinessDays::add(new DateTimeImmutable('2026-04-30'), 1); // 2026-05-04
+```
+
+- `Pix::build()` throws `InvalidPixException` whose `error` (`PixError`) names the field to fix. Accents are folded to
+  ASCII as the BR Code requires.
+- `BusinessDays` looks only at each date's calendar day and returns UTC midnights, so daylight-saving changes never
+  shift a result. Carnival and Corpus Christi are optional holidays: pass `true` to skip them too.
+- The `Boleto` rule validates a typeable line in forms: `['line' => ['required', new \HelpMeDev\Laravel\Rules\Boleto]]`.
+
 ## Network tools (DNS, RDAP, HTTP inspector, CEP, CNPJ)
 
 These need a server, so they call a HelpMeDev API (yours or a public instance) over its

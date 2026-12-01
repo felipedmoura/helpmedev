@@ -8,4 +8,5 @@ return [
     'renavam' => 'Le champ :attribute doit être un RENAVAM valide.',
     'cep' => 'Le champ :attribute doit être un CEP valide.',
     'voter_id' => 'Le champ :attribute doit être un numéro d’électeur valide.',
+    'boleto' => 'Le champ :attribute doit être une ligne numérique de boleto valide.',
 ];
