@@ -8,6 +8,8 @@ namespace App\Enums\Health;
 enum Dependency: string
 {
     case Cache = 'cache';
+    /** Automated content collection (ADR 0031): sources that are working. */
+    case Content = 'content';
     case Database = 'database';
     case Netkit = 'netkit';
     case Queue = 'queue';

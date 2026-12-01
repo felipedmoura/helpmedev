@@ -5,12 +5,14 @@ namespace App\Services;
 use App\Data\Health\DependencyHealth;
 use App\Data\Health\HealthReport;
 use App\Enums\CacheKey;
+use App\Enums\Content\SourceHealth;
 use App\Enums\Health\Dependency;
 use App\Enums\Health\HealthStatus;
 use App\Events\Health\DependencyStatusChanged;
 use App\Exceptions\Netkit\NetkitUnavailableException;
 use App\Http\Integrations\Netkit\NetkitClient;
 use App\Jobs\Health\ProbeDependenciesJob;
+use App\Models\ContentSource;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Database\DatabaseManager;
@@ -38,6 +40,7 @@ final class HealthService
         try {
             $database = DependencyHealth::fromCache(Dependency::Database, $this->cache->get($this->dependencyKey(Dependency::Database)));
             $netkit = DependencyHealth::fromCache(Dependency::Netkit, $this->cache->get($this->dependencyKey(Dependency::Netkit)));
+            $content = DependencyHealth::fromCache(Dependency::Content, $this->cache->get($this->dependencyKey(Dependency::Content)));
             $heartbeat = $this->cache->get(CacheKey::HealthHeartbeat->key());
         } catch (Throwable $e) {
             Log::error('health.cache_unavailable', ['reason' => $e->getMessage()]);
@@ -47,6 +50,7 @@ final class HealthService
                 new DependencyHealth(Dependency::Database, HealthStatus::Unknown),
                 new DependencyHealth(Dependency::Netkit, HealthStatus::Unknown),
                 new DependencyHealth(Dependency::Queue, HealthStatus::Unknown),
+                new DependencyHealth(Dependency::Content, HealthStatus::Unknown),
             ]);
         }
 
@@ -55,6 +59,7 @@ final class HealthService
             $database,
             $netkit,
             $this->queueHealth($heartbeat),
+            $content,
         ]);
     }
 
@@ -67,6 +72,7 @@ final class HealthService
 
         $this->setDependencyHealth($this->probeDatabase($now));
         $this->setDependencyHealth($this->probeNetkit($now));
+        $this->setDependencyHealth($this->probeContent($now));
 
         $this->cache->forever(CacheKey::HealthHeartbeat->key(), $now->toIso8601String());
     }
@@ -102,6 +108,27 @@ final class HealthService
         }
 
         return new DependencyHealth(Dependency::Database, HealthStatus::Up, (int) round((hrtime(true) - $startedAt) / 1e6), $now);
+    }
+
+    /**
+     * Content collection is healthy while most enabled sources work: one source down is normal and handled by its own
+     * backoff, more than half down means something shared (netkit, the network) is wrong. With ingestion off, or no
+     * sources, there is nothing to be unhealthy about.
+     */
+    private function probeContent(CarbonImmutable $now): DependencyHealth
+    {
+        try {
+            $total = ContentSource::query()->where('enabled', true)->count();
+            $failing = ContentSource::query()->where('enabled', true)->where('health', SourceHealth::Failing->value)->count();
+        } catch (Throwable $e) {
+            Log::warning('content.health_unavailable', ['reason' => $e::class]);
+
+            return new DependencyHealth(Dependency::Content, HealthStatus::Unknown, checkedAt: $now);
+        }
+
+        $working = !config('helpmedev.content.ingestion_enabled') || $total === 0 || $failing * 2 <= $total;
+
+        return new DependencyHealth(Dependency::Content, $working ? HealthStatus::Up : HealthStatus::Degraded, checkedAt: $now);
     }
 
     private function probeNetkit(CarbonImmutable $now): DependencyHealth

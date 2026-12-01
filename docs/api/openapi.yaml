@@ -716,7 +716,7 @@ components:
                 type: object
                 required: [name, status, latency_ms, checked_at]
                 properties:
-                  name: { type: string, enum: [cache, database, netkit, queue] }
+                  name: { type: string, enum: [cache, database, netkit, queue, content] }
                   status: { $ref: "#/components/schemas/HealthStatus" }
                   latency_ms: { type: [integer, "null"] }
                   checked_at: { type: [string, "null"], format: date-time }

@@ -33,7 +33,9 @@ it('reports up once the probe job succeeded', function () {
         ->assertJsonPath('data.dependencies.2.name', 'netkit')
         ->assertJsonPath('data.dependencies.2.status', 'up')
         ->assertJsonPath('data.dependencies.3.name', 'queue')
-        ->assertJsonPath('data.dependencies.3.status', 'up');
+        ->assertJsonPath('data.dependencies.3.status', 'up')
+        ->assertJsonPath('data.dependencies.4.name', 'content')
+        ->assertJsonPath('data.dependencies.4.status', 'up');
 });
 
 it('reports degraded when netkit is unreachable', function () {
@@ -90,7 +92,8 @@ it('dispatches a status change event only when the status changes', function () 
     ProbeDependenciesJob::dispatchSync();
     ProbeDependenciesJob::dispatchSync();
 
-    Event::assertDispatchedTimes(DependencyStatusChanged::class, 2);
+    // database, netkit and content each go from unknown to up once; the second probe changes nothing.
+    Event::assertDispatchedTimes(DependencyStatusChanged::class, 3);
     Event::assertDispatched(fn (DependencyStatusChanged $event) => $event->dependency->value === 'netkit' && $event->old->value === 'unknown' && $event->new->value === 'up');
     expect(Cache::get(CacheKey::HealthHeartbeat->key()))->toBeString();
 });

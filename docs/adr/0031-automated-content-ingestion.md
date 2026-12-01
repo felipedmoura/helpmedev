@@ -103,4 +103,6 @@ Papers with Code (redirects to Hugging Face), Hashnode (429 on its feed), blog.p
   request. A first run on real data found false negatives (testing, agents) that were fixed this way, and
   `content:review --status=rejected` lists what the rules turned away.
 - Quality scoring is a heuristic. The breakdown is stored with every item so it can be inspected and tuned.
-- Sources can disappear or change format. That shows up as a failing source in `content:status`, not as an outage.
+- Sources can disappear or change format. That shows up as a failing source in `content:status`, not as an outage. The
+  health endpoint has a non-critical `content` dependency: up while at most half of the enabled sources are failing
+  (or ingestion is off, or there are none), degraded beyond that. It can make the API report `degraded`, never `down`.
