@@ -37,7 +37,7 @@
       "hint": "Entiende lo que describes, no solo palabras clave, en los cuatro idiomas. El modelo se ejecuta en tu navegador y se descarga de este sitio; tus búsquedas nunca salen de él.",
       "ready": "Activa",
       "progress": "Descargando el modelo de búsqueda, {{percent}} por ciento",
-      "downloading": "Descargando {{loaded}} de {{total}} MB. Puedes seguir usando el sitio.",
+      "downloading": "{{loaded}} de {{total}} MB · {{percent}}%",
       "preparing": "Preparando…",
       "local": "Se ejecuta en tu navegador; tus búsquedas no se envían a ningún sitio.",
       "remove": "Desactivar y eliminar la descarga",
@@ -46,7 +46,26 @@
       "error_network": "La descarga se interrumpió. Revisa tu conexión e inténtalo de nuevo.",
       "error_integrity": "El archivo descargado no coincidía con el esperado y se descartó. Inténtalo de nuevo.",
       "error_unsupported": "Este navegador no puede ejecutar el modelo de búsqueda (necesita WebAssembly y Cache Storage).",
-      "error_insecure": "La búsqueda inteligente necesita una conexión segura: abre este sitio por HTTPS (o desde localhost)."
+      "error_insecure": "La búsqueda inteligente necesita una conexión segura: abre este sitio por HTTPS (o desde localhost).",
+      "downloadingTitle": "Descargando el modelo de búsqueda",
+      "integrity": "Los archivos vienen solo de este sitio y se verifican (SHA-256) antes de usarse. Quedan en tu navegador, así que ocurre una sola vez.",
+      "step_done": "Listo",
+      "step_active": "Descargando",
+      "step_pending": "En espera",
+      "steps": {
+        "model": {
+          "name": "Modelo de lenguaje",
+          "description": "multilingual-e5-small, comprimido (int8). Convierte lo que escribes en significado, en inglés, portugués, español y francés."
+        },
+        "tokenizer": {
+          "name": "Vocabulario",
+          "description": "Divide tu texto en las piezas que el modelo entiende."
+        },
+        "runtime": {
+          "name": "Motor WebAssembly",
+          "description": "onnxruntime-web: ejecuta el modelo dentro del navegador, sin servidor."
+        }
+      }
     }
   },
   "home": {

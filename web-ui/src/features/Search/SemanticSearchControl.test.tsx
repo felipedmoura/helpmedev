@@ -95,10 +95,13 @@ describe('smart search control', () => {
     act(() => {
       engine.set({ status: 'starting', loaded: 75_000_000, total: 150_000_000 });
     });
-    expect(await screen.findByRole('progressbar', { name: /Downloading the search model, 50 percent/u })).toHaveValue(
-      50,
-    );
-    expect(screen.getByText(/Downloading 75 of 150 MB/u)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('progressbar', { name: /Downloading the search model, 50 percent/u }),
+    ).toHaveAttribute('aria-valuenow', '50');
+    expect(screen.getByText(/75 of 150 MB · 50%/u)).toBeInTheDocument();
+    expect(screen.getByText('Language model')).toBeInTheDocument();
+    expect(screen.getByText('Vocabulary')).toBeInTheDocument();
+    expect(screen.getByText('WebAssembly engine')).toBeInTheDocument();
 
     act(() => {
       engine.set({ status: 'ready' });

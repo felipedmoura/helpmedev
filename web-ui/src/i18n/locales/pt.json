@@ -37,7 +37,7 @@
       "hint": "Entende o que você descreve, não só palavras-chave, nos quatro idiomas. O modelo roda no seu navegador e é baixado deste site; suas buscas nunca saem dele.",
       "ready": "Ativa",
       "progress": "Baixando o modelo de busca, {{percent}} por cento",
-      "downloading": "Baixando {{loaded}} de {{total}} MB. Você pode continuar usando o site.",
+      "downloading": "{{loaded}} de {{total}} MB · {{percent}}%",
       "preparing": "Preparando…",
       "local": "Roda no seu navegador; suas buscas não são enviadas a lugar nenhum.",
       "remove": "Desligar e remover o download",
@@ -46,7 +46,26 @@
       "error_network": "O download foi interrompido. Confira sua conexão e tente de novo.",
       "error_integrity": "O arquivo baixado não correspondia ao esperado e foi descartado. Tente de novo.",
       "error_unsupported": "Este navegador não consegue rodar o modelo de busca (precisa de WebAssembly e Cache Storage).",
-      "error_insecure": "A busca inteligente precisa de uma conexão segura: abra este site por HTTPS (ou por localhost)."
+      "error_insecure": "A busca inteligente precisa de uma conexão segura: abra este site por HTTPS (ou por localhost).",
+      "downloadingTitle": "Baixando o modelo de busca",
+      "integrity": "Os arquivos vêm só deste site e são verificados (SHA-256) antes do uso. Ficam no seu navegador, então isso acontece uma vez.",
+      "step_done": "Concluído",
+      "step_active": "Baixando",
+      "step_pending": "Aguardando",
+      "steps": {
+        "model": {
+          "name": "Modelo de linguagem",
+          "description": "multilingual-e5-small, comprimido (int8). Transforma o que você digita em significado, em inglês, português, espanhol e francês."
+        },
+        "tokenizer": {
+          "name": "Vocabulário",
+          "description": "Divide seu texto nas peças que o modelo entende."
+        },
+        "runtime": {
+          "name": "Motor WebAssembly",
+          "description": "onnxruntime-web: roda o modelo dentro do navegador, sem servidor."
+        }
+      }
     }
   },
   "home": {

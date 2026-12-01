@@ -37,7 +37,7 @@
       "hint": "Understands what you describe, not only keywords, in any of the four languages. The model runs in your browser and is downloaded from this site; your searches never leave it.",
       "ready": "On",
       "progress": "Downloading the search model, {{percent}} percent",
-      "downloading": "Downloading {{loaded}} of {{total}} MB. You can keep using the site.",
+      "downloading": "{{loaded}} of {{total}} MB · {{percent}}%",
       "preparing": "Preparing…",
       "local": "Runs in your browser; your searches are not sent anywhere.",
       "remove": "Turn off and remove the download",
@@ -46,7 +46,26 @@
       "error_network": "The download was interrupted. Check your connection and try again.",
       "error_integrity": "The downloaded file did not match the expected one, so it was discarded. Try again.",
       "error_unsupported": "This browser cannot run the search model (it needs WebAssembly and Cache Storage).",
-      "error_insecure": "Smart search needs a secure connection: open this site over HTTPS (or from localhost)."
+      "error_insecure": "Smart search needs a secure connection: open this site over HTTPS (or from localhost).",
+      "downloadingTitle": "Downloading the search model",
+      "integrity": "Files come only from this site and are verified (SHA-256) before use. They stay in your browser, so this happens once.",
+      "step_done": "Done",
+      "step_active": "Downloading",
+      "step_pending": "Waiting",
+      "steps": {
+        "model": {
+          "name": "Language model",
+          "description": "multilingual-e5-small, compressed (int8). Turns what you type into meaning, in English, Portuguese, Spanish and French."
+        },
+        "tokenizer": {
+          "name": "Vocabulary",
+          "description": "Splits your text into the pieces the model understands."
+        },
+        "runtime": {
+          "name": "WebAssembly engine",
+          "description": "onnxruntime-web: runs the model inside your browser, without a server."
+        }
+      }
     }
   },
   "home": {

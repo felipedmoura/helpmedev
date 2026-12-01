@@ -37,3 +37,36 @@ export const modelDownloads: { url: string; file: ModelFile }[] = [
 ];
 
 export const downloadMegabytes = (): number => Math.round(semanticModel.totalBytes / 1e6);
+
+/** The downloads as the person sees them: related files grouped, in the order they are fetched. */
+export type DownloadStepId = 'model' | 'tokenizer' | 'runtime';
+
+export interface DownloadStep {
+  id: DownloadStepId;
+  size: number;
+  /** Bytes downloaded before this step starts (files are fetched one after another, in this order). */
+  offset: number;
+}
+
+const stepOf = (path: string): DownloadStepId =>
+  path.endsWith('.onnx') ? 'model' : path.startsWith('tokenizer') ? 'tokenizer' : 'runtime';
+
+export function downloadSteps(): DownloadStep[] {
+  const steps: DownloadStep[] = [];
+  let offset = 0;
+
+  for (const { file } of modelDownloads) {
+    const id = stepOf(file.path);
+    const last = steps[steps.length - 1];
+
+    if (last?.id === id) {
+      last.size += file.size;
+    } else {
+      steps.push({ id, size: file.size, offset });
+    }
+
+    offset += file.size;
+  }
+
+  return steps;
+}

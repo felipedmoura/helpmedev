@@ -37,7 +37,7 @@
       "hint": "Comprend ce que vous décrivez, pas seulement des mots-clés, dans les quatre langues. Le modèle tourne dans votre navigateur et se télécharge depuis ce site ; vos recherches ne le quittent jamais.",
       "ready": "Activée",
       "progress": "Téléchargement du modèle de recherche, {{percent}} pour cent",
-      "downloading": "Téléchargement de {{loaded}} sur {{total}} Mo. Vous pouvez continuer à utiliser le site.",
+      "downloading": "{{loaded}} sur {{total}} Mo · {{percent}} %",
       "preparing": "Préparation…",
       "local": "S'exécute dans votre navigateur ; vos recherches ne sont envoyées nulle part.",
       "remove": "Désactiver et supprimer le téléchargement",
@@ -46,7 +46,26 @@
       "error_network": "Le téléchargement a été interrompu. Vérifiez votre connexion et réessayez.",
       "error_integrity": "Le fichier téléchargé ne correspondait pas à celui attendu et a été écarté. Réessayez.",
       "error_unsupported": "Ce navigateur ne peut pas exécuter le modèle de recherche (WebAssembly et Cache Storage requis).",
-      "error_insecure": "La recherche intelligente exige une connexion sécurisée : ouvrez ce site en HTTPS (ou depuis localhost)."
+      "error_insecure": "La recherche intelligente exige une connexion sécurisée : ouvrez ce site en HTTPS (ou depuis localhost).",
+      "downloadingTitle": "Téléchargement du modèle de recherche",
+      "integrity": "Les fichiers viennent uniquement de ce site et sont vérifiés (SHA-256) avant utilisation. Ils restent dans votre navigateur : cela n'arrive qu'une fois.",
+      "step_done": "Terminé",
+      "step_active": "Téléchargement",
+      "step_pending": "En attente",
+      "steps": {
+        "model": {
+          "name": "Modèle de langage",
+          "description": "multilingual-e5-small, compressé (int8). Transforme ce que vous tapez en sens, en anglais, portugais, espagnol et français."
+        },
+        "tokenizer": {
+          "name": "Vocabulaire",
+          "description": "Découpe votre texte en morceaux que le modèle comprend."
+        },
+        "runtime": {
+          "name": "Moteur WebAssembly",
+          "description": "onnxruntime-web : exécute le modèle dans le navigateur, sans serveur."
+        }
+      }
     }
   },
   "home": {
