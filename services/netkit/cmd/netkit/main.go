@@ -21,6 +21,7 @@ import (
 	"helpmedev/netkit/internal/brasilapi"
 	"helpmedev/netkit/internal/config"
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/fetch"
 	"helpmedev/netkit/internal/httpapi"
 	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/telemetry"
@@ -64,14 +65,19 @@ func run() error {
 
 	resolver := dns.NewUpstreamResolver(cfg.DNSUpstream, cfg.LookupTimeout)
 	service := dns.NewService(resolver, cfg.DNSUpstream, cfg.LookupTimeout, cfg.MaxInFlight)
-	server := httpapi.NewServer(cfg.Addr, httpapi.NewHandler(logger, service, webinspect.NewService(webinspect.Config{Timeout: 12 * time.Second}), rdap.NewService(rdap.Config{Client: safeHTTPClient()}), brasilapi.NewService(brasilapi.Config{Client: safeHTTPClient()}), cfg.Token))
+	var options []httpapi.Option
+	if cfg.FetchEnabled {
+		options = append(options, httpapi.WithFetcher(fetch.NewService(fetch.Config{MaxBytes: cfg.FetchMaxBytes})))
+	}
+
+	server := httpapi.NewServer(cfg.Addr, httpapi.NewHandler(logger, service, webinspect.NewService(webinspect.Config{Timeout: 12 * time.Second}), rdap.NewService(rdap.Config{Client: safeHTTPClient()}), brasilapi.NewService(brasilapi.Config{Client: safeHTTPClient()}), cfg.Token, options...))
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
 	errs := make(chan error, 1)
 	go func() {
-		logger.Info("listening", "addr", cfg.Addr, "env", cfg.Env, "dns_upstream", cfg.DNSUpstream, "tracing", cfg.Telemetry.Enabled)
+		logger.Info("listening", "addr", cfg.Addr, "env", cfg.Env, "dns_upstream", cfg.DNSUpstream, "tracing", cfg.Telemetry.Enabled, "fetch", cfg.FetchEnabled)
 		errs <- server.ListenAndServe()
 	}()
 

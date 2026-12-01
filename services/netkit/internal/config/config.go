@@ -23,6 +23,9 @@ type Config struct {
 	MaxInFlight   int
 	LogLevel      slog.Level
 	Telemetry     Telemetry
+	// FetchEnabled turns on POST /v1/fetch, used by the API's content connectors (ADR 0032).
+	FetchEnabled  bool
+	FetchMaxBytes int64
 }
 
 // Telemetry configures OpenTelemetry tracing (disabled by default).
@@ -63,6 +66,12 @@ func Load(getenv func(string) string) (Config, error) {
 	if cfg.Telemetry.SampleRatio, err = strconv.ParseFloat(withDefault(getenv("OTEL_TRACES_SAMPLER_RATIO"), "1"), 64); err != nil {
 		return Config{}, fmt.Errorf("OTEL_TRACES_SAMPLER_RATIO: %w", err)
 	}
+	if cfg.FetchEnabled, err = strconv.ParseBool(withDefault(getenv("NETKIT_FETCH_ENABLED"), "true")); err != nil {
+		return Config{}, fmt.Errorf("NETKIT_FETCH_ENABLED: %w", err)
+	}
+	if cfg.FetchMaxBytes, err = strconv.ParseInt(withDefault(getenv("NETKIT_FETCH_MAX_BYTES"), "5242880"), 10, 64); err != nil {
+		return Config{}, fmt.Errorf("NETKIT_FETCH_MAX_BYTES: %w", err)
+	}
 	cfg.Telemetry.Endpoint = strings.TrimRight(withDefault(getenv("OTEL_EXPORTER_OTLP_ENDPOINT"), "http://jaeger:4318"), "/")
 
 	if err = cfg.validate(); err != nil {
@@ -92,6 +101,9 @@ func (c Config) validate() error {
 	}
 	if c.MaxInFlight < 1 {
 		return errors.New("NETKIT_MAX_IN_FLIGHT must be at least 1")
+	}
+	if c.FetchMaxBytes < 1<<10 || c.FetchMaxBytes > 32<<20 {
+		return errors.New("NETKIT_FETCH_MAX_BYTES must be within [1 KiB, 32 MiB]")
 	}
 	if c.Telemetry.SampleRatio < 0 || c.Telemetry.SampleRatio > 1 {
 		return errors.New("OTEL_TRACES_SAMPLER_RATIO must be within [0, 1]")

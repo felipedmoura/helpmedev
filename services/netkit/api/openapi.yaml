@@ -114,6 +114,72 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  /v1/fetch:
+    post:
+      summary: Fetch a source URL for the content connectors (allow-listed, GET only)
+      description: |
+        Used by the API's content connectors (ADR 0032); registered only when `NETKIT_FETCH_ENABLED` is true. Unlike
+        `/v1/web/inspect` the caller names the hosts it expects: the URL must be `https` on port 443 and its host must
+        match one entry of `allowed_hosts` exactly, and so must every redirect (at most 3; the credential is dropped
+        when a redirect changes host). Connections go only to public addresses. The decoded body is capped at
+        `NETKIT_FETCH_MAX_BYTES` (default 5 MiB) and only JSON and XML (`+json`, `+xml`, RSS, Atom) are returned, within
+        12 seconds. Non-2xx answers from the source (304, 404, 429, 5xx) are returned as results with an empty body so
+        the caller can apply its own backoff. Request bodies and headers are never logged.
+      security:
+        - internalToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [url, allowed_hosts]
+              properties:
+                url: { type: string, maxLength: 2048, examples: ["https://hn.algolia.com/api/v1/search"] }
+                allowed_hosts:
+                  type: array
+                  minItems: 1
+                  maxItems: 8
+                  items: { type: string, examples: ["hn.algolia.com"] }
+                accept: { type: string, maxLength: 512 }
+                headers:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    authorization: { type: string, maxLength: 512 }
+                    if_none_match: { type: string, maxLength: 512 }
+                    if_modified_since: { type: string, maxLength: 512 }
+      responses:
+        "200":
+          description: The source answered; `status` is its HTTP status.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, final_url, body, duration_ms]
+                properties:
+                  status: { type: integer }
+                  final_url: { type: string }
+                  content_type: { type: string }
+                  etag: { type: string }
+                  last_modified: { type: string }
+                  retry_after: { type: integer, description: Seconds, from the source's Retry-After. }
+                  rate_limit_remaining: { type: integer }
+                  body: { type: string, description: Empty unless status is 2xx. }
+                  duration_ms: { type: integer }
+        "400":
+          description: "`invalid_request` or `host_not_allowed`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401":
+          description: "`unauthorized`: missing or invalid internal token."
+        "502":
+          description: "`source_unavailable` (message is the reason: blocked_address, dns_failed, connect_failed, tls_failed, timeout, too_many_redirects, request_failed), `response_too_large` or `unsupported_content_type`."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
   /v1/web/inspect:
     post:
       summary: Fetch a public URL and report redirects, headers and TLS

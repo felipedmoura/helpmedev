@@ -37,5 +37,6 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0028](0028-agent-observability.md) | Observability of agent tool calls: spans, derived metrics and a Grafana dashboard | Accepted |
 | [0029](0029-native-laravel-package.md) | A native Laravel package instead of wrapping Node | Accepted |
 | [0030](0030-locale-prefixed-urls-for-seo.md) | Portuguese gets its own URLs (`/pt/...`) for search engines | Accepted |
+| [0032](0032-netkit-allow-listed-fetch.md) | Content connectors fetch through netkit's allow-listed `/v1/fetch` | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

@@ -12,6 +12,7 @@ import (
 
 	"helpmedev/netkit/internal/brasilapi"
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/fetch"
 	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/telemetry"
 	"helpmedev/netkit/internal/webinspect"
@@ -42,9 +43,26 @@ type BrazilLooker interface {
 	CNPJ(ctx context.Context, cnpj string) (brasilapi.CNPJResult, error)
 }
 
+// ContentFetcher is implemented by *fetch.Service.
+type ContentFetcher interface {
+	Fetch(ctx context.Context, req fetch.Request) (fetch.Result, error)
+}
+
+// Option enables an optional route.
+type Option func(*handlers)
+
+// WithFetcher registers POST /v1/fetch (allow-listed source fetching for the API's content connectors, ADR 0032).
+func WithFetcher(fetcher ContentFetcher) Option {
+	return func(h *handlers) { h.fetch = fetcher }
+}
+
 // NewHandler wires routes and middleware. inspector, registry and brazil may be nil, which leaves their routes unregistered.
-func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspector, registry DomainLooker, brazil BrazilLooker, token string) http.Handler {
+func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspector, registry DomainLooker, brazil BrazilLooker, token string, opts ...Option) http.Handler {
 	h := &handlers{logger: logger, dns: lookuper, web: inspector, rdap: registry, br: brazil}
+
+	for _, opt := range opts {
+		opt(h)
+	}
 
 	mux := http.NewServeMux()
 	// Liveness probes are not traced: they would drown real traffic.
@@ -58,6 +76,10 @@ func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspecto
 
 	if registry != nil {
 		mux.Handle("POST /v1/rdap/domain", traced("POST /v1/rdap/domain", requireToken(token, http.HandlerFunc(h.lookupRDAP))))
+	}
+
+	if h.fetch != nil {
+		mux.Handle("POST /v1/fetch", traced("POST /v1/fetch", requireToken(token, http.HandlerFunc(h.fetchSource))))
 	}
 
 	if brazil != nil {

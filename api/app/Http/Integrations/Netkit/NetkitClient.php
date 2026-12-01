@@ -7,8 +7,11 @@ use App\Data\Br\CnpjData;
 use App\Data\Dns\LookupData;
 use App\Data\Dns\ReverseData;
 use App\Data\Domain\RdapData;
+use App\Data\Netkit\FetchData;
+use App\Data\Netkit\FetchResult;
 use App\Data\Web\InspectData;
 use App\Enums\Dns\DnsRecordType;
+use App\Exceptions\Netkit\FetchFailedException;
 use App\Exceptions\Netkit\NetkitUnavailableException;
 use App\Http\Middleware\AssignRequestId;
 use App\Telemetry\Tracing;
@@ -23,6 +26,7 @@ use OpenTelemetry\API\Trace\SpanKind;
 use OpenTelemetry\API\Trace\StatusCode;
 use OpenTelemetry\SemConv\Attributes\HttpAttributes;
 use OpenTelemetry\SemConv\Attributes\ServerAttributes;
+use UnexpectedValueException;
 
 /**
  * HTTP client for the internal netkit service.
@@ -179,6 +183,50 @@ final class NetkitClient
         }
 
         return $payload;
+    }
+
+    /**
+     * Allow-listed GET of a content source (ADR 0032). Netkit answers 400 and 502 for outcomes that belong to one
+     * source (host not allowed, source unreachable, too large, wrong content type): they become
+     * {@see FetchFailedException}. Anything else, including the route being absent because fetching is disabled in
+     * netkit, is an unavailable netkit. The URL and credential are never logged.
+     *
+     * @throws NetkitUnavailableException
+     * @throws FetchFailedException
+     */
+    public function fetch(FetchData $data): FetchResult
+    {
+        $response = $this->send(
+            'content.fetch',
+            fn (PendingRequest $request): Response => $request->post('/v1/fetch', $data->toNetkit()),
+            timeout: (float) config('services.netkit.inspect_timeout'),
+            tolerate: [400, 502],
+        );
+
+        $payload = $response->json();
+
+        if (!is_array($payload)) {
+            Log::warning('netkit.invalid_payload', ['operation' => 'content.fetch']);
+
+            throw new NetkitUnavailableException;
+        }
+
+        if ($response->failed()) {
+            $error = is_array($payload['error'] ?? null) ? $payload['error'] : [];
+
+            throw new FetchFailedException(
+                is_string($error['code'] ?? null) ? $error['code'] : 'source_unavailable',
+                is_string($error['message'] ?? null) ? $error['message'] : null,
+            );
+        }
+
+        try {
+            return FetchResult::fromNetkit($payload);
+        } catch (UnexpectedValueException) {
+            Log::warning('netkit.invalid_payload', ['operation' => 'content.fetch']);
+
+            throw new NetkitUnavailableException;
+        }
     }
 
     /**

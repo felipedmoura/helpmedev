@@ -22,6 +22,9 @@ func TestLoadDefaults(t *testing.T) {
 	if cfg.Production() {
 		t.Fatal("default environment must be development")
 	}
+	if !cfg.FetchEnabled || cfg.FetchMaxBytes != 5<<20 {
+		t.Fatalf("unexpected fetch defaults: %+v", cfg)
+	}
 	if cfg.Telemetry != (Telemetry{Enabled: false, Endpoint: "http://jaeger:4318", SampleRatio: 1}) {
 		t.Fatalf("unexpected telemetry defaults: %+v", cfg.Telemetry)
 	}
@@ -37,6 +40,9 @@ func TestLoadRejectsInvalidValues(t *testing.T) {
 		"timeout too long":         {"NETKIT_LOOKUP_TIMEOUT": "1m"},
 		"zero in flight":           {"NETKIT_MAX_IN_FLIGHT": "0"},
 		"bad log level":            {"NETKIT_LOG_LEVEL": "loud"},
+		"bad fetch flag":           {"NETKIT_FETCH_ENABLED": "maybe"},
+		"fetch cap too small":      {"NETKIT_FETCH_MAX_BYTES": "10"},
+		"fetch cap too large":      {"NETKIT_FETCH_MAX_BYTES": "999999999"},
 		"bad telemetry flag":       {"OTEL_ENABLED": "maybe"},
 		"ratio out of range":       {"OTEL_TRACES_SAMPLER_RATIO": "1.5"},
 		"relative endpoint":        {"OTEL_ENABLED": "true", "OTEL_EXPORTER_OTLP_ENDPOINT": "jaeger:4318"},

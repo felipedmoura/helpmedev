@@ -8,6 +8,7 @@ import (
 
 	"helpmedev/netkit/internal/brasilapi"
 	"helpmedev/netkit/internal/dns"
+	"helpmedev/netkit/internal/fetch"
 	"helpmedev/netkit/internal/rdap"
 	"helpmedev/netkit/internal/webinspect"
 )
@@ -18,6 +19,7 @@ type handlers struct {
 	web    WebInspector
 	rdap   DomainLooker
 	br     BrazilLooker
+	fetch  ContentFetcher
 }
 
 type lookupRequest struct {
@@ -182,6 +184,62 @@ func (h *handlers) writeBrazilError(w http.ResponseWriter, r *http.Request, err,
 	default:
 		h.logger.ErrorContext(r.Context(), "brazil lookup failed", "error", err)
 		writeError(w, http.StatusInternalServerError, "internal_error", "lookup failed")
+	}
+}
+
+type fetchRequest struct {
+	URL          string   `json:"url"`
+	AllowedHosts []string `json:"allowed_hosts"`
+	Accept       string   `json:"accept"`
+	Headers      struct {
+		Authorization   string `json:"authorization"`
+		IfNoneMatch     string `json:"if_none_match"`
+		IfModifiedSince string `json:"if_modified_since"`
+	} `json:"headers"`
+}
+
+// fetchSource never logs the request: it may carry a credential and names a source URL.
+func (h *handlers) fetchSource(w http.ResponseWriter, r *http.Request) {
+	var req fetchRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with url and allowed_hosts")
+
+		return
+	}
+
+	result, err := h.fetch.Fetch(r.Context(), fetch.Request{
+		URL:          req.URL,
+		AllowedHosts: req.AllowedHosts,
+		Accept:       req.Accept,
+		Headers: fetch.Headers{
+			Authorization:   req.Headers.Authorization,
+			IfNoneMatch:     req.Headers.IfNoneMatch,
+			IfModifiedSince: req.Headers.IfModifiedSince,
+		},
+	})
+
+	var upstream *fetch.UpstreamError
+
+	switch {
+	case err == nil:
+		writeJSON(w, http.StatusOK, result)
+	case errors.Is(err, fetch.ErrInvalidRequest):
+		writeError(w, http.StatusBadRequest, "invalid_request", err.Error())
+	case errors.Is(err, fetch.ErrHostNotAllowed):
+		writeError(w, http.StatusBadRequest, "host_not_allowed", err.Error())
+	case errors.Is(err, fetch.ErrTooLarge):
+		writeError(w, http.StatusBadGateway, "response_too_large", err.Error())
+	case errors.Is(err, fetch.ErrUnsupportedContent):
+		writeError(w, http.StatusBadGateway, "unsupported_content_type", err.Error())
+	case errors.As(err, &upstream):
+		writeError(w, http.StatusBadGateway, "source_unavailable", upstream.Code)
+	default:
+		h.logger.ErrorContext(r.Context(), "fetch failed", "error", err)
+		writeError(w, http.StatusInternalServerError, "internal_error", "fetch failed")
 	}
 }
 
