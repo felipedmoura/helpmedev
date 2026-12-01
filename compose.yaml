@@ -7,7 +7,7 @@
 #   backend  - internal: web-ui -> api, api/worker/scheduler -> redis, postgres
 #   services - internal: api/worker -> netkit
 #   egress   - outbound internet for netkit's upstream DNS queries only
-#   telemetry - internal: api/worker/netkit -> jaeger (only used with --profile observability)
+#   telemetry - internal: api/worker/netkit -> otel-collector -> jaeger, prometheus -> grafana (only with --profile observability)
 
 name: helpmedev
 
@@ -56,7 +56,7 @@ x-api-env: &api-env
   NETKIT_INSPECT_TIMEOUT: ${NETKIT_INSPECT_TIMEOUT:-15}
   NETKIT_CONNECT_TIMEOUT: ${NETKIT_CONNECT_TIMEOUT:-1}
   OTEL_ENABLED: ${OTEL_ENABLED:-false}
-  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://jaeger:4318}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
   OTEL_TRACES_SAMPLER_RATIO: ${OTEL_TRACES_SAMPLER_RATIO:-1}
 
 x-api-service: &api-service
@@ -142,7 +142,7 @@ services:
       NETKIT_LOOKUP_TIMEOUT: ${NETKIT_LOOKUP_TIMEOUT:-3s}
       NETKIT_MAX_IN_FLIGHT: ${NETKIT_MAX_IN_FLIGHT:-64}
       OTEL_ENABLED: ${OTEL_ENABLED:-false}
-      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://jaeger:4318}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
       OTEL_TRACES_SAMPLER_RATIO: ${OTEL_TRACES_SAMPLER_RATIO:-1}
     networks: [services, egress, telemetry]
 
@@ -183,8 +183,59 @@ services:
       timeout: 3s
       retries: 10
 
-  # Trace storage + UI. Opt-in: OTEL_ENABLED=true docker compose --profile observability up -d
-  # (or `make observability`). Receives OTLP/HTTP on 4318; UI on 16686 (published in development).
+  # Observability, opt-in: OTEL_ENABLED=true docker compose --profile observability up -d (or `make observability`).
+  # The API and netkit send traces to the collector (OTLP/HTTP on 4318), which forwards them to Jaeger and derives
+  # metrics from them for Prometheus (ADR 0028). UIs: Jaeger on 16686, Grafana on 3000 (published in development).
+  otel-collector:
+    <<: *hardening
+    profiles: [observability]
+    image: otel/opentelemetry-collector-contrib:0.166.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./infra/otel/collector.yaml:/etc/otelcol/config.yaml:ro
+    networks: [telemetry]
+
+  prometheus:
+    <<: *hardening
+    profiles: [observability]
+    image: prom/prometheus:v3.16.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=15d"]
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks: [telemetry]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  grafana:
+    <<: *hardening
+    profiles: [observability]
+    image: grafana/grafana:13.3.2
+    environment:
+      # Set GRAFANA_ADMIN_PASSWORD before publishing Grafana anywhere beyond localhost.
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PLUGIN_ADMIN_ENABLED: "false"
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    networks: [telemetry]
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  # Trace storage + UI. Receives OTLP/HTTP on 4318 from the collector.
   jaeger:
     <<: *hardening
     profiles: [observability]
@@ -215,6 +266,8 @@ services:
 volumes:
   postgres-data:
   e2e-node-modules:
+  prometheus-data:
+  grafana-data:
 
 networks:
   edge: {}

@@ -18,7 +18,7 @@ up: ## Start the development stack
 down: ## Stop the development stack
 	$(COMPOSE) --profile observability down
 
-observability: ## Start the development stack with tracing + Jaeger UI (http://localhost:16686)
+observability: ## Start the development stack with tracing and metrics (Jaeger :16686, Grafana :3000)
 	OTEL_ENABLED=true $(COMPOSE) --profile observability up -d --build
 
 logs: ## Follow logs of every service

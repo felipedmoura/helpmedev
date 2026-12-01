@@ -60,5 +60,11 @@ services:
     ports:
       - "${JAEGER_UI_PORT:-16686}:16686"
 
+  grafana:
+    # Loopback only: the default admin password is for development.
+    networks: [telemetry, edge]
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+
 volumes:
   web-ui-node-modules:
