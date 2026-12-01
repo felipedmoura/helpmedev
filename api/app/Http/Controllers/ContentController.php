@@ -7,6 +7,7 @@ use App\Http\Requests\Content\SearchRequest;
 use App\Http\Resources\Content\ContentItemResource;
 use App\Http\Resources\Content\SourceResource;
 use App\Http\Resources\Content\TechnologyResource;
+use App\Http\Resources\Content\TechnologySummaryResource;
 use App\Http\Resources\Content\TopicsResource;
 use App\Services\Content\ContentService;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -34,6 +35,14 @@ final class ContentController extends Controller
     public function topics(): TopicsResource
     {
         return new TopicsResource($this->service->topics());
+    }
+
+    /**
+     * @route GET /api/v1/content/technologies
+     */
+    public function technologies(): AnonymousResourceCollection
+    {
+        return TechnologySummaryResource::collection($this->service->technologies());
     }
 
     /**

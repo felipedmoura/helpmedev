@@ -1,7 +1,13 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
-import { findContentTechnology, findContentTopics, listContentSources, searchContent } from '_api/fetchers/content';
+import {
+  findContentTechnology,
+  findContentTopics,
+  listContentSources,
+  listTechnologies,
+  searchContent,
+} from '_api/fetchers/content';
 import { routes } from '_api/routes';
 import type { ContentSearchReq } from '_types/api/content';
 
@@ -30,6 +36,17 @@ export function useContentTopics() {
     queryKey: route,
     queryFn: ({ signal }) => findContentTopics(route, signal),
     staleTime: STALE_MS,
+  });
+}
+
+/** The taxonomy changes with deploys, not between visits. */
+export function useTechnologies() {
+  const route = routes.content.technologies;
+
+  return useQuery({
+    queryKey: route,
+    queryFn: ({ signal }) => listTechnologies(route, signal),
+    staleTime: 10 * STALE_MS,
   });
 }
 

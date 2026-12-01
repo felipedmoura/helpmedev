@@ -1,5 +1,16 @@
 import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
-import { CornerDownLeft, Languages, Pin, PinOff, Route, Search, SunMoon, Trash2, type LucideIcon } from 'lucide-react';
+import {
+  CornerDownLeft,
+  GraduationCap,
+  Languages,
+  Pin,
+  PinOff,
+  Route,
+  Search,
+  SunMoon,
+  Trash2,
+  type LucideIcon,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMatch, useNavigate } from 'react-router';
 
@@ -165,6 +176,7 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
       });
     }
 
+    go.push({ id: 'go-learn', label: t('learn.name'), icon: GraduationCap, run: () => void navigate('/learn') });
     go.push({ id: 'go-roadmap', label: t('roadmap.name'), icon: Route, run: () => void navigate('/roadmap') });
 
     const currentTool = findTool(currentToolId);

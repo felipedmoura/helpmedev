@@ -261,7 +261,8 @@
       "pin": "Épingler {{name}} à la barre latérale",
       "unpin": "Désépingler {{name}}",
       "clearHistory": "Effacer l’historique des récents et des plus utilisés",
-      "searchDiscover": "Rechercher « {{query}} » dans Découvrir"
+      "searchDiscover": "Rechercher « {{query}} » dans Découvrir",
+      "goLearn": "Apprendre"
     },
     "hint": {
       "navigate": "naviguer",
@@ -718,5 +719,36 @@
       "title": "Choisis pour vos centres d’intérêt",
       "note": "D’après ce que vous ouvrez dans ce navigateur. Modifiez-le dans Confidentialité."
     }
+  },
+  "learn": {
+    "name": "Apprendre",
+    "eyebrow": "Comprendre une technologie",
+    "description": "Choisissez un langage ou un framework : quoi apprendre d’abord, la suite, la documentation et les meilleures lectures récentes, réunies automatiquement à partir de sources publiques.",
+    "pick": "Choisissez une technologie",
+    "start": "Choisissez une technologie ci-dessus pour voir son parcours, sa documentation et ses lectures récentes.",
+    "error": "Impossible de charger les technologies.",
+    "unknownTitle": "Technologie inconnue",
+    "groups": {
+      "languages": "Langages",
+      "frameworks": "Frameworks"
+    },
+    "path": {
+      "title": "Parcours d’apprentissage de {{name}}",
+      "before": "Repose sur {{names}} : apprenez-les d’abord.",
+      "firstStep": "Elle ne repose sur aucune autre technologie connue : un bon point de départ.",
+      "next": "Ensuite"
+    },
+    "resources": {
+      "title": "Documentation et ressources",
+      "none": "Pas encore de ressources sélectionnées pour {{name}}."
+    },
+    "reading": {
+      "title": "Lectures récentes",
+      "none": "Rien n’a encore été découvert sur {{name}}.",
+      "more": "Plus dans Découvrir"
+    },
+    "related": "Souvent mentionnée avec",
+    "title": "Apprendre",
+    "summary": "Apprenez un langage ou un framework : quoi étudier d’abord, la suite, la documentation et des lectures récentes, réunies automatiquement."
   }
 }

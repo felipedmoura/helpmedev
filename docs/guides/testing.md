@@ -46,6 +46,10 @@
   contents (counters and codes, never URLs or titles). Netkit's fetch is tested in Go against local TLS servers (host
   allow-list, redirects, private addresses, size and content-type caps). Helpers in `api/tests/Pest.php`:
   `runConnector`, `fakeSources`, `rssXml`, `rssSource`, `normalizedItem`.
+- **Learn, technologies and search beyond tools**: the taxonomy-backed technology endpoints (list, relations from the
+  taxonomy and co-occurrence in published items), the Learn page (path, curated resources, reading, honest empty
+  states, URL handling), the on-request search that sends words to the server only after a click, and the Discover
+  action of the command palette (Vitest and Pest).
 - **Input history**: limits (entries per tool, tools, size), duplicates, hostile storage contents, credential tools,
   opt-in/opt-out deleting data, and the privacy page toggle (`state/history.test.ts`, `Kit/history.test.tsx`).
 - **Web**: tool logic (JSON formatting incl. big numbers and error positions, Base64 incl. UTF-8 and URL-safe,

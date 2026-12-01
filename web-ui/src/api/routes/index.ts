@@ -10,6 +10,7 @@ export const routes = {
     search: _('v1', 'content'),
     topics: _('v1', 'content', 'topics'),
     sources: _('v1', 'content', 'sources'),
+    technologies: _('v1', 'content', 'technologies'),
     technology: (id: string) => _('v1', 'content', 'technologies', id),
   },
   resources: {

@@ -9,6 +9,7 @@ import { BenchmarkRoute } from '_app/benchmark';
 import { CategoryRoute } from '_app/categories/[categoryId]';
 import { DiscoverRoute } from '_app/discover';
 import { HomeRoute } from '_app/index';
+import { LearnRoute } from '_app/learn';
 import { PrivacyRoute } from '_app/privacy';
 import { ResourcesRoute } from '_app/resources';
 import { RoadmapRoute } from '_app/roadmap';
@@ -26,6 +27,7 @@ export const routes: RouteObject[] = [
       { path: 'resources', element: <ResourcesRoute /> },
       { path: 'discover', element: <DiscoverRoute /> },
       { path: 'privacy', element: <PrivacyRoute /> },
+      { path: 'learn', element: <LearnRoute /> },
       { path: 'roadmap', element: <RoadmapRoute /> },
       { path: 'agents', element: <AgentsRoute /> },
       { path: 'assistant', element: <AssistantRoute /> },

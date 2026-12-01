@@ -88,6 +88,8 @@ schedule through official APIs and feeds, with no API key required
   wait for review instead of being published.
 - **Yours to shape.** *For you* reorders the feed by what you follow or read about, computed only in your browser; follow,
   mute, reset or turn it off at any time ([ADR 0033](docs/adr/0033-local-interest-model.md)).
+- **Learn.** `/learn` gathers, for a language or framework, what to learn first and next (from the taxonomy), curated
+  documentation and the best recent reading: nothing written by hand, so it grows with the sources.
 - **Open to agents.** `GET /api/v1/content` and MCP tools (`content_search`, `content_topics`, `content_technology`, `content_sources`).
 - **Operable from a terminal.** `php artisan content:status` shows every source, its health and the last 24 hours.
 

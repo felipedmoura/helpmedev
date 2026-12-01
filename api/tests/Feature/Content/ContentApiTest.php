@@ -457,3 +457,16 @@ it('explores a technology over MCP the same way', function () {
     expect($error['code'])->toBe('invalid_input')->and(array_column($error['details'], 'path'))->toContain('/id');
     expect(collect(mcp('tools/list')->json('result.tools'))->firstWhere('name', 'content_technology')['inputSchema']['required'])->toBe(['id']);
 });
+
+it('lists every technology the taxonomy knows, whatever has been discovered', function () {
+    $json = $this->getJson(CONTENT_URI.'/technologies')->assertOk()->assertHeader('Cache-Control', 'max-age=60, public')->json('data');
+    $byId = collect($json)->keyBy('id');
+
+    expect(count($json))->toBeGreaterThan(50)
+        ->and($byId['laravel'])->toBe(['id' => 'laravel', 'name' => 'Laravel', 'topics' => ['frameworks', 'backend'], 'builds_on' => ['php']])
+        ->and($byId['php']['topics'])->toContain('programming_languages')
+        ->and($byId['php']['builds_on'])->toBe([]);
+
+    // The list route is not shadowed by the one-technology route, and the reverse.
+    $this->getJson(CONTENT_URI.'/technologies/laravel')->assertOk()->assertJsonPath('data.id', 'laravel');
+});

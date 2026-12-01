@@ -1,7 +1,7 @@
 import { request } from '_api/client';
 import type { ContentSearchReq } from '_types/api/content';
 import type { Paginator, Res } from '_types/laravel';
-import type { ContentItem, ContentSource, ContentTechnology, ContentTopics } from '_models/Content';
+import type { ContentItem, ContentSource, ContentTechnology, ContentTopics, TechnologySummary } from '_models/Content';
 
 export const CONTENT_PER_PAGE = 20;
 
@@ -23,6 +23,10 @@ export async function findContentTopics(route: readonly string[], signal: AbortS
 
 export async function findContentTechnology(route: readonly string[], signal: AbortSignal): Promise<ContentTechnology> {
   return (await request<Res<ContentTechnology>>(route, { signal })).data;
+}
+
+export async function listTechnologies(route: readonly string[], signal: AbortSignal): Promise<TechnologySummary[]> {
+  return (await request<Res<TechnologySummary[]>>(route, { signal })).data;
 }
 
 export async function listContentSources(route: readonly string[], signal: AbortSignal): Promise<ContentSource[]> {

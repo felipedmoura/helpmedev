@@ -261,7 +261,8 @@
       "pin": "Fijar {{name}} en la barra lateral",
       "unpin": "Dejar de fijar {{name}}",
       "clearHistory": "Borrar el historial de recientes y más usadas",
-      "searchDiscover": "Buscar «{{query}}» en Descubrir"
+      "searchDiscover": "Buscar «{{query}}» en Descubrir",
+      "goLearn": "Aprender"
     },
     "hint": {
       "navigate": "navegar",
@@ -718,5 +719,36 @@
       "title": "Elegidas para tus intereses",
       "note": "Según lo que abres en este navegador. Cámbialo en Privacidad."
     }
+  },
+  "learn": {
+    "name": "Aprender",
+    "eyebrow": "Entiende una tecnología",
+    "description": "Elige un lenguaje o framework: qué aprender antes, qué viene después, documentación y las mejores lecturas recientes, reunidas automáticamente de fuentes públicas.",
+    "pick": "Elige una tecnología",
+    "start": "Elige una tecnología arriba para ver su ruta de aprendizaje, documentación y lecturas recientes.",
+    "error": "No se pudieron cargar las tecnologías.",
+    "unknownTitle": "Tecnología desconocida",
+    "groups": {
+      "languages": "Lenguajes",
+      "frameworks": "Frameworks"
+    },
+    "path": {
+      "title": "Ruta de aprendizaje de {{name}}",
+      "before": "Se basa en {{names}}: aprende eso primero.",
+      "firstStep": "No se basa en otra tecnología conocida: un buen punto de partida.",
+      "next": "Después"
+    },
+    "resources": {
+      "title": "Documentación y recursos",
+      "none": "Aún no hay recursos curados para {{name}}."
+    },
+    "reading": {
+      "title": "Lecturas recientes",
+      "none": "Aún no se ha descubierto nada sobre {{name}}.",
+      "more": "Más en Descubrir"
+    },
+    "related": "Mencionada a menudo con",
+    "title": "Aprender",
+    "summary": "Aprende un lenguaje o framework: qué estudiar antes, qué viene después, documentación y lecturas recientes, reunidas automáticamente."
   }
 }

@@ -235,6 +235,36 @@ paths:
                               properties:
                                 name: { type: string }
         "429": { $ref: "#/components/responses/RateLimited" }
+  /content/technologies:
+    get:
+      summary: Technologies the platform knows
+      description: |
+        Every technology of the taxonomy (languages, frameworks, databases, tools...) with its topics and what it builds
+        on, whether or not anything has been discovered about it yet. Use an id with `/content/technologies/{technology}`
+        and `/content`.
+      operationId: listContentTechnologies
+      responses:
+        "200":
+          description: All known technologies.
+          headers:
+            Cache-Control: { schema: { type: string, examples: ["max-age=60, public"] } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, topics, builds_on]
+                      properties:
+                        id: { type: string }
+                        name: { type: string }
+                        topics: { type: array, items: { $ref: "#/components/schemas/ContentTopic" } }
+                        builds_on: { type: array, items: { type: string }, description: Ids of the technologies it builds directly on. }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /content/technologies/{technology}:
     get:
       summary: How a technology connects to others

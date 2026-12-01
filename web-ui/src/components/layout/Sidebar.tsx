@@ -3,6 +3,7 @@ import {
   Bot,
   ChevronRight,
   Gauge,
+  GraduationCap,
   Home,
   MessageSquareText,
   PanelLeftClose,
@@ -344,6 +345,9 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
             />
           </li>
         ))}
+        <li>
+          <NavItem to="/learn" icon={GraduationCap} label={t('learn.name')} collapsed={collapsed} />
+        </li>
         <li>
           <NavItem to="/roadmap" icon={Route} label={t('roadmap.name')} collapsed={collapsed} />
         </li>

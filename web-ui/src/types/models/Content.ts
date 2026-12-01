@@ -55,6 +55,12 @@ export interface ContentTechnology extends TechnologyRef {
   items_30d: number;
 }
 
+/** GET /content/technologies: every technology the platform knows. */
+export interface TechnologySummary extends TechnologyRef {
+  topics: ContentTopic[];
+  builds_on: string[];
+}
+
 export interface ContentSource extends ContentSourceRef {
   connector: string;
   health: 'unknown' | 'healthy' | 'degraded' | 'failing';

@@ -34,6 +34,7 @@ interface Locale {
   seo: { homeDescription: string; toolDescription: string };
   privacy: { title: string; summary: string };
   roadmap: { title: string; intro: string };
+  learn: { title: string; summary: string };
   agents: { title: string; summary: string };
   benchmark: { title: string; summary: string };
   assistant: { title: string; summary: string };
@@ -185,6 +186,11 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
               title: messages.roadmap.title,
               description: messages.roadmap.intro,
               heading: messages.roadmap.title,
+            }),
+            page('/learn', {
+              title: messages.learn.title,
+              description: messages.learn.summary,
+              heading: messages.learn.title,
             }),
             page('/agents', {
               title: messages.agents.title,

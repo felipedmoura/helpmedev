@@ -4,6 +4,7 @@ namespace App\Services\Content;
 
 use App\Builders\ContentItemBuilder;
 use App\Data\Content\SearchData;
+use App\Data\Content\Technology;
 use App\Data\Content\TechnologyProfile;
 use App\Data\Content\TopicsReport;
 use App\Data\Content\TrendStat;
@@ -83,6 +84,17 @@ final class ContentService
                 technologies: $this->trends('technologies', self::TECHNOLOGY_LIMIT, $names),
             );
         });
+    }
+
+    /**
+     * Every technology the taxonomy knows, for choosing one (languages, frameworks...). Independent of what has been
+     * discovered: a technology nothing mentions yet is still a place to start learning.
+     *
+     * @return list<Technology>
+     */
+    public function technologies(): array
+    {
+        return array_values($this->taxonomy->technologies());
     }
 
     /**
