@@ -8,6 +8,8 @@
 
 **Try it: <https://helpmedev.com.br>**. No sign-up, no tracking, installable and offline-capable.
 
+![Paste a JWT into the command palette and HelpMeDev opens the JWT decoder](docs/assets/demo.gif)
+
 HelpMeDev gathers 100+ small utilities developers reach for every day — formatters, encoders, generators, validators and
 network tools — behind one fast, accessible, multilingual interface (English, Português, Español, Français).
 
@@ -83,8 +85,9 @@ projects), searchable and filterable, with content maintained in Git.
 - **Privacy you can check.** The [privacy page](web-ui/src/features/Privacy/PrivacyPage.tsx) (`/privacy`) lists what is
   stored in your browser and can clear it, and an end-to-end test fails if a local tool makes any API or third-party
   request.
-- **Search-friendly.** Every route is prerendered with its own title, description and structured data
-  ([ADR 0014](docs/adr/0014-build-time-seo-prerender.md)).
+- **Search-friendly.** Every route is prerendered in English and Portuguese (`/pt/...`) with its own title, description,
+  `hreflang` and structured data ([ADR 0014](docs/adr/0014-build-time-seo-prerender.md),
+  [ADR 0030](docs/adr/0030-locale-prefixed-urls-for-seo.md)).
 
 ## Use it from an AI agent
 
