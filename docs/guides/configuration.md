@@ -54,10 +54,11 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | Variable | Default | Description |
 |---|---|---|
 | `OTEL_ENABLED` | `false` | Enables OpenTelemetry tracing ([ADR 0011](../adr/0011-opentelemetry-tracing.md)). `make observability` sets it. |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://jaeger:4318` | OTLP/HTTP collector base URL (`/v1/traces` is appended). |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://otel-collector:4318` (Compose; the services alone default to `http://jaeger:4318`) | OTLP/HTTP collector base URL (`/v1/traces` is appended). The `observability` profile runs the collector, which forwards to Jaeger and derives metrics for Prometheus. |
 | `OTEL_TRACES_SAMPLER_RATIO` | `1` | Fraction of new traces recorded (parent-based). |
 | `OTEL_EXPORTER_OTLP_TIMEOUT` | `2` | API export timeout in seconds. |
 | `JAEGER_UI_PORT` | `16686` | Host port of the Jaeger UI (development, `observability` profile). |
+| `GRAFANA_PORT` / `GRAFANA_ADMIN_PASSWORD` | `3000` / `admin` | Host port (loopback only) and admin password of Grafana (development, `observability` profile). Change the password before exposing it anywhere else. |
 
 ## netkit
 
@@ -74,6 +75,7 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 
 | Variable | Default | Description |
 |---|---|---|
+| `SEMANTIC_SEARCH` | `true` | Production image build argument: download and serve the optional smart search model (about 150 MB, [ADR 0026](../adr/0026-tool-search-bm25-and-optional-semantic-search.md)). `false` builds an image without it and hides the checkbox. In development, run `node web-ui/scripts/prepare-models.mjs` once to try it. |
 | `VITE_API_URL` | `/api` | API base URL. Keep same-origin unless you also configure CORS. |
 | `VITE_REPOSITORY_URL` | empty | Shows a "Source code" link in the footer and enables the roadmap's "Suggest an idea" button (a pre-filled GitHub issue; hidden without it). |
 | `VITE_SITE_URL` | empty | Public origin (e.g. `https://helpmedev.example`). Enables canonical links and `sitemap.xml` in the build (ADR 0014). |

@@ -44,12 +44,16 @@ Ports can be changed with `WEB_PORT` and `API_PORT` (see [configuration.md](conf
 ### Tracing
 
 ```bash
-make observability        # OTEL_ENABLED=true + Jaeger; UI at http://localhost:16686
+make observability        # OTEL_ENABLED=true + collector, Jaeger (:16686), Prometheus and Grafana (:3000, admin/admin)
 ```
 
 Search for service `helpmedev-api` or `netkit`. A DNS lookup shows one trace spanning both services; the API's
 `X-Request-Id` is on the server spans (`helpmedev.request_id`) and the trace id is in the API's JSON logs
 (`extra.trace_id`). Run `make up` again to switch tracing off.
+
+Grafana (http://localhost:3000, loopback only, password `GRAFANA_ADMIN_PASSWORD`) has a provisioned dashboard, **HelpMeDev → Agents / MCP
+tool calls**: calls, outcomes, failure share and latency per MCP tool, derived from the spans
+([ADR 0028](../adr/0028-agent-observability.md)).
 
 ## Production
 
@@ -93,6 +97,10 @@ Notes:
   only same-origin scripts) and enable "Always Use HTTPS" and HSTS. Add a WAF rate-limiting rule on `/api/*` if the
   site is attacked; Cloudflare caches nothing under `/api/` by default.
 - Without the tunnel, bind to loopback behind your own proxy with `WEB_BIND=127.0.0.1`.
+- Smart search is opt-in, but every person who turns it on downloads about 150 MB from `/models/`. Add a Cloudflare
+  Cache Rule (Rules → Cache Rules) for URI Path starting with `/models/`: Eligible for cache, Edge TTL one year, so the
+  files come from Cloudflare's edge instead of your server (the files never change under the same URL). Build with
+  `SEMANTIC_SEARCH=false` to leave the model out entirely.
 
 For deploys without downtime, use the blue-green setup instead: [blue-green-deployment.md](blue-green-deployment.md).
 

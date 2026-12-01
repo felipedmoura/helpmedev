@@ -47,6 +47,8 @@ flowchart LR
 | `redis` | Redis 8 (no persistence) | Cache, queue, rate-limit counters, health results. | No |
 | `postgres` | PostgreSQL 18 | Curated Resources/Discover catalog ([ADR 0010](../adr/0010-postgresql-for-the-curated-catalog.md)). | No |
 | `migrate` | same image as `api`, one-shot | Runs migrations and `resources:sync` before the API starts. | No |
+| `otel-collector` | OpenTelemetry Collector (profile `observability`) | Receives traces from the API and netkit, forwards them to Jaeger and derives metrics from spans ([ADR 0028](../adr/0028-agent-observability.md)). | No |
+| `prometheus`, `grafana` | Prometheus, Grafana (profile `observability`) | Store the span metrics and show the "Agents / MCP tool calls" dashboard. | Grafana in development only (loopback) |
 | `jaeger` | Jaeger 2 (profile `observability`) | Trace storage and UI for OpenTelemetry ([ADR 0011](../adr/0011-opentelemetry-tracing.md)). | UI in development only |
 
 There is **no authentication** and **no user data is stored**. PostgreSQL holds only curated content versioned in

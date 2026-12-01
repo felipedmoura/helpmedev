@@ -46,7 +46,7 @@
   },
   {
     "slug": "semantic-search",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "Search tools by meaning",
       "pt": "Busca de ferramentas pelo significado",
@@ -54,17 +54,18 @@
       "fr": "Recherche d'outils par le sens"
     },
     "summary": {
-      "en": "Optional semantic search with a small embedding model that runs in your browser: your queries never leave it.",
-      "pt": "Busca semântica opcional com um pequeno modelo de embeddings que roda no seu navegador: suas buscas nunca saem dele.",
-      "es": "Búsqueda semántica opcional con un pequeño modelo de embeddings que se ejecuta en tu navegador: tus búsquedas nunca salen de él.",
-      "fr": "Recherche sémantique facultative avec un petit modèle d'embeddings qui tourne dans votre navigateur : vos requêtes n'en sortent jamais."
+      "en": "Search tools by describing what you need: relevance ranking for everyone and an optional in-browser model (about 150 MB, off by default).",
+      "pt": "Busque ferramentas descrevendo o que você precisa: ranking por relevância para todos e um modelo opcional no navegador (cerca de 150 MB, desligado por padrão).",
+      "es": "Busca herramientas describiendo lo que necesitas: ranking por relevancia para todos y un modelo opcional en el navegador (unos 150 MB, desactivado por defecto).",
+      "fr": "Cherchez des outils en décrivant votre besoin : classement par pertinence pour tous et un modèle facultatif dans le navigateur (environ 150 Mo, désactivé par défaut)."
     },
     "tags": [
       "ai",
       "search"
     ],
     "issue_url": null,
-    "position": 2
+    "position": 0,
+    "shipped_on": "2026-12-01"
   },
   {
     "slug": "ai-assistant",
@@ -90,7 +91,7 @@
   },
   {
     "slug": "agent-observability",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "Agent observability",
       "pt": "Observabilidade de agentes",
@@ -108,7 +109,8 @@
       "observability"
     ],
     "issue_url": null,
-    "position": 4
+    "position": 0,
+    "shipped_on": "2026-12-01"
   },
   {
     "slug": "first-release",
