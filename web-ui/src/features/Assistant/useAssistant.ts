@@ -3,13 +3,13 @@ import { useCallback, useRef, useState } from 'react';
 import { agentToolDescriptors } from '_features/Agents/catalog';
 import { buildBindings, pageToolNames } from '_features/Agents/webmcp/bindings';
 import { classifyClaudeError, createClaudeClient, type ClaudeErrorKind } from '_features/Ai/client';
-import { useAgentSettings } from '_state/useAgentSettings';
 import { useAiKey, useAiSettings } from '_state/useAiKey';
 import type { TokenUsage } from '_utils/llm/pricing';
 
 import {
   buildSystemPrompt,
   buildUserMessage,
+  maskToolResult,
   newBoundary,
   prepareInput,
   type PreparedInput,
@@ -59,12 +59,12 @@ const EMPTY: AssistantState = {
 
 const isPageTool = (name: string): boolean => (pageToolNames as readonly string[]).includes(name);
 
-/** The tools Claude gets: every local tool, plus the network tools only if the person allowed them on /agents. */
+/** The tools Claude gets: every local tool, plus the network tools only if the person allowed them for the assistant. */
 export function useAssistantTools(): AssistantTool[] {
-  const { settings } = useAgentSettings();
+  const { settings } = useAiSettings();
   const runtimeOf = new Map(agentToolDescriptors.map((tool) => [tool.name, tool.runtime]));
 
-  return buildBindings({ serverTools: settings.serverTools, navigate: () => undefined })
+  return buildBindings({ serverTools: settings.networkTools, navigate: () => undefined })
     .filter((binding) => !isPageTool(binding.descriptor.name))
     .map((binding) => ({
       name: binding.descriptor.name,
@@ -114,6 +114,7 @@ export function useAssistant() {
           tools,
           boundary,
           budgetUsd: settings.budgetUsd,
+          ...(settings.redact ? { prepareResult: maskToolResult } : {}),
           signal: abort.signal,
           confirm: (call) =>
             new Promise<boolean>((resolve) => {

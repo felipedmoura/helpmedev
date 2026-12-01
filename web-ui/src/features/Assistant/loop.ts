@@ -44,6 +44,8 @@ export interface AssistantOptions {
   /** Spending ceiling in USD: no new request starts once estimated spend reaches it. */
   budgetUsd: number;
   maxSteps?: number;
+  /** Applied to every tool result before the model sees it (masking); identity when absent. */
+  prepareResult?: (text: string) => string;
   /** Asked before every server tool call; resolve false to decline it. */
   confirm: (call: { name: string; input: Record<string, unknown> }) => Promise<boolean>;
   onEvent?: (event: AssistantEvent) => void;
@@ -214,15 +216,16 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
       }
 
       const result = await tool.execute(input);
-      const json = JSON.stringify(result);
+      const json = (options.prepareResult ?? ((text: string) => text))(JSON.stringify(result));
       const body = json.length > MAX_RESULT_CHARS ? `${json.slice(0, MAX_RESULT_CHARS)}… [truncated]` : json;
 
       results.push({
         type: 'tool_result',
         tool_use_id: call.id,
         is_error: !result.ok,
-        // Third-party data (DNS records, headers, registry entries) reaches the model delimited as data.
-        content: tool.server ? spotlight(body, options.boundary, `tool ${tool.name}`) : body,
+        // Every result is data: network tools return third-party content, and local tools transform the pasted text,
+        // which may itself be hostile (a decoded payload can carry instructions the input scan could not see).
+        content: spotlight(body, options.boundary, `tool ${tool.name}`),
       });
       options.onEvent?.({
         type: 'tool_result',

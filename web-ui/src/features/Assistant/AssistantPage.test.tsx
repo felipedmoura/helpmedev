@@ -61,7 +61,10 @@ describe('assistant page', () => {
   it('asks for the key before offering to explain anything', async () => {
     renderApp('/assistant');
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Explain this' })).toBeInTheDocument();
+    // The page is a lazy chunk: its first load can take a while on a busy machine.
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Explain this' }, { timeout: 15_000 }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: 'Material' })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('checkbox', { name: 'Turn on the assistant' }));
@@ -141,7 +144,7 @@ describe('assistant page', () => {
 
   it('asks before a network tool, never sends it without approval, and continues when declined', async () => {
     setUp();
-    localStorage.setItem('helpmedev.agents.v1', JSON.stringify({ enabled: true, serverTools: true }));
+    setUp({ networkTools: true });
     const urls: string[] = [];
 
     mockApi((url) => {

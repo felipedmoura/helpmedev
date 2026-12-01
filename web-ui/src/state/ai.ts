@@ -15,6 +15,11 @@ export interface AiSettings {
   budgetUsd: number;
   /** Mask secrets and personal data before anything is sent. */
   redact: boolean;
+  /**
+   * The assistant may offer Claude the network tools (each call still needs approval). Separate from the WebMCP
+   * permission on /agents on purpose: allowing one kind of agent must not allow the other.
+   */
+  networkTools: boolean;
 }
 
 export const defaultAiSettings: AiSettings = {
@@ -22,6 +27,7 @@ export const defaultAiSettings: AiSettings = {
   assistant: false,
   budgetUsd: 0.5,
   redact: true,
+  networkTools: false,
 };
 
 /** Anthropic API keys start with `sk-ant-`; anything else is almost certainly a paste mistake. */
@@ -42,7 +48,7 @@ export function parseAiSettings(raw: string | null): AiSettings {
       return defaultAiSettings;
     }
 
-    const { model, assistant, budgetUsd, redact } = value as Partial<Record<keyof AiSettings, unknown>>;
+    const { model, assistant, budgetUsd, redact, networkTools } = value as Partial<Record<keyof AiSettings, unknown>>;
 
     return {
       model: typeof model === 'string' && /^[a-z0-9.-]{3,64}$/u.test(model) ? model : defaultAiSettings.model,
@@ -52,6 +58,7 @@ export function parseAiSettings(raw: string | null): AiSettings {
           ? budgetUsd
           : defaultAiSettings.budgetUsd,
       redact: typeof redact === 'boolean' ? redact : defaultAiSettings.redact,
+      networkTools: typeof networkTools === 'boolean' ? networkTools : defaultAiSettings.networkTools,
     };
   } catch {
     return defaultAiSettings;

@@ -7,7 +7,6 @@ import { AiKeyPanel, ModelSelect, SendsToAnthropicBadge } from '_features/Ai/AiK
 import { useDocumentTitle } from '_hooks/app/useDocumentTitle';
 import { useInitialInput } from '_hooks/app/useInitialInput';
 import { Container } from '_layout/page';
-import { useAgentSettings } from '_state/useAgentSettings';
 import { useAiSettings } from '_state/useAiKey';
 import { formatUsd, pricingAsOf } from '_utils/llm/pricing';
 import { Alert, Badge, Button, Checkbox, Eyebrow, Field, Heading, Input, SegmentedControl, Text, TextArea } from '_ui';
@@ -56,7 +55,6 @@ export function AssistantPage() {
   const [params] = useSearchParams();
   const initial = useInitialInput();
   const { settings, update } = useAiSettings();
-  const { settings: agentSettings, update: updateAgents } = useAgentSettings();
   const assistant = useAssistant();
   const { state } = assistant;
   const taskParam = params.get('task');
@@ -147,9 +145,9 @@ export function AssistantPage() {
             />
             <Checkbox
               label={t('assistant.serverTools')}
-              checked={agentSettings.serverTools}
+              checked={settings.networkTools}
               onChange={(event) => {
-                updateAgents({ serverTools: event.target.checked });
+                update({ networkTools: event.target.checked });
               }}
             />
             <Text muted className="text-xs">
@@ -302,9 +300,7 @@ export function AssistantPage() {
             </div>
           )}
 
-          {state.status === 'error' && state.error && (
-            <Alert tone="danger">{t(`assistant.error_${state.error}`)}</Alert>
-          )}
+          {state.status === 'error' && state.error && <Alert tone="danger">{t(`ai.error_${state.error}`)}</Alert>}
           {state.status === 'done' && state.cause && state.cause !== 'done' && (
             <Alert tone="warn">{t(`assistant.cause_${state.cause}`, { budget: formatUsd(settings.budgetUsd) })}</Alert>
           )}

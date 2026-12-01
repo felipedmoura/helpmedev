@@ -47,6 +47,28 @@ export async function prepareInput(text: string, options: { redact: boolean }): 
   };
 }
 
+/**
+ * Masks a tool result the same way as the pasted text. A local tool can recover what masking hid (decode_layers turns
+ * a base64 blob into the e-mail inside it), so results are masked too. Their placeholders say RESULT, so they never
+ * collide with the pasted text's [EMAIL_1] and the "show original values" switch never shows a wrong value.
+ */
+export function maskToolResult(text: string): string {
+  const { findings } = redact(text);
+  let output = '';
+  let last = 0;
+
+  for (const finding of [...findings].sort((a, b) => a.start - b.start)) {
+    if (finding.start < last) {
+      continue;
+    }
+
+    output += text.slice(last, finding.start) + finding.placeholder.replace('[', '[RESULT_');
+    last = finding.end;
+  }
+
+  return output + text.slice(last);
+}
+
 /** A random id the data itself cannot predict, so it cannot close the delimiter and escape. */
 export function newBoundary(): string {
   const bytes = new Uint8Array(8);

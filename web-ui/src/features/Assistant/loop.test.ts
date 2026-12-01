@@ -109,7 +109,10 @@ describe('runAssistant', () => {
     const results = requests[1]?.messages.at(-1)?.content as Anthropic.ToolResultBlockParam[];
 
     expect(results.map((item) => item.tool_use_id)).toEqual(['t1', 't2']);
-    expect(results[0]?.content).toBe(JSON.stringify(ok({ status: 'expired' })));
+    // Local results are data too: a decoded payload can carry instructions the input scan never saw.
+    expect(results[0]?.content).toBe(
+      `<untrusted_data id="bnd" source="tool jwt_decode">\n${JSON.stringify(ok({ status: 'expired' }))}\n</untrusted_data id="bnd">`,
+    );
 
     // The assistant turn, text and tool calls, is kept as it came.
     expect(requests[1]?.messages[1]).toMatchObject({ role: 'assistant' });
@@ -238,8 +241,23 @@ describe('runAssistant', () => {
     const content = (requests[1]?.messages.at(-1)?.content as Anthropic.ToolResultBlockParam[])[0]?.content as string;
 
     expect(content.length).toBeLessThan(21_000);
-    expect(content.endsWith('[truncated]')).toBe(true);
+    expect(content).toContain('… [truncated]\n</untrusted_data id="bnd">');
     expect((requests[1]?.messages[1]?.content as Block[])[0]).toEqual(thinking);
+  });
+
+  it('runs every result through prepareResult before the model sees it', async () => {
+    const leaky = tool('decode_layers', false, ok({ final: 'secret=abc' }));
+    const { client, requests } = scripted([
+      reply([toolUse('t1', 'decode_layers', {})], 'tool_use'),
+      reply([text('ok')]),
+    ]);
+
+    await runAssistant({ ...base, client, tools: [leaky], prepareResult: (value) => value.replace('abc', '[MASKED]') });
+
+    const content = (requests[1]?.messages.at(-1)?.content as Anthropic.ToolResultBlockParam[])[0]?.content as string;
+
+    expect(content).toContain('secret=[MASKED]');
+    expect(content).not.toContain('abc');
   });
 
   it('passes the effort level when one is chosen', async () => {

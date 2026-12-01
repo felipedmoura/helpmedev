@@ -1,4 +1,12 @@
-import { buildSystemPrompt, buildUserMessage, isTaskKind, newBoundary, prepareInput, spotlight } from './guardrails';
+import {
+  buildSystemPrompt,
+  buildUserMessage,
+  isTaskKind,
+  maskToolResult,
+  newBoundary,
+  prepareInput,
+  spotlight,
+} from './guardrails';
 
 describe('prepareInput', () => {
   it('masks secrets and personal data and says what it kept from the model', async () => {
@@ -61,5 +69,27 @@ describe('prompts', () => {
     expect(isTaskKind('plan')).toBe(true);
     expect(isTaskKind('nope')).toBe(false);
     expect(isTaskKind(null)).toBe(false);
+  });
+});
+
+describe('maskToolResult', () => {
+  it('masks what a tool recovered, with placeholders that cannot collide with the pasted text', async () => {
+    // The person pasted a base64 blob; masking could not see the e-mail inside, a local tool decoded it.
+    const decoded = JSON.stringify({ ok: true, data: { final: 'user=ana@example.com password=hunter2' } });
+    const masked = maskToolResult(decoded);
+
+    expect(masked).not.toContain('ana@example.com');
+    expect(masked).not.toContain('hunter2');
+    expect(masked).toContain('[RESULT_EMAIL_1]');
+    expect(masked).not.toMatch(/\[EMAIL_\d\]/u);
+
+    const input = await prepareInput('mail ana@example.com', { redact: true });
+
+    expect(input.mapping.map(([placeholder]) => placeholder)).toEqual(['[EMAIL_1]']);
+  });
+
+  it('keeps placeholders already in the result and leaves clean text alone', () => {
+    expect(maskToolResult('{"text":"[EMAIL_1] logged in"}')).toBe('{"text":"[EMAIL_1] logged in"}');
+    expect(maskToolResult('{"count":3}')).toBe('{"count":3}');
   });
 });
