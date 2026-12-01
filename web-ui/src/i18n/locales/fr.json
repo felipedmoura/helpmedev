@@ -260,7 +260,8 @@
       "language": "Passer en {{language}}",
       "pin": "Épingler {{name}} à la barre latérale",
       "unpin": "Désépingler {{name}}",
-      "clearHistory": "Effacer l’historique des récents et des plus utilisés"
+      "clearHistory": "Effacer l’historique des récents et des plus utilisés",
+      "searchDiscover": "Rechercher « {{query}} » dans Découvrir"
     },
     "hint": {
       "navigate": "naviguer",

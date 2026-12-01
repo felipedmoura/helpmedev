@@ -260,7 +260,8 @@
       "language": "Switch language to {{language}}",
       "pin": "Pin {{name}} to the sidebar",
       "unpin": "Unpin {{name}}",
-      "clearHistory": "Clear recent and most-used history"
+      "clearHistory": "Clear recent and most-used history",
+      "searchDiscover": "Search Discover for “{{query}}”"
     },
     "hint": {
       "navigate": "navigate",

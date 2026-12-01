@@ -260,7 +260,8 @@
       "language": "Cambiar el idioma a {{language}}",
       "pin": "Fijar {{name}} en la barra lateral",
       "unpin": "Dejar de fijar {{name}}",
-      "clearHistory": "Borrar el historial de recientes y más usadas"
+      "clearHistory": "Borrar el historial de recientes y más usadas",
+      "searchDiscover": "Buscar «{{query}}» en Descubrir"
     },
     "hint": {
       "navigate": "navegar",

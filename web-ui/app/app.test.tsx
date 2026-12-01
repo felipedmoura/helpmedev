@@ -180,7 +180,12 @@ describe('command palette', () => {
     expect(input).toHaveFocus();
 
     await user.type(input, 'uuid');
-    expect(within(dialog).getAllByRole('option')).toHaveLength(1);
+    // The matching tool first (what Enter opens), then the offer to search Discover for the same words.
+    expect(
+      within(dialog)
+        .getAllByRole('option')
+        .map((option) => option.textContent),
+    ).toEqual([expect.stringContaining('UUID'), 'Search Discover for “uuid”']);
 
     await user.keyboard('{Enter}');
 
@@ -221,7 +226,10 @@ describe('command palette', () => {
     expect(screen.getByRole('option', { name: /Pin Base64 Encoder \/ Decoder to the sidebar/ })).toBeInTheDocument();
 
     await user.type(within(screen.getByRole('dialog')).getByRole('combobox'), 'zzzzzz');
-    expect(screen.getByText('No results for “zzzzzz”')).toBeInTheDocument();
+
+    // No tool matches, so the only way forward offered is searching Discover; the plain "no results" text is for one letter.
+    expect(within(screen.getByRole('listbox')).getAllByRole('option')).toHaveLength(1);
+    expect(screen.getByRole('option', { name: 'Search Discover for “zzzzzz”' })).toBeInTheDocument();
   });
 });
 

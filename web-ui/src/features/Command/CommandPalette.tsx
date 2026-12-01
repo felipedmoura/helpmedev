@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useMatch, useNavigate } from 'react-router';
 
 import { fallbackLocale, LocaleInfo, locales } from '_enums/Locale';
-import { ResourceSectionInfo, resourceSections } from '_enums/ExternalResource/ResourceSection';
+import { ResourceSection, ResourceSectionInfo, resourceSections } from '_enums/ExternalResource/ResourceSection';
 import { Theme } from '_enums/Theme';
 import { useToolSearch } from '_features/Catalog/useToolSearch';
 import { PaletteContext, shortcutLabel } from '_features/Command/palette-context';
@@ -154,6 +154,16 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
       icon: ResourceSectionInfo[section].icon,
       run: () => void navigate(ResourceSectionInfo[section].path),
     }));
+
+    // Opening it is the person's explicit choice, so the search words reaching the server then is expected.
+    if (query.trim().length >= 2) {
+      go.unshift({
+        id: 'search-discover',
+        label: t('palette.actions.searchDiscover', { query: query.trim() }),
+        icon: ResourceSectionInfo[ResourceSection.Discover].icon,
+        run: () => void navigate(`/discover?q=${encodeURIComponent(query.trim())}`),
+      });
+    }
 
     go.push({ id: 'go-roadmap', label: t('roadmap.name'), icon: Route, run: () => void navigate('/roadmap') });
 
