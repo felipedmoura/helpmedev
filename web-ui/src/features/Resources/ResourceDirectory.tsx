@@ -18,7 +18,17 @@ import { describeApiError } from '_utils/api-errors';
  * Browsable directory for one catalog section. Filters live in the URL
  * (?kind=&tag=&q=) so views can be shared and survive reloads.
  */
-export function ResourceDirectory({ section }: { section: ResourceSection }) {
+export function ResourceDirectory({
+  section,
+  embedded = false,
+  keep = {},
+}: {
+  section: ResourceSection;
+  /** Inside another page that already shows the section's header and spacing (Discover). */
+  embedded?: boolean;
+  /** Parameters that stay when the filters are cleared (the page's own, such as the selected view). */
+  keep?: Record<string, string>;
+}) {
   const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const kind = parseResourceKind(params.get('kind'));
@@ -70,17 +80,19 @@ export function ResourceDirectory({ section }: { section: ResourceSection }) {
   };
 
   return (
-    <div className="flex flex-col gap-6 py-8 sm:py-12">
-      <header className="flex flex-col gap-3">
-        <Eyebrow className="flex items-center gap-1.5">
-          <Icon aria-hidden className="text-accent-ink size-3.5" />
-          {t(`resources.sections.${section}.eyebrow`)}
-        </Eyebrow>
-        <Heading level={1}>{t(`resources.sections.${section}.name`)}</Heading>
-        <Text muted className="max-w-2xl">
-          {t(`resources.sections.${section}.description`)}
-        </Text>
-      </header>
+    <div className={embedded ? 'flex flex-col gap-6' : 'flex flex-col gap-6 py-8 sm:py-12'}>
+      {!embedded && (
+        <header className="flex flex-col gap-3">
+          <Eyebrow className="flex items-center gap-1.5">
+            <Icon aria-hidden className="text-accent-ink size-3.5" />
+            {t(`resources.sections.${section}.eyebrow`)}
+          </Eyebrow>
+          <Heading level={1}>{t(`resources.sections.${section}.name`)}</Heading>
+          <Text muted className="max-w-2xl">
+            {t(`resources.sections.${section}.description`)}
+          </Text>
+        </header>
+      )}
 
       <section aria-label={t('resources.filters')} className="flex flex-col gap-4">
         <div className="relative max-w-md">
@@ -166,7 +178,7 @@ export function ResourceDirectory({ section }: { section: ResourceSection }) {
               variant="ghost"
               onClick={() => {
                 setQuery('');
-                setParams(new URLSearchParams(), { replace: true });
+                setParams(new URLSearchParams(keep), { replace: true });
               }}
             >
               {t('resources.clearFilters')}

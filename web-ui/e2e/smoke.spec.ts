@@ -63,8 +63,18 @@ test('evaluates regular expressions in a worker and stops runaway patterns', asy
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Regex Tester');
 });
 
-test('browses the curated catalog served from PostgreSQL', async ({ page }) => {
+test('shows the discovery feed, or says honestly that nothing was collected yet', async ({ page }) => {
   await page.goto('/discover');
+
+  await expect(page.getByRole('heading', { level: 1, name: 'Discover' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: "What's new", checked: true })).toBeVisible();
+  // Content depends on what the sources returned; either answer is correct, an empty or broken page is not.
+  await expect(page.locator('#discover-results')).toContainText(/\d+ items?|Loading/);
+  await expect(page.getByText('Where does this come from?')).toBeVisible();
+});
+
+test('browses the curated catalog served from PostgreSQL', async ({ page }) => {
+  await page.goto('/discover?view=directory');
 
   await expect(page.getByRole('link', { name: /^Laravel/ })).toBeVisible();
 

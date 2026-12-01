@@ -197,8 +197,8 @@
       },
       "discover": {
         "name": "Descubrir",
-        "eyebrow": "Bibliotecas, APIs y proyectos",
-        "description": "Bibliotecas, frameworks, APIs públicas y proyectos de código abierto que vale la pena conocer."
+        "eyebrow": "Qué hay de nuevo en tecnología",
+        "description": "Lanzamientos, avisos de seguridad, artículos, proyectos de código abierto e investigación, encontrados automáticamente en fuentes públicas y siempre con enlace al original. Además, un directorio de bibliotecas, frameworks y APIs."
       }
     },
     "kinds": {
@@ -570,5 +570,91 @@
   "seo": {
     "homeDescription": "Herramientas gratuitas y de código abierto para desarrolladores, en tu navegador. Sin registro.",
     "toolDescription": "{{description}} Herramienta online gratuita, sin registro."
+  },
+  "discover": {
+    "views": {
+      "label": "Vista",
+      "feed": "Novedades",
+      "directory": "Directorio"
+    },
+    "search": {
+      "label": "Buscar descubrimientos",
+      "placeholder": "Buscar en títulos y resúmenes…"
+    },
+    "sort": {
+      "label": "Orden",
+      "recent": "Más recientes",
+      "top": "Mejores"
+    },
+    "topics": {
+      "label": "Temas",
+      "all": "Todos los temas",
+      "rising": "en alza"
+    },
+    "kinds": {
+      "label": "Tipo",
+      "all": "Todos"
+    },
+    "results_one": "{{count}} elemento",
+    "results_other": "{{count}} elementos",
+    "loading": "Cargando…",
+    "loadMore": "Cargar más",
+    "emptyTitle": "Nada coincide",
+    "emptyBody": "Prueba otras palabras o borra los filtros.",
+    "collectingTitle": "Las fuentes aún se están recopilando",
+    "collectingBody": "Los nuevos elementos aparecen aquí solos en cuanto se encuentran. Vuelve en unos minutos.",
+    "alsoOn": "También en",
+    "fromSource": "Los títulos y resúmenes vienen de las fuentes originales, nunca se reescriben y siempre enlazan con ellas.",
+    "sources": {
+      "summary": "¿De dónde viene esto?",
+      "intro": "Todo lo que ves aquí se encuentra automáticamente en APIs y feeds públicos. Estas son las fuentes que recopilan ahora, cuántos elementos publicados encontró cada una y si funciona.",
+      "error": "No se pudieron cargar las fuentes.",
+      "health": {
+        "unknown": "aún sin ejecutar",
+        "healthy": "funciona",
+        "degraded": "con problemas",
+        "failing": "fallando"
+      }
+    },
+    "metrics": {
+      "points": "puntos",
+      "comments": "comentarios",
+      "reactions": "reacciones",
+      "stars": "estrellas",
+      "likes": "me gusta",
+      "upvotes": "votos",
+      "score": "puntuación"
+    }
+  },
+  "content": {
+    "topics": {
+      "artificial_intelligence": "Inteligencia Artificial",
+      "machine_learning": "Aprendizaje Automático",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "full_stack": "Full Stack",
+      "devops": "DevOps",
+      "cloud_computing": "Computación en la Nube",
+      "cybersecurity": "Ciberseguridad",
+      "databases": "Bases de Datos",
+      "programming_languages": "Lenguajes de Programación",
+      "frameworks": "Frameworks",
+      "open_source": "Código Abierto",
+      "software_architecture": "Arquitectura de Software",
+      "developer_tools": "Herramientas para Desarrolladores",
+      "apis": "APIs",
+      "mcp_agents": "MCP y Agentes de IA",
+      "data_engineering": "Ingeniería de Datos"
+    },
+    "kinds": {
+      "article": "Artículo",
+      "discussion": "Discusión",
+      "repository": "Repositorio",
+      "release": "Lanzamiento",
+      "advisory": "Aviso de seguridad",
+      "paper": "Artículo científico",
+      "model": "Modelo",
+      "question": "Pregunta"
+    }
   }
 }

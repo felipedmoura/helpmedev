@@ -55,6 +55,7 @@ async function discoverPaths(page: Page): Promise<string[]> {
     '/does-not-exist',
     '/resources',
     '/discover',
+    '/discover?view=directory',
     '/privacy',
     '/roadmap',
     '/agents',

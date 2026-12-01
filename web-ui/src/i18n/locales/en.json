@@ -197,8 +197,8 @@
       },
       "discover": {
         "name": "Discover",
-        "eyebrow": "Libraries, APIs and projects",
-        "description": "Open-source libraries, frameworks, public APIs and projects worth knowing."
+        "eyebrow": "What is new in technology",
+        "description": "Releases, security advisories, articles, open-source projects and research, found automatically from public sources and always linked to the original. Plus a directory of libraries, frameworks and APIs."
       }
     },
     "kinds": {
@@ -570,5 +570,91 @@
   "seo": {
     "homeDescription": "Free, open-source developer tools that run in your browser. No sign-up.",
     "toolDescription": "{{description}} Free online tool, no sign-up."
+  },
+  "discover": {
+    "views": {
+      "label": "View",
+      "feed": "What's new",
+      "directory": "Directory"
+    },
+    "search": {
+      "label": "Search discoveries",
+      "placeholder": "Search titles and summaries…"
+    },
+    "sort": {
+      "label": "Sort order",
+      "recent": "Newest",
+      "top": "Best"
+    },
+    "topics": {
+      "label": "Topics",
+      "all": "All topics",
+      "rising": "rising"
+    },
+    "kinds": {
+      "label": "Type",
+      "all": "All"
+    },
+    "results_one": "{{count}} item",
+    "results_other": "{{count}} items",
+    "loading": "Loading…",
+    "loadMore": "Load more",
+    "emptyTitle": "Nothing matches",
+    "emptyBody": "Try other words or clear the filters.",
+    "collectingTitle": "Sources are still being collected",
+    "collectingBody": "New items show up here on their own as soon as they are found. Come back in a few minutes.",
+    "alsoOn": "Also on",
+    "fromSource": "Titles and summaries come from the original sources, are never rewritten, and always link back to them.",
+    "sources": {
+      "summary": "Where does this come from?",
+      "intro": "Everything here is found automatically from public APIs and feeds. These are the sources collecting now, how many published items each found, and whether it is working.",
+      "error": "Could not load the sources.",
+      "health": {
+        "unknown": "not run yet",
+        "healthy": "working",
+        "degraded": "trouble",
+        "failing": "failing"
+      }
+    },
+    "metrics": {
+      "points": "points",
+      "comments": "comments",
+      "reactions": "reactions",
+      "stars": "stars",
+      "likes": "likes",
+      "upvotes": "upvotes",
+      "score": "score"
+    }
+  },
+  "content": {
+    "topics": {
+      "artificial_intelligence": "Artificial Intelligence",
+      "machine_learning": "Machine Learning",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "full_stack": "Full Stack",
+      "devops": "DevOps",
+      "cloud_computing": "Cloud Computing",
+      "cybersecurity": "Cybersecurity",
+      "databases": "Databases",
+      "programming_languages": "Programming Languages",
+      "frameworks": "Frameworks",
+      "open_source": "Open Source",
+      "software_architecture": "Software Architecture",
+      "developer_tools": "Developer Tools",
+      "apis": "APIs",
+      "mcp_agents": "MCP and AI Agents",
+      "data_engineering": "Data Engineering"
+    },
+    "kinds": {
+      "article": "Article",
+      "discussion": "Discussion",
+      "repository": "Repository",
+      "release": "Release",
+      "advisory": "Security advisory",
+      "paper": "Paper",
+      "model": "Model",
+      "question": "Question"
+    }
   }
 }

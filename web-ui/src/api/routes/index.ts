@@ -6,6 +6,11 @@ export const routes = {
     show: _('v1'),
     health: _('v1', 'health'),
   },
+  content: {
+    search: _('v1', 'content'),
+    topics: _('v1', 'content', 'topics'),
+    sources: _('v1', 'content', 'sources'),
+  },
   resources: {
     search: _('v1', 'resources'),
     facets: _('v1', 'resources', 'facets'),

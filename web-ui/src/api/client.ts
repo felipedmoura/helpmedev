@@ -34,15 +34,19 @@ interface RequestOptions {
   signal?: AbortSignal;
   /** Non-2xx statuses whose body is still a valid payload (e.g. 503 from /health). */
   acceptStatuses?: number[];
-  /** Query string parameters; undefined and empty values are omitted. */
-  query?: Record<string, string | number | undefined>;
+  /** Query string parameters; undefined and empty values are omitted. A list becomes `key[]=a&key[]=b`. */
+  query?: Record<string, string | number | readonly string[] | undefined>;
 }
 
 function buildUrl(path: readonly string[], query: RequestOptions['query']): string {
   const params = new URLSearchParams();
 
   for (const [key, value] of Object.entries(query ?? {})) {
-    if (value !== undefined && value !== '') {
+    if (Array.isArray(value)) {
+      for (const item of value as readonly string[]) {
+        params.append(`${key}[]`, item);
+      }
+    } else if (value !== undefined && value !== '') {
       params.set(key, String(value));
     }
   }

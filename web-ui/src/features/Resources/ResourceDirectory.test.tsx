@@ -49,7 +49,7 @@ function mockCatalog(search: (url: URL) => { status: number; body: unknown }) {
 describe('resource directory', () => {
   it('lists the section with localized kinds, links and facets', async () => {
     const fetchMock = mockCatalog(() => ({ status: 200, body: page([zod]) }));
-    renderApp('/discover');
+    renderApp('/discover?view=directory');
 
     expect(screen.getByRole('heading', { level: 1, name: 'Discover' })).toBeInTheDocument();
     const link = await screen.findByRole('link', { name: /Zod/ });
@@ -64,14 +64,14 @@ describe('resource directory', () => {
   it('filters by kind and tag through the URL', async () => {
     const fetchMock = mockCatalog(() => ({ status: 200, body: page([zod]) }));
     const user = userEvent.setup();
-    const { router } = renderApp('/discover');
+    const { router } = renderApp('/discover?view=directory');
 
     await user.click(await screen.findByRole('button', { name: /^API/ }));
-    expect(router.state.location.search).toBe('?kind=api');
+    expect(router.state.location.search).toBe('?view=directory&kind=api');
 
     const tags = screen.getByRole('group', { name: 'Tags' });
     await user.click(within(tags).getByRole('button', { name: '#typescript' }));
-    expect(router.state.location.search).toBe('?kind=api&tag=typescript');
+    expect(router.state.location.search).toBe('?view=directory&kind=api&tag=typescript');
 
     await waitFor(() => {
       expect(
@@ -82,7 +82,8 @@ describe('resource directory', () => {
     });
 
     await user.click(screen.getByRole('button', { name: 'Clear filters' }));
-    expect(router.state.location.search).toBe('');
+    // Clearing keeps the page's own view: the person stays in the directory.
+    expect(router.state.location.search).toBe('?view=directory');
   });
 
   it('debounces the search box into the query', async () => {
@@ -106,7 +107,7 @@ describe('resource directory', () => {
         : { status: 200, body: page([zod], 1, 2) },
     );
     const user = userEvent.setup();
-    renderApp('/discover');
+    renderApp('/discover?view=directory');
 
     await user.click(await screen.findByRole('button', { name: 'Load more' }));
 
@@ -117,7 +118,7 @@ describe('resource directory', () => {
 
   it('shows a retryable error', async () => {
     mockCatalog(() => ({ status: 503, body: { message: 'x', code: 'service_unavailable', request_id: null } }));
-    renderApp('/discover');
+    renderApp('/discover?view=directory');
 
     expect(await screen.findByText('This service is temporarily unavailable. Try again later.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
@@ -128,7 +129,7 @@ describe('resource directory', () => {
 
     mockCatalog(() => ({ status: 200, body: page([zod, other]) }));
     const user = userEvent.setup();
-    renderApp('/discover');
+    renderApp('/discover?view=directory');
 
     await user.click(await screen.findByRole('button', { name: 'Add Zod to favorites' }));
     expect(screen.getByRole('button', { name: 'Remove Zod from favorites' })).toHaveAttribute('aria-pressed', 'true');
