@@ -106,6 +106,10 @@ import { isValidCnpj, buildPix, businessDaysBetween } from '@helpmedev/core';
 
 See [packages/core](packages/core/README.md). Build it with `make core`.
 
+**Laravel without Node:** [`helpmedev/laravel`](packages/laravel/README.md) brings the Brazilian document rules,
+generators and formatters to PHP (`new Cpf`, `new Cnpj`, `Cpf::generate()`…), in plain PHP
+([ADR 0029](docs/adr/0029-native-laravel-package.md)).
+
 ## Quick start
 
 Requires Docker with Compose v2.

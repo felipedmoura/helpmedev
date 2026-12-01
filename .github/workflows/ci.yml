@@ -53,6 +53,27 @@ jobs:
       - name: Dependency audit
         run: composer audit
 
+  laravel-package:
+    name: helpmedev/laravel (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["8.2", "8.5"]
+    defaults:
+      run:
+        working-directory: packages/laravel
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Tests (Pest)
+        run: composer test
+
   web-ui:
     name: Web UI (React)
     runs-on: ubuntu-latest
