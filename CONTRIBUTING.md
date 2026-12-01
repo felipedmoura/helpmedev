@@ -6,6 +6,13 @@ Thanks for helping! This guide covers the workflow; technical details live in [d
 
 - **Add a tool** — the most valuable contribution. Open a *Tool proposal* issue first to agree on scope, then
   follow [docs/guides/adding-a-tool.md](docs/guides/adding-a-tool.md). Most tools only touch `web-ui/`.
+- **Add a content source or connector** — the platform discovers news, releases, advisories, repositories and papers
+  on its own from public APIs and feeds. A feed or API an existing connector reads is one entry in
+  `api/database/data/content-sources.json` ([guide](docs/guides/content-sources.md)); a new kind of source is one
+  small class that never touches the ingestion engine ([guide](docs/guides/adding-a-content-connector.md)). Official
+  APIs and feeds only: no scraping, and nothing that bypasses a limit or a login.
+- **Improve the classification** — what a topic means is rule data in `api/database/data/taxonomy.json`. If good content
+  is being turned away, `php artisan content:review --status=rejected` shows it; add the missing keyword in a pull request.
 - **Suggest a resource** — add a link to Resources/Discover by editing `api/database/data/resources.json`
   ([guide](docs/guides/adding-a-resource.md)).
 - **Fix a bug** — open (or pick) a *Bug report* issue and reference it in your PR.

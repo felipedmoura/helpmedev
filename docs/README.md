@@ -11,6 +11,7 @@
 | Release the Laravel package | [guides/releasing-the-laravel-package.md](guides/releasing-the-laravel-package.md), [adr/0029](adr/0029-native-laravel-package.md) |
 | Update the public roadmap | [guides/updating-the-roadmap.md](guides/updating-the-roadmap.md) |
 | Add a link to Resources / Discover | [guides/adding-a-resource.md](guides/adding-a-resource.md) |
+| Automated content: add a source, add a connector, operate it | [guides/content-sources.md](guides/content-sources.md), [guides/adding-a-content-connector.md](guides/adding-a-content-connector.md), [adr/0031](adr/0031-automated-content-ingestion.md), [adr/0032](adr/0032-netkit-allow-listed-fetch.md), [adr/0033](adr/0033-local-interest-model.md) |
 | Testing strategy and commands | [guides/testing.md](guides/testing.md) |
 | Code conventions | [guides/conventions.md](guides/conventions.md) |
 | Connect AI agents (WebMCP, MCP, tool catalog) | [guides/agents.md](guides/agents.md), [adr/0022](adr/0022-agent-tools-webmcp-and-mcp.md) |

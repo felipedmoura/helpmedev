@@ -16,9 +16,12 @@ network tools — behind one fast, accessible, multilingual interface (English, 
 ## Why this one
 
 - **Private by design, and provable.** Tools process your input locally. The few that need a server say so, and an
-  end-to-end test fails if a local tool makes any API or third-party request.
+  end-to-end test fails if a local tool makes any API or third-party request. Even personalization stays in your
+  browser: the server ranks nothing per person.
 - **Built for Brazil.** CPF, CNPJ (including the new alphanumeric format), Pix BR Code, boleto, NF-e/CT-e, CEP, RENAVAM,
   CNH and more: generate, validate, decode. Hard to find done well elsewhere.
+- **Always something new.** It finds releases, security advisories, articles, open-source projects and research on its
+  own from public APIs and feeds, deduplicated, classified and always linked to the original. Nobody feeds it by hand.
 - **Agent-ready.** The same tools are exposed over MCP and WebMCP with JSON Schemas:
   `claude mcp add helpmedev -- npx -y @helpmedev/core mcp`.
 - **Use it anywhere.** Web, CLI (`npx @helpmedev/core`), TypeScript library and a plain-PHP Laravel package.
@@ -66,8 +69,30 @@ network tools — behind one fast, accessible, multilingual interface (English, 
 | Time zone converter — one moment in many zones, offsets, daylight-saving time and day changes | Dates | Browser |
 | Dates — days between dates, add and subtract days/weeks/months/years | Dates | Browser |
 
-Plus **Resources** (curated documentation and references) and **Discover** (libraries, frameworks, public APIs and
-projects), searchable and filterable, with content maintained in Git.
+Plus **Resources** (curated documentation and references) and **Discover**: a feed of what is new, found automatically
+(below), and a curated directory of libraries, frameworks, public APIs and projects, searchable and filterable, with
+the directory maintained in Git.
+
+## What is new, found automatically
+
+Discover is not edited by hand. [35 sources](docs/guides/content-sources.md) (project and vendor blogs, release feeds,
+the GitHub Advisory Database and repository search, Hacker News, Dev.to, Stack Overflow, Hugging Face...) are read on a
+schedule through official APIs and feeds, with no API key required
+([ADR 0031](docs/adr/0031-automated-content-ingestion.md)):
+
+- **Honest by construction.** Every item links to its original page and shows which sources mentioned it. Summaries are
+  the source's own words, never generated; a date is shown only when the source gave one.
+- **Deduplicated and classified.** The same story on several sources is one item; topics and technologies come from
+  explainable rules (`taxonomy.json`), not a black box. An LLM is optional and not required for anything.
+- **Resilient.** A failing source backs off on its own and never affects the others. Items the rules are unsure about
+  wait for review instead of being published.
+- **Yours to shape.** *For you* reorders the feed by what you follow or read about, computed only in your browser; follow,
+  mute, reset or turn it off at any time ([ADR 0033](docs/adr/0033-local-interest-model.md)).
+- **Open to agents.** `GET /api/v1/content` and MCP tools (`content_search`, `content_topics`, `content_sources`).
+- **Operable from a terminal.** `php artisan content:status` shows every source, its health and the last 24 hours.
+
+Add a source with one entry in `api/database/data/content-sources.json`, or a new kind of source with one class
+([connector guide](docs/guides/adding-a-content-connector.md)).
 
 ## Beyond the tools
 
@@ -153,10 +178,11 @@ browser → web-ui (React SPA, nginx) → api (Laravel) → netkit (Go, internal
 - **web-ui** — React 19 + TypeScript + Vite + Tailwind 4. Tool registry, client-side processing, i18n.
 - **api** — PHP 8.5 + Laravel 13 (FrankenPHP). Versioned REST API, validation, rate limiting, localization.
 - **netkit** — Go 1.27, standard library plus OpenTelemetry. Concurrent DNS resolution, SSRF-guarded web inspection and
-  RDAP lookups, all with strict timeouts ([ADR 0017](docs/adr/0017-ssrf-guarded-outbound-inspection.md)).
+  RDAP lookups, and the allow-listed fetch the content connectors use, all with strict timeouts
+  ([ADR 0017](docs/adr/0017-ssrf-guarded-outbound-inspection.md), [ADR 0032](docs/adr/0032-netkit-allow-listed-fetch.md)).
 - **redis** — cache, queue and rate-limit counters (no persistence).
-- **postgres** — curated Resources/Discover catalog, synced from `api/database/data/resources.json`.
-  There is no authentication and no user data is stored.
+- **postgres** — curated Resources/Discover catalog, synced from `api/database/data/resources.json`, and the discovered
+  content with its sources and run history. There is no authentication and no user data is stored.
 
 Details: [architecture overview](docs/architecture/overview.md) · [repository structure](docs/architecture/structure.md) ·
 [decisions (ADRs)](docs/adr/README.md) · [REST API (OpenAPI)](docs/api/openapi.yaml).

@@ -35,6 +35,9 @@ make check-links   # verify every Resources/Discover URL (needs network)
 make down          # stop
 docker compose exec api php artisan route:list
 docker compose exec api php artisan resources:sync     # after editing api/database/data/resources.json
+docker compose exec api php artisan content:sources-sync   # after editing api/database/data/content-sources.json
+docker compose exec api php artisan content:status         # what content ingestion is doing: sources, health, last 24 hours
+docker compose exec api php artisan content:ingest --now   # collect from every source right now
 docker compose exec postgres psql -U helpmedev          # database shell (development)
 docker compose exec web-ui npm run build
 ```
