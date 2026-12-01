@@ -27,7 +27,10 @@
         "laravel": {
             "providers": [
                 "HelpMeDev\\Laravel\\HelpMeDevServiceProvider"
-            ]
+            ],
+            "aliases": {
+                "HelpMeDev": "HelpMeDev\\Laravel\\Facades\\HelpMeDev"
+            }
         }
     },
     "config": {

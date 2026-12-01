@@ -19,6 +19,9 @@ first.
 - **One source of truth is kept by tests, not by code sharing.** Known numbers are the ones the web UI asserts, every
   generator is checked against its own validator, and the port was cross-checked against `@helpmedev/core` with 3,900
   generated and random values (no mismatch). CI runs the suite on the oldest and newest supported PHP.
+- **The network tools are a typed client of the REST API**, since they need a server anyway: `HelpMeDev::dnsLookup()`,
+  `reverseDns()`, `domainRdap()`, `cep()`, `cnpj()` and `inspectUrl()` return read-only data objects and throw typed
+  exceptions (validation, rate limit, API error). The base URL has no default, because there is no canonical host.
 - **No hosted API for local tools.** Exposing them over REST would break the promise that they run on the device.
 
 ## Alternatives considered

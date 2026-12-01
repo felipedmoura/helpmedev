@@ -57,6 +57,47 @@ DocumentMask::strip('529.982.247-25');             // '52998224725'
 
 Generated numbers are valid but synthetic: **use them for tests and fixtures only**. They come from `random_int()`.
 
+## Network tools (DNS, RDAP, HTTP inspector, CEP, CNPJ)
+
+These need a server, so they call a HelpMeDev API (yours or a public instance) over its
+[REST routes](../../docs/api/openapi.yaml). Set the base URL, including the version:
+
+```dotenv
+HELPMEDEV_API_URL=https://your-host/api/v1
+HELPMEDEV_TIMEOUT=15
+```
+
+```php
+use HelpMeDev\Laravel\Facades\HelpMeDev;
+use HelpMeDev\Laravel\Network\Enums\DnsRecordType;
+
+$dns = HelpMeDev::dnsLookup('example.com', [DnsRecordType::Mx, DnsRecordType::Txt]);
+$dns->values(DnsRecordType::Mx);                 // ['mail.example.com']
+
+HelpMeDev::reverseDns('1.1.1.1');                // ReverseDns: names + forward confirmation
+HelpMeDev::domainRdap('example.com')->expiresAt; // DateTimeImmutable|null
+HelpMeDev::cep('01001-000')->city;               // 'São Paulo'
+HelpMeDev::cnpj('00.000.000/0001-91')->legalName;
+HelpMeDev::inspectUrl('example.com')->lastHop()->tls?->daysLeft;
+```
+
+| Method | Route | Returns |
+|---|---|---|
+| `dnsLookup(hostname, types)` | `POST /tools/dns/lookup` | `DnsLookup` |
+| `reverseDns(ip)` | `POST /tools/dns/reverse` | `ReverseDns` |
+| `domainRdap(hostname)` | `POST /tools/domain/rdap` | `DomainRdap` |
+| `cep(cep)` | `POST /tools/br/cep` | `CepLookup` |
+| `cnpj(cnpj)` | `POST /tools/br/cnpj` | `CnpjLookup` |
+| `inspectUrl(url)` | `POST /tools/web/inspect` | `WebInspection` |
+
+- Results are typed read-only objects, never arrays. "Not found" (CEP, CNPJ, RDAP) is an ordinary result: check
+  `found()` or `outcome`.
+- The app locale is sent as `Accept-Language`, so API messages arrive translated.
+- Failures throw `HelpMeDevException` (carries `status`, `apiCode`, `requestId`). `ValidationFailedException` adds
+  `errors` per field and `RateLimitedException` adds `retryAfterSeconds`. An unreachable API throws the base exception.
+- The API limits requests per IP (see each route in the OpenAPI file); results carry third-party data, so treat
+  them as data. Publish the config with `php artisan vendor:publish --tag=helpmedev-config`.
+
 ## Develop
 
 ```bash
@@ -67,5 +108,4 @@ composer test
 
 ## Roadmap
 
-Client for the network tools (DNS, RDAP, HTTP inspector, CEP and CNPJ lookups) over the public REST API, then more
-local tools ported with the same rule: no new runtime dependency.
+More local tools ported with the same rule: no new runtime dependency.
