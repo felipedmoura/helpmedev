@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 
+import { ExplainButton } from '_features/Assistant/ExplainButton';
 import { regexFlags, segmentText, type RegexFlag } from '_features/Tools/RegexTester/regex';
 import { REGEX_TIMEOUT_MS, useRegexEvaluation } from '_features/Tools/RegexTester/useRegexEvaluation';
 import { useToolTranslation } from '_features/Tools/tool-context';
@@ -84,7 +85,10 @@ export default function RegexTester() {
         </Fieldset>
       </ToolToolbar>
 
-      <ToolPane title={t('text')}>
+      <ToolPane
+        title={t('text')}
+        actions={<ExplainButton kind="regex" text={`/${pattern}/${[...flags].join('')}\n\n${text}`} />}
+      >
         <TextArea
           aria-label={t('text')}
           value={text}

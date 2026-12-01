@@ -33,6 +33,7 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0024](0024-tool-calling-benchmark.md) | A reproducible tool-calling benchmark for the agent tools | Accepted |
 | [0025](0025-ai-features-with-the-users-own-key.md) | AI features with the person's own Anthropic key | Accepted |
 | [0026](0026-tool-search-bm25-and-optional-semantic-search.md) | Tool search: relevance ranking by default, optional semantic search in the browser | Accepted |
+| [0027](0027-ai-assistant.md) | An "explain this" assistant with the person's own key | Accepted |
 | [0028](0028-agent-observability.md) | Observability of agent tool calls: spans, derived metrics and a Grafana dashboard | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

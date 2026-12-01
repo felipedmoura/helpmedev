@@ -69,7 +69,7 @@
   },
   {
     "slug": "ai-assistant",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "\"Explain this\" assistant with your own key",
       "pt": "Assistente \"Explique isto\" com a sua chave",
@@ -87,7 +87,8 @@
       "agents"
     ],
     "issue_url": null,
-    "position": 3
+    "position": 0,
+    "shipped_on": "2026-12-01"
   },
   {
     "slug": "agent-observability",

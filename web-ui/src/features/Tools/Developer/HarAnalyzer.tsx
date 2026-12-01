@@ -1,5 +1,6 @@
 import { useMemo, useState, type DragEvent } from 'react';
 
+import { ExplainButton } from '_features/Assistant/ExplainButton';
 import { downloadText } from '_features/Tools/Kit/download';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { useInitialInput } from '_hooks/app/useInitialInput';
@@ -7,6 +8,7 @@ import { ToolPane } from '_layout/tool';
 import { Alert, Badge, Button, FilePicker, Input, Select, TextArea } from '_ui';
 import { formatBytes, readTextFile } from '_utils/file';
 
+import { harSummaryText } from './harSummary';
 import {
   filterEntries,
   parseHar,
@@ -123,6 +125,7 @@ export function HarAnalyzer() {
         title={t('har')}
         actions={
           <>
+            <ExplainButton kind="har" text={harSummaryText(entries)} />
             <FilePicker accept=".har,.json,application/json" onFile={(file) => void loadFile(file)}>
               {t('openHar')}
             </FilePicker>

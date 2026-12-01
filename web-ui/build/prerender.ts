@@ -35,6 +35,7 @@ interface Locale {
   roadmap: { title: string; intro: string };
   agents: { title: string; summary: string };
   benchmark: { title: string; summary: string };
+  assistant: { title: string; summary: string };
   categories: Record<string, { name: string; description: string } | undefined>;
 }
 
@@ -179,6 +180,12 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
             title: en.benchmark.title,
             description: en.benchmark.summary,
             heading: en.benchmark.title,
+          },
+          {
+            path: '/assistant',
+            title: en.assistant.title,
+            description: en.assistant.summary,
+            heading: en.assistant.title,
           },
           {
             path: '/privacy',

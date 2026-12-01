@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Gauge,
   Home,
+  MessageSquareText,
   PanelLeftClose,
   PanelLeftOpen,
   Route,
@@ -348,6 +349,9 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
         </li>
         <li>
           <NavItem to="/agents" icon={Bot} label={t('agents.name')} collapsed={collapsed} />
+        </li>
+        <li>
+          <NavItem to="/assistant" icon={MessageSquareText} label={t('assistant.name')} collapsed={collapsed} />
         </li>
         <li>
           <NavItem to="/benchmark" icon={Gauge} label={t('benchmark.name')} collapsed={collapsed} />

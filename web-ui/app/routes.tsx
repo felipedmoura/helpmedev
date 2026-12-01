@@ -4,6 +4,7 @@ import { NotFound } from '_app/+not-found';
 import { RouteError } from '_app/_catch';
 import { RootLayout } from '_app/_layout';
 import { AgentsRoute } from '_app/agents';
+import { AssistantRoute } from '_app/assistant';
 import { BenchmarkRoute } from '_app/benchmark';
 import { CategoryRoute } from '_app/categories/[categoryId]';
 import { DiscoverRoute } from '_app/discover';
@@ -27,6 +28,7 @@ export const routes: RouteObject[] = [
       { path: 'privacy', element: <PrivacyRoute /> },
       { path: 'roadmap', element: <RoadmapRoute /> },
       { path: 'agents', element: <AgentsRoute /> },
+      { path: 'assistant', element: <AssistantRoute /> },
       { path: 'benchmark', element: <BenchmarkRoute /> },
       { path: '*', element: <NotFound /> },
     ],

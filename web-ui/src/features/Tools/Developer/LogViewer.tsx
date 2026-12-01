@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 
+import { ExplainButton } from '_features/Assistant/ExplainButton';
 import { HistoryMenu } from '_features/Tools/Kit/HistoryMenu';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { useInitialInput } from '_hooks/app/useInitialInput';
@@ -62,6 +63,7 @@ export function LogViewer() {
         title={t('logs')}
         actions={
           <>
+            <ExplainButton kind="logs" text={input} />
             <HistoryMenu value={input} onRestore={setInput} />
             <Button
               size="sm"
