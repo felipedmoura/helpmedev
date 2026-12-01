@@ -19,6 +19,13 @@ final readonly class Tracing
 {
     public const string ATTRIBUTE_REQUEST_ID = 'helpmedev.request_id';
 
+    // OpenTelemetry GenAI semantic conventions for tool execution, so agent tooling dashboards read them as is.
+    public const string ATTRIBUTE_GEN_AI_OPERATION = 'gen_ai.operation.name';
+
+    public const string ATTRIBUTE_GEN_AI_TOOL = 'gen_ai.tool.name';
+
+    public const string ATTRIBUTE_MCP_OUTCOME = 'helpmedev.mcp.outcome';
+
     public function __construct(
         private TracerInterface $tracer,
     ) {}

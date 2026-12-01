@@ -146,3 +146,51 @@ it('is a no-op when disabled', function () {
     expect(config('telemetry.enabled'))->toBeFalse();
     Http::assertSent(fn (Request $request) => !$request->hasHeader('traceparent'));
 });
+
+/**
+ * @param array<string, mixed> $arguments
+ */
+function callMcpTool(string $name, array $arguments): void
+{
+    $version = '2026-07-28';
+
+    test()->postJson('/api/v1/mcp', [
+        'jsonrpc' => '2.0',
+        'id' => 1,
+        'method' => 'tools/call',
+        'params' => [
+            'name' => $name,
+            'arguments' => $arguments,
+            '_meta' => ['io.modelcontextprotocol/protocolVersion' => $version, 'io.modelcontextprotocol/clientCapabilities' => []],
+        ],
+    ], ['MCP-Protocol-Version' => $version, 'Mcp-Method' => 'tools/call', 'Mcp-Name' => $name])->assertOk();
+}
+
+it('traces each MCP tool call by tool and outcome, never by its arguments', function () {
+    $exporter = recordSpans();
+    fakeNetkit();
+
+    callMcpTool('dns_lookup', ['hostname' => 'secret-label-1234.example.com', 'types' => ['A']]);
+
+    $span = spanNamed($exporter, 'execute_tool dns_lookup');
+    $server = spanNamed($exporter, 'POST /api/v1/mcp');
+
+    expect($span->getParentSpanId())->toBe($server->getSpanId())
+        ->and($span->getAttributes()->toArray())->toMatchArray([
+            'gen_ai.operation.name' => 'execute_tool',
+            'gen_ai.tool.name' => 'dns_lookup',
+            'helpmedev.mcp.outcome' => 'ok',
+        ])
+        ->and(json_encode($span->getAttributes()->toArray()))->not->toContain('secret-label-1234');
+
+    // The netkit call made by the tool is a child of the tool span.
+    expect(spanNamed($exporter, 'netkit dns.lookup')->getParentSpanId())->toBe($span->getSpanId());
+});
+
+it('records rejected tool arguments as an outcome on the span', function () {
+    $exporter = recordSpans();
+
+    callMcpTool('dns_lookup', ['hostname' => 'not a host', 'types' => ['A']]);
+
+    expect(spanNamed($exporter, 'execute_tool dns_lookup')->getAttributes()->get('helpmedev.mcp.outcome'))->toBe('invalid_input');
+});

@@ -12,10 +12,13 @@ use App\Events\Mcp\McpToolCalled;
 use App\Exceptions\Mcp\McpProtocolException;
 use App\Exceptions\Netkit\NetkitUnavailableException;
 use App\Services\Mcp\Tools\McpTool;
+use App\Telemetry\Tracing;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use OpenTelemetry\API\Trace\SpanInterface;
+use OpenTelemetry\API\Trace\SpanKind;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -30,6 +33,7 @@ final class McpServerService
     public function __construct(
         private readonly McpToolRegistry $tools,
         private readonly RateLimiter $limiter,
+        private readonly Tracing $tracing,
     ) {}
 
     /**
@@ -126,7 +130,21 @@ final class McpServerService
         $tool = $this->tools->get($name);
         $started = hrtime(true);
 
-        [$outcome, $result] = $this->run($tool, $arguments, $request);
+        // One span per call: which tool, how it ended and for how long. Never the arguments or who asked (ADR 0011).
+        [$outcome, $result] = $this->tracing->inSpan(
+            name: "execute_tool {$name->value}",
+            callback: function (SpanInterface $span) use ($tool, $arguments, $request): array {
+                $run = $this->run($tool, $arguments, $request);
+                $span->setAttribute(Tracing::ATTRIBUTE_MCP_OUTCOME, $run[0]->value);
+
+                return $run;
+            },
+            kind: SpanKind::KIND_INTERNAL,
+            attributes: [
+                Tracing::ATTRIBUTE_GEN_AI_OPERATION => 'execute_tool',
+                Tracing::ATTRIBUTE_GEN_AI_TOOL => $name->value,
+            ],
+        );
 
         event(new McpToolCalled($name, $outcome, (int) ((hrtime(true) - $started) / 1_000_000)));
 
