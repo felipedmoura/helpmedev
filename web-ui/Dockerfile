@@ -23,6 +23,11 @@ ENV VITE_REPOSITORY_URL=${VITE_REPOSITORY_URL}
 # Public origin (https://example.org): enables canonical links and sitemap.xml in the build.
 ARG VITE_SITE_URL=""
 ENV VITE_SITE_URL=${VITE_SITE_URL}
+# Optional smart search (ADR 0026): the pinned model (~150 MB) is downloaded here, checked by hash and served by this
+# image. Build with --build-arg SEMANTIC_SEARCH=false for a smaller image without the feature.
+ARG SEMANTIC_SEARCH="true"
+ENV VITE_SEMANTIC_SEARCH=${SEMANTIC_SEARCH}
+RUN if [ "$SEMANTIC_SEARCH" = "true" ]; then node scripts/prepare-models.mjs; fi
 RUN npm run build
 
 # ---------------------------------------------------------------- production

@@ -35,6 +35,7 @@ services:
       args:
         VITE_REPOSITORY_URL: ${VITE_REPOSITORY_URL:-}
         VITE_SITE_URL: ${VITE_SITE_URL:-}
+        SEMANTIC_SEARCH: ${SEMANTIC_SEARCH:-true}
     restart: unless-stopped
     read_only: true
     tmpfs:
