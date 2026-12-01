@@ -37,6 +37,7 @@ use Illuminate\Support\Facades\Route;
         ->group(static function () {
             Route::get('', 'search');
             Route::get('topics', 'topics');
+            Route::get('technologies/{technology}', 'technology')->where('technology', '[a-z0-9]+(-[a-z0-9]+)*');
             Route::get('sources', 'sources');
         });
 

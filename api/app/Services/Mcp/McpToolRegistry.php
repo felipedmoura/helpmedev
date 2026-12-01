@@ -7,6 +7,7 @@ use App\Services\Mcp\Tools\CepLookupTool;
 use App\Services\Mcp\Tools\CnpjLookupTool;
 use App\Services\Mcp\Tools\ContentSearchTool;
 use App\Services\Mcp\Tools\ContentSourcesTool;
+use App\Services\Mcp\Tools\ContentTechnologyTool;
 use App\Services\Mcp\Tools\ContentTopicsTool;
 use App\Services\Mcp\Tools\DnsLookupTool;
 use App\Services\Mcp\Tools\DnsReverseTool;
@@ -31,6 +32,7 @@ final class McpToolRegistry
         McpToolName::ContentSearch->value => ContentSearchTool::class,
         McpToolName::ContentTopics->value => ContentTopicsTool::class,
         McpToolName::ContentSources->value => ContentSourcesTool::class,
+        McpToolName::ContentTechnology->value => ContentTechnologyTool::class,
     ];
 
     public function __construct(

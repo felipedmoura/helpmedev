@@ -235,6 +235,31 @@ paths:
                               properties:
                                 name: { type: string }
         "429": { $ref: "#/components/responses/RateLimited" }
+  /content/technologies/{technology}:
+    get:
+      summary: How a technology connects to others
+      description: |
+        The neighborhood of one technology (ADR 0031): what it builds on (Laravel builds on PHP, nearest first), what
+        builds on it, the technologies published content mentions together with it over the last 90 days (most shared
+        first) and how many items appeared in the last 30. Relations come from the maintained taxonomy and from the
+        content itself; nothing is entered by hand. Ids appear in `technologies` of items and in `/content/topics`.
+      operationId: showContentTechnology
+      parameters:
+        - { name: technology, in: path, required: true, schema: { type: string, maxLength: 40, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" } }
+      responses:
+        "200":
+          description: The technology and its relations.
+          headers:
+            Cache-Control: { schema: { type: string, examples: ["max-age=60, public"] } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/ContentTechnology" }
+        "404": { description: "No such technology (`not_found`).", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /content/sources:
     get:
       summary: Where the content comes from
@@ -565,7 +590,7 @@ paths:
         Older clients may use `initialize` (2025-11-25, 2025-06-18, 2025-03-26). Methods: `server/discover`,
         `initialize`, `ping`, `tools/list`, `tools/call`. Tools: `dns_lookup`, `dns_reverse`, `domain_rdap`,
         `web_inspect`, `cep_lookup`, `cnpj_lookup`, and the discovered content (`content_search`, `content_topics`,
-        `content_sources`); their input and validation are those of the REST routes and each
+        `content_technology`, `content_sources`); their input and validation are those of the REST routes and each
         call counts against the same per-IP rate limit. Tool problems are results with `isError: true`.
         Browser `Origin`s must be `APP_URL` or listed in `CORS_ALLOWED_ORIGINS`. With `MCP_TOKEN` set, a bearer token
         is required. Limited to `RATE_LIMIT_MCP` messages per minute per IP (default 120).
@@ -968,3 +993,42 @@ components:
         recent: { type: integer, description: Published items in the last 48 hours. }
         trend: { type: number, description: "Last 48 hours against the usual 48 hours of the previous seven days, smoothed. 1 is usual." }
         trending: { type: boolean }
+    ContentTechnology:
+      type: object
+      required: [id, name, topics, builds_on, built_on_it, related, items_30d]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        topics:
+          type: array
+          items:
+            type: object
+            required: [id, label]
+            properties:
+              id: { $ref: "#/components/schemas/ContentTopic" }
+              label: { type: string, description: Localized. }
+        builds_on:
+          type: array
+          description: Everything it builds on, nearest first.
+          items: { $ref: "#/components/schemas/TechnologyRef" }
+        built_on_it:
+          type: array
+          description: Technologies that build directly on it.
+          items: { $ref: "#/components/schemas/TechnologyRef" }
+        related:
+          type: array
+          description: Mentioned in the same published items (last 90 days), most shared first, at most 8.
+          items:
+            allOf:
+              - { $ref: "#/components/schemas/TechnologyRef" }
+              - type: object
+                required: [shared]
+                properties:
+                  shared: { type: integer, description: Items that mention both. }
+        items_30d: { type: integer }
+    TechnologyRef:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }

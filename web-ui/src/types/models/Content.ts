@@ -41,6 +41,20 @@ export interface ContentTopics {
   technologies: (TrendStat & { name: string })[];
 }
 
+export interface TechnologyRef {
+  id: string;
+  name: string;
+}
+
+/** GET /content/technologies/{id}: a technology and what it connects to. */
+export interface ContentTechnology extends TechnologyRef {
+  topics: { id: ContentTopic; label: string }[];
+  builds_on: TechnologyRef[];
+  built_on_it: TechnologyRef[];
+  related: (TechnologyRef & { shared: number })[];
+  items_30d: number;
+}
+
 export interface ContentSource extends ContentSourceRef {
   connector: string;
   health: 'unknown' | 'healthy' | 'degraded' | 'failing';

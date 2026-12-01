@@ -123,6 +123,19 @@ final class Taxonomy
     }
 
     /**
+     * Technologies that build directly on the given one (php → laravel, symfony).
+     *
+     * @return list<Technology>
+     */
+    public function children(string $id): array
+    {
+        return array_values(array_filter(
+            $this->technologies,
+            static fn (Technology $technology): bool => in_array($id, $technology->parents, true),
+        ));
+    }
+
+    /**
      * Every technology the given one builds on, nearest first (laravel → php).
      *
      * @return list<string>

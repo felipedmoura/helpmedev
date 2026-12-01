@@ -3,7 +3,7 @@ import { ContentSort } from '_enums/Content/ContentSort';
 import { contentTopics } from '_enums/Content/ContentTopic';
 
 import { AgentToolGroup, type AgentToolDescriptor } from '../contract';
-import { anyOut, choice, input, integer, list, output, short } from '../schema';
+import { anyOut, choice, input, integer, list, output, short, stringOut } from '../schema';
 
 /**
  * What the platform discovers automatically (ADR 0031). Served by the API's MCP endpoint (`POST /api/v1/mcp`, mirrored
@@ -66,6 +66,27 @@ export const contentToolDescriptors: readonly AgentToolDescriptor[] = [
     }),
     annotations: network,
     examples: [{ summary: 'What is rising', input: {} }],
+  },
+  {
+    ...server,
+    name: 'content_technology',
+    title: 'How a technology connects to others',
+    description: `Explores one technology: its topics, what it builds on (laravel builds on php, nearest first), what builds on it, the technologies discovered content mentions together with it and how many items appeared in the last 30 days. Relations come from a maintained taxonomy and from real content, nothing is guessed. Use technology ids from content_topics or from content_search results, then pass them to content_search to read about them.${untrusted}`,
+    inputSchema: input(
+      { id: short('Technology id, such as laravel, docker, postgresql, mcp, rust.', { maxLength: 40, ...slug }) },
+      ['id'],
+    ),
+    outputSchema: output({
+      id: stringOut('Technology id.'),
+      name: stringOut('Name.'),
+      topics: anyOut('[{ id, label }].'),
+      builds_on: anyOut('[{ id, name }] nearest first.'),
+      built_on_it: anyOut('[{ id, name }].'),
+      related: anyOut('[{ id, name, shared }] mentioned in the same items, most shared first.'),
+      items_30d: anyOut('Published items in the last 30 days.'),
+    }),
+    annotations: network,
+    examples: [{ summary: 'What surrounds Laravel', input: { id: 'laravel' } }],
   },
   {
     ...server,

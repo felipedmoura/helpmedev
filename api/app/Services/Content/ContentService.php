@@ -4,6 +4,7 @@ namespace App\Services\Content;
 
 use App\Builders\ContentItemBuilder;
 use App\Data\Content\SearchData;
+use App\Data\Content\TechnologyProfile;
 use App\Data\Content\TopicsReport;
 use App\Data\Content\TrendStat;
 use App\Enums\CacheKey;
@@ -23,6 +24,8 @@ use Illuminate\Support\Facades\DB;
 final class ContentService
 {
     public const int TECHNOLOGY_LIMIT = 20;
+
+    public const int RELATED_LIMIT = 8;
 
     /** The aggregates change slowly and are asked for by every visitor of the feed. */
     private const int TOPICS_TTL_SECONDS = 60;
@@ -80,6 +83,55 @@ final class ContentService
                 technologies: $this->trends('technologies', self::TECHNOLOGY_LIMIT, $names),
             );
         });
+    }
+
+    /**
+     * How a technology connects to others, built from the taxonomy and from what published content mentions together.
+     * Nothing is entered by hand: relations appear as content is discovered.
+     */
+    public function technology(string $id): ?TechnologyProfile
+    {
+        $technology = $this->taxonomy->technology($id);
+
+        if ($technology === null) {
+            return null;
+        }
+
+        $since = CarbonImmutable::now()->subDays(90);
+        $together = [];
+
+        ContentItem::query()
+            ->published()
+            ->withTechnology($id)
+            ->since($since)
+            ->limit(1000)
+            ->pluck('technologies')
+            ->each(static function (array $technologies) use (&$together, $id): void {
+                foreach ($technologies as $other) {
+                    if ($other !== $id) {
+                        $together[$other] = ($together[$other] ?? 0) + 1;
+                    }
+                }
+            });
+
+        arsort($together);
+        $related = [];
+
+        foreach ($together as $otherId => $shared) {
+            $other = $this->taxonomy->technology((string) $otherId);
+
+            if ($other !== null && count($related) < self::RELATED_LIMIT) {
+                $related[] = ['technology' => $other, 'shared' => $shared];
+            }
+        }
+
+        return new TechnologyProfile(
+            technology: $technology,
+            ancestors: array_values(array_filter(array_map($this->taxonomy->technology(...), $this->taxonomy->ancestors($id)))),
+            children: $this->taxonomy->children($id),
+            related: $related,
+            items: ContentItem::query()->published()->withTechnology($id)->since(CarbonImmutable::now()->subDays(30))->count(),
+        );
     }
 
     /**

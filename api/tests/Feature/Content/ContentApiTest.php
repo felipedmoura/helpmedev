@@ -400,3 +400,60 @@ it('shares the content rate limit between REST and MCP', function () {
 
     expect($error['code'])->toBe('rate_limited');
 });
+
+// ------------------------------------------------------------------ technologies (the knowledge graph)
+
+it('connects a technology to what it builds on, what builds on it and what is mentioned with it', function () {
+    publishedItem(['technologies' => ['laravel', 'php', 'redis'], 'published_at' => now()->subDays(2)]);
+    publishedItem(['technologies' => ['laravel', 'redis'], 'published_at' => now()->subDays(5)]);
+    publishedItem(['technologies' => ['laravel', 'docker'], 'published_at' => now()->subDays(40)]);
+    publishedItem(['technologies' => ['laravel'], 'published_at' => now()->subDays(100)]);
+    publishedItem(['technologies' => ['react', 'redis']]);
+    publishedItem(['technologies' => ['laravel', 'mysql'], 'status' => ContentStatus::Quarantined]);
+
+    $json = $this->getJson(CONTENT_URI.'/technologies/laravel')->assertOk()->assertHeader('Cache-Control', 'max-age=60, public')->json('data');
+
+    expect($json['id'])->toBe('laravel')
+        ->and($json['name'])->toBe('Laravel')
+        ->and($json['topics'])->toBe([['id' => 'frameworks', 'label' => 'Frameworks'], ['id' => 'backend', 'label' => 'Backend']])
+        ->and($json['builds_on'])->toBe([['id' => 'php', 'name' => 'PHP']])
+        ->and($json['built_on_it'])->toBe([])
+        // redis twice, php and docker once each; mysql is in a quarantined item and react never appeared with it.
+        ->and($json['related'])->toBe([
+            ['id' => 'redis', 'name' => 'Redis', 'shared' => 2],
+            ['id' => 'php', 'name' => 'PHP', 'shared' => 1],
+            ['id' => 'docker', 'name' => 'Docker', 'shared' => 1],
+        ])
+        ->and($json['items_30d'])->toBe(2);
+});
+
+it('follows the taxonomy in both directions and through several levels', function () {
+    $json = fn (string $id) => $this->getJson(CONTENT_URI."/technologies/{$id}")->assertOk()->json('data');
+
+    expect(array_column($json('php')['built_on_it'], 'id'))->toContain('laravel', 'symfony')
+        ->and($json('php')['builds_on'])->toBe([])
+        ->and(array_column($json('mcp')['builds_on'], 'id'))->toBe(['ai-agents', 'llm'])
+        ->and($json('nextjs')['builds_on'][0]['id'])->toBe('react');
+});
+
+it('has an empty neighborhood for a technology nothing mentions yet', function () {
+    $this->getJson(CONTENT_URI.'/technologies/rust')->assertOk()->assertJsonPath('data.related', [])->assertJsonPath('data.items_30d', 0);
+});
+
+it('answers 404 for a technology that does not exist, and refuses odd ids', function (string $id, int $status) {
+    $this->getJson(CONTENT_URI."/technologies/{$id}")->assertStatus($status);
+})->with([['cobol', 404], ['UPPER', 404], ['a..b', 404], ['a b', 404], ['%00', 404]]);
+
+it('explores a technology over MCP the same way', function () {
+    publishedItem(['technologies' => ['laravel', 'redis']]);
+
+    $result = mcp('tools/call', ['name' => 'content_technology', 'arguments' => ['id' => 'laravel']])->assertJsonPath('result.isError', false)->json('result.structuredContent');
+    $rest = $this->getJson(CONTENT_URI.'/technologies/laravel')->json('data');
+
+    expect($result)->toEqual($rest);
+
+    $error = json_decode(mcp('tools/call', ['name' => 'content_technology', 'arguments' => ['id' => 'cobol']])->assertJsonPath('result.isError', true)->json('result.content.0.text'), true);
+
+    expect($error['code'])->toBe('invalid_input')->and(array_column($error['details'], 'path'))->toContain('/id');
+    expect(collect(mcp('tools/list')->json('result.tools'))->firstWhere('name', 'content_technology')['inputSchema']['required'])->toBe(['id']);
+});

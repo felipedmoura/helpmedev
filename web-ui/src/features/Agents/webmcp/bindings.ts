@@ -12,7 +12,7 @@ import { toolPath } from '_hooks/app/links';
 
 import { agentToolDescriptors, localAgentTools } from '../catalog';
 import { AgentErrorCode, type AgentCallResult, type AgentError, type AgentToolDescriptor } from '../contract';
-import { findContentTopics, listContentSources, searchContent } from '_api/fetchers/content';
+import { findContentTechnology, findContentTopics, listContentSources, searchContent } from '_api/fetchers/content';
 import { executeAgentTool, toJsonValue } from '../execute';
 import { input, short } from '../schema';
 import { contentToolDescriptors } from '../tools/content';
@@ -44,6 +44,8 @@ const serverCalls: Record<string, ServerCall> = {
       },
     };
   },
+  content_technology: (body) =>
+    findContentTechnology(routes.content.technology(String(body.id)), new AbortController().signal),
   content_topics: (): Promise<unknown> => findContentTopics(routes.content.topics, new AbortController().signal),
   content_sources: async (): Promise<unknown> => ({
     data: await listContentSources(routes.content.sources, new AbortController().signal),

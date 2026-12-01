@@ -15,6 +15,7 @@ import { describeApiError } from '_utils/api-errors';
 
 import { FeedItem } from './FeedItem';
 import { SourcesNote } from './SourcesNote';
+import { TechnologyCard } from './TechnologyCard';
 import { TopicFilter } from './TopicFilter';
 
 /**
@@ -26,6 +27,8 @@ export function FeedView() {
   const [params, setParams] = useSearchParams();
   const topics = params.getAll('topic').flatMap((value) => parseContentTopic(value) ?? []);
   const kind = parseContentKind(params.get('kind'));
+  const rawTechnology = params.get('technology');
+  const technology = rawTechnology && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(rawTechnology) ? rawTechnology : undefined;
   const sort = parseContentSort(params.get('sort')) === ContentSort.Top ? ContentSort.Top : ContentSort.Recent;
   const [query, setQuery] = useState(params.get('q') ?? '');
   const debouncedQuery = useDebouncedValue(query.trim());
@@ -60,13 +63,14 @@ export function FeedView() {
 
   const feed = useContentSearch({
     topic: topics.length > 0 ? topics : undefined,
+    technology,
     kind,
     q: debouncedQuery || undefined,
     sort,
   });
   const items = feed.data?.pages.flatMap((page) => page.data) ?? [];
   const total = feed.data?.pages[0]?.meta.total;
-  const filtered = topics.length > 0 || Boolean(kind) || Boolean(debouncedQuery);
+  const filtered = topics.length > 0 || Boolean(kind) || Boolean(technology) || Boolean(debouncedQuery);
 
   const toggleTopic = (topic: ContentTopic) => {
     if (!topics.includes(topic)) {
@@ -81,6 +85,16 @@ export function FeedView() {
       (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]).forEach((value) => {
         next.append('topic', value);
       });
+    });
+  };
+
+  const selectTechnology = (id: string | undefined) => {
+    update((next) => {
+      if (id) {
+        next.set('technology', id);
+      } else {
+        next.delete('technology');
+      }
     });
   };
 
@@ -137,6 +151,17 @@ export function FeedView() {
           />
         </div>
 
+        {technology && (
+          <TechnologyCard
+            id={technology}
+            onSelect={selectTechnology}
+            onTopic={toggleTopic}
+            onClear={() => {
+              selectTechnology(undefined);
+            }}
+          />
+        )}
+
         <TopicFilter
           active={topics}
           onToggle={toggleTopic}
@@ -184,7 +209,7 @@ export function FeedView() {
               onClick={() => {
                 setQuery('');
                 update((next) => {
-                  ['topic', 'kind', 'q', 'sort'].forEach((key) => {
+                  ['topic', 'kind', 'technology', 'q', 'sort'].forEach((key) => {
                     next.delete(key);
                   });
                 });
@@ -213,7 +238,14 @@ export function FeedView() {
           <>
             <ul>
               {items.map((item) => (
-                <FeedItem key={item.id} item={item} now={now} activeTopics={topics} onTopic={toggleTopic} />
+                <FeedItem
+                  key={item.id}
+                  item={item}
+                  now={now}
+                  activeTopics={topics}
+                  onTopic={toggleTopic}
+                  onTechnology={selectTechnology}
+                />
               ))}
             </ul>
             {feed.hasNextPage && (

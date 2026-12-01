@@ -5,9 +5,9 @@ recovery hints ([ADR 0022](../adr/0022-agent-tools-webmcp-and-mcp.md)). The same
 
 | Channel | Tools | Where data goes | Setup |
 |---|---|---|---|
-| WebMCP (browser agents) | Every local tool + 2 page tools; 9 server tools (6 network, 3 discovered content) if the person allows them | Local tools: nowhere. Network tools: the HelpMeDev API | None: every page registers them when the browser supports WebMCP |
+| WebMCP (browser agents) | Every local tool + 2 page tools; 10 server tools (6 network, 4 discovered content) if the person allows them | Local tools: nowhere. Network tools: the HelpMeDev API | None: every page registers them when the browser supports WebMCP |
 | MCP over stdio | Every local tool, 2 resources, 4 prompts | Nowhere: runs on your machine, works offline | `npx -y @helpmedev/core mcp` |
-| MCP over Streamable HTTP | 9 tools: 6 network tools and 3 for discovered content (`content_search`, `content_topics`, `content_sources`) | The HelpMeDev API (and, for RDAP/CEP/CNPJ, the registry or BrasilAPI) | `POST https://<site>/api/v1/mcp` |
+| MCP over Streamable HTTP | 10 tools: 6 network tools and 4 for discovered content (`content_search`, `content_topics`, `content_technology`, `content_sources`) | The HelpMeDev API (and, for RDAP/CEP/CNPJ, the registry or BrasilAPI) | `POST https://<site>/api/v1/mcp` |
 
 People see the same information, the live WebMCP status, permissions and activity at `/agents`.
 
@@ -130,6 +130,7 @@ The stdio server ships them as prompts (`review_email_domain`, `prepare_test_fix
 |---|---|
 | `content_search` | Find articles, releases, security advisories, new repositories, papers, models and questions, filtered by topic, kind, technology, source and time window; sorted by recency, quality or relevance. Defaults to 10 results. |
 | `content_topics` | See which topics and technologies the content is about and which are rising (computed from the data, refreshed every minute). Use the ids with `content_search`. |
+| `content_technology` | Explore one technology: what it builds on, what builds on it, which technologies are mentioned with it and how much it appears (relations come from the taxonomy and from real content). |
 | `content_sources` | List where the content comes from and whether each source is working, for citing or filtering. |
 
 Each result links to the original page and lists the sources that showed it. Summaries are the source's own words, a date

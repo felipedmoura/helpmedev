@@ -646,6 +646,16 @@
       "likes": "me gusta",
       "upvotes": "votos",
       "score": "puntuación"
+    },
+    "technology": {
+      "label": "Tecnología",
+      "buildsOn": "se basa en",
+      "builtOnIt": "Construidas sobre ella",
+      "related": "Mencionada a menudo con",
+      "items_one": "{{count}} elemento en los últimos 30 días",
+      "items_other": "{{count}} elementos en los últimos 30 días",
+      "clear": "Quitar tecnología",
+      "unknown": "«{{id}}» no es una tecnología conocida."
     }
   },
   "content": {

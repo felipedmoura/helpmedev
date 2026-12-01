@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
-import { findContentTopics, listContentSources, searchContent } from '_api/fetchers/content';
+import { findContentTechnology, findContentTopics, listContentSources, searchContent } from '_api/fetchers/content';
 import { routes } from '_api/routes';
 import type { ContentSearchReq } from '_types/api/content';
 
@@ -30,6 +30,18 @@ export function useContentTopics() {
     queryKey: route,
     queryFn: ({ signal }) => findContentTopics(route, signal),
     staleTime: STALE_MS,
+  });
+}
+
+export function useContentTechnology(id: string | undefined) {
+  const route = routes.content.technology(id ?? '');
+
+  return useQuery({
+    queryKey: route,
+    queryFn: ({ signal }) => findContentTechnology(route, signal),
+    staleTime: STALE_MS,
+    enabled: id !== undefined,
+    retry: false,
   });
 }
 

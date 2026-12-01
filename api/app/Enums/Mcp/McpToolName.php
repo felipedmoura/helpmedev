@@ -17,4 +17,5 @@ enum McpToolName: string
     case ContentSearch = 'content_search';
     case ContentTopics = 'content_topics';
     case ContentSources = 'content_sources';
+    case ContentTechnology = 'content_technology';
 }

@@ -20,12 +20,15 @@ export function FeedItem({
   now,
   activeTopics,
   onTopic,
+  onTechnology,
   reasons = [],
 }: {
   item: ContentItem;
   now: Date;
   activeTopics: readonly ContentTopic[];
   onTopic: (topic: ContentTopic) => void;
+  /** Moves to a technology and its neighborhood. Without it the names are plain text. */
+  onTechnology?: (id: string) => void;
   /** Interests that put this item here, for "because...". */
   reasons?: readonly ContentTopic[];
 }) {
@@ -95,7 +98,28 @@ export function FeedItem({
           </ul>
         )}
         {item.technologies.length > 0 && (
-          <p className="text-ink-subtle font-mono text-xs">{item.technologies.map((tech) => tech.name).join(' · ')}</p>
+          <ul
+            aria-label={t('discover.technology.label')}
+            className="text-ink-subtle flex flex-wrap gap-x-2 font-mono text-xs"
+          >
+            {item.technologies.map((tech) => (
+              <li key={tech.id}>
+                {onTechnology ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onTechnology(tech.id);
+                    }}
+                    className="hover:text-accent-ink cursor-pointer underline-offset-4 hover:underline"
+                  >
+                    {tech.name}
+                  </button>
+                ) : (
+                  tech.name
+                )}
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
