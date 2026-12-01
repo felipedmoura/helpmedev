@@ -13,10 +13,18 @@ var blockedPrefixes = []netip.Prefix{
 	netip.MustParsePrefix("198.51.100.0/24"),
 	netip.MustParsePrefix("203.0.113.0/24"),
 	netip.MustParsePrefix("240.0.0.0/4"),
-	netip.MustParsePrefix("64:ff9b::/96"), // NAT64: would let IPv4 targets bypass the IPv4 checks
-	netip.MustParsePrefix("100::/64"),
-	netip.MustParsePrefix("2001:db8::/32"),
-	netip.MustParsePrefix("2002::/16"), // 6to4
+	netip.MustParsePrefix("192.88.99.0/24"), // deprecated 6to4 relay anycast
+	// IPv6 forms that embed or translate to an IPv4 address: each would let an IPv4 target bypass the IPv4 checks.
+	netip.MustParsePrefix("::/96"),          // IPv4-compatible (deprecated): ::7f00:1 is 127.0.0.1, and Unmap does not undo it
+	netip.MustParsePrefix("64:ff9b::/96"),   // NAT64, well-known prefix
+	netip.MustParsePrefix("64:ff9b:1::/48"), // NAT64, local-use prefix (RFC 8215)
+	netip.MustParsePrefix("2001::/32"),      // Teredo
+	netip.MustParsePrefix("2002::/16"),      // 6to4
+	netip.MustParsePrefix("100::/64"),       // discard-only
+	netip.MustParsePrefix("2001:db8::/32"),  // documentation
+	netip.MustParsePrefix("2001:10::/28"),   // ORCHID (deprecated)
+	netip.MustParsePrefix("2001:20::/28"),   // ORCHIDv2
+	netip.MustParsePrefix("fec0::/10"),      // site-local (deprecated), not covered by IsPrivate
 }
 
 // IsPublic reports whether addr is a globally routable unicast address. IPv4-mapped IPv6 addresses are
