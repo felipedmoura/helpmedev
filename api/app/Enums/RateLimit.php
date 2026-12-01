@@ -14,4 +14,5 @@ enum RateLimit: string
     case BrLookup = 'br-lookup';
     case RoadmapVote = 'roadmap-vote';
     case Mcp = 'mcp';
+    case Content = 'content';
 }

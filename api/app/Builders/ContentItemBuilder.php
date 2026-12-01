@@ -34,6 +34,20 @@ final class ContentItemBuilder extends Builder
         return $this->whereJsonContains('topics', $topic->value);
     }
 
+    /**
+     * Items about at least one of the topics.
+     *
+     * @param list<ContentTopic> $topics
+     */
+    public function withAnyTopic(array $topics): self
+    {
+        return $this->where(static function (Builder $query) use ($topics): void {
+            foreach ($topics as $topic) {
+                $query->orWhereJsonContains('topics', $topic->value);
+            }
+        });
+    }
+
     public function withTechnology(string $technology): self
     {
         return $this->whereJsonContains('technologies', $technology);
@@ -62,6 +76,12 @@ final class ContentItemBuilder extends Builder
     public function search(string $term): self
     {
         return $this->whereRaw("search_vector @@ websearch_to_tsquery('simple', ?)", [$term]);
+    }
+
+    /** Best text match first (title weighs more than summary), then newest. */
+    public function relevant(string $term): self
+    {
+        return $this->orderByRaw("ts_rank(search_vector, websearch_to_tsquery('simple', ?)) desc", [$term])->recent();
     }
 
     /** Newest first; the id keeps pagination stable. */

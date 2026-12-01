@@ -10,38 +10,7 @@ use App\Services\AuditLogService;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Testing\TestResponse;
 use Psr\Log\LoggerInterface;
-
-const MCP_URI = '/api/v1/mcp';
-const MCP_VERSION = '2026-07-28';
-
-/**
- * Sends one 2026-07-28 request with the routing headers a conforming client adds.
- *
- * @param array<string, mixed> $params
- * @param array<string, string> $headers
- */
-function mcp(string $method, array $params = [], int|string|null $id = 1, array $headers = []): TestResponse
-{
-    $params['_meta'] = ['io.modelcontextprotocol/protocolVersion' => MCP_VERSION, 'io.modelcontextprotocol/clientCapabilities' => []];
-    $routing = ['MCP-Protocol-Version' => MCP_VERSION, 'Mcp-Method' => $method];
-
-    if ($method === 'tools/call' && is_string($params['name'] ?? null)) {
-        $routing['Mcp-Name'] = $params['name'];
-    }
-
-    return test()->postJson(MCP_URI, ['jsonrpc' => '2.0', 'id' => $id, 'method' => $method, 'params' => $params], [...$routing, ...$headers]);
-}
-
-/**
- * @param array<string, mixed> $body
- * @param array<string, string> $headers
- */
-function mcpRaw(array $body, array $headers = []): TestResponse
-{
-    return test()->postJson(MCP_URI, $body, $headers);
-}
 
 it('describes itself through server/discover', function () {
     mcp('server/discover')

@@ -15,4 +15,9 @@ return [
     'per_page' => 'tamanho da página',
     'cep' => 'CEP',
     'cnpj' => 'CNPJ',
+    'topic' => 'tópico',
+    'technology' => 'tecnologia',
+    'source' => 'fonte',
+    'since' => 'janela de tempo',
+    'sort' => 'ordenação',
 ];

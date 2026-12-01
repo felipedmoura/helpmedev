@@ -15,4 +15,9 @@ return [
     'per_page' => 'taille de page',
     'cep' => 'code postal (CEP)',
     'cnpj' => 'CNPJ',
+    'topic' => 'sujet',
+    'technology' => 'technologie',
+    'source' => 'source',
+    'since' => 'fenêtre de temps',
+    'sort' => 'tri',
 ];

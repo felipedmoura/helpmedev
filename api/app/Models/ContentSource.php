@@ -81,6 +81,16 @@ final class ContentSource extends Model
     }
 
     /**
+     * Items this source discovered first.
+     *
+     * @return HasMany<ContentItem, $this>
+     */
+    public function primaryItems(): HasMany
+    {
+        return $this->hasMany(ContentItem::class, 'primary_source_id');
+    }
+
+    /**
      * @return HasMany<IngestionRun, $this>
      */
     public function runs(): HasMany

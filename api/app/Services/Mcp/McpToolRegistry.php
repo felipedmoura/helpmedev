@@ -5,6 +5,9 @@ namespace App\Services\Mcp;
 use App\Enums\Mcp\McpToolName;
 use App\Services\Mcp\Tools\CepLookupTool;
 use App\Services\Mcp\Tools\CnpjLookupTool;
+use App\Services\Mcp\Tools\ContentSearchTool;
+use App\Services\Mcp\Tools\ContentSourcesTool;
+use App\Services\Mcp\Tools\ContentTopicsTool;
 use App\Services\Mcp\Tools\DnsLookupTool;
 use App\Services\Mcp\Tools\DnsReverseTool;
 use App\Services\Mcp\Tools\DomainRdapTool;
@@ -25,6 +28,9 @@ final class McpToolRegistry
         McpToolName::WebInspect->value => WebInspectTool::class,
         McpToolName::CepLookup->value => CepLookupTool::class,
         McpToolName::CnpjLookup->value => CnpjLookupTool::class,
+        McpToolName::ContentSearch->value => ContentSearchTool::class,
+        McpToolName::ContentTopics->value => ContentTopicsTool::class,
+        McpToolName::ContentSources->value => ContentSourcesTool::class,
     ];
 
     public function __construct(

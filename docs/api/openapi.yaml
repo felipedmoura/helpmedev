@@ -130,6 +130,133 @@ paths:
                             tag: { type: string }
                             count: { type: integer }
         "422": { $ref: "#/components/responses/ValidationFailed" }
+  /content:
+    get:
+      summary: Search discovered content
+      description: |
+        What the platform discovers automatically from public APIs and feeds (ADR 0031): articles and engineering posts,
+        project releases, security advisories, new open-source repositories, research papers, AI models and technical
+        questions, deduplicated across sources and classified by topic and technology. Only published items appear.
+
+        Every item links to its original page (`url`) and lists the sources that showed it with the figures each reported
+        (`sources`). `summary` is the source's own text, cut to length, never generated (`summary_origin: source`).
+        `published_at` is `null` when the source gave no date: dates are never invented. `quality` is a 0-1 score that
+        weighs source reliability, completeness, topic confidence and cross-source presence; engagement is one component,
+        not the score.
+
+        Filters combine (`topic` is "any of"). `since` counts back from now (`24h`, `7d`; more than a year is a year) using
+        the publication date, or the discovery date when there is none. Labels follow `Accept-Language`; answers may be
+        cached by anyone for 60 seconds (`Cache-Control: public`, `Vary: Accept-Language`).
+      operationId: searchContent
+      parameters:
+        - name: topic
+          in: query
+          style: form
+          explode: true
+          description: One or more topics (`topic[]=backend&topic[]=apis` or `topic=backend,apis`); items about at least one.
+          schema: { type: array, maxItems: 5, uniqueItems: true, items: { $ref: "#/components/schemas/ContentTopic" } }
+        - { name: kind, in: query, schema: { $ref: "#/components/schemas/ContentKind" } }
+        - { name: technology, in: query, schema: { type: string, maxLength: 40, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" }, description: "A technology id such as `laravel`, `docker`, `mcp` (listed in `technologies` of items and in `/content/topics`)." }
+        - { name: source, in: query, schema: { type: string, maxLength: 80, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" }, description: "A source slug from `/content/sources`; matches items that source showed, not only discovered." }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 }, description: "Full-text on title and summary, web-search syntax (`\"exact phrase\"`, `-excluded`)." }
+        - { name: since, in: query, schema: { type: string, pattern: "^[1-9][0-9]{0,3}[hd]$" }, description: "Window back from now: `24h`, `7d`." }
+        - { name: sort, in: query, schema: { $ref: "#/components/schemas/ContentSort" } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, maximum: 1000, default: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        "200":
+          description: One page of items.
+          headers:
+            Cache-Control: { schema: { type: string, examples: ["max-age=60, public"] } }
+            Vary: { schema: { type: string, examples: ["Accept-Language"] } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, links, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ContentItem" }
+                  links: { type: object }
+                  meta:
+                    type: object
+                    required: [current_page, last_page, per_page, total]
+                    properties:
+                      current_page: { type: integer }
+                      last_page: { type: integer }
+                      per_page: { type: integer }
+                      total: { type: integer }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /content/topics:
+    get:
+      summary: Topics and technologies by volume, and what is rising
+      description: |
+        Every topic with published content and the 20 most mentioned technologies over the last 30 days, with the items of
+        the last 48 hours and `trend`: that count against the typical 48 hours of the previous seven days (smoothed; 1 is
+        usual, 2 is twice as much). `trending` is true when at least 3 items appeared and `trend` is 1.5 or more. All
+        computed from the stored content; refreshed every minute.
+      operationId: showContentTopics
+      responses:
+        "200":
+          description: Topic and technology statistics.
+          headers:
+            Cache-Control: { schema: { type: string, examples: ["max-age=60, public"] } }
+            Vary: { schema: { type: string, examples: ["Accept-Language"] } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [generated_at, topics, technologies]
+                    properties:
+                      generated_at: { type: string, format: date-time }
+                      topics:
+                        type: array
+                        items:
+                          allOf:
+                            - { $ref: "#/components/schemas/TrendStat" }
+                            - type: object
+                              required: [label]
+                              properties:
+                                id: { $ref: "#/components/schemas/ContentTopic" }
+                                label: { type: string, description: Localized. }
+                      technologies:
+                        type: array
+                        items:
+                          allOf:
+                            - { $ref: "#/components/schemas/TrendStat" }
+                            - type: object
+                              required: [name]
+                              properties:
+                                name: { type: string }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /content/sources:
+    get:
+      summary: Where the content comes from
+      description: |
+        The sources currently collecting, with their homepage, connector, whether they are working and how many published
+        items each discovered first. Configuration, schedules and credentials are not exposed.
+      operationId: listContentSources
+      responses:
+        "200":
+          description: Enabled sources.
+          headers:
+            Cache-Control: { schema: { type: string, examples: ["max-age=60, public"] } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ContentSource" }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /roadmap:
     get:
       summary: The public roadmap board
@@ -437,7 +564,8 @@ paths:
         `MCP-Protocol-Version`, `Mcp-Method` (and, for `tools/call`, `Mcp-Name`) headers, which must match the body.
         Older clients may use `initialize` (2025-11-25, 2025-06-18, 2025-03-26). Methods: `server/discover`,
         `initialize`, `ping`, `tools/list`, `tools/call`. Tools: `dns_lookup`, `dns_reverse`, `domain_rdap`,
-        `web_inspect`, `cep_lookup`, `cnpj_lookup`; their input and validation are those of the REST routes and each
+        `web_inspect`, `cep_lookup`, `cnpj_lookup`, and the discovered content (`content_search`, `content_topics`,
+        `content_sources`); their input and validation are those of the REST routes and each
         call counts against the same per-IP rate limit. Tool problems are results with `isError: true`.
         Browser `Origin`s must be `APP_URL` or listed in `CORS_ALLOWED_ORIGINS`. With `MCP_TOKEN` set, a bearer token
         is required. Limited to `RATE_LIMIT_MCP` messages per minute per IP (default 120).
@@ -759,3 +887,84 @@ components:
                   properties:
                     value: { type: string }
                     priority: { type: [integer, "null"], description: MX preference; null for other types. }
+    ContentTopic:
+      type: string
+      enum: [artificial_intelligence, machine_learning, backend, frontend, full_stack, devops, cloud_computing, cybersecurity, databases, programming_languages, frameworks, open_source, software_architecture, developer_tools, apis, mcp_agents, data_engineering]
+    ContentKind:
+      type: string
+      enum: [article, discussion, repository, release, advisory, paper, model, question]
+    ContentSort:
+      type: string
+      enum: [recent, top, relevance]
+      description: "`recent` (default) newest first; `top` highest quality first; `relevance` best text match (the default when `q` is given; without `q` it behaves as `recent`)."
+    ContentSourceRef:
+      type: object
+      required: [slug, name, homepage_url]
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        homepage_url: { type: string, format: uri }
+    ContentItem:
+      type: object
+      required: [id, title, summary, summary_origin, url, kind, kind_label, topics, technologies, author, language, published_at, discovered_at, quality, source, sources]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string, maxLength: 300, description: Plain text. }
+        summary: { type: [string, "null"], maxLength: 500, description: "The source's own text, plain, cut at a word boundary with an ellipsis. Never generated." }
+        summary_origin: { type: [string, "null"], enum: [source, null] }
+        url: { type: string, format: uri, description: The original page. }
+        kind: { $ref: "#/components/schemas/ContentKind" }
+        kind_label: { type: string, description: Localized. }
+        topics:
+          type: array
+          items:
+            type: object
+            required: [id, label]
+            properties:
+              id: { $ref: "#/components/schemas/ContentTopic" }
+              label: { type: string, description: Localized. }
+        technologies:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            properties:
+              id: { type: string }
+              name: { type: string }
+        author: { type: [string, "null"] }
+        language: { type: [string, "null"] }
+        published_at: { type: [string, "null"], format: date-time, description: Null when the source gave no date. }
+        discovered_at: { type: string, format: date-time }
+        quality: { type: number, minimum: 0, maximum: 1 }
+        source: { oneOf: [{ $ref: "#/components/schemas/ContentSourceRef" }, { type: "null" }], description: The source that discovered it first. }
+        sources:
+          type: array
+          description: Every source that showed the item, earliest first.
+          items:
+            type: object
+            required: [source, url, metrics, first_seen_at]
+            properties:
+              source: { oneOf: [{ $ref: "#/components/schemas/ContentSourceRef" }, { type: "null" }] }
+              url: { type: string, format: uri, description: Where that source links it (for example the discussion). }
+              metrics: { type: object, additionalProperties: { type: number }, description: "As the source reported them (points, comments, stars...)." }
+              first_seen_at: { type: string, format: date-time }
+    ContentSource:
+      type: object
+      required: [slug, name, homepage_url, connector, health, last_success_at, published_items]
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        homepage_url: { type: string, format: uri }
+        connector: { type: string, enum: [rss, hacker_news, devto, github_repositories, github_advisories, stack_exchange, hugging_face] }
+        health: { type: string, enum: [unknown, healthy, degraded, failing] }
+        last_success_at: { type: [string, "null"], format: date-time }
+        published_items: { type: integer }
+    TrendStat:
+      type: object
+      required: [id, count, recent, trend, trending]
+      properties:
+        id: { type: string }
+        count: { type: integer, description: Published items in the last 30 days. }
+        recent: { type: integer, description: Published items in the last 48 hours. }
+        trend: { type: number, description: "Last 48 hours against the usual 48 hours of the previous seven days, smoothed. 1 is usual." }
+        trending: { type: boolean }

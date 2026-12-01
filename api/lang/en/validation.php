@@ -22,4 +22,5 @@ return [
     'public_ip' => 'The :attribute must be a public IPv4 or IPv6 address, such as 1.1.1.1.',
     'cep' => 'The :attribute must have 8 digits, such as 01001-000.',
     'cnpj' => 'The :attribute is not valid: check the 14 characters and the two check digits.',
+    'regex' => 'The :attribute format is invalid.',
 ];

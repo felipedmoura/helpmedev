@@ -3,7 +3,7 @@
 namespace App\Enums\Mcp;
 
 /**
- * Network tools served over MCP. Names match the agent catalog of the web UI
+ * Network tools served over MCP (lookups through netkit, and the discovered content of ADR 0031). Names match the agent catalog of the web UI
  * (web-ui/src/features/Agents/tools/network.ts) so agents see one vocabulary everywhere.
  */
 enum McpToolName: string
@@ -14,4 +14,7 @@ enum McpToolName: string
     case WebInspect = 'web_inspect';
     case CepLookup = 'cep_lookup';
     case CnpjLookup = 'cnpj_lookup';
+    case ContentSearch = 'content_search';
+    case ContentTopics = 'content_topics';
+    case ContentSources = 'content_sources';
 }
