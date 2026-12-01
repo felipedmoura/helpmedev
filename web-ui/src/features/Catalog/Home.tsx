@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import { CategoryHeading } from '_features/Catalog/CategoryHeading';
+import { MoreResults } from '_features/Catalog/MoreResults';
 import { SearchField } from '_features/Catalog/SearchField';
 import { SemanticSearchControl } from '_features/Search/SemanticSearchControl';
 import { ToolGrid } from '_features/Catalog/ToolGrid';
@@ -50,16 +51,19 @@ export function Home() {
       </section>
 
       {query ? (
-        <section aria-labelledby="search-results" className="flex flex-col gap-4">
-          <h2 id="search-results" className="text-ink-muted font-mono text-sm" aria-live="polite">
-            {t('search.results', { count: results.length })}
-          </h2>
-          {results.length > 0 ? (
-            <ToolGrid tools={results} />
-          ) : (
-            <MessageState title={t('home.emptyTitle', { query })} body={t('home.emptyBody')} />
-          )}
-        </section>
+        <>
+          <section aria-labelledby="search-results" className="flex flex-col gap-4">
+            <h2 id="search-results" className="text-ink-muted font-mono text-sm" aria-live="polite">
+              {t('search.results', { count: results.length })}
+            </h2>
+            {results.length > 0 ? (
+              <ToolGrid tools={results} />
+            ) : (
+              <MessageState title={t('home.emptyTitle', { query })} body={t('home.emptyBody')} />
+            )}
+          </section>
+          <MoreResults query={query} />
+        </>
       ) : (
         <>
           {shortcuts.length > 0 && (

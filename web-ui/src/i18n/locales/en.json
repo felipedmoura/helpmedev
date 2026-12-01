@@ -67,6 +67,16 @@
         }
       },
       "details": "What was downloaded ({{size}} MB)"
+    },
+    "more": {
+      "button": "Also search discoveries and resources for “{{query}}”",
+      "note": "Tools are searched in your browser. This extra search sends your search words, and nothing else, to the HelpMeDev server.",
+      "discoveries": "Discovered content",
+      "resources": "Resources and directory",
+      "seeAll": "See all in Discover",
+      "seeResources": "Open in Resources",
+      "none": "Nothing found here.",
+      "error": "Could not search right now."
     }
   },
   "home": {
@@ -309,7 +319,9 @@
       "toggle": "Personalize what I see",
       "events_one": "{{count}} action is kept here (90 days at most).",
       "events_other": "{{count}} actions are kept here (90 days at most)."
-    }
+    },
+    "searchMoreTitle": "Searching discoveries and resources (on request)",
+    "searchMoreBody": "When you press “Also search discoveries and resources” under the tool results, your search words (and nothing else) are sent to this site’s server to look through discovered content and the curated directory. That never happens on its own: tools are always searched in your browser."
   },
   "history": {
     "title": "History",

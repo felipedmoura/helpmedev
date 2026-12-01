@@ -67,6 +67,16 @@
         }
       },
       "details": "Ce qui a été téléchargé ({{size}} Mo)"
+    },
+    "more": {
+      "button": "Rechercher aussi dans les découvertes et ressources « {{query}} »",
+      "note": "Les outils sont recherchés dans votre navigateur. Cette recherche supplémentaire envoie vos mots de recherche, et rien d’autre, au serveur HelpMeDev.",
+      "discoveries": "Contenu découvert",
+      "resources": "Ressources et annuaire",
+      "seeAll": "Tout voir dans Découvrir",
+      "seeResources": "Ouvrir dans Ressources",
+      "none": "Rien trouvé ici.",
+      "error": "Impossible de rechercher pour le moment."
     }
   },
   "home": {
@@ -309,7 +319,9 @@
       "toggle": "Personnaliser ce que je vois",
       "events_one": "{{count}} action est conservée ici (90 jours au maximum).",
       "events_other": "{{count}} actions sont conservées ici (90 jours au maximum)."
-    }
+    },
+    "searchMoreTitle": "Recherche dans les découvertes et ressources (sur demande)",
+    "searchMoreBody": "Quand vous appuyez sur « Rechercher aussi dans les découvertes et ressources » sous les résultats d’outils, vos mots de recherche (et rien d’autre) sont envoyés au serveur de ce site pour parcourir le contenu découvert et l’annuaire. Cela n’arrive jamais tout seul : les outils sont toujours recherchés dans votre navigateur."
   },
   "history": {
     "title": "Historique",

@@ -13,7 +13,7 @@ const STALE_MS = 5 * 60_000;
  * Paginated search ("load more"). The language is part of the key because
  * descriptions are localized by the API.
  */
-export function useResourceSearch(params: ResourceSearchReq) {
+export function useResourceSearch(params: ResourceSearchReq, enabled = true) {
   const { i18n } = useTranslation();
   const route = routes.resources.search;
 
@@ -23,6 +23,7 @@ export function useResourceSearch(params: ResourceSearchReq) {
     initialPageParam: 1,
     getNextPageParam: (last) => (last.meta.current_page < last.meta.last_page ? last.meta.current_page + 1 : undefined),
     staleTime: STALE_MS,
+    enabled,
   });
 }
 

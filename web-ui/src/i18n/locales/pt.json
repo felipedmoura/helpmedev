@@ -67,6 +67,16 @@
         }
       },
       "details": "O que foi baixado ({{size}} MB)"
+    },
+    "more": {
+      "button": "Buscar também em descobertas e recursos por “{{query}}”",
+      "note": "As ferramentas são buscadas no seu navegador. Esta busca extra envia suas palavras de busca, e nada mais, ao servidor do HelpMeDev.",
+      "discoveries": "Conteúdo descoberto",
+      "resources": "Recursos e diretório",
+      "seeAll": "Ver tudo em Descobrir",
+      "seeResources": "Abrir em Recursos",
+      "none": "Nada encontrado aqui.",
+      "error": "Não foi possível buscar agora."
     }
   },
   "home": {
@@ -309,7 +319,9 @@
       "toggle": "Personalizar o que eu vejo",
       "events_one": "{{count}} ação é guardada aqui (no máximo 90 dias).",
       "events_other": "{{count}} ações são guardadas aqui (no máximo 90 dias)."
-    }
+    },
+    "searchMoreTitle": "Busca em descobertas e recursos (sob pedido)",
+    "searchMoreBody": "Quando você aperta “Buscar também em descobertas e recursos” abaixo dos resultados de ferramentas, suas palavras de busca (e nada mais) são enviadas ao servidor deste site para procurar no conteúdo descoberto e no diretório curado. Isso nunca acontece sozinho: as ferramentas são sempre buscadas no seu navegador."
   },
   "history": {
     "title": "Histórico",
