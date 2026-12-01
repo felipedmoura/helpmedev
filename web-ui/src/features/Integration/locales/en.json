@@ -1,0 +1,100 @@
+{
+  "title": "Use it in your system",
+  "kind": {
+    "server": "REST API",
+    "laravel": "Laravel package"
+  },
+  "language": "Language",
+  "loading": "Loading…",
+  "server": {
+    "intro": "This tool runs on our API. Call the same endpoint from your backend: one anonymous JSON request, no key needed.",
+    "endpoint": "Endpoint",
+    "request": "Request",
+    "payload": "Payload",
+    "response": "Response",
+    "errors": "Errors",
+    "field": "Field",
+    "type": "Type",
+    "required": "required",
+    "optional": "optional",
+    "description": "Description",
+    "success": "Success",
+    "body": "Body",
+    "status": {
+      "200": "The lookup ran. The result is in `data`.",
+      "422": "The input was rejected. `errors` lists each field.",
+      "429": "Request budget spent. Wait `Retry-After` seconds.",
+      "503": "The DNS service is unavailable. Try again later."
+    },
+    "notes": {
+      "title": "Good to know",
+      "anonymous": "No authentication: abuse is controlled with per-IP rate limits and input validation.",
+      "rateLimit": "Limit: {{count}} requests per minute per IP by default (set by the API's configuration).",
+      "locale": "Send `Accept-Language` (en, pt, es, fr) to get messages in your language. Every response carries `X-Request-Id`.",
+      "wrapped": "Successful results are wrapped in `data`. Errors use `{ message, code, request_id, errors? }`.",
+      "thirdParty": "To answer, the input is disclosed to a third party (a registry or BrasilAPI).",
+      "emailAuth": "This page reads the DNS records through this route and analyzes them in your browser. Query TXT on the domain, on `_dmarc.<domain>` and on `<selector>._domainkey.<domain>`.",
+      "tooling": "Machine-readable contract: docs/api/openapi.yaml. AI agents can use the same operation over MCP at `POST /api/v1/mcp`."
+    }
+  },
+  "local": {
+    "intro": "This tool runs in your browser, so there is no HTTP endpoint. The same logic is available as a package, a CLI and an MCP tool.",
+    "input": "Input",
+    "example": "Example",
+    "call": "Call",
+    "output": "Result",
+    "running": "Running the example…",
+    "failed": "The example did not run.",
+    "tool": "Tool name",
+    "unpublished": "Until the package is published to npm, build it from the repository (`make core`) and use `node packages/core/bin/helpmedev.mjs`.",
+    "envelope": "Every call answers `{ ok, tool, data }` or `{ ok: false, tool, error: { code, message, hint } }`."
+  },
+  "laravel": {
+    "title": "Laravel (no Node, no network)",
+    "intro": "The same rules in plain PHP, ready for Laravel validation. Install with `composer require helpmedev/laravel`.",
+    "browserNote": "This tool runs in your browser. For your Laravel app, use the native package:"
+  },
+  "browser": {
+    "intro": "This tool runs only in your browser: your input never leaves the device, so there is no endpoint to call. Some tools have an equivalent for agents, a package or a CLI; see the integration guide.",
+    "guide": "Integration for agents and code"
+  },
+  "endpoints": {
+    "dns-lookup": {
+      "summary": "Resolves A, AAAA, CNAME, MX, NS and TXT records of a public domain.",
+      "fields": {
+        "hostname": "Public domain, no scheme or path (max 253 characters). IP addresses and internal names are rejected.",
+        "types": "Record types to resolve: A, AAAA, CNAME, MX, NS, TXT (1 to 6, no repeats)."
+      }
+    },
+    "reverse-dns": {
+      "summary": "Finds the PTR names of a public IP and whether each resolves back to the same address.",
+      "fields": {
+        "ip": "Public IPv4 or IPv6 address. Private and loopback addresses are rejected."
+      }
+    },
+    "domain-rdap": {
+      "summary": "Registrar, status, dates, name servers and DNSSEC of a domain, from its registry (RDAP).",
+      "fields": {
+        "hostname": "Registrable public domain, e.g. example.com."
+      }
+    },
+    "cep-lookup": {
+      "summary": "Address of a Brazilian postal code (CEP), through BrasilAPI.",
+      "fields": {
+        "cep": "8 digits; dots, dashes and spaces are ignored."
+      }
+    },
+    "cnpj-lookup": {
+      "summary": "Public Receita Federal record of a company: status, activities, address, Simples/MEI and partners.",
+      "fields": {
+        "cnpj": "14 characters (numeric or alphanumeric) with valid check digits; punctuation is ignored."
+      }
+    },
+    "http-inspector": {
+      "summary": "Redirect chain, response headers and TLS certificate of a public URL.",
+      "fields": {
+        "url": "Public http(s) URL on port 80, 443, 8080 or 8443. `https://` is assumed without a scheme."
+      }
+    }
+  }
+}

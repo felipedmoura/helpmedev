@@ -1,0 +1,100 @@
+{
+  "title": "Utilisez-le dans votre système",
+  "kind": {
+    "server": "API REST",
+    "laravel": "Paquet Laravel"
+  },
+  "language": "Langage",
+  "loading": "Chargement…",
+  "server": {
+    "intro": "Cet outil s’exécute sur notre API. Appelez le même endpoint depuis votre backend : une requête JSON anonyme, sans clé.",
+    "endpoint": "Endpoint",
+    "request": "Requête",
+    "payload": "Payload",
+    "response": "Réponse",
+    "errors": "Erreurs",
+    "field": "Champ",
+    "type": "Type",
+    "required": "obligatoire",
+    "optional": "facultatif",
+    "description": "Description",
+    "success": "Succès",
+    "body": "Corps",
+    "status": {
+      "200": "La recherche a été exécutée. Le résultat est dans `data`.",
+      "422": "L’entrée a été rejetée. `errors` liste chaque champ.",
+      "429": "Quota de requêtes épuisé. Attendez `Retry-After` secondes.",
+      "503": "Le service DNS est indisponible. Réessayez plus tard."
+    },
+    "notes": {
+      "title": "Bon à savoir",
+      "anonymous": "Pas d’authentification : les abus sont limités par des quotas par IP et la validation des entrées.",
+      "rateLimit": "Limite : {{count}} requêtes par minute et par IP par défaut (définie dans la configuration de l’API).",
+      "locale": "Envoyez `Accept-Language` (en, pt, es, fr) pour recevoir les messages dans votre langue. Chaque réponse porte `X-Request-Id`.",
+      "wrapped": "Les résultats réussis sont dans `data`. Les erreurs utilisent `{ message, code, request_id, errors? }`.",
+      "thirdParty": "Pour répondre, l’entrée est communiquée à un tiers (un registre ou BrasilAPI).",
+      "emailAuth": "Cette page lit les enregistrements DNS via cette route et les analyse dans votre navigateur. Interrogez TXT sur le domaine, sur `_dmarc.<domaine>` et sur `<sélecteur>._domainkey.<domaine>`.",
+      "tooling": "Contrat lisible par machine : docs/api/openapi.yaml. Les agents IA utilisent la même opération via MCP sur `POST /api/v1/mcp`."
+    }
+  },
+  "local": {
+    "intro": "Cet outil s’exécute dans votre navigateur, il n’y a donc pas d’endpoint HTTP. La même logique est disponible sous forme de paquet, de CLI et d’outil MCP.",
+    "input": "Entrée",
+    "example": "Exemple",
+    "call": "Appel",
+    "output": "Résultat",
+    "running": "Exécution de l’exemple…",
+    "failed": "L’exemple n’a pas pu s’exécuter.",
+    "tool": "Nom de l’outil",
+    "unpublished": "Tant que le paquet n’est pas publié sur npm, construisez-le depuis le dépôt (`make core`) et utilisez `node packages/core/bin/helpmedev.mjs`.",
+    "envelope": "Chaque appel répond `{ ok, tool, data }` ou `{ ok: false, tool, error: { code, message, hint } }`."
+  },
+  "laravel": {
+    "title": "Laravel (sans Node, sans réseau)",
+    "intro": "Les mêmes règles en PHP pur, prêtes pour la validation Laravel. Installez avec `composer require helpmedev/laravel`.",
+    "browserNote": "Cet outil s’exécute dans votre navigateur. Pour votre application Laravel, utilisez le paquet natif :"
+  },
+  "browser": {
+    "intro": "Cet outil s’exécute uniquement dans votre navigateur : votre saisie ne quitte jamais l’appareil, il n’y a donc aucun endpoint à appeler. Certains outils ont un équivalent pour les agents, un paquet ou une CLI ; consultez le guide d’intégration.",
+    "guide": "Intégration pour agents et code"
+  },
+  "endpoints": {
+    "dns-lookup": {
+      "summary": "Résout les enregistrements A, AAAA, CNAME, MX, NS et TXT d’un domaine public.",
+      "fields": {
+        "hostname": "Domaine public, sans schéma ni chemin (253 caractères max.). Les IP et noms internes sont refusés.",
+        "types": "Types d’enregistrement à résoudre : A, AAAA, CNAME, MX, NS, TXT (1 à 6, sans doublon)."
+      }
+    },
+    "reverse-dns": {
+      "summary": "Trouve les noms PTR d’une IP publique et si chacun résout vers la même adresse.",
+      "fields": {
+        "ip": "Adresse IPv4 ou IPv6 publique. Les adresses privées et de bouclage sont refusées."
+      }
+    },
+    "domain-rdap": {
+      "summary": "Bureau d’enregistrement, statut, dates, serveurs de noms et DNSSEC d’un domaine, depuis son registre (RDAP).",
+      "fields": {
+        "hostname": "Domaine public enregistrable, p. ex. example.com."
+      }
+    },
+    "cep-lookup": {
+      "summary": "Adresse d’un code postal brésilien (CEP), via BrasilAPI.",
+      "fields": {
+        "cep": "8 chiffres ; points, tirets et espaces sont ignorés."
+      }
+    },
+    "cnpj-lookup": {
+      "summary": "Fiche publique de la Receita Federal d’une entreprise : situation, activités, adresse, Simples/MEI et associés.",
+      "fields": {
+        "cnpj": "14 caractères (numérique ou alphanumérique) avec chiffres de contrôle valides ; la ponctuation est ignorée."
+      }
+    },
+    "http-inspector": {
+      "summary": "Chaîne de redirections, en-têtes de réponse et certificat TLS d’une URL publique.",
+      "fields": {
+        "url": "URL http(s) publique sur les ports 80, 443, 8080 ou 8443. Sans schéma, `https://` est supposé."
+      }
+    }
+  }
+}

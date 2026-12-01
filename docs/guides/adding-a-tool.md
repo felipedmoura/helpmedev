@@ -153,6 +153,10 @@ make test-web && make lint-web
 - **Offline** ([ADR 0015](../adr/0015-offline-first-service-worker.md)) and **SEO**
   ([ADR 0014](../adr/0014-build-time-seo-prerender.md)) need nothing: chunks are precached and every tool gets a
   prerendered page from its manifest (write a good English `name` and `description`).
+- **Integration panel** ("Use it in your system", `features/Integration`): every tool page has it, with no work from
+  you. A tool with an agent tool (`Agents/tools`, matched by `webToolId`) shows its CLI, Node and MCP call with the
+  schema and a live example result. To also show a Laravel snippet, add the tool id to `Integration/laravel.ts` (only
+  for logic ported to `packages/laravel`, ADR 0029). Everything else says it runs only in the browser.
 - **Privacy guard**: `e2e/privacy.spec.ts` visits every client-side tool and fails on any API call (other than the
   health poll) or third-party request, so a tool declared `Client` cannot silently phone home.
 
@@ -169,3 +173,7 @@ When a tool needs the backend, also:
 3. **Web UI**: route tuple in `src/api/routes`, fetcher in `src/api/fetchers`, hook in `src/api/hooks`, types in
    `src/types/{api,models}`, `processing: ToolProcessing.Server`, and a visible notice of what is sent.
    Use `describeApiError()` for error messages. See `features/Tools/DnsLookup` for a complete example.
+4. **Integration panel**: add the route to `features/Integration/endpoints.ts` (path, payload fields, request and
+   response examples, rate limit) and its `endpoints.<id>` texts to the four files in `Integration/locales`.
+   `Integration.test.ts` fails when a server tool has no entry, a path differs from `src/api/routes`, or a locale
+   lacks a field description.

@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 
 import { ToolProcessing } from '_enums/Tool/ToolProcessing';
 import { ProcessingBadge } from '_features/Catalog/ProcessingBadge';
+import { IntegrationPanel } from '_features/Integration/IntegrationPanel';
 import { ToolProvider } from '_features/Tools/ToolContext';
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
 import { categoryPath, homePath } from '_hooks/app/links';
@@ -106,6 +107,8 @@ export function ToolPage({ tool }: { tool: ToolManifest }) {
             </Suspense>
           </ErrorBoundary>
         </div>
+
+        <IntegrationPanel toolId={tool.id} />
 
         <details className="group text-sm">
           <summary className="text-ink-muted hover:text-ink flex w-fit cursor-pointer list-none items-center gap-1 font-mono text-xs [&::-webkit-details-marker]:hidden">

@@ -1,0 +1,100 @@
+{
+  "title": "Use no seu sistema",
+  "kind": {
+    "server": "API REST",
+    "laravel": "Pacote Laravel"
+  },
+  "language": "Linguagem",
+  "loading": "Carregando…",
+  "server": {
+    "intro": "Esta ferramenta roda na nossa API. Chame o mesmo endpoint do seu backend: uma requisição JSON anônima, sem chave.",
+    "endpoint": "Endpoint",
+    "request": "Requisição",
+    "payload": "Payload",
+    "response": "Resposta",
+    "errors": "Erros",
+    "field": "Campo",
+    "type": "Tipo",
+    "required": "obrigatório",
+    "optional": "opcional",
+    "description": "Descrição",
+    "success": "Sucesso",
+    "body": "Corpo",
+    "status": {
+      "200": "A consulta rodou. O resultado está em `data`.",
+      "422": "A entrada foi rejeitada. `errors` lista cada campo.",
+      "429": "Limite de requisições atingido. Aguarde `Retry-After` segundos.",
+      "503": "O serviço de DNS está indisponível. Tente mais tarde."
+    },
+    "notes": {
+      "title": "Bom saber",
+      "anonymous": "Sem autenticação: o abuso é controlado por limites por IP e validação de entrada.",
+      "rateLimit": "Limite: {{count}} requisições por minuto por IP por padrão (definido na configuração da API).",
+      "locale": "Envie `Accept-Language` (en, pt, es, fr) para receber mensagens no seu idioma. Toda resposta traz `X-Request-Id`.",
+      "wrapped": "Resultados de sucesso vêm dentro de `data`. Erros usam `{ message, code, request_id, errors? }`.",
+      "thirdParty": "Para responder, a entrada é enviada a um terceiro (um registro ou a BrasilAPI).",
+      "emailAuth": "Esta página lê os registros DNS por esta rota e os analisa no seu navegador. Consulte TXT no domínio, em `_dmarc.<domínio>` e em `<seletor>._domainkey.<domínio>`.",
+      "tooling": "Contrato legível por máquina: docs/api/openapi.yaml. Agentes de IA usam a mesma operação via MCP em `POST /api/v1/mcp`."
+    }
+  },
+  "local": {
+    "intro": "Esta ferramenta roda no seu navegador, então não há endpoint HTTP. A mesma lógica está disponível como pacote, CLI e ferramenta MCP.",
+    "input": "Entrada",
+    "example": "Exemplo",
+    "call": "Chamada",
+    "output": "Resultado",
+    "running": "Executando o exemplo…",
+    "failed": "O exemplo não rodou.",
+    "tool": "Nome da ferramenta",
+    "unpublished": "Enquanto o pacote não é publicado no npm, gere-o a partir do repositório (`make core`) e use `node packages/core/bin/helpmedev.mjs`.",
+    "envelope": "Toda chamada responde `{ ok, tool, data }` ou `{ ok: false, tool, error: { code, message, hint } }`."
+  },
+  "laravel": {
+    "title": "Laravel (sem Node, sem rede)",
+    "intro": "As mesmas regras em PHP puro, prontas para a validação do Laravel. Instale com `composer require helpmedev/laravel`.",
+    "browserNote": "Esta ferramenta roda no seu navegador. Para o seu app Laravel, use o pacote nativo:"
+  },
+  "browser": {
+    "intro": "Esta ferramenta roda só no seu navegador: a entrada nunca sai do dispositivo, então não há endpoint para chamar. Algumas ferramentas têm equivalente para agentes, pacote ou CLI; veja o guia de integração.",
+    "guide": "Integração para agentes e código"
+  },
+  "endpoints": {
+    "dns-lookup": {
+      "summary": "Resolve registros A, AAAA, CNAME, MX, NS e TXT de um domínio público.",
+      "fields": {
+        "hostname": "Domínio público, sem esquema nem caminho (até 253 caracteres). IPs e nomes internos são rejeitados.",
+        "types": "Tipos de registro a resolver: A, AAAA, CNAME, MX, NS, TXT (de 1 a 6, sem repetir)."
+      }
+    },
+    "reverse-dns": {
+      "summary": "Encontra os nomes PTR de um IP público e se cada um resolve de volta ao mesmo endereço.",
+      "fields": {
+        "ip": "Endereço IPv4 ou IPv6 público. Endereços privados e de loopback são rejeitados."
+      }
+    },
+    "domain-rdap": {
+      "summary": "Registrar, status, datas, servidores de nomes e DNSSEC de um domínio, direto do registro (RDAP).",
+      "fields": {
+        "hostname": "Domínio público registrável, ex.: example.com."
+      }
+    },
+    "cep-lookup": {
+      "summary": "Endereço de um CEP brasileiro, pela BrasilAPI.",
+      "fields": {
+        "cep": "8 dígitos; pontos, traços e espaços são ignorados."
+      }
+    },
+    "cnpj-lookup": {
+      "summary": "Cadastro público da Receita Federal de uma empresa: situação, atividades, endereço, Simples/MEI e sócios.",
+      "fields": {
+        "cnpj": "14 caracteres (numérico ou alfanumérico) com dígitos verificadores válidos; a pontuação é ignorada."
+      }
+    },
+    "http-inspector": {
+      "summary": "Cadeia de redirecionamentos, cabeçalhos de resposta e certificado TLS de uma URL pública.",
+      "fields": {
+        "url": "URL http(s) pública nas portas 80, 443, 8080 ou 8443. Sem esquema, assume-se `https://`."
+      }
+    }
+  }
+}
