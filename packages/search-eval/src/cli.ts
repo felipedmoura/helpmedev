@@ -9,6 +9,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
 import { denseModels, denseRanker, type DenseRanker } from './dense.ts';
+import { ortRanker } from './wasm.ts';
 import { bm25, siteSearch, siteSearchV0, type Corpus } from './lexical.ts';
 import { firstHit, reciprocalRankFusion, score, type Scores } from './metrics.ts';
 import type { Ranker, SearchQuery } from './types.ts';
@@ -36,7 +37,7 @@ if (unknown.length > 0) {
   process.exit(1);
 }
 
-const wanted = (values.methods ?? ['site-v0', 'site', 'bm25', ...denseModels.map((model) => model.key), ...denseModels.map((model) => `hybrid:${model.key}`)].join(',')).split(',');
+const wanted = (values.methods ?? ['site-v0', 'site', 'bm25', ...denseModels.map((model) => model.key), ...denseModels.map((model) => `hybrid:${model.key}`), 'e5-ort', 'hybrid:e5-ort', 'fuse:e5-ort'].join(',')).split(',');
 const dense = new Map<string, DenseRanker>();
 
 async function build(method: string): Promise<Ranker> {
@@ -52,16 +53,19 @@ async function build(method: string): Promise<Ranker> {
     return bm25(corpus);
   }
 
-  const hybrid = method.startsWith('hybrid:');
-  const key = hybrid ? method.slice('hybrid:'.length) : method;
+  // hybrid: = BM25 + model; fuse: = the site's search (strict match, then BM25) + model.
+  const fuse = method.startsWith('fuse:');
+  const hybrid = method.startsWith('hybrid:') || fuse;
+  const key = hybrid ? method.slice(method.indexOf(':') + 1) : method;
   const model = denseModels.find((candidate) => candidate.key === key);
 
-  if (!model) {
+  if (!model && key !== 'e5-ort') {
     throw new Error(`Unknown method ${method}`);
   }
 
   if (!dense.has(key)) {
-    dense.set(key, await denseRanker(model, corpus));
+    // e5-ort is the browser's pipeline (onnxruntime-web WebAssembly + our own pooling) on the same weights as e5-small.
+    dense.set(key, key === 'e5-ort' ? await ortRanker(corpus) : await denseRanker(model!, corpus));
   }
 
   const semantic = dense.get(key)!;
@@ -70,7 +74,7 @@ async function build(method: string): Promise<Ranker> {
     return semantic;
   }
 
-  const lexical = bm25(corpus);
+  const lexical = fuse ? siteSearch(corpus) : bm25(corpus);
 
   return {
     id: method,

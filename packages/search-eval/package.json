@@ -15,7 +15,9 @@
   },
   "dependencies": {
     "@helpmedev/core": "file:../core",
-    "@huggingface/transformers": "4.3.2"
+    "@huggingface/tokenizers": "0.2.0",
+    "@huggingface/transformers": "4.3.2",
+    "onnxruntime-web": "1.31.1"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",

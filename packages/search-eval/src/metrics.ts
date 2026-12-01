@@ -27,15 +27,5 @@ export function score(hits: readonly (number | null)[]): Scores {
   };
 }
 
-/** Reciprocal rank fusion: robust way to combine rankings without calibrating their scores. */
-export function reciprocalRankFusion(rankings: readonly (readonly string[])[], k = 60): string[] {
-  const scores = new Map<string, number>();
-
-  for (const ranking of rankings) {
-    ranking.forEach((id, index) => {
-      scores.set(id, (scores.get(id) ?? 0) + 1 / (k + index + 1));
-    });
-  }
-
-  return [...scores.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id]) => id);
-}
+// One implementation: the benchmark measures exactly the fusion the site ships.
+export { reciprocalRankFusion } from '../../../web-ui/src/features/Search/semantic/fusion.ts';
