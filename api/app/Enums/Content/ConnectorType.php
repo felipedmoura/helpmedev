@@ -19,4 +19,6 @@ enum ConnectorType: string
     case GithubAdvisories = 'github_advisories';
     case StackExchange = 'stack_exchange';
     case HuggingFace = 'hugging_face';
+    case NpmPackages = 'npm_packages';
+    case GitlabProjects = 'gitlab_projects';
 }

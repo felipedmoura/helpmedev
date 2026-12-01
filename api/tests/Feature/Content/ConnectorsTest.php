@@ -36,9 +36,13 @@ function connectorCases(): array
         'github advisories' => [ConnectorType::GithubAdvisories, ['severities' => ['high', 'critical']], 'github-advisories.json', 3],
         'stack exchange' => [ConnectorType::StackExchange, ['tags' => ['laravel'], 'min_score' => 0], 'stackexchange.json', 3],
         'hugging face models' => [ConnectorType::HuggingFace, ['feed' => 'models'], 'huggingface-models.json', 3],
+        'npm packages' => [ConnectorType::NpmPackages, ['text' => 'keywords:mcp', 'min_weekly_downloads' => 0], 'npm-search.json', 5],
+        'gitlab projects' => [ConnectorType::GitlabProjects, ['topic' => 'mcp', 'min_stars' => 0], 'gitlab-projects.json', 4],
         'hugging face papers' => [ConnectorType::HuggingFace, ['feed' => 'papers'], 'huggingface-papers.json', 2],
     ];
 }
+
+beforeEach(fn () => $this->travelTo('2026-12-01 12:00:00'));
 
 // ------------------------------------------------------------------ the contract every connector must honor
 
@@ -140,6 +144,10 @@ it('rejects an invalid source config', function (ConnectorType $type, array $con
     'advisories with a made-up severity' => [ConnectorType::GithubAdvisories, ['severities' => ['catastrophic']]],
     'stack exchange without tags' => [ConnectorType::StackExchange, []],
     'hugging face with an unknown feed' => [ConnectorType::HuggingFace, ['feed' => 'spaces']],
+    'npm without a search' => [ConnectorType::NpmPackages, []],
+    'npm with a shell-looking search' => [ConnectorType::NpmPackages, ['text' => 'mcp; rm -rf /']],
+    'gitlab without a topic' => [ConnectorType::GitlabProjects, []],
+    'gitlab with an odd topic' => [ConnectorType::GitlabProjects, ['topic' => 'MCP/../x']],
 ]);
 
 // ------------------------------------------------------------------ RSS and Atom
@@ -458,4 +466,71 @@ it('reads daily papers with the authors abstract and a link to the paper page', 
         ->and($first->summary)->toStartWith('Sparse attention typically inherits')
         ->and($first->author)->toBe('Lei Zhu, Zexuan Qiu, Zhiwei Li')
         ->and($first->metrics)->toHaveKeys(['upvotes', 'comments']);
+});
+
+// ------------------------------------------------------------------ npm and GitLab
+
+it('reads npm packages: name and version, the registry page, the latest release date and weekly downloads', function () {
+    $batch = runConnector(ConnectorType::NpmPackages, ['text' => 'keywords:mcp', 'min_weekly_downloads' => 0], contentFixture('npm-search.json'));
+    $first = $batch->items[0];
+
+    expect($first->kind)->toBe(ContentKind::Package)
+        ->and($first->externalId)->toBe('@modelcontextprotocol/server')
+        ->and($first->title)->toBe('@modelcontextprotocol/server 2.4.0')
+        ->and($first->url)->toBe('https://www.npmjs.com/package/@modelcontextprotocol/server')
+        ->and($first->publishedAt?->toDateString())->toBe('2026-10-23')
+        ->and($first->tags)->toContain('mcp')
+        ->and($first->metrics)->toBe(['weekly_downloads' => 32377141, 'monthly_downloads' => 128562482])
+        ->and($first->engagement)->toBeGreaterThan(0.8);
+
+    Http::assertSent(function (Request $request) {
+        parse_str((string) parse_url((string) $request['url'], PHP_URL_QUERY), $query);
+
+        return $request['allowed_hosts'] === ['registry.npmjs.org'] && $query['text'] === 'keywords:mcp' && $query['popularity'] === '1.0';
+    });
+});
+
+it('filters npm packages below the weekly downloads and counts unusable ones', function () {
+    $body = json_decode(contentFixture('npm-search.json'), true);
+    $body['objects'][] = ['package' => ['version' => '1.0.0'], 'downloads' => ['weekly' => 99999999]];
+
+    $batch = runConnector(ConnectorType::NpmPackages, ['text' => 'keywords:mcp', 'min_weekly_downloads' => 40_000_000], (string) json_encode($body));
+
+    expect(collect($batch->items)->pluck('externalId')->all())->toBe(['ai', '@modelcontextprotocol/sdk', '@modelcontextprotocol/core'])
+        ->and($batch->malformed)->toBe(1);
+});
+
+it('reads GitLab projects as repositories with their topics, stars and a path-style name', function () {
+    $batch = runConnector(ConnectorType::GitlabProjects, ['topic' => 'mcp', 'min_stars' => 0], contentFixture('gitlab-projects.json'));
+    $first = $batch->items[0];
+
+    expect($first->kind)->toBe(ContentKind::Repository)
+        ->and($first->title)->toBe('noca-ai/noca-examples')
+        ->and($first->url)->toBe('https://gitlab.com/noca-ai/noca-examples')
+        ->and($first->externalId)->toBe('89664186')
+        ->and($first->tags)->toContain('mcp')
+        ->and($first->metrics)->toBe(['stars' => 12, 'forks' => 3])
+        ->and($first->publishedAt?->toDateString())->toBe('2026-11-30')
+        // The display name ("Jane Doe / My Tool") is not how people refer to the project; the path is.
+        ->and($batch->items[1]->title)->toBe('janedoe/my-tool');
+});
+
+it('keeps only recent, starred, active GitLab projects', function () {
+    $body = json_decode(contentFixture('gitlab-projects.json'), true);
+    $body[1]['star_count'] = 9;
+    $body[1]['created_at'] = '2026-01-01T00:00:00Z';
+    $body[2]['star_count'] = 9;
+    $body[2]['archived'] = true;
+    $body[3]['star_count'] = 9;
+
+    expect(collect(runConnector(ConnectorType::GitlabProjects, ['topic' => 'mcp', 'min_stars' => 5], (string) json_encode($body))->items)->pluck('externalId')->all())
+        ->toBe([(string) $body[0]['id'], (string) $body[3]['id']]);
+
+    expect(runConnector(ConnectorType::GitlabProjects, ['topic' => 'mcp', 'min_stars' => 50], (string) json_encode($body))->items)->toBe([]);
+});
+
+it('reads the quota GitLab reports in a header without the X- prefix', function () {
+    $batch = runConnector(ConnectorType::GitlabProjects, ['topic' => 'mcp'], contentFixture('gitlab-projects.json'), netkit: ['rate_limit_remaining' => 498]);
+
+    expect($batch->malformed)->toBe(0);
 });

@@ -588,5 +588,79 @@
       "artificial_intelligence",
       "machine_learning"
     ]
+  },
+  {
+    "slug": "npm-mcp",
+    "connector": "npm_packages",
+    "name": "npm: MCP packages",
+    "homepage_url": "https://www.npmjs.com/search?q=keywords%3Amcp",
+    "config": {
+      "text": "keywords:mcp",
+      "size": 20,
+      "min_weekly_downloads": 5000
+    },
+    "auto_publish": true,
+    "reliability": 70,
+    "interval_minutes": 720,
+    "default_topics": [
+      "mcp_agents",
+      "developer_tools"
+    ]
+  },
+  {
+    "slug": "npm-ai-agents",
+    "connector": "npm_packages",
+    "name": "npm: AI agent packages",
+    "homepage_url": "https://www.npmjs.com/search?q=keywords%3Aai-agent",
+    "config": {
+      "text": "keywords:ai-agent",
+      "size": 20,
+      "min_weekly_downloads": 5000
+    },
+    "auto_publish": true,
+    "reliability": 70,
+    "interval_minutes": 720,
+    "default_topics": [
+      "artificial_intelligence",
+      "mcp_agents"
+    ]
+  },
+  {
+    "slug": "gitlab-mcp",
+    "connector": "gitlab_projects",
+    "name": "GitLab: new MCP projects",
+    "homepage_url": "https://gitlab.com/explore/projects/topics/mcp",
+    "config": {
+      "topic": "mcp",
+      "created_within_days": 90,
+      "min_stars": 1,
+      "per_page": 30
+    },
+    "auto_publish": true,
+    "reliability": 55,
+    "interval_minutes": 720,
+    "default_topics": [
+      "mcp_agents",
+      "open_source"
+    ]
+  },
+  {
+    "slug": "gitlab-developer-tools",
+    "connector": "gitlab_projects",
+    "name": "GitLab: new developer tools",
+    "homepage_url": "https://gitlab.com/explore/projects/topics/developer-tools",
+    "config": {
+      "topic": "developer-tools",
+      "created_within_days": 90,
+      "min_stars": 1,
+      "per_page": 30
+    },
+    "auto_publish": true,
+    "reliability": 55,
+    "interval_minutes": 720,
+    "default_topics": [
+      "developer_tools",
+      "open_source"
+    ]
   }
 ]

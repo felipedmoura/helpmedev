@@ -24,8 +24,8 @@ beforeEach(function () {
 // ------------------------------------------------------------------ content:sources-sync
 
 it('syncs the shipped sources and is idempotent', function () {
-    $this->artisan('content:sources-sync')->expectsOutputToContain('35 created')->assertSuccessful();
-    $this->artisan('content:sources-sync')->expectsOutputToContain('0 created, 0 updated, 35 unchanged')->assertSuccessful();
+    $this->artisan('content:sources-sync')->expectsOutputToContain('39 created')->assertSuccessful();
+    $this->artisan('content:sources-sync')->expectsOutputToContain('0 created, 0 updated, 39 unchanged')->assertSuccessful();
 });
 
 it('fails clearly, naming each problem, on an invalid sources file', function () {

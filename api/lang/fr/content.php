@@ -28,6 +28,7 @@ return [
         'advisory' => 'Avis de sécurité',
         'paper' => 'Article scientifique',
         'model' => 'Modèle',
+        'package' => 'Paquet',
         'question' => 'Question',
     ],
     'statuses' => [

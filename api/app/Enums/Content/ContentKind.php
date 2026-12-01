@@ -16,6 +16,7 @@ enum ContentKind: string
     case Paper = 'paper';
     case Model = 'model';
     case Question = 'question';
+    case Package = 'package';
 
     public function label(): string
     {
@@ -30,7 +31,7 @@ enum ContentKind: string
     {
         return match ($this) {
             self::Release, self::Advisory, self::Article, self::Discussion => true,
-            self::Repository, self::Paper, self::Model, self::Question => false,
+            self::Repository, self::Paper, self::Model, self::Question, self::Package => false,
         };
     }
 }

@@ -28,6 +28,7 @@ return [
         'advisory' => 'Security advisory',
         'paper' => 'Paper',
         'model' => 'Model',
+        'package' => 'Package',
         'question' => 'Question',
     ],
     'statuses' => [

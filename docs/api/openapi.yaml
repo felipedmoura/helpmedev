@@ -917,7 +917,7 @@ components:
       enum: [artificial_intelligence, machine_learning, backend, frontend, full_stack, devops, cloud_computing, cybersecurity, databases, programming_languages, frameworks, open_source, software_architecture, developer_tools, apis, mcp_agents, data_engineering]
     ContentKind:
       type: string
-      enum: [article, discussion, repository, release, advisory, paper, model, question]
+      enum: [article, discussion, repository, release, advisory, paper, model, question, package]
     ContentSort:
       type: string
       enum: [recent, top, relevance]
@@ -980,7 +980,7 @@ components:
         slug: { type: string }
         name: { type: string }
         homepage_url: { type: string, format: uri }
-        connector: { type: string, enum: [rss, hacker_news, devto, github_repositories, github_advisories, stack_exchange, hugging_face] }
+        connector: { type: string, enum: [rss, hacker_news, devto, github_repositories, github_advisories, stack_exchange, hugging_face, npm_packages, gitlab_projects] }
         health: { type: string, enum: [unknown, healthy, degraded, failing] }
         last_success_at: { type: [string, "null"], format: date-time }
         published_items: { type: integer }

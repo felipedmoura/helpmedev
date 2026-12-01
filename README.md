@@ -75,7 +75,7 @@ the directory maintained in Git.
 
 ## What is new, found automatically
 
-Discover is not edited by hand. [35 sources](docs/guides/content-sources.md) (project and vendor blogs, release feeds,
+Discover is not edited by hand. [39 sources](docs/guides/content-sources.md) (project and vendor blogs, release feeds,
 the GitHub Advisory Database and repository search, Hacker News, Dev.to, Stack Overflow, Hugging Face...) are read on a
 schedule through official APIs and feeds, with no API key required
 ([ADR 0031](docs/adr/0031-automated-content-ingestion.md)):

@@ -8,6 +8,7 @@ export enum ContentKind {
   Paper = 'paper',
   Model = 'model',
   Question = 'question',
+  Package = 'package',
 }
 
 export const contentKinds = Object.values(ContentKind);

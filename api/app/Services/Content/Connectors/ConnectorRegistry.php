@@ -20,6 +20,8 @@ final class ConnectorRegistry
         ConnectorType::GithubAdvisories->value => GithubAdvisoriesConnector::class,
         ConnectorType::StackExchange->value => StackExchangeConnector::class,
         ConnectorType::HuggingFace->value => HuggingFaceConnector::class,
+        ConnectorType::NpmPackages->value => NpmPackagesConnector::class,
+        ConnectorType::GitlabProjects->value => GitlabProjectsConnector::class,
     ];
 
     public function __construct(

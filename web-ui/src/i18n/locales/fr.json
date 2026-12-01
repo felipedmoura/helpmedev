@@ -686,7 +686,8 @@
       "advisory": "Avis de sécurité",
       "paper": "Article scientifique",
       "model": "Modèle",
-      "question": "Question"
+      "question": "Question",
+      "package": "Paquet"
     }
   },
   "personalization": {

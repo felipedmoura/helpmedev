@@ -18,6 +18,8 @@ links to its original page and shows which sources mentioned it.
 | `github_repositories` | New, fast-rising repositories from [repository search](https://docs.github.com/en/rest/search/search#search-repositories) | optional `GITHUB_TOKEN` | Unauthenticated: **10 search requests per minute**. One request per source, every 12 hours. |
 | `github_advisories` | Reviewed advisories from the [GitHub Advisory Database](https://docs.github.com/en/rest/security-advisories/global-advisories) (npm, Composer, PyPI, Go, RubyGems, Maven, NuGet, Rust...) | optional `GITHUB_TOKEN` | Unauthenticated: **60 requests per hour**. Uses the ETag, so an unchanged list costs no quota. The database is published under [CC BY 4.0](https://github.com/github/advisory-database#license). |
 | `stack_exchange` | Highly voted recent questions from the [Stack Exchange API 2.3](https://api.stackexchange.com/docs) | optional `STACK_EXCHANGE_KEY` | Unauthenticated: **300 requests per day** (read from the API's `quota_max`); with a key the default quota is **10,000 per day** ([throttling docs](https://api.stackexchange.com/docs/throttle)). The `backoff` field the API returns is honored. Content is CC BY-SA: items always link to the question. |
+| `npm_packages` | Packages from the [npm registry search API](https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md) for a keyword such as `keywords:mcp`, with the date of the latest release and weekly downloads | none | Public and keyless. No limit is published that we could confirm; one request per source every 12 hours. |
+| `gitlab_projects` | Newly created public projects of a topic from the [GitLab REST API](https://docs.gitlab.com/api/projects/) | none | Unauthenticated: **500 requests per minute** per IP (read from the `RateLimit-Limit` header). One request per source every 12 hours. New projects rarely have stars, so the default threshold is 1. |
 | `hugging_face` | Trending models, and the curated daily papers (abstracts by their authors), from the [Hub API](https://huggingface.co/docs/hub/api) | none | Public endpoints that answer without a key; one request per source every 6 hours. Papers link to their page on Hugging Face. |
 
 Optional credentials only raise rate limits. They are read on the server, sent only to their own host and never logged
@@ -32,7 +34,7 @@ or exposed to the browser. With none set, everything above works.
 | Hashnode | Its feed answered `429` to an automated client. May be worth retrying; the RSS connector reads it if it works. |
 | blog.python.org | Served as `application/octet-stream`; netkit only returns JSON and XML types. |
 | arXiv | Readable with the `rss` connector (`kind: paper`, `strip_summary_prefix` for its "Announce Type" prefix), but the daily feeds are large (1.4 MB for cs.AI) and unselective; the Hugging Face daily papers are curated instead. |
-| GitLab, NVD, OSV, npm, Packagist, crates.io, Docker Hub, MCP registries | Planned for a later milestone. The GitHub Advisory Database already aggregates OSV-compatible vulnerability data. |
+| NVD, OSV, crates.io, Docker Hub, MCP registries | Not yet. crates.io, Docker Hub, Packagist and GitLab Explore all answered when probed, so they are candidates; the GitHub Advisory Database already aggregates OSV-compatible vulnerability data. Packagist and PyPI releases are read through their RSS feeds. |
 
 ## Adding a source
 

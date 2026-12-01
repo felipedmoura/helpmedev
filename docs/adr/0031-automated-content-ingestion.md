@@ -80,7 +80,7 @@ sent only to their own host and never logged.
 Official APIs and feeds only; no scraping. Details and terms are in [content-sources](../guides/content-sources.md).
 Measured while building this: GitHub's unauthenticated search allows 10 requests per minute and the REST API 60 per
 hour (read from its response headers), so GitHub sources run every 2 to 12 hours; the Stack Exchange API gives 300 requests per day without a key and
-asks clients to honor a `backoff` field (honored); the Algolia (Hacker News) limit could not be verified, so that source asks
+asks clients to honor a `backoff` field (honored); GitLab's anonymous limit is 500 requests per minute; the Algolia (Hacker News) limit could not be verified, so that source asks
 once an hour; 15 of 35 sources answered `304 Not Modified` on the second run, so
 conditional requests matter. Not included, and why: Reddit (403 to an automated client without app registration),
 Papers with Code (redirects to Hugging Face), Hashnode (429 on its feed), blog.python.org (served as

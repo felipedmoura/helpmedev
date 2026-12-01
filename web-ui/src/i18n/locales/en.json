@@ -686,7 +686,8 @@
       "advisory": "Security advisory",
       "paper": "Paper",
       "model": "Model",
-      "question": "Question"
+      "question": "Question",
+      "package": "Package"
     }
   },
   "personalization": {
