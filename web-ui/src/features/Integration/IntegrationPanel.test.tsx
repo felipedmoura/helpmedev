@@ -70,4 +70,11 @@ describe('IntegrationPanel', () => {
 
     expect(await screen.findByText(/runs only in your browser/)).toBeInTheDocument();
   });
+
+  it('replaces the plain client call with the e-mail analysis recipe on the e-mail check', async () => {
+    await open('email-auth-check');
+    await userEvent.click(screen.getByRole('radio', { name: 'Laravel' }));
+
+    expect(screen.getByText(/EmailAuth::analyzeSpf/)).toBeInTheDocument();
+  });
 });

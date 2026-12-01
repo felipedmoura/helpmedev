@@ -6,6 +6,8 @@
 const documents = 'HelpMeDev\\Laravel\\Documents';
 const rules = 'HelpMeDev\\Laravel\\Rules';
 const dates = 'HelpMeDev\\Laravel\\Dates';
+const email = 'HelpMeDev\\Laravel\\Email';
+const security = 'HelpMeDev\\Laravel\\Security';
 const cards = 'HelpMeDev\\Laravel\\Cards';
 const banking = 'HelpMeDev\\Laravel\\Banking';
 const payments = 'HelpMeDev\\Laravel\\Payments';
@@ -142,5 +144,27 @@ export const laravelSnippets: Readonly<Record<string, string>> = {
     `use ${banking}\\{Bank, BankAccount};`,
     ``,
     `BankAccount::generate(Bank::Bradesco)->format(); // '7410-1 / 8975347-3' (tests only)`,
+  ].join('\n'),
+  'csp-analyzer': [
+    `use ${security}\\Csp;`,
+    ``,
+    `$analysis = Csp::analyze($response->header('Content-Security-Policy')); // null when empty`,
+    `$analysis->has('unsafe_inline'); // true when a script directive allows inline code without a nonce`,
+    `foreach ($analysis->findings as $finding) {`,
+    `    // $finding->code ('no_base_uri'), ->level (Level::Warn), ->params (['directive' => 'script-src'])`,
+    `}`,
+  ].join('\n'),
+  'email-auth-check': [
+    `use HelpMeDev\\Laravel\\Facades\\HelpMeDev;`,
+    `use ${email}\\EmailAuth;`,
+    `use HelpMeDev\\Laravel\\Network\\Enums\\DnsRecordType;`,
+    ``,
+    `$txt = fn (string $name) => HelpMeDev::dnsLookup($name, [DnsRecordType::Txt])->values(DnsRecordType::Txt);`,
+    ``,
+    `$spf = EmailAuth::analyzeSpf($txt('example.com'));`,
+    `$dmarc = EmailAuth::analyzeDmarc($txt('_dmarc.example.com'));`,
+    `$dkim = EmailAuth::analyzeDkim($txt('selector1._domainkey.example.com'));`,
+    ``,
+    `$spf->has('spf_strict'); // findings carry a stable code, a level and params`,
   ].join('\n'),
 };

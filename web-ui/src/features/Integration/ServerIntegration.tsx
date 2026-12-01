@@ -12,6 +12,7 @@ import {
   type ServerEndpoint,
 } from './endpoints';
 import { CodeBlock, CodeTabs, FieldTable, Rich, Section, type CodeTab } from './parts';
+import { laravelSnippets } from './laravel';
 import { endpointUrl, languageLabels, pretty, serverLanguages, serverSnippet } from './snippets';
 
 type ResponseTab = '200' | '422' | '429' | '503';
@@ -60,7 +61,8 @@ export function ServerIntegration({ toolId }: { toolId: string }) {
   const tabs: CodeTab<string>[] = serverLanguages.map((language) => ({
     id: language,
     label: languageLabels[language],
-    code: serverSnippet(language, endpoint, url),
+    // A tool with its own Laravel recipe (the e-mail check) replaces the plain client call.
+    code: (language === 'laravel' && laravelSnippets[toolId]) || serverSnippet(language, endpoint, url),
   }));
   const fields = endpoint.fields.map((field) => ({
     ...field,
