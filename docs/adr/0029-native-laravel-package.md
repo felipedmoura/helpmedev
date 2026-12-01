@@ -20,9 +20,12 @@ first.
   used logic that Laravel does not ship.
 - **Version 1.2 adds NF-e/CT-e access keys, CNS, credit cards (Luhn and brands) and bank accounts** (Banco do Brasil,
   Bradesco, Itaú), each with a form rule where it applies.
+- **Version 1.3 adds the SPF, DKIM and DMARC analyzers and the CSP analyzer.** They return findings with stable codes
+  and levels instead of prose, so the package ships no text that would need four translations.
 - **One source of truth is kept by tests, not by code sharing.** Known numbers are the ones the web UI asserts, every
   generator is checked against its own validator, and the port was cross-checked against `@helpmedev/core` with 3,900
-  generated and random documents, 1,034 Pix, CRC and calendar values 400 boleto lines and 3,600 fiscal key, CNS, card and bank account values (no mismatch). CI runs the suite on the oldest and newest supported PHP.
+  generated and random documents, 1,034 Pix, CRC and calendar values 400 boleto lines 3,600 fiscal key, CNS, card and bank account values and 1,615 SPF, DMARC, DKIM, CSP and domain cases (no mismatch).
+  The last run found a real difference (`pct=0x10` is 16 in JavaScript), now fixed and covered by a test. CI runs the suite on the oldest and newest supported PHP.
 - **The network tools are a typed client of the REST API**, since they need a server anyway: `HelpMeDev::dnsLookup()`,
   `reverseDns()`, `domainRdap()`, `cep()`, `cnpj()` and `inspectUrl()` return read-only data objects and throw typed
   exceptions (validation, rate limit, API error). The base URL has no default, because there is no canonical host.

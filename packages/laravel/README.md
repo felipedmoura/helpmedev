@@ -102,6 +102,31 @@ BankAccount::generate(Bank::Bradesco)->format();      // '7410-1 / 8975347-3'
 Rules for forms: `new NfeAccessKey`, `new Cns`, `new CreditCard` and `new BankAccount(Bank::Itau)`. Cards are checked
 with Luhn and the length of the brand; nothing here knows whether a card or an account exists.
 
+## E-mail authentication and CSP
+
+```php
+use HelpMeDev\Laravel\Email\EmailAuth;
+use HelpMeDev\Laravel\Facades\HelpMeDev;
+use HelpMeDev\Laravel\Network\Enums\DnsRecordType;
+use HelpMeDev\Laravel\Security\Csp;
+
+$txt = fn (string $name) => HelpMeDev::dnsLookup($name, [DnsRecordType::Txt])->values(DnsRecordType::Txt);
+
+$spf = EmailAuth::analyzeSpf($txt('example.com'));
+$dmarc = EmailAuth::analyzeDmarc($txt('_dmarc.example.com'));
+$dkim = EmailAuth::analyzeDkim($txt('selector1._domainkey.example.com'));
+$spf->has('spf_softfail');            // findings: code, level (ok, info, warn, fail) and params
+
+$csp = Csp::analyze($response->header('Content-Security-Policy')); // null when empty
+$csp->directives;                     // the parsed directives, in header order
+$csp->has('unsafe_inline');
+```
+
+The analyzers read records you already resolved, so they work offline; `dnsLookup()` is only one way to get the TXT
+values. Each finding has a stable `code` (such as `spf_strict`, `dmarc_none`, `no_base_uri`) to map to your own
+messages: this package does not ship prose, because wording belongs to your UI. `EmailAuth::COMMON_SELECTORS`,
+`normalizeDomain()` and `isSelector()` help when the DKIM selector is unknown.
+
 ## Network tools (DNS, RDAP, HTTP inspector, CEP, CNPJ)
 
 These need a server, so they call a HelpMeDev API (yours or a public instance) over its
