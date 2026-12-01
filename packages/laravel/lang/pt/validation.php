@@ -9,4 +9,8 @@ return [
     'cep' => 'O campo :attribute deve ser um CEP válido.',
     'voter_id' => 'O campo :attribute deve ser um título de eleitor válido.',
     'boleto' => 'O campo :attribute deve ser uma linha digitável de boleto válida.',
+    'cns' => 'O campo :attribute deve ser um CNS válido.',
+    'nfe_access_key' => 'O campo :attribute deve ser uma chave de acesso fiscal válida.',
+    'credit_card' => 'O campo :attribute deve ser um número de cartão válido.',
+    'bank_account' => 'O campo :attribute deve ser uma conta bancária válida.',
 ];

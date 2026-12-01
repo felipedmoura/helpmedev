@@ -81,6 +81,27 @@ BusinessDays::add(new DateTimeImmutable('2026-04-30'), 1); // 2026-05-04
   shift a result. Carnival and Corpus Christi are optional holidays: pass `true` to skip them too.
 - The `Boleto` rule validates a typeable line in forms: `['line' => ['required', new \HelpMeDev\Laravel\Rules\Boleto]]`.
 
+## Fiscal keys, health card, credit cards and bank accounts
+
+```php
+use HelpMeDev\Laravel\Banking\{Bank, BankAccount};
+use HelpMeDev\Laravel\Cards\{CardBrand, CreditCard};
+use HelpMeDev\Laravel\Documents\{Cns, NfeAccessKey};
+
+NfeAccessKey::parse($key);                      // uf, year, month, cnpj, cnpjValid, model, series, number…
+NfeAccessKey::generate(uf: 'RJ', model: '65');  // NF-e (55), NFC-e (65), CT-e (57), MDF-e (58), CT-e OS (67)
+Cns::isValid($cns);                             // SUS card: 1/2 (from a PIS) or 7/8/9 (provisional)
+
+CreditCard::validate('4111 1111 1111 1111');    // CardValidation: valid, brand, lengthOk
+CreditCard::generate(CardBrand::Visa);          // GeneratedCard: number, expiry, cvv (tests only)
+
+BankAccount::isValid(Bank::Itau, '1234 / 12345-1');   // Banco do Brasil, Bradesco and Itaú
+BankAccount::generate(Bank::Bradesco)->format();      // '7410-1 / 8975347-3'
+```
+
+Rules for forms: `new NfeAccessKey`, `new Cns`, `new CreditCard` and `new BankAccount(Bank::Itau)`. Cards are checked
+with Luhn and the length of the brand; nothing here knows whether a card or an account exists.
+
 ## Network tools (DNS, RDAP, HTTP inspector, CEP, CNPJ)
 
 These need a server, so they call a HelpMeDev API (yours or a public instance) over its
