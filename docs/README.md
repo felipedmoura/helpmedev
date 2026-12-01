@@ -8,6 +8,7 @@
 | Zero-downtime deploys (blue-green) | [guides/blue-green-deployment.md](guides/blue-green-deployment.md), [adr/0023](adr/0023-blue-green-deployments.md) |
 | Environment variables | [guides/configuration.md](guides/configuration.md) |
 | Add a new tool | [guides/adding-a-tool.md](guides/adding-a-tool.md) |
+| Release the Laravel package | [guides/releasing-the-laravel-package.md](guides/releasing-the-laravel-package.md), [adr/0029](adr/0029-native-laravel-package.md) |
 | Update the public roadmap | [guides/updating-the-roadmap.md](guides/updating-the-roadmap.md) |
 | Add a link to Resources / Discover | [guides/adding-a-resource.md](guides/adding-a-resource.md) |
 | Testing strategy and commands | [guides/testing.md](guides/testing.md) |

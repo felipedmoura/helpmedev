@@ -11,6 +11,9 @@ Requires PHP 8.2+ and Laravel 11, 12 or 13.
 composer require helpmedev/laravel
 ```
 
+Releases are listed in the [changelog](CHANGELOG.md). Until the first one is on Packagist, add the repository as a
+`path` or `vcs` source in your `composer.json`. How releases are made: [guide](../../docs/guides/releasing-the-laravel-package.md).
+
 ## Validation rules
 
 ```php

@@ -29,6 +29,9 @@ first.
 - **The network tools are a typed client of the REST API**, since they need a server anyway: `HelpMeDev::dnsLookup()`,
   `reverseDns()`, `domainRdap()`, `cep()`, `cnpj()` and `inspectUrl()` return read-only data objects and throw typed
   exceptions (validation, rate limit, API error). The base URL has no default, because there is no canonical host.
+- **Distribution through a split repository.** Packagist needs the package at a repository root, so
+  `scripts/split-laravel-package.sh` publishes `packages/laravel` (history included) to a read-only repository and
+  tags it; the monorepo stays the only place to change code. CI runs PHP 8.2 to 8.5 against Laravel 11, 12 and 13.
 - **No hosted API for local tools.** Exposing them over REST would break the promise that they run on the device.
 
 ## Alternatives considered

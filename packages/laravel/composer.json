@@ -2,8 +2,26 @@
     "name": "helpmedev/laravel",
     "description": "HelpMeDev for Laravel: Brazilian document validation rules, generators and formatters in plain PHP, with no Node and no network.",
     "type": "library",
-    "keywords": ["helpmedev", "laravel", "cpf", "cnpj", "validation", "brazil"],
+    "keywords": [
+        "helpmedev",
+        "laravel",
+        "brazil",
+        "cpf",
+        "cnpj",
+        "pix",
+        "boleto",
+        "nfe",
+        "validation",
+        "spf",
+        "dmarc",
+        "csp"
+    ],
     "license": "MIT",
+    "homepage": "https://github.com/felipedmoura/helpmedev/tree/main/packages/laravel",
+    "support": {
+        "issues": "https://github.com/felipedmoura/helpmedev/issues",
+        "source": "https://github.com/felipedmoura/helpmedev/tree/main/packages/laravel"
+    },
     "require": {
         "php": "^8.2",
         "illuminate/contracts": "^11.0|^12.0|^13.0",
@@ -36,7 +54,8 @@
     "config": {
         "allow-plugins": {
             "pestphp/pest-plugin": true
-        }
+        },
+        "sort-packages": true
     },
     "scripts": {
         "test": "pest"
