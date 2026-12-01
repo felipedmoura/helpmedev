@@ -70,6 +70,8 @@ async function start(): Promise<void> {
 
     post({ type: 'ready' });
   } catch (error) {
+    // Visible in the browser's console for whoever debugs a deployment; the page only shows a reason.
+    console.error('Smart search could not start:', error);
     post({ type: 'error', reason: error instanceof DownloadError ? error.reason : 'unsupported' });
   }
 }

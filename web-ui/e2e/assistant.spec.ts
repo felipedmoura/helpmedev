@@ -12,6 +12,9 @@ test('the assistant sends masked text to Anthropic only, with the person’s own
   const anthropic = 'https://api.anthropic.com';
   const foreign: string[] = [];
   const sent: { body: string; key: string | undefined }[] = [];
+  // SDK 1.x sends API keys as `Authorization: Bearer`; older releases used `x-api-key`.
+  const keyOf = (headers: Partial<Record<string, string>>): string | undefined =>
+    headers['authorization']?.replace(/^Bearer /u, '') ?? headers['x-api-key'];
   const violations: string[] = [];
   const cors = {
     'access-control-allow-origin': '*',
@@ -43,7 +46,7 @@ test('the assistant sends masked text to Anthropic only, with the person’s own
       return;
     }
 
-    sent.push({ body: request.postData() ?? '', key: request.headers()['x-api-key'] });
+    sent.push({ body: request.postData() ?? '', key: keyOf(request.headers()) });
     await route.fulfill({
       status: 200,
       headers: { ...cors, 'content-type': 'application/json' },

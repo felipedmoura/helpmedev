@@ -35,6 +35,9 @@ test('smart search runs a model downloaded from this site only', async ({ page, 
   );
 
   await page.goto('/');
+  // Cache Storage and Web Crypto exist only in secure contexts: HTTPS or localhost. The Compose service name
+  // (http://web-ui:8080) is neither; run this spec against localhost or an HTTPS deployment.
+  test.skip(!(await page.evaluate(() => window.isSecureContext)), 'needs a secure context (HTTPS or localhost)');
   await expect(page.getByRole('checkbox', { name: /Smart search/u })).not.toBeChecked();
   expect(modelRequests).toEqual([]);
 
