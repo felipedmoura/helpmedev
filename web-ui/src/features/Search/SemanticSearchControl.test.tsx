@@ -175,3 +175,16 @@ describe('semantic results', () => {
     expect(engine.embed).not.toHaveBeenCalled();
   });
 });
+
+describe('insecure contexts', () => {
+  it('names the real reason when the page is not served over HTTPS', async () => {
+    localStorage.setItem('helpmedev.search.v1', '{"semantic":true}');
+    renderApp('/');
+
+    act(() => {
+      engine.set({ status: 'error', reason: 'insecure' });
+    });
+    expect(await screen.findByText(/needs a secure connection: open this site over HTTPS/u)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
+  });
+});

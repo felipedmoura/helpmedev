@@ -74,7 +74,7 @@ export function SemanticSearchControl() {
       {settings.semantic && state.status === 'error' && (
         <Alert tone="danger">
           <span>{t(`search.semantic.error_${state.reason}`)}</span>{' '}
-          {state.reason !== 'unsupported' && state.reason !== 'unavailable' && (
+          {state.reason !== 'unsupported' && state.reason !== 'unavailable' && state.reason !== 'insecure' && (
             <Button
               size="sm"
               variant="ghost"

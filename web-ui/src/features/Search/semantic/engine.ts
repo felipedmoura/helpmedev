@@ -4,7 +4,7 @@ export type SemanticState =
   | { status: 'off' }
   | { status: 'starting'; loaded: number; total: number }
   | { status: 'ready' }
-  | { status: 'error'; reason: 'unavailable' | 'network' | 'integrity' | 'unsupported' };
+  | { status: 'error'; reason: 'unavailable' | 'network' | 'integrity' | 'unsupported' | 'insecure' };
 
 const OFF: SemanticState = { status: 'off' };
 
@@ -41,6 +41,13 @@ export class SemanticEngine {
 
   /** Downloads (once) and loads the model. Calling it while it runs does nothing. */
   start(): void {
+    // Cache Storage and Web Crypto exist only in secure contexts (HTTPS or localhost): say so instead of "unsupported".
+    if (typeof window !== 'undefined' && !window.isSecureContext) {
+      this.set({ status: 'error', reason: 'insecure' });
+
+      return;
+    }
+
     if (this.worker || typeof Worker === 'undefined' || typeof caches === 'undefined') {
       if (!this.worker) {
         this.set({ status: 'error', reason: 'unsupported' });
