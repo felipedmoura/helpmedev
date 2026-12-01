@@ -1,11 +1,13 @@
 import { Fragment, useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 
 import { HistoryMenu } from '_features/Tools/Kit/HistoryMenu';
+import { SendTo } from '_features/Tools/Kit/SendTo';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { useInitialInput } from '_hooks/app/useInitialInput';
 import { ToolPane, ToolPanes } from '_layout/tool';
-import { Alert, Button, TextArea } from '_ui';
+import { Alert, Button, CopyButton, TextArea } from '_ui';
 
+import { markdownToHtml } from './html';
 import { parseMarkdown, safeImage, type Block, type Inline } from './markdown';
 
 const SAMPLE = `# Markdown preview
@@ -51,6 +53,7 @@ export default function MarkdownPreview() {
   const deferred = useDeferredValue(input);
   const truncated = deferred.length > MAX_LENGTH;
   const blocks = useMemo(() => parseMarkdown(deferred.slice(0, MAX_LENGTH)), [deferred]);
+  const html = useMemo(() => markdownToHtml(deferred.slice(0, MAX_LENGTH)), [deferred]);
 
   return (
     <div className="flex flex-col gap-5">
@@ -87,7 +90,15 @@ export default function MarkdownPreview() {
           />
         </ToolPane>
 
-        <ToolPane title={t('preview')}>
+        <ToolPane
+          title={t('preview')}
+          actions={
+            <>
+              <SendTo text={html} />
+              <CopyButton value={html} aria-label={t('copyHtml')} title={t('copyHtml')} />
+            </>
+          }
+        >
           <article
             aria-label={t('preview')}
             className="bg-paper-raised flex min-h-96 flex-col gap-3 rounded-md p-4 text-sm leading-relaxed break-words"

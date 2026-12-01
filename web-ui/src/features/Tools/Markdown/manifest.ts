@@ -20,6 +20,7 @@ export const markdownPreview = defineKitTool({
   extra: fourLocales(
     {
       preview: 'Preview',
+      copyHtml: 'Copy HTML',
       empty: 'Nothing to preview yet.',
       safe: 'Nothing you paste is ever executed: raw HTML is shown as text, only http, https and mailto links are kept, and remote images are not loaded.',
       imageBlocked: 'Image not loaded: {{alt}}',
@@ -29,6 +30,7 @@ export const markdownPreview = defineKitTool({
     },
     {
       preview: 'Prévia',
+      copyHtml: 'Copiar HTML',
       empty: 'Nada para mostrar ainda.',
       safe: 'Nada do que você cola é executado: HTML cru aparece como texto, só links http, https e mailto são mantidos e imagens remotas não são carregadas.',
       imageBlocked: 'Imagem não carregada: {{alt}}',
@@ -38,6 +40,7 @@ export const markdownPreview = defineKitTool({
     },
     {
       preview: 'Vista previa',
+      copyHtml: 'Copiar HTML',
       empty: 'Aún no hay nada que mostrar.',
       safe: 'Nada de lo que pegas se ejecuta: el HTML crudo se muestra como texto, solo se conservan los enlaces http, https y mailto, y las imágenes remotas no se cargan.',
       imageBlocked: 'Imagen no cargada: {{alt}}',
@@ -47,6 +50,7 @@ export const markdownPreview = defineKitTool({
     },
     {
       preview: 'Aperçu',
+      copyHtml: 'Copier le HTML',
       empty: 'Rien à afficher pour l’instant.',
       safe: 'Rien de ce que vous collez n’est exécuté : le HTML brut s’affiche comme du texte, seuls les liens http, https et mailto sont conservés et les images distantes ne sont pas chargées.',
       imageBlocked: 'Image non chargée : {{alt}}',

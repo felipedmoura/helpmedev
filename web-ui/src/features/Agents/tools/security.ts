@@ -9,6 +9,7 @@ import {
   type HashAlgorithm,
 } from '_features/Tools/HashGenerator/hash';
 import { decodeJwt, tokenStatus } from '_features/Tools/JwtDecoder/jwt';
+import { verifyJwt, type VerifyFailure } from '_features/Tools/JwtDecoder/verify';
 import { cleanText, findSpecialChars, hiddenTagText } from '_features/Tools/Strings/invisible';
 
 import { AgentToolError, AgentToolGroup, defineAgentTool, type AgentTool } from '../contract';
@@ -35,7 +36,7 @@ const jwtTool = defineAgentTool<
   name: 'jwt_decode',
   title: 'Decode a JWT',
   description:
-    'Decodes the header and payload of a JWS compact token (a "Bearer " prefix is accepted) and reports exp/nbf/iat as ISO dates plus whether the token is valid, expired or not yet valid at a moment. The signature is NOT verified: never use this result to trust a token.',
+    'Decodes the header and payload of a JWS compact token (a "Bearer " prefix is accepted) and reports exp/nbf/iat as ISO dates plus whether the token is valid, expired or not yet valid at a moment. The signature is NOT verified by this tool: never use this result to trust a token. Use jwt_verify for that.',
   webToolId: 'jwt-decoder',
   inputSchema: input(
     {
@@ -49,7 +50,7 @@ const jwtTool = defineAgentTool<
     payload: anyOut('Decoded claims.'),
     status: { type: 'string', enum: ['valid', 'expired', 'notYetValid'], description: 'Time validity only.' },
     time_claims: anyOut('exp, nbf and iat as { claim, seconds, iso }.'),
-    signature_verified: { type: 'boolean', description: 'Always false: verification needs the issuer key.' },
+    signature_verified: { type: 'boolean', description: 'Always false: use jwt_verify with the issuer key.' },
   }),
   annotations: { ...pure, idempotentHint: false },
   examples: [{ summary: 'Inspect an access token', input: { token: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln' } }],
@@ -76,6 +77,70 @@ const jwtTool = defineAgentTool<
       time_claims: decoded.timeClaims.map((claim) => ({ ...claim, iso: new Date(claim.seconds * 1000).toISOString() })),
       signature_verified: false,
     };
+  },
+});
+
+const verifyHints: Record<VerifyFailure, [string, string]> = {
+  format: ['Not a JWT: expected three dot-separated parts.', 'Pass the compact token itself.'],
+  none: [
+    'The token is unsigned (alg none): there is nothing to verify.',
+    'Treat it as forged unless an unsigned token is expected.',
+  ],
+  unsupported: ['The token algorithm is not supported.', 'Supported: HS, RS, PS and ES with 256, 384 or 512 bits.'],
+  noKey: ['No key was given.', 'Pass the shared secret, a PEM public key, a JWK or a JWK Set.'],
+  key: [
+    'The key could not be read or does not fit the algorithm.',
+    'For RS, PS and ES use a PEM public key ("BEGIN PUBLIC KEY") or a JWK; for HS use the secret text.',
+  ],
+  keyMismatch: [
+    'The key type does not fit the token algorithm.',
+    'A public key is never accepted as an HMAC secret (algorithm confusion).',
+  ],
+  kid: ['No key in the JWK Set matches the token kid.', 'Fetch the issuer JWKS again or pass the single matching JWK.'],
+  unavailable: ['Web Crypto is not available here.', 'Run it in Node 20+ or a secure browser context.'],
+};
+
+const jwtVerifyTool = defineAgentTool<
+  { token: string; key: string },
+  { valid: boolean; algorithm: string; checked: 'signature' }
+>({
+  ...local,
+  name: 'jwt_verify',
+  title: 'Verify a JWT signature',
+  description:
+    'Verifies the signature of a JWS compact token (HS256/384/512 with a shared secret; RS, PS and ES 256/384/512 with a PEM public key, a JWK or a JWK Set chosen by kid). Reports only whether the signature is valid; it does not check exp, nbf, issuer or audience (use jwt_decode for the time claims). The algorithm comes from the token but must fit the key type. Only pass public keys or test secrets: anything given to an agent is visible to its model provider.',
+  webToolId: 'jwt-decoder',
+  inputSchema: input(
+    {
+      token: text('The JWT (header.payload.signature).', { maxLength: 100_000 }),
+      key: text('Shared secret (HS*), PEM public key ("BEGIN PUBLIC KEY"), JWK or JWK Set (JSON).', {
+        maxLength: 20_000,
+      }),
+    },
+    ['token', 'key'],
+  ),
+  outputSchema: output({
+    valid: { type: 'boolean', description: 'The signature matches the token and the key.' },
+    algorithm: stringOut('The alg of the token header.'),
+    checked: { type: 'string', enum: ['signature'], description: 'Only the signature was checked, not the claims.' },
+  }),
+  annotations: pure,
+  examples: [
+    {
+      summary: 'Check an HS256 token against a test secret',
+      input: { token: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln', key: 'test-secret' },
+    },
+  ],
+  run: async ({ token, key }) => {
+    const result = await verifyJwt(token, key);
+
+    if (!result.ok) {
+      const [message, hint] = verifyHints[result.reason];
+
+      throw new AgentToolError(message, hint);
+    }
+
+    return { valid: result.valid, algorithm: result.alg, checked: 'signature' };
   },
 });
 
@@ -285,6 +350,7 @@ const invisibleTool = defineAgentTool<
 
 export const securityTools: readonly AgentTool[] = [
   jwtTool,
+  jwtVerifyTool,
   hashTool,
   redactTool,
   cspTool,

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // helpmedev: command line access to the same logic as the web tools. No dependencies beyond the package itself.
+import { readFileSync } from 'node:fs';
+
 import * as core from '../dist/index.js';
 
 const HELP = `helpmedev <command> [arguments] [--json] [--count N]
@@ -11,14 +13,15 @@ Dates           holidays <year>   |   business-days <from> <to>   |   add-busine
 Developer       cron <expression>   |   cidr <ip/prefix>   |   color <css color> [background]
                 base <number> <from-base> <to-base>   |   slug <text>   |   case <style> <text>
                 totp <base32 secret>   |   ulid|nanoid|ksuid   |   hash <algorithm> <text>
-                jwt <token>   |   curl <command> --to fetch|axios|python|php|go
+                jwt <token> [--key <secret|PEM|JWK> | --key-file <path>]   (verifies the signature with a key)
+                curl <command> --to fetch|axios|python|php|go   |   markdown <file or -> (safe HTML)
 Agents          mcp                      MCP server over stdio (local tools; for Claude Code, VS Code, Cursor…)
                 tools [--json]           list the agent tools   |   call <tool> '<json input>' (or - for stdin)
 
 Exit code 1 means the input is invalid (validate) or the command failed.`;
 
 const argv = process.argv.slice(2);
-const flags = { json: false, count: 1, to: 'fetch' };
+const flags = { json: false, count: 1, to: 'fetch', key: undefined };
 const args = [];
 
 for (let index = 0; index < argv.length; index += 1) {
@@ -30,6 +33,11 @@ for (let index = 0; index < argv.length; index += 1) {
     flags.count = Math.max(1, Math.min(1000, Number(argv[++index]) || 1));
   } else if (word === '--to') {
     flags.to = argv[++index] ?? 'fetch';
+  } else if (word === '--key') {
+    flags.key = argv[++index] ?? '';
+  } else if (word === '--key-file') {
+    // A file keeps the secret out of the shell history and the process list.
+    flags.key = readFileSync(argv[++index] ?? '', 'utf8').trim();
   } else if (word === '-h' || word === '--help') {
     args.unshift('help');
   } else {
@@ -225,9 +233,31 @@ if (!command || command === 'help') {
 
   out(core.encodeDigest(await core.computeHash(algorithm, new TextEncoder().encode(rest.slice(1).join(' '))), 'hex'));
 } else if (command === 'jwt') {
-  const decoded = core.decodeJwt(need(rest[0], 'jwt <token>'));
+  const token = need(rest[0], 'jwt <token> [--key <key> | --key-file <path>]');
+  const decoded = core.decodeJwt(token);
 
-  decoded.ok ? out({ header: decoded.header, payload: decoded.payload, status: core.tokenStatus(decoded.timeClaims) }) : fail(`Not a valid JWT (${decoded.reason}).`);
+  if (!decoded.ok) {
+    fail(`Not a valid JWT (${decoded.reason}).`);
+  }
+
+  const summary = { header: decoded.header, payload: decoded.payload, status: core.tokenStatus(decoded.timeClaims) };
+
+  if (flags.key === undefined) {
+    out(summary);
+  } else {
+    const verification = await core.verifyJwt(token, flags.key);
+
+    if (!verification.ok) {
+      fail(`Cannot verify the signature (${verification.reason}).`);
+    }
+
+    out({ ...summary, signature: verification.valid ? 'valid' : 'invalid' });
+    process.exitCode = verification.valid ? 0 : 1;
+  }
+} else if (command === 'markdown') {
+  const source = need(rest[0], 'markdown <file or ->');
+
+  out(core.markdownToHtml(source === '-' ? readFileSync(0, 'utf8') : readFileSync(source, 'utf8')));
 } else if (command === 'curl') {
   const parsed = core.parseCurl(rest.length === 1 ? rest[0] : ['curl', ...rest].join(' '));
 

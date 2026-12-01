@@ -1,12 +1,25 @@
 # HelpMeDev
 
-**Everything developers need. In one place.**
+**Developer tools that run in your browser, built for Brazil, usable by AI agents.**
 
-Free, open-source developer tools that run in your browser. No sign-up, no tracking.
+[![CI](https://github.com/felipedmoura/helpmedev/actions/workflows/ci.yml/badge.svg)](https://github.com/felipedmoura/helpmedev/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Live](https://img.shields.io/badge/live-helpmedev.com.br-2ea44f)](https://helpmedev.com.br)
 
-HelpMeDev gathers small utilities developers reach for every day — formatters, encoders, generators and
+**Try it: <https://helpmedev.com.br>**. No sign-up, no tracking, installable and offline-capable.
+
+HelpMeDev gathers 100+ small utilities developers reach for every day — formatters, encoders, generators, validators and
 network tools — behind one fast, accessible, multilingual interface (English, Português, Español, Français).
-Tools process your input **locally** whenever possible; the few that need a server say so explicitly.
+
+## Why this one
+
+- **Private by design, and provable.** Tools process your input locally. The few that need a server say so, and an
+  end-to-end test fails if a local tool makes any API or third-party request.
+- **Built for Brazil.** CPF, CNPJ (including the new alphanumeric format), Pix BR Code, boleto, NF-e/CT-e, CEP, RENAVAM,
+  CNH and more: generate, validate, decode. Hard to find done well elsewhere.
+- **Agent-ready.** The same tools are exposed over MCP and WebMCP with JSON Schemas:
+  `claude mcp add helpmedev -- npx -y @helpmedev/core mcp`.
+- **Use it anywhere.** Web, CLI (`npx @helpmedev/core`), TypeScript library and a plain-PHP Laravel package.
 
 ## Tools
 

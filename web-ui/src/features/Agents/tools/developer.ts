@@ -12,6 +12,7 @@ import { filterLogs, logLevels, parseLogs, topMessages, type LogLevel } from '_f
 import { cidr } from '_features/Tools/Developer/network';
 import { parseInBase, toBase } from '_features/Tools/Developer/numbers';
 import { analyze, type Dialect } from '_features/Tools/Developer/semver';
+import { markdownToHtml } from '_features/Tools/Markdown/html';
 import { generateUuids } from '_features/Tools/UuidGenerator/uuid';
 
 import { AgentToolError, AgentToolGroup, defineAgentTool, type AgentTool } from '../contract';
@@ -639,6 +640,20 @@ const timezoneTool = defineAgentTool<
   },
 });
 
+const markdownTool = defineAgentTool<{ markdown: string }, { html: string }>({
+  ...local,
+  name: 'markdown_to_html',
+  title: 'Render Markdown as safe HTML',
+  description:
+    'Converts Markdown (CommonMark plus tables, task lists, strikethrough and autolinks) to an HTML fragment that is safe to embed: raw HTML in the input is escaped as text, only http, https and mailto links are kept and images are limited to http(s) or embedded data. Use it before inserting user-written Markdown into a page.',
+  webToolId: 'markdown-preview',
+  inputSchema: input({ markdown: text('The Markdown source.', { maxLength: 200_000 }) }, ['markdown']),
+  outputSchema: output({ html: stringOut('The HTML fragment (no <html> or <body>).') }),
+  annotations: pure,
+  examples: [{ summary: 'Render a README snippet', input: { markdown: '# Title\n\n- [x] done\n- [ ] todo' } }],
+  run: ({ markdown }) => ({ html: markdownToHtml(markdown) }),
+});
+
 export const developerTools: readonly AgentTool[] = [
   cronTool,
   cidrTool,
@@ -652,4 +667,5 @@ export const developerTools: readonly AgentTool[] = [
   logsTool,
   laravelTool,
   timezoneTool,
+  markdownTool,
 ];

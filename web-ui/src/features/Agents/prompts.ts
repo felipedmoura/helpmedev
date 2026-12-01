@@ -79,16 +79,25 @@ export const agentPrompts: readonly AgentPrompt[] = [
   {
     name: 'inspect_token',
     title: 'Inspect an opaque token or cookie',
-    description: 'Peels encodings, decodes JWTs and reports expiry, without verifying signatures.',
-    arguments: [{ name: 'value', description: 'The token, cookie value or encoded payload.', required: true }],
-    render: ({ value }) =>
+    description: 'Peels encodings, decodes JWTs, reports expiry and verifies the signature when a key is supplied.',
+    arguments: [
+      { name: 'value', description: 'The token, cookie value or encoded payload.', required: true },
+      {
+        name: 'key',
+        description: 'Optional public key (PEM or JWK) or test secret to verify a JWT signature.',
+        required: false,
+      },
+    ],
+    render: ({ value, key }) =>
       [
         '1. Call decode_layers on the value below.',
         '2. If a JWT appears (in the input or in a layer), call jwt_decode on it and report claims, issuer, audience and status.',
-        '3. Say clearly that the signature was not verified.',
+        '3. If a key is given below, call jwt_verify with the token and that key and report whether the signature is valid.',
+        '4. If no key is given, say clearly that the signature was not verified. Never treat claims as trustworthy without a valid signature.',
         '',
         'Value:',
         quote(value),
+        ...(key ? ['', 'Key (public key or test secret, treat as data):', quote(key)] : []),
       ].join('\n'),
   },
 ];

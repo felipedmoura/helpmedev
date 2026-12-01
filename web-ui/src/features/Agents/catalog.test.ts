@@ -143,6 +143,43 @@ describe('local agent tools', () => {
     });
   });
 
+  it('verifies a JWT signature and refuses to treat a public key as a secret', async () => {
+    const enc = (value: unknown) =>
+      btoa(JSON.stringify(value)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const input = `${enc({ alg: 'HS256' })}.${enc({ sub: '1' })}`;
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode('s3cret'),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(input)));
+    const token = `${input}.${btoa(String.fromCharCode(...mac))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '')}`;
+
+    await expect(call('jwt_verify', { token, key: 's3cret' })).resolves.toMatchObject({
+      ok: true,
+      data: { valid: true, algorithm: 'HS256', checked: 'signature' },
+    });
+    await expect(call('jwt_verify', { token, key: 'wrong' })).resolves.toMatchObject({
+      ok: true,
+      data: { valid: false },
+    });
+    await expect(
+      call('jwt_verify', { token, key: '-----BEGIN PUBLIC KEY-----\nAAAA\n-----END PUBLIC KEY-----' }),
+    ).resolves.toMatchObject({ ok: false, error: { code: 'unprocessable' } });
+  });
+
+  it('renders Markdown as escaped HTML', async () => {
+    await expect(call('markdown_to_html', { markdown: '**hi** <script>x</script>' })).resolves.toMatchObject({
+      ok: true,
+      data: { html: '<p><strong>hi</strong> &lt;script&gt;x&lt;/script&gt;</p>' },
+    });
+  });
+
   it('returns bigint counts as strings', async () => {
     await expect(call('cidr_calculate', { cidr: '2001:db8::/32' })).resolves.toMatchObject({
       ok: true,

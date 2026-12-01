@@ -21,8 +21,8 @@ cidr('192.168.10.37/22')?.network; // '192.168.8.0'
 
 Brazilian documents (CPF, CNPJ incl. alphanumeric, PIS, CNH, RENAVAM, CEP, voter ID, CNS, masks), Pix BR Code, boleto,
 NF-e access keys, holidays and business days, cron, CIDR, colors and WCAG contrast, number bases, data sizes,
-ULID/NanoID/KSUID, TOTP, JWT decoding, hashes, JSON/YAML/CSV converters, JSON to types, escaping, identifiers, SQL
-formatting, diff, cURL conversion, CSP and SPF/DKIM/DMARC analysis, semver ranges (npm/Composer), `docker run` ⇄ Compose,
+ULID/NanoID/KSUID, TOTP, JWT decoding and signature verification (HS/RS/PS/ES), hashes, JSON/YAML/CSV converters, JSON to types, escaping, identifiers, SQL
+formatting, diff, safe Markdown to HTML, cURL conversion, CSP and SPF/DKIM/DMARC analysis, semver ranges (npm/Composer), `docker run` ⇄ Compose,
 time zones, sensitive-data redaction, layered decoding, invisible characters, PostgreSQL EXPLAIN, HAR and log parsing,
 and the Laravel generators (CREATE TABLE or JSON → migration, model, FormRequest, Resource, Factory). Not included on
 purpose: anything that needs a DOM (XML formatting, NF-e XML, QR), a validator with dependencies (JSON Schema) or the
@@ -39,6 +39,8 @@ helpmedev holidays 2026
 helpmedev business-days 2026-04-27 2026-05-01
 helpmedev cron "0 9 * * 1-5" --count 3
 helpmedev cidr 10.0.0.0/22 --json
+helpmedev jwt "$TOKEN" --key-file ./public.pem   # verifies the signature; exit code 1 when invalid
+helpmedev markdown README.md > readme.html   # raw HTML is escaped, unsafe links dropped
 helpmedev curl "curl -X POST https://api.dev -d a=1" --to python
 helpmedev --help
 ```

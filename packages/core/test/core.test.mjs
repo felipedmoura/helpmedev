@@ -181,3 +181,28 @@ test('MCP over stdio speaks both protocol eras', () => {
   assert.equal(session.responses.length, 11);
   assert.equal(session.byId.get(null).error.code, -32700);
 });
+
+test('verifies JWT signatures from the API and the CLI', async () => {
+  const b64url = (bytes) => Buffer.from(bytes).toString('base64url');
+  const enc = (value) => b64url(JSON.stringify(value));
+  const input = `${enc({ alg: 'HS256' })}.${enc({ sub: '1' })}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('s3cret'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const token = `${input}.${b64url(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(input)))}`;
+
+  assert.deepEqual(await core.verifyJwt(token, 's3cret'), { ok: true, valid: true, alg: 'HS256' });
+  assert.equal((await core.verifyJwt(token, 'nope')).valid, false);
+
+  const good = run('jwt', token, '--key', 's3cret');
+  assert.equal(good.status, 0);
+  assert.match(good.stdout, /"signature": "valid"/);
+
+  const bad = run('jwt', token, '--key', 'wrong');
+  assert.equal(bad.status, 1);
+  assert.match(bad.stdout, /"signature": "invalid"/);
+});
+
+test('renders Markdown as safe HTML', () => {
+  assert.equal(core.markdownToHtml('**a** <b>x</b> [y](javascript:alert(1))'), '<p><strong>a</strong> &lt;b&gt;x&lt;/b&gt; y</p>');
+  assert.ok(core.agentTools.some((tool) => tool.name === 'jwt_verify'));
+  assert.ok(core.agentTools.some((tool) => tool.name === 'markdown_to_html'));
+});

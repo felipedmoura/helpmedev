@@ -65,6 +65,8 @@ export { fromZonedTime, isDaylightSaving, offsetMinutes, viewIn } from '../../..
 
 // Tokens, hashes, JSON
 export { decodeJwt, tokenStatus } from '../../../web-ui/src/features/Tools/JwtDecoder/jwt';
+export { verifyJwt, SUPPORTED_ALGORITHMS as jwtAlgorithms, type VerifyFailure, type VerifyResult } from '../../../web-ui/src/features/Tools/JwtDecoder/verify';
+export { markdownToHtml } from '../../../web-ui/src/features/Tools/Markdown/html';
 export { computeHash, encodeDigest, hashAlgorithms } from '../../../web-ui/src/features/Tools/HashGenerator/hash';
 export { formatJson, locateError } from '../../../web-ui/src/features/Tools/JsonFormatter/format';
 

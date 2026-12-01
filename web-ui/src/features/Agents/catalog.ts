@@ -55,7 +55,7 @@ The same tools exist as web pages for people, as WebMCP tools in the browser and
   email_auth_analyze for spf, dmarc and dkim.
 - Site security review: web_inspect → csp_analyze on the content-security-policy header of the last hop.
 - Share a log safely: redact_sensitive_data → logs_analyze (or the reverse when the log is already private).
-- Opaque token or cookie: decode_layers → jwt_decode when a JWT appears.
+- Opaque token or cookie: decode_layers → jwt_decode when a JWT appears → jwt_verify when a public key is available.
 - Slow or broken page load: har_analyze (status errors, then the slowest) → http_status_lookup for unfamiliar
   codes; use sanitize true before sharing the capture.
 - Supplier check: br_document_validate (kind cnpj) → cnpj_lookup only if valid.
