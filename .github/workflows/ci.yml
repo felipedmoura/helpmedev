@@ -35,7 +35,7 @@ jobs:
       DB_USERNAME: helpmedev
       DB_PASSWORD: ci-only-password
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.5"
@@ -68,7 +68,7 @@ jobs:
       run:
         working-directory: packages/laravel
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -87,7 +87,7 @@ jobs:
       run:
         working-directory: web-ui
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -114,7 +114,7 @@ jobs:
       run:
         working-directory: packages/core
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -132,7 +132,7 @@ jobs:
     name: "@helpmedev/evals (tool-calling benchmark harness)"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -161,7 +161,7 @@ jobs:
     name: "@helpmedev/search-eval (tool search benchmark)"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -190,7 +190,7 @@ jobs:
       run:
         working-directory: services/netkit
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v6
         with:
           go-version-file: services/netkit/go.mod
@@ -211,7 +211,7 @@ jobs:
     env:
       COMPOSE: docker compose -f compose.yaml -f compose.prod.yaml
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Generate throwaway secrets
         run: ./scripts/generate-secrets.sh > .env
       - name: Build and start (production images)
@@ -235,7 +235,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/dependency-review-action@v4
         with:
           fail-on-severity: high
@@ -247,7 +247,7 @@ jobs:
     env:
       DEPLOY_DRAIN_SECONDS: "3"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Generate throwaway secrets
         run: ./scripts/generate-secrets.sh > .env
       - name: First deploy (blue)
