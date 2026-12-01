@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Circle, Loader2, ShieldCheck, Sparkles } from 'lucide-react';
+import { Check, ChevronRight, Circle, Loader2, ShieldCheck, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { semanticSearchAvailable } from '_config';
@@ -9,7 +9,7 @@ import { cx } from '_utils/cx';
 
 import { semanticEngine } from './semantic/engine';
 import { removeModel } from './semantic/download';
-import { downloadMegabytes, downloadSteps, type DownloadStep } from './semantic/model';
+import { downloadMegabytes, downloadSteps, semanticModel, type DownloadStep } from './semantic/model';
 import { useSemanticState } from './semantic/useSemanticEngine';
 
 /** Opt-in for semantic search: what it does, what it costs, its progress, and how to take it back. */
@@ -75,6 +75,20 @@ export function SemanticSearchControl() {
             </Button>
           )}
         </Alert>
+      )}
+
+      {state.status === 'ready' && (
+        <details className="group">
+          <summary className="text-ink-muted hover:text-ink flex w-fit cursor-pointer list-none items-center gap-1.5 text-xs font-medium select-none [&::-webkit-details-marker]:hidden">
+            <ChevronRight aria-hidden className="size-3.5 transition-transform group-open:rotate-90" />
+            {t('search.semantic.details', { size: megabytes })}
+          </summary>
+          <ol className="mt-3 flex flex-col gap-2">
+            {downloadSteps().map((step) => (
+              <StepRow key={step.id} step={step} loaded={semanticModel.totalBytes} />
+            ))}
+          </ol>
+        </details>
       )}
 
       {state.status === 'ready' && (
@@ -190,6 +204,7 @@ function StepRow({ step, loaded }: { step: DownloadStep; loaded: number }) {
           </span>
         </div>
         <span className="text-ink-muted text-xs">{t(`search.semantic.steps.${step.id}.description`)}</span>
+        <span className="text-ink-subtle font-mono text-[11px] break-all">{step.files.join(' · ')}</span>
         {active && (
           <div className="bg-line/60 h-1 w-full overflow-hidden rounded-full">
             <div

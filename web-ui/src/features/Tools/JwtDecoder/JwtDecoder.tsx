@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { decodeJwt, tokenStatus, type ClaimStatus } from '_features/Tools/JwtDecoder/jwt';
+import { verifyJwt, type VerifyResult } from '_features/Tools/JwtDecoder/verify';
 import { useInitialInput } from '_hooks/app/useInitialInput';
 import { useToolTranslation } from '_features/Tools/tool-context';
 import { ToolPane, ToolPanes } from '_layout/tool';
@@ -18,6 +19,30 @@ export default function JwtDecoder() {
   const initial = useInitialInput();
   const [token, setToken] = useState(initial ?? SAMPLE);
   const result = useMemo(() => (token.trim() ? decodeJwt(token) : null), [token]);
+  const [key, setKey] = useState('');
+  const [outcome, setOutcome] = useState<{ token: string; key: string; result: VerifyResult } | null>(null);
+  const decoded = result?.ok === true;
+  // Only an outcome for the current token and key is shown, so editing either never shows a stale verdict.
+  const verification = outcome?.token === token && outcome.key === key && key.trim() ? outcome.result : null;
+
+  // The key never leaves the browser and is not kept anywhere: it only lives in this component's state.
+  useEffect(() => {
+    if (!decoded || !key.trim()) {
+      return;
+    }
+
+    let current = true;
+
+    void verifyJwt(token, key).then((verdict) => {
+      if (current) {
+        setOutcome({ token, key, result: verdict });
+      }
+    });
+
+    return () => {
+      current = false;
+    };
+  }, [decoded, token, key]);
 
   const dateFormat = useMemo(
     () => new Intl.DateTimeFormat(i18n.resolvedLanguage, { dateStyle: 'medium', timeStyle: 'long' }),
@@ -85,6 +110,35 @@ export default function JwtDecoder() {
               <TextArea aria-label={t('payload')} value={payload} readOnly className="min-h-40" />
             </ToolPane>
           </ToolPanes>
+
+          <ToolPane
+            title={t('verify.title')}
+            actions={
+              verification?.ok ? (
+                <Badge tone={verification.valid ? 'ok' : 'danger'}>
+                  {t(verification.valid ? 'verify.valid' : 'verify.invalid')}
+                </Badge>
+              ) : undefined
+            }
+          >
+            <TextArea
+              aria-label={t('verify.key')}
+              value={key}
+              placeholder={t('verify.placeholder')}
+              spellCheck={false}
+              autoComplete="off"
+              onChange={(e) => {
+                setKey(e.target.value);
+              }}
+              className="min-h-24 break-all"
+            />
+            <p className="text-ink-muted text-xs">{t('verify.hint')}</p>
+            {verification && !verification.ok && (
+              <p role="alert" className="text-danger font-mono text-xs font-medium">
+                {t(`verify.failure.${verification.reason}`)}
+              </p>
+            )}
+          </ToolPane>
 
           {result.timeClaims.length > 0 && (
             <section aria-label={t('timeClaims')} className="flex flex-col gap-2">

@@ -1,9 +1,9 @@
 {
   "name": "JWT Decoder",
-  "description": "Decode a JSON Web Token's header and payload, and check its expiry. The signature is not verified.",
+  "description": "Decode a JSON Web Token's header and payload, check its expiry and verify its signature (HS, RS, PS and ES) with a key you paste.",
   "token": "Token",
   "placeholder": "Paste a JWT (header.payload.signature)…",
-  "notVerified": "Decoding happens in your browser. The signature is not verified: never trust a token's contents without validating it on the server.",
+  "notVerified": "Everything happens in your browser. A token's contents are only trustworthy after its signature is verified, and your server must still validate it.",
   "header": "Header",
   "payload": "Payload",
   "timeClaims": "Time claims",
@@ -22,5 +22,23 @@
     "format": "A JWT has three dot-separated parts.",
     "header": "The header is not valid Base64URL-encoded JSON.",
     "payload": "The payload is not valid Base64URL-encoded JSON."
+  },
+  "verify": {
+    "title": "Verify signature",
+    "key": "Key or secret",
+    "placeholder": "Shared secret (HS256…), PEM public key (BEGIN PUBLIC KEY), JWK or JWK Set",
+    "hint": "HS256/384/512, RS256/384/512, PS256/384/512 and ES256/384/512. The key is used only in this page and is never sent or stored.",
+    "valid": "Signature valid",
+    "invalid": "Signature invalid",
+    "failure": {
+      "format": "This is not a valid JWT.",
+      "none": "The token is unsigned (alg none): there is nothing to verify.",
+      "unsupported": "This algorithm is not supported here.",
+      "noKey": "Paste a key to verify.",
+      "key": "The key could not be read or does not fit this algorithm. For RS, PS and ES use a PEM public key (BEGIN PUBLIC KEY) or a JWK.",
+      "keyMismatch": "The key type does not fit the token's algorithm. A public key is never used as an HMAC secret.",
+      "kid": "No key in the JWK Set matches the token's kid.",
+      "unavailable": "Signature verification needs a secure connection (HTTPS or localhost)."
+    }
   }
 }

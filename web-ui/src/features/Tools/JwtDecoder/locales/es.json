@@ -1,9 +1,9 @@
 {
   "name": "Decodificador de JWT",
-  "description": "Decodifica la cabecera y el payload de un JSON Web Token y comprueba su expiración. La firma no se verifica.",
+  "description": "Decodifica la cabecera y el payload de un JSON Web Token, comprueba su expiración y verifica su firma (HS, RS, PS y ES) con una clave que pegas.",
   "token": "Token",
   "placeholder": "Pega un JWT (cabecera.payload.firma)…",
-  "notVerified": "La decodificación ocurre en tu navegador. La firma no se verifica: nunca confíes en el contenido de un token sin validarlo en el servidor.",
+  "notVerified": "Todo ocurre en tu navegador. El contenido de un token solo es fiable tras verificar su firma, y tu servidor debe seguir validándolo.",
   "header": "Cabecera",
   "payload": "Payload",
   "timeClaims": "Claims de tiempo",
@@ -22,5 +22,23 @@
     "format": "Un JWT tiene tres partes separadas por puntos.",
     "header": "La cabecera no es un JSON válido en Base64URL.",
     "payload": "El payload no es un JSON válido en Base64URL."
+  },
+  "verify": {
+    "title": "Verificar firma",
+    "key": "Clave o secreto",
+    "placeholder": "Secreto compartido (HS256…), clave pública PEM (BEGIN PUBLIC KEY), JWK o JWK Set",
+    "hint": "HS256/384/512, RS256/384/512, PS256/384/512 y ES256/384/512. La clave se usa solo en esta página y nunca se envía ni se guarda.",
+    "valid": "Firma válida",
+    "invalid": "Firma no válida",
+    "failure": {
+      "format": "Esto no es un JWT válido.",
+      "none": "El token no está firmado (alg none): no hay nada que verificar.",
+      "unsupported": "Este algoritmo no se admite aquí.",
+      "noKey": "Pega una clave para verificar.",
+      "key": "No se pudo leer la clave o no sirve para este algoritmo. Para RS, PS y ES usa una clave pública PEM (BEGIN PUBLIC KEY) o un JWK.",
+      "keyMismatch": "El tipo de clave no encaja con el algoritmo del token. Una clave pública nunca se usa como secreto HMAC.",
+      "kid": "Ninguna clave del JWK Set coincide con el kid del token.",
+      "unavailable": "La verificación de la firma requiere una conexión segura (HTTPS o localhost)."
+    }
   }
 }

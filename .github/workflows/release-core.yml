@@ -1,0 +1,35 @@
+name: Release @helpmedev/core
+
+# Publishes the package to npm when a tag such as core-v0.1.0 is pushed. The tag must match the version in
+# packages/core/package.json. Needs the repository secret NPM_TOKEN (an npm automation token).
+# Steps: docs/guides/releasing-core.md
+
+on:
+  push:
+    tags: ["core-v*"]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    name: Test and publish
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/core
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: The tag matches the package version
+        run: test "core-v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

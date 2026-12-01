@@ -13,6 +13,7 @@ import { webInspect } from '_features/Tools/WebInspect/manifest';
 import { hashGenerator } from '_features/Tools/HashGenerator/manifest';
 import { jsonFormatter } from '_features/Tools/JsonFormatter/manifest';
 import { jwtDecoder } from '_features/Tools/JwtDecoder/manifest';
+import { markdownPreview } from '_features/Tools/Markdown/manifest';
 import { regexTester } from '_features/Tools/RegexTester/manifest';
 import { timestampConverter } from '_features/Tools/TimestampConverter/manifest';
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
@@ -39,6 +40,7 @@ export const tools: readonly ToolManifest[] = [
   timestampConverter,
   regexTester,
   jwtDecoder,
+  markdownPreview,
   hashGenerator,
   ...developerTools,
   ...documentTools,

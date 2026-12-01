@@ -242,10 +242,37 @@
     "fr": "Décodeur JWT"
    },
    "description": {
-    "en": "Decode a JSON Web Token's header and payload, and check its expiry. The signature is not verified.",
-    "pt": "Decodifique o cabeçalho e o payload de um JSON Web Token e verifique a expiração. A assinatura não é validada.",
-    "es": "Decodifica la cabecera y el payload de un JSON Web Token y comprueba su expiración. La firma no se verifica.",
-    "fr": "Décodez l’en-tête et la charge utile d’un JSON Web Token et vérifiez son expiration. La signature n’est pas vérifiée."
+    "en": "Decode a JSON Web Token's header and payload, check its expiry and verify its signature (HS, RS, PS and ES) with a key you paste.",
+    "pt": "Decodifique o cabeçalho e o payload de um JSON Web Token, verifique a expiração e valide a assinatura (HS, RS, PS e ES) com uma chave que você cola.",
+    "es": "Decodifica la cabecera y el payload de un JSON Web Token, comprueba su expiración y verifica su firma (HS, RS, PS y ES) con una clave que pegas.",
+    "fr": "Décodez l’en-tête et la charge utile d’un JSON Web Token, vérifiez son expiration et sa signature (HS, RS, PS et ES) avec une clé que vous collez."
+   }
+  },
+  {
+   "id": "markdown-preview",
+   "category": "formatters",
+   "tags": [
+    "markdown",
+    "md",
+    "preview",
+    "readme",
+    "commonmark",
+    "gfm",
+    "render",
+    "table",
+    "checklist"
+   ],
+   "name": {
+    "en": "Markdown Preview",
+    "pt": "Prévia de Markdown",
+    "es": "Vista previa de Markdown",
+    "fr": "Aperçu Markdown"
+   },
+   "description": {
+    "en": "Write Markdown and see it rendered live. Headings, lists, tables, code and links, with a renderer that never runs pasted HTML or scripts.",
+    "pt": "Escreva Markdown e veja o resultado ao vivo. Títulos, listas, tabelas, código e links, com um renderizador que nunca executa HTML ou scripts colados.",
+    "es": "Escribe Markdown y míralo renderizado en vivo. Títulos, listas, tablas, código y enlaces, con un renderizador que nunca ejecuta HTML ni scripts pegados.",
+    "fr": "Écrivez du Markdown et voyez le rendu en direct. Titres, listes, tableaux, code et liens, avec un moteur qui n’exécute jamais le HTML ni les scripts collés."
    }
   },
   {

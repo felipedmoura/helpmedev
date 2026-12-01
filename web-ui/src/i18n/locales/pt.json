@@ -65,7 +65,8 @@
           "name": "Motor WebAssembly",
           "description": "onnxruntime-web: roda o modelo dentro do navegador, sem servidor."
         }
-      }
+      },
+      "details": "O que foi baixado ({{size}} MB)"
     }
   },
   "home": {

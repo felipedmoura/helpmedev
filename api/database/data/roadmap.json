@@ -136,7 +136,7 @@
   },
   {
     "slug": "publish-core",
-    "status": "planned",
+    "status": "in_progress",
     "title": {
       "en": "Publish @helpmedev/core on npm",
       "pt": "Publicar @helpmedev/core no npm",
@@ -153,11 +153,11 @@
       "developer"
     ],
     "issue_url": null,
-    "position": 0
+    "position": 1
   },
   {
     "slug": "jwt-verify",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "Verify JWT signatures locally",
       "pt": "Verificar assinaturas de JWT localmente",
@@ -174,11 +174,12 @@
       "security"
     ],
     "issue_url": null,
-    "position": 1
+    "position": 0,
+    "shipped_on": "2026-12-01"
   },
   {
     "slug": "markdown-preview",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "Markdown preview with a safe renderer",
       "pt": "Pré-visualização de Markdown com renderizador seguro",
@@ -195,11 +196,12 @@
       "text"
     ],
     "issue_url": null,
-    "position": 2
+    "position": 0,
+    "shipped_on": "2026-12-01"
   },
   {
     "slug": "pwa-icons",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "PNG icons for installing the app",
       "pt": "Ícones PNG para instalar o app",
@@ -216,11 +218,12 @@
       "platform"
     ],
     "issue_url": null,
-    "position": 3
+    "position": 0,
+    "shipped_on": "2026-12-01"
   },
   {
     "slug": "history-more-tools",
-    "status": "planned",
+    "status": "done",
     "title": {
       "en": "Input history for Regex, SQL and Diff",
       "pt": "Histórico de entradas para Regex, SQL e Diff",
@@ -237,7 +240,8 @@
       "privacy"
     ],
     "issue_url": null,
-    "position": 4
+    "position": 0,
+    "shipped_on": "2026-12-01"
   },
   {
     "slug": "x509-parser",

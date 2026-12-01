@@ -117,3 +117,24 @@ export function previewOf(text: string, max = 80): string {
 
   return line.length > max ? `${line.slice(0, max - 1)}…` : line;
 }
+
+/**
+ * Tools whose input is several fields (a pattern and a text, two texts…) store them as one entry. The entry is a JSON
+ * array of strings, so the storage format, limits and validation stay the same as for single-field tools.
+ */
+export function packFields(fields: readonly string[]): string {
+  return fields.every((field) => field.trim() === '') ? '' : JSON.stringify(fields);
+}
+
+/** The fields of an entry written by `packFields`, or `null` when it is something else (or has another shape). */
+export function unpackFields(entry: string, count: number): string[] | null {
+  try {
+    const value: unknown = JSON.parse(entry);
+
+    return Array.isArray(value) && value.length === count && value.every((field) => typeof field === 'string')
+      ? value
+      : null;
+  } catch {
+    return null;
+  }
+}

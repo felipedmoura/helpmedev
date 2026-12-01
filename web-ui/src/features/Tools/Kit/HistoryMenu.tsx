@@ -15,7 +15,16 @@ const SETTLE_MS = 1500;
  * "History" button for a tool's input pane (ADR 0019). Off until the user opts in; entries live only in this browser.
  * Renders nothing for tools whose input is a credential.
  */
-export function HistoryMenu({ value, onRestore }: { value: string; onRestore: (text: string) => void }) {
+export function HistoryMenu({
+  value,
+  onRestore,
+  preview = previewOf,
+}: {
+  value: string;
+  onRestore: (text: string) => void;
+  /** How an entry is shown in the list; tools that pack several fields into one entry summarize them here. */
+  preview?: (text: string) => string;
+}) {
   const { t } = useTranslation();
   const toolId = use(ToolContext)?.id ?? '';
   const { enabled, entriesFor, setEnabled, record, clear } = useHistory();
@@ -87,7 +96,7 @@ export function HistoryMenu({ value, onRestore }: { value: string; onRestore: (t
                         }}
                         className="hover:bg-paper-sunken w-full cursor-pointer rounded-sm px-2 py-1.5 text-left font-mono text-xs break-all"
                       >
-                        {previewOf(entry.text)}
+                        {preview(entry.text)}
                       </button>
                     </li>
                   ))}

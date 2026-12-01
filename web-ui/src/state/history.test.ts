@@ -5,10 +5,12 @@ import {
   MAX_ENTRIES_PER_TOOL,
   MAX_ENTRY_LENGTH,
   MAX_TOOLS,
+  packFields,
   parseHistory,
   previewOf,
   recordEntry,
   setEnabled,
+  unpackFields,
   type HistoryState,
 } from './history';
 
@@ -97,5 +99,20 @@ describe('input history', () => {
     expect(previewOf('a\n  b\tc')).toBe('a b c');
     expect(previewOf('x'.repeat(100))).toHaveLength(80);
     expect(previewOf('x'.repeat(100)).endsWith('…')).toBe(true);
+  });
+});
+
+describe('packed fields', () => {
+  it('round-trips several fields and rejects other shapes', () => {
+    const packed = packFields(['a "quoted" pattern', 'gi', 'line\nbreak', '']);
+
+    expect(unpackFields(packed, 4)).toEqual(['a "quoted" pattern', 'gi', 'line\nbreak', '']);
+    expect(unpackFields(packed, 3)).toBeNull();
+    expect(unpackFields('plain text', 2)).toBeNull();
+    expect(unpackFields('[1,2]', 2)).toBeNull();
+  });
+
+  it('is empty when every field is blank, so nothing is recorded', () => {
+    expect(packFields(['', '  ', '\n'])).toBe('');
   });
 });

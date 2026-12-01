@@ -75,4 +75,48 @@ describe('input history', () => {
     await user.click(screen.getByRole('button', { name: 'Clear stored data' }));
     expect(localStorage.getItem(historyStorageKey)).toBeNull();
   });
+
+  it('saves and restores every field of the regex tester and the text diff', async () => {
+    localStorage.setItem(historyStorageKey, JSON.stringify({ enabled: true, tools: {} }));
+    const user = userEvent.setup();
+    renderApp('/tools/regex-tester');
+
+    const main = within(await screen.findByRole('main'));
+    fireEvent.change(await main.findByRole('textbox', { name: 'Test text' }), { target: { value: 'abc 123' } });
+    fireEvent.change(main.getByRole('textbox', { name: 'Pattern' }), { target: { value: '\\d+' } });
+    await waitFor(
+      () => {
+        expect(stored()?.tools['regex-tester']?.[0]?.text).toContain('abc 123');
+      },
+      { timeout: 4000 },
+    );
+
+    fireEvent.change(main.getByRole('textbox', { name: 'Test text' }), { target: { value: '' } });
+    await user.click(main.getByRole('button', { name: 'History' }));
+    await user.click(main.getByRole('button', { name: /abc 123/ }));
+    expect(main.getByRole<HTMLTextAreaElement>('textbox', { name: 'Test text' }).value).toBe('abc 123');
+  });
+
+  it('records a text diff as one entry and restores both sides', async () => {
+    localStorage.setItem(historyStorageKey, JSON.stringify({ enabled: true, tools: {} }));
+    const user = userEvent.setup();
+    renderApp('/tools/text-diff');
+
+    const main = within(await screen.findByRole('main'));
+    fireEvent.change(await main.findByRole('textbox', { name: 'Original' }), { target: { value: 'left side' } });
+    fireEvent.change(main.getByRole('textbox', { name: 'Changed' }), { target: { value: 'right side' } });
+    await waitFor(
+      () => {
+        expect(stored()?.tools['text-diff']?.[0]?.text).toBe(JSON.stringify(['left side', 'right side']));
+      },
+      { timeout: 4000 },
+    );
+
+    fireEvent.change(main.getByRole('textbox', { name: 'Original' }), { target: { value: '' } });
+    fireEvent.change(main.getByRole('textbox', { name: 'Changed' }), { target: { value: '' } });
+    await user.click(main.getByRole('button', { name: 'History' }));
+    await user.click(main.getByRole('button', { name: 'left side ⇄ right side' }));
+    expect(main.getByRole<HTMLTextAreaElement>('textbox', { name: 'Original' }).value).toBe('left side');
+    expect(main.getByRole<HTMLTextAreaElement>('textbox', { name: 'Changed' }).value).toBe('right side');
+  });
 });

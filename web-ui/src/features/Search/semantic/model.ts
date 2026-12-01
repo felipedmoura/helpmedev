@@ -44,6 +44,8 @@ export type DownloadStepId = 'model' | 'tokenizer' | 'runtime';
 export interface DownloadStep {
   id: DownloadStepId;
   size: number;
+  /** Names of the files in this step. */
+  files: string[];
   /** Bytes downloaded before this step starts (files are fetched one after another, in this order). */
   offset: number;
 }
@@ -61,8 +63,9 @@ export function downloadSteps(): DownloadStep[] {
 
     if (last?.id === id) {
       last.size += file.size;
+      last.files.push(file.path);
     } else {
-      steps.push({ id, size: file.size, offset });
+      steps.push({ id, size: file.size, files: [file.path], offset });
     }
 
     offset += file.size;

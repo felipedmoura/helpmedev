@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 
+import { HistoryMenu } from '_features/Tools/Kit/HistoryMenu';
 import { ExplainButton } from '_features/Assistant/ExplainButton';
 import { regexFlags, segmentText, type RegexFlag } from '_features/Tools/RegexTester/regex';
 import { REGEX_TIMEOUT_MS, useRegexEvaluation } from '_features/Tools/RegexTester/useRegexEvaluation';
 import { useToolTranslation } from '_features/Tools/tool-context';
+import { packFields, previewOf, unpackFields } from '_state/history';
 import { ToolPane, ToolToolbar } from '_layout/tool';
 import { Checkbox, CopyButton, Field, Fieldset, Input, TextArea } from '_ui';
 import { cx } from '_utils/cx';
@@ -22,6 +24,19 @@ export default function RegexTester() {
     pattern ? { pattern, flags: flagString, text, replacement: replacement === '' ? null : replacement } : null,
   );
   const segments = useMemo(() => (result?.ok ? segmentText(text, result.matches) : null), [result, text]);
+
+  const restore = (entry: string) => {
+    const fields = unpackFields(entry, 4);
+
+    if (fields) {
+      const [savedPattern = '', savedFlags = '', savedText = '', savedReplacement = ''] = fields;
+
+      setPattern(savedPattern);
+      setFlags(new Set(regexFlags.filter((flag) => savedFlags.includes(flag))));
+      setText(savedText);
+      setReplacement(savedReplacement);
+    }
+  };
 
   const toggleFlag = (flag: RegexFlag, enabled: boolean) => {
     const next = new Set(flags);
@@ -87,7 +102,22 @@ export default function RegexTester() {
 
       <ToolPane
         title={t('text')}
-        actions={<ExplainButton kind="regex" text={`/${pattern}/${[...flags].join('')}\n\n${text}`} />}
+        actions={
+          <>
+            <HistoryMenu
+              value={packFields([pattern, flagString, text, replacement])}
+              onRestore={restore}
+              preview={(entry) => {
+                const fields = unpackFields(entry, 4);
+
+                return fields
+                  ? previewOf(`/${fields[0] ?? ''}/${fields[1] ?? ''} ${fields[2] ?? ''}`)
+                  : previewOf(entry);
+              }}
+            />
+            <ExplainButton kind="regex" text={`/${pattern}/${[...flags].join('')}\n\n${text}`} />
+          </>
+        }
       >
         <TextArea
           aria-label={t('text')}

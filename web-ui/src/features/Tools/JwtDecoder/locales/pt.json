@@ -1,9 +1,9 @@
 {
   "name": "Decodificador de JWT",
-  "description": "Decodifique o cabeçalho e o payload de um JSON Web Token e verifique a expiração. A assinatura não é validada.",
+  "description": "Decodifique o cabeçalho e o payload de um JSON Web Token, verifique a expiração e valide a assinatura (HS, RS, PS e ES) com uma chave que você cola.",
   "token": "Token",
   "placeholder": "Cole um JWT (cabeçalho.payload.assinatura)…",
-  "notVerified": "A decodificação acontece no seu navegador. A assinatura não é validada: nunca confie no conteúdo de um token sem validá-lo no servidor.",
+  "notVerified": "Tudo acontece no seu navegador. O conteúdo de um token só é confiável depois de validar a assinatura, e o seu servidor ainda deve validá-lo.",
   "header": "Cabeçalho",
   "payload": "Payload",
   "timeClaims": "Claims de tempo",
@@ -22,5 +22,23 @@
     "format": "Um JWT tem três partes separadas por pontos.",
     "header": "O cabeçalho não é um JSON válido em Base64URL.",
     "payload": "O payload não é um JSON válido em Base64URL."
+  },
+  "verify": {
+    "title": "Validar assinatura",
+    "key": "Chave ou segredo",
+    "placeholder": "Segredo compartilhado (HS256…), chave pública PEM (BEGIN PUBLIC KEY), JWK ou JWK Set",
+    "hint": "HS256/384/512, RS256/384/512, PS256/384/512 e ES256/384/512. A chave é usada só nesta página e nunca é enviada nem guardada.",
+    "valid": "Assinatura válida",
+    "invalid": "Assinatura inválida",
+    "failure": {
+      "format": "Este não é um JWT válido.",
+      "none": "O token não tem assinatura (alg none): não há o que validar.",
+      "unsupported": "Este algoritmo não é suportado aqui.",
+      "noKey": "Cole uma chave para validar.",
+      "key": "Não foi possível ler a chave ou ela não serve para este algoritmo. Para RS, PS e ES use uma chave pública PEM (BEGIN PUBLIC KEY) ou um JWK.",
+      "keyMismatch": "O tipo da chave não combina com o algoritmo do token. Uma chave pública nunca é usada como segredo HMAC.",
+      "kid": "Nenhuma chave do JWK Set corresponde ao kid do token.",
+      "unavailable": "A validação da assinatura exige conexão segura (HTTPS ou localhost)."
+    }
   }
 }

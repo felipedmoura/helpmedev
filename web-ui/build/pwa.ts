@@ -43,7 +43,18 @@ export function pwa(): Plugin {
 
       await writeFile(
         join(outDir, 'sw.js'),
-        buildServiceWorker(['/', '/index.html', '/favicon.svg', '/manifest.webmanifest', ...assets]),
+        buildServiceWorker([
+          '/',
+          '/index.html',
+          '/favicon.svg',
+          '/apple-touch-icon.png',
+          '/icon-192.png',
+          '/icon-512.png',
+          '/icon-maskable-192.png',
+          '/icon-maskable-512.png',
+          '/manifest.webmanifest',
+          ...assets,
+        ]),
       );
     },
   };

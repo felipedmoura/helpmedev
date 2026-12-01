@@ -65,7 +65,8 @@
           "name": "WebAssembly engine",
           "description": "onnxruntime-web: runs the model inside your browser, without a server."
         }
-      }
+      },
+      "details": "What was downloaded ({{size}} MB)"
     }
   },
   "home": {

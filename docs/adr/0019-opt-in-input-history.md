@@ -34,3 +34,6 @@ production data into these tools. Any history therefore has to be something the 
 - The footer promise "No accounts. No tracking." stays true: this is local convenience data, never telemetry.
 - Adding history to a tool means rendering `HistoryMenu` in its input pane and, if its input can be a credential,
   adding the tool id to the exclusion list.
+- Tools with several input fields (the regex tester, the text diff) save them as one entry: a JSON array of strings
+  (`packFields` / `unpackFields` in `state/history.ts`), so the same limits apply to the whole entry. `HistoryMenu`
+  takes a `preview` function to summarize such an entry in its list.

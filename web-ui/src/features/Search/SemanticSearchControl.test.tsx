@@ -107,6 +107,8 @@ describe('smart search control', () => {
       engine.set({ status: 'ready' });
     });
     expect(await screen.findByText('On')).toBeInTheDocument();
+    expect(screen.getByText(/What was downloaded \(\d+ MB\)/u)).toBeInTheDocument();
+    expect(screen.getByText(/onnx\/model_quantized\.onnx/u)).toBeInTheDocument();
     expect(screen.getByText(/your searches are not sent anywhere/u)).toBeInTheDocument();
   });
 

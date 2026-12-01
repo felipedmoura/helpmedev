@@ -1,10 +1,12 @@
 import { useState } from 'react';
 
+import { HistoryMenu } from '_features/Tools/Kit/HistoryMenu';
 import { ShareLink } from '_features/Tools/Kit/ShareLink';
 import { useSharedState } from '_features/Tools/Kit/useSharedState';
 import { asBoolean, type OptionDef } from '_features/Tools/Kit/option-values';
 import { OptionControls } from '_features/Tools/Kit/options';
 import { useToolTranslation } from '_features/Tools/tool-context';
+import { packFields, previewOf, unpackFields } from '_state/history';
 import { ToolPane, ToolPanes, ToolToolbar } from '_layout/tool';
 import { Alert, Badge, Button, CopyButton, Text, TextArea } from '_ui';
 import { cx } from '_utils/cx';
@@ -51,6 +53,14 @@ export function TextDiff() {
     ignoreWhitespace: asBoolean(values.ignoreWhitespace),
     ignoreCase: asBoolean(values.ignoreCase),
   });
+  const restore = (entry: string) => {
+    const fields = unpackFields(entry, 2);
+
+    if (fields) {
+      setOriginal(fields[0] ?? '');
+      setChanged(fields[1] ?? '');
+    }
+  };
   const patch = result.ok ? toUnifiedDiff(result.lines) : '';
 
   return (
@@ -66,15 +76,26 @@ export function TextDiff() {
         <ToolPane
           title={t('original')}
           actions={
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                setOriginal('');
-              }}
-            >
-              {t('clear')}
-            </Button>
+            <>
+              <HistoryMenu
+                value={packFields([original, changed])}
+                onRestore={restore}
+                preview={(entry) => {
+                  const fields = unpackFields(entry, 2);
+
+                  return fields ? previewOf(`${fields[0] ?? ''} ⇄ ${fields[1] ?? ''}`) : previewOf(entry);
+                }}
+              />
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  setOriginal('');
+                }}
+              >
+                {t('clear')}
+              </Button>
+            </>
           }
         >
           <TextArea
