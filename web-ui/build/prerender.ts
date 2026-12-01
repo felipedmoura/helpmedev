@@ -35,6 +35,7 @@ interface Locale {
   privacy: { title: string; summary: string };
   roadmap: { title: string; intro: string };
   learn: { title: string; summary: string };
+  resources: { sections: { discover: { name: string; description: string } } };
   agents: { title: string; summary: string };
   benchmark: { title: string; summary: string };
   assistant: { title: string; summary: string };
@@ -186,6 +187,17 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
               title: messages.roadmap.title,
               description: messages.roadmap.intro,
               heading: messages.roadmap.title,
+            }),
+            page('/discover', {
+              title: messages.resources.sections.discover.name,
+              description: messages.resources.sections.discover.description,
+              heading: messages.resources.sections.discover.name,
+              jsonLd: {
+                '@type': 'CollectionPage',
+                name: messages.resources.sections.discover.name,
+                description: messages.resources.sections.discover.description,
+                inLanguage: locale,
+              },
             }),
             page('/learn', {
               title: messages.learn.title,
