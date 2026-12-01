@@ -1,0 +1,1657 @@
+{
+  "version": 1,
+  "topics": {
+    "artificial_intelligence": {
+      "keywords": [
+        "artificial intelligence",
+        "ai",
+        "llm",
+        "llms",
+        "large language model",
+        "large language models",
+        "generative ai",
+        "genai",
+        "chatbot",
+        "chatbots",
+        "gpt",
+        "claude",
+        "gemini",
+        "openai",
+        "anthropic",
+        "copilot",
+        "prompt engineering",
+        "foundation model",
+        "multimodal",
+        "diffusion model",
+        "rag",
+        "retrieval-augmented generation",
+        "fine-tuning",
+        "inference"
+      ]
+    },
+    "machine_learning": {
+      "keywords": [
+        "machine learning",
+        "deep learning",
+        "neural network",
+        "neural networks",
+        "pytorch",
+        "tensorflow",
+        "scikit-learn",
+        "training data",
+        "embedding",
+        "embeddings",
+        "reinforcement learning",
+        "transformer",
+        "transformers",
+        "mlops",
+        "computer vision",
+        "nlp",
+        "natural language processing",
+        "gradient descent"
+      ]
+    },
+    "backend": {
+      "keywords": [
+        "backend",
+        "back-end",
+        "server-side",
+        "rest api",
+        "restful",
+        "microservice",
+        "microservices",
+        "orm",
+        "message queue",
+        "web server",
+        "authentication",
+        "authorization",
+        "oauth",
+        "caching",
+        "background jobs"
+      ]
+    },
+    "frontend": {
+      "keywords": [
+        "frontend",
+        "front-end",
+        "css",
+        "html",
+        "dom",
+        "web components",
+        "responsive design",
+        "browser",
+        "browsers",
+        "ui",
+        "ux",
+        "accessibility",
+        "a11y",
+        "single page application",
+        "web performance",
+        "core web vitals",
+        "webassembly",
+        "wasm"
+      ]
+    },
+    "full_stack": {
+      "keywords": [
+        "full stack",
+        "fullstack",
+        "end-to-end application"
+      ]
+    },
+    "devops": {
+      "keywords": [
+        "devops",
+        "ci/cd",
+        "continuous integration",
+        "continuous delivery",
+        "continuous deployment",
+        "deployment",
+        "infrastructure as code",
+        "gitops",
+        "observability",
+        "monitoring",
+        "sre",
+        "site reliability",
+        "incident",
+        "on-call",
+        "containers",
+        "container",
+        "platform engineering",
+        "blue-green",
+        "zero downtime"
+      ]
+    },
+    "cloud_computing": {
+      "keywords": [
+        "cloud",
+        "serverless",
+        "aws",
+        "azure",
+        "google cloud",
+        "gcp",
+        "lambda",
+        "edge computing",
+        "multi-cloud",
+        "cloud native",
+        "iaas",
+        "saas",
+        "paas",
+        "cdn",
+        "object storage",
+        "finops"
+      ]
+    },
+    "cybersecurity": {
+      "keywords": [
+        "security",
+        "vulnerability",
+        "vulnerabilities",
+        "cve",
+        "exploit",
+        "exploits",
+        "malware",
+        "ransomware",
+        "phishing",
+        "zero-day",
+        "xss",
+        "csrf",
+        "sql injection",
+        "owasp",
+        "encryption",
+        "cryptography",
+        "supply chain attack",
+        "supply chain",
+        "penetration testing",
+        "pentest",
+        "cybersecurity",
+        "breach",
+        "advisory",
+        "rce",
+        "remote code execution",
+        "privilege escalation",
+        "sandbox escape"
+      ]
+    },
+    "databases": {
+      "keywords": [
+        "database",
+        "databases",
+        "sql",
+        "nosql",
+        "postgres",
+        "postgresql",
+        "mysql",
+        "sqlite",
+        "mongodb",
+        "redis",
+        "replication",
+        "sharding",
+        "olap",
+        "oltp",
+        "vector database",
+        "vector databases",
+        "query planner",
+        "acid"
+      ]
+    },
+    "programming_languages": {
+      "keywords": [
+        "programming language",
+        "programming languages",
+        "language design",
+        "compiler",
+        "interpreter",
+        "type system",
+        "garbage collection",
+        "static typing",
+        "type inference",
+        "language feature",
+        "jit",
+        "memory safety"
+      ]
+    },
+    "frameworks": {
+      "keywords": [
+        "framework",
+        "frameworks",
+        "meta-framework"
+      ]
+    },
+    "open_source": {
+      "keywords": [
+        "open source",
+        "oss",
+        "maintainer",
+        "maintainers",
+        "license",
+        "licence",
+        "mit license",
+        "apache license",
+        "gpl",
+        "fork",
+        "contributors"
+      ]
+    },
+    "software_architecture": {
+      "keywords": [
+        "architecture",
+        "design pattern",
+        "design patterns",
+        "domain-driven design",
+        "ddd",
+        "clean architecture",
+        "hexagonal",
+        "event sourcing",
+        "cqrs",
+        "event-driven",
+        "monolith",
+        "modular monolith",
+        "scalability",
+        "system design",
+        "distributed system",
+        "distributed systems",
+        "technical debt",
+        "refactoring",
+        "solid principles"
+      ]
+    },
+    "developer_tools": {
+      "keywords": [
+        "developer tools",
+        "devtools",
+        "ide",
+        "vs code",
+        "vscode",
+        "neovim",
+        "vim",
+        "cli",
+        "terminal",
+        "debugger",
+        "debugging",
+        "linter",
+        "formatter",
+        "code review",
+        "developer productivity",
+        "package manager",
+        "build tool",
+        "bundler",
+        "monorepo",
+        "sdk",
+        "language server",
+        "lsp"
+      ]
+    },
+    "apis": {
+      "keywords": [
+        "api",
+        "apis",
+        "graphql",
+        "grpc",
+        "openapi",
+        "swagger",
+        "webhook",
+        "webhooks",
+        "api design",
+        "rate limiting",
+        "websocket",
+        "websockets",
+        "json-rpc",
+        "api gateway"
+      ]
+    },
+    "mcp_agents": {
+      "keywords": [
+        "mcp",
+        "model context protocol",
+        "ai agent",
+        "ai agents",
+        "agentic",
+        "tool calling",
+        "function calling",
+        "agent framework",
+        "multi-agent",
+        "a2a",
+        "computer use",
+        "autonomous agent",
+        "coding agent"
+      ]
+    },
+    "data_engineering": {
+      "keywords": [
+        "data engineering",
+        "etl",
+        "elt",
+        "data pipeline",
+        "data pipelines",
+        "data warehouse",
+        "data lake",
+        "lakehouse",
+        "stream processing",
+        "batch processing",
+        "data quality",
+        "parquet",
+        "iceberg",
+        "delta lake",
+        "bigquery"
+      ]
+    }
+  },
+  "technologies": [
+    {
+      "id": "php",
+      "name": "PHP",
+      "aliases": [
+        "php"
+      ],
+      "topics": [
+        "programming_languages",
+        "backend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "aliases": [
+        "javascript",
+        "ecmascript"
+      ],
+      "topics": [
+        "programming_languages",
+        "frontend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "aliases": [
+        "typescript"
+      ],
+      "topics": [
+        "programming_languages",
+        "frontend"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "aliases": [
+        "python"
+      ],
+      "topics": [
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "aliases": [
+        "golang",
+        "go language",
+        "go programming language"
+      ],
+      "topics": [
+        "programming_languages",
+        "backend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "aliases": [
+        "rust",
+        "rustlang"
+      ],
+      "topics": [
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "aliases": [
+        "java"
+      ],
+      "topics": [
+        "programming_languages",
+        "backend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "aliases": [
+        "kotlin"
+      ],
+      "topics": [
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "aliases": [
+        "swift"
+      ],
+      "topics": [
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "aliases": [
+        "c#",
+        "csharp"
+      ],
+      "topics": [
+        "programming_languages",
+        "backend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "aliases": [
+        "c++"
+      ],
+      "topics": [
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "aliases": [
+        "ruby"
+      ],
+      "topics": [
+        "programming_languages",
+        "backend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "aliases": [
+        "elixir"
+      ],
+      "topics": [
+        "programming_languages",
+        "backend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "aliases": [
+        "scala"
+      ],
+      "topics": [
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "aliases": [
+        "zig"
+      ],
+      "topics": [
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "aliases": [
+        "dart"
+      ],
+      "topics": [
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "aliases": [
+        "sql"
+      ],
+      "topics": [
+        "programming_languages",
+        "databases"
+      ],
+      "parents": []
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "aliases": [
+        "laravel"
+      ],
+      "topics": [
+        "frameworks",
+        "backend"
+      ],
+      "parents": [
+        "php"
+      ]
+    },
+    {
+      "id": "symfony",
+      "name": "Symfony",
+      "aliases": [
+        "symfony"
+      ],
+      "topics": [
+        "frameworks",
+        "backend"
+      ],
+      "parents": [
+        "php"
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "aliases": [
+        "react",
+        "react.js",
+        "reactjs"
+      ],
+      "topics": [
+        "frameworks",
+        "frontend"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "aliases": [
+        "next.js",
+        "nextjs"
+      ],
+      "topics": [
+        "frameworks",
+        "full_stack",
+        "frontend"
+      ],
+      "parents": [
+        "react"
+      ]
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "aliases": [
+        "vue",
+        "vue.js",
+        "vuejs"
+      ],
+      "topics": [
+        "frameworks",
+        "frontend"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt",
+      "aliases": [
+        "nuxt",
+        "nuxt.js"
+      ],
+      "topics": [
+        "frameworks",
+        "full_stack"
+      ],
+      "parents": [
+        "vue"
+      ]
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "aliases": [
+        "angular"
+      ],
+      "topics": [
+        "frameworks",
+        "frontend"
+      ],
+      "parents": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "aliases": [
+        "svelte",
+        "sveltekit"
+      ],
+      "topics": [
+        "frameworks",
+        "frontend"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "aliases": [
+        "astro"
+      ],
+      "topics": [
+        "frameworks",
+        "frontend"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS",
+      "aliases": [
+        "tailwind",
+        "tailwind css",
+        "tailwindcss"
+      ],
+      "topics": [
+        "frontend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "aliases": [
+        "vite"
+      ],
+      "topics": [
+        "developer_tools",
+        "frontend"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "htmx",
+      "name": "htmx",
+      "aliases": [
+        "htmx"
+      ],
+      "topics": [
+        "frontend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "aliases": [
+        "node.js",
+        "nodejs"
+      ],
+      "topics": [
+        "backend"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "aliases": [
+        "deno"
+      ],
+      "topics": [
+        "backend"
+      ],
+      "parents": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "aliases": [
+        "bun"
+      ],
+      "topics": [
+        "backend",
+        "developer_tools"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "aliases": [
+        "express.js",
+        "expressjs"
+      ],
+      "topics": [
+        "frameworks",
+        "backend"
+      ],
+      "parents": [
+        "nodejs"
+      ]
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "aliases": [
+        "nestjs",
+        "nest.js"
+      ],
+      "topics": [
+        "frameworks",
+        "backend"
+      ],
+      "parents": [
+        "nodejs"
+      ]
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "aliases": [
+        "django"
+      ],
+      "topics": [
+        "frameworks",
+        "backend"
+      ],
+      "parents": [
+        "python"
+      ]
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "aliases": [
+        "flask"
+      ],
+      "topics": [
+        "frameworks",
+        "backend"
+      ],
+      "parents": [
+        "python"
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "aliases": [
+        "fastapi"
+      ],
+      "topics": [
+        "frameworks",
+        "backend",
+        "apis"
+      ],
+      "parents": [
+        "python"
+      ]
+    },
+    {
+      "id": "rails",
+      "name": "Ruby on Rails",
+      "aliases": [
+        "ruby on rails",
+        "rails"
+      ],
+      "topics": [
+        "frameworks",
+        "backend",
+        "full_stack"
+      ],
+      "parents": [
+        "ruby"
+      ]
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "aliases": [
+        "spring boot",
+        "spring framework"
+      ],
+      "topics": [
+        "frameworks",
+        "backend"
+      ],
+      "parents": [
+        "java"
+      ]
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET",
+      "aliases": [
+        ".net",
+        "dotnet",
+        "asp.net"
+      ],
+      "topics": [
+        "frameworks",
+        "backend"
+      ],
+      "parents": [
+        "csharp"
+      ]
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "aliases": [
+        "flutter"
+      ],
+      "topics": [
+        "frameworks"
+      ],
+      "parents": [
+        "dart"
+      ]
+    },
+    {
+      "id": "electron",
+      "name": "Electron",
+      "aliases": [
+        "electron"
+      ],
+      "topics": [
+        "frameworks",
+        "frontend"
+      ],
+      "parents": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri",
+      "aliases": [
+        "tauri"
+      ],
+      "topics": [
+        "frameworks"
+      ],
+      "parents": [
+        "rust"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "aliases": [
+        "docker",
+        "dockerfile",
+        "docker compose"
+      ],
+      "topics": [
+        "devops",
+        "developer_tools"
+      ],
+      "parents": []
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "aliases": [
+        "kubernetes",
+        "k8s"
+      ],
+      "topics": [
+        "devops",
+        "cloud_computing"
+      ],
+      "parents": []
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "aliases": [
+        "terraform",
+        "opentofu"
+      ],
+      "topics": [
+        "devops",
+        "cloud_computing"
+      ],
+      "parents": []
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "aliases": [
+        "ansible"
+      ],
+      "topics": [
+        "devops"
+      ],
+      "parents": []
+    },
+    {
+      "id": "nginx",
+      "name": "nginx",
+      "aliases": [
+        "nginx"
+      ],
+      "topics": [
+        "devops",
+        "backend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "aliases": [
+        "linux"
+      ],
+      "topics": [
+        "devops",
+        "open_source"
+      ],
+      "parents": []
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "aliases": [
+        "aws",
+        "amazon web services"
+      ],
+      "topics": [
+        "cloud_computing"
+      ],
+      "parents": []
+    },
+    {
+      "id": "azure",
+      "name": "Azure",
+      "aliases": [
+        "azure"
+      ],
+      "topics": [
+        "cloud_computing"
+      ],
+      "parents": []
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud",
+      "aliases": [
+        "google cloud",
+        "gcp"
+      ],
+      "topics": [
+        "cloud_computing"
+      ],
+      "parents": []
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "aliases": [
+        "cloudflare"
+      ],
+      "topics": [
+        "cloud_computing"
+      ],
+      "parents": []
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "aliases": [
+        "vercel"
+      ],
+      "topics": [
+        "cloud_computing",
+        "frontend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "aliases": [
+        "git"
+      ],
+      "topics": [
+        "developer_tools"
+      ],
+      "parents": []
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "aliases": [
+        "github"
+      ],
+      "topics": [
+        "developer_tools",
+        "open_source"
+      ],
+      "parents": [
+        "git"
+      ]
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "aliases": [
+        "gitlab"
+      ],
+      "topics": [
+        "developer_tools",
+        "open_source"
+      ],
+      "parents": [
+        "git"
+      ]
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "aliases": [
+        "github actions"
+      ],
+      "topics": [
+        "devops"
+      ],
+      "parents": [
+        "github"
+      ]
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "aliases": [
+        "prometheus"
+      ],
+      "topics": [
+        "devops"
+      ],
+      "parents": []
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "aliases": [
+        "grafana"
+      ],
+      "topics": [
+        "devops"
+      ],
+      "parents": []
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "aliases": [
+        "opentelemetry",
+        "otel"
+      ],
+      "topics": [
+        "devops"
+      ],
+      "parents": []
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "aliases": [
+        "postgresql",
+        "postgres",
+        "pgvector"
+      ],
+      "topics": [
+        "databases"
+      ],
+      "parents": [
+        "sql"
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "aliases": [
+        "mysql",
+        "mariadb"
+      ],
+      "topics": [
+        "databases"
+      ],
+      "parents": [
+        "sql"
+      ]
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "aliases": [
+        "sqlite"
+      ],
+      "topics": [
+        "databases"
+      ],
+      "parents": [
+        "sql"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "aliases": [
+        "mongodb"
+      ],
+      "topics": [
+        "databases"
+      ],
+      "parents": []
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "aliases": [
+        "redis",
+        "valkey"
+      ],
+      "topics": [
+        "databases",
+        "backend"
+      ],
+      "parents": []
+    },
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "aliases": [
+        "elasticsearch",
+        "opensearch"
+      ],
+      "topics": [
+        "databases"
+      ],
+      "parents": []
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "aliases": [
+        "clickhouse"
+      ],
+      "topics": [
+        "databases",
+        "data_engineering"
+      ],
+      "parents": [
+        "sql"
+      ]
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "aliases": [
+        "duckdb"
+      ],
+      "topics": [
+        "databases",
+        "data_engineering"
+      ],
+      "parents": [
+        "sql"
+      ]
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "aliases": [
+        "kafka",
+        "apache kafka"
+      ],
+      "topics": [
+        "data_engineering",
+        "software_architecture"
+      ],
+      "parents": []
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "aliases": [
+        "rabbitmq"
+      ],
+      "topics": [
+        "backend",
+        "software_architecture"
+      ],
+      "parents": []
+    },
+    {
+      "id": "spark",
+      "name": "Apache Spark",
+      "aliases": [
+        "apache spark",
+        "pyspark"
+      ],
+      "topics": [
+        "data_engineering"
+      ],
+      "parents": []
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "aliases": [
+        "apache airflow",
+        "airflow"
+      ],
+      "topics": [
+        "data_engineering"
+      ],
+      "parents": [
+        "python"
+      ]
+    },
+    {
+      "id": "dbt",
+      "name": "dbt",
+      "aliases": [
+        "dbt"
+      ],
+      "topics": [
+        "data_engineering"
+      ],
+      "parents": [
+        "sql"
+      ]
+    },
+    {
+      "id": "llm",
+      "name": "LLMs",
+      "aliases": [
+        "llm",
+        "llms",
+        "large language model",
+        "large language models"
+      ],
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "parents": []
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "aliases": [
+        "claude",
+        "claude code"
+      ],
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "aliases": [
+        "gpt",
+        "chatgpt"
+      ],
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "aliases": [
+        "gemini"
+      ],
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "llama",
+      "name": "Llama",
+      "aliases": [
+        "llama",
+        "llama.cpp"
+      ],
+      "topics": [
+        "artificial_intelligence",
+        "open_source"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "aliases": [
+        "mistral"
+      ],
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "aliases": [
+        "deepseek"
+      ],
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "aliases": [
+        "qwen"
+      ],
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "aliases": [
+        "ollama"
+      ],
+      "topics": [
+        "artificial_intelligence",
+        "developer_tools"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "hugging-face",
+      "name": "Hugging Face",
+      "aliases": [
+        "hugging face",
+        "huggingface"
+      ],
+      "topics": [
+        "artificial_intelligence",
+        "machine_learning",
+        "open_source"
+      ],
+      "parents": []
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "aliases": [
+        "pytorch"
+      ],
+      "topics": [
+        "machine_learning"
+      ],
+      "parents": [
+        "python"
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "aliases": [
+        "tensorflow"
+      ],
+      "topics": [
+        "machine_learning"
+      ],
+      "parents": [
+        "python"
+      ]
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "aliases": [
+        "langchain",
+        "langgraph"
+      ],
+      "topics": [
+        "artificial_intelligence",
+        "mcp_agents",
+        "frameworks"
+      ],
+      "parents": [
+        "python"
+      ]
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "aliases": [
+        "rag",
+        "retrieval-augmented generation"
+      ],
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "vector-database",
+      "name": "Vector databases",
+      "aliases": [
+        "vector database",
+        "vector databases"
+      ],
+      "topics": [
+        "databases",
+        "artificial_intelligence"
+      ],
+      "parents": []
+    },
+    {
+      "id": "ai-agents",
+      "name": "AI agents",
+      "aliases": [
+        "ai agent",
+        "ai agents",
+        "agentic"
+      ],
+      "topics": [
+        "mcp_agents",
+        "artificial_intelligence"
+      ],
+      "parents": [
+        "llm"
+      ]
+    },
+    {
+      "id": "mcp",
+      "name": "MCP",
+      "aliases": [
+        "mcp",
+        "model context protocol"
+      ],
+      "topics": [
+        "mcp_agents",
+        "apis"
+      ],
+      "parents": [
+        "ai-agents"
+      ]
+    },
+    {
+      "id": "owasp",
+      "name": "OWASP",
+      "aliases": [
+        "owasp"
+      ],
+      "topics": [
+        "cybersecurity"
+      ],
+      "parents": []
+    },
+    {
+      "id": "oauth",
+      "name": "OAuth",
+      "aliases": [
+        "oauth",
+        "oauth2",
+        "oauth 2.0",
+        "openid connect",
+        "oidc"
+      ],
+      "topics": [
+        "cybersecurity",
+        "backend",
+        "apis"
+      ],
+      "parents": []
+    },
+    {
+      "id": "jwt",
+      "name": "JWT",
+      "aliases": [
+        "jwt",
+        "json web token",
+        "json web tokens"
+      ],
+      "topics": [
+        "cybersecurity",
+        "apis"
+      ],
+      "parents": []
+    },
+    {
+      "id": "tls",
+      "name": "TLS",
+      "aliases": [
+        "tls",
+        "ssl"
+      ],
+      "topics": [
+        "cybersecurity"
+      ],
+      "parents": []
+    },
+    {
+      "id": "sbom",
+      "name": "SBOM",
+      "aliases": [
+        "sbom"
+      ],
+      "topics": [
+        "cybersecurity",
+        "open_source"
+      ],
+      "parents": []
+    },
+    {
+      "id": "webassembly",
+      "name": "WebAssembly",
+      "aliases": [
+        "webassembly",
+        "wasm"
+      ],
+      "topics": [
+        "frontend",
+        "programming_languages"
+      ],
+      "parents": []
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "aliases": [
+        "graphql"
+      ],
+      "topics": [
+        "apis"
+      ],
+      "parents": []
+    },
+    {
+      "id": "grpc",
+      "name": "gRPC",
+      "aliases": [
+        "grpc"
+      ],
+      "topics": [
+        "apis"
+      ],
+      "parents": []
+    },
+    {
+      "id": "openapi",
+      "name": "OpenAPI",
+      "aliases": [
+        "openapi",
+        "swagger"
+      ],
+      "topics": [
+        "apis"
+      ],
+      "parents": []
+    }
+  ]
+}

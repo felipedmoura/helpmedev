@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Enums\RateLimit;
+use App\Services\Content\Taxonomy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -10,6 +11,12 @@ use Illuminate\Support\ServiceProvider;
 
 final class AppServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        // Rule data kept in Git; parsed and validated once per process.
+        $this->app->singleton(Taxonomy::class, static fn (): Taxonomy => Taxonomy::fromFile(database_path('data/taxonomy.json')));
+    }
+
     public function boot(): void
     {
         $this->bootRateLimiters();

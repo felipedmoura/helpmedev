@@ -1,0 +1,42 @@
+<?php
+
+return [
+    'topics' => [
+        'artificial_intelligence' => 'Artificial Intelligence',
+        'machine_learning' => 'Machine Learning',
+        'backend' => 'Backend',
+        'frontend' => 'Frontend',
+        'full_stack' => 'Full Stack',
+        'devops' => 'DevOps',
+        'cloud_computing' => 'Cloud Computing',
+        'cybersecurity' => 'Cybersecurity',
+        'databases' => 'Databases',
+        'programming_languages' => 'Programming Languages',
+        'frameworks' => 'Frameworks',
+        'open_source' => 'Open Source',
+        'software_architecture' => 'Software Architecture',
+        'developer_tools' => 'Developer Tools',
+        'apis' => 'APIs',
+        'mcp_agents' => 'MCP and AI Agents',
+        'data_engineering' => 'Data Engineering',
+    ],
+    'kinds' => [
+        'article' => 'Article',
+        'discussion' => 'Discussion',
+        'repository' => 'Repository',
+        'release' => 'Release',
+        'advisory' => 'Security advisory',
+        'paper' => 'Paper',
+        'model' => 'Model',
+        'question' => 'Question',
+    ],
+    'statuses' => [
+        'discovered' => 'Discovered',
+        'processing' => 'Processing',
+        'published' => 'Published',
+        'quarantined' => 'In review',
+        'archived' => 'Archived',
+        'rejected' => 'Rejected',
+        'failed' => 'Failed',
+    ],
+];
