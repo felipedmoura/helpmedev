@@ -566,5 +566,9 @@
     "cause_aborted": "Stopped.",
     "explainWithAi": "Explain with AI",
     "explainTooLong": "Only the first {{max}} characters are sent to the assistant."
+  },
+  "seo": {
+    "homeDescription": "Free, open-source developer tools that run in your browser. No sign-up.",
+    "toolDescription": "{{description}} Free online tool, no sign-up."
   }
 }

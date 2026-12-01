@@ -2,6 +2,7 @@ import { Languages } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { fallbackLocale, LocaleInfo, locales } from '_enums/Locale';
+import { changeLocale } from '_i18n/change-locale';
 import { Select } from '_ui';
 
 const options = locales.map((locale) => ({ value: locale, label: LocaleInfo[locale].nativeName, lang: locale }));
@@ -21,7 +22,7 @@ export function LocaleSwitcher({ compact = false }: { compact?: boolean }) {
       title={compact ? t('locale.label') : undefined}
       value={current}
       options={options}
-      onValueChange={(locale) => void i18n.changeLanguage(locale)}
+      onValueChange={(locale) => void changeLocale(i18n, locale)}
     />
   );
 }

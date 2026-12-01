@@ -566,5 +566,9 @@
     "cause_aborted": "Arrêté.",
     "explainWithAi": "Expliquer avec l’IA",
     "explainTooLong": "Seuls les {{max}} premiers caractères sont envoyés à l’assistant."
+  },
+  "seo": {
+    "homeDescription": "Outils gratuits et open source pour développeurs, dans votre navigateur. Sans inscription.",
+    "toolDescription": "{{description}} Outil en ligne gratuit, sans inscription."
   }
 }

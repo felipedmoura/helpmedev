@@ -8,7 +8,21 @@ export interface PageMeta {
   heading: string;
   /** schema.org node; its `url` is filled in when a site URL is configured. */
   jsonLd?: Record<string, unknown>;
+  /** The home page keeps its title as is instead of getting the site name appended. */
+  isHome?: boolean;
+  /** Language of the page (`html lang`), default `en`. */
+  lang?: string;
+  /** The same page in every language, itself included, for `hreflang` links and the sitemap (ADR 0030). */
+  alternates?: readonly Alternate[];
 }
+
+export interface Alternate {
+  /** BCP 47 code, or `x-default`. */
+  hreflang: string;
+  path: string;
+}
+
+const absolute = (siteUrl: string, path: string): string => siteUrl + path;
 
 const escapeHtml = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -24,8 +38,9 @@ export function normalizeSiteUrl(value: string | undefined): string | undefined 
 
 /** Specializes the built `index.html` for one route: head tags, structured data and a no-JS fallback. */
 export function applyMeta(template: string, meta: PageMeta, siteUrl?: string, siteName = 'HelpMeDev'): string {
-  const title = meta.path === '/' ? meta.title : `${meta.title} · ${siteName}`;
-  const url = siteUrl ? `${siteUrl}${meta.path === '/' ? '/' : meta.path}` : undefined;
+  const title = meta.isHome || meta.path === '/' ? meta.title : `${meta.title} · ${siteName}`;
+  const url = siteUrl ? absolute(siteUrl, meta.path) : undefined;
+  const lang = meta.lang ?? 'en';
   const tags = [
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
@@ -34,7 +49,7 @@ export function applyMeta(template: string, meta: PageMeta, siteUrl?: string, si
     `<meta name="twitter:card" content="${siteUrl ? 'summary_large_image' : 'summary'}" />`,
   ];
 
-  if (url) {
+  if (siteUrl && url) {
     // Social previews need an absolute image URL, so the image is only added when the site URL is known.
     const image = `${siteUrl}/og.png`;
 
@@ -46,6 +61,12 @@ export function applyMeta(template: string, meta: PageMeta, siteUrl?: string, si
       `<meta property="og:image:height" content="630" />`,
       `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
     );
+
+    for (const alternate of meta.alternates ?? []) {
+      tags.push(
+        `<link rel="alternate" hreflang="${escapeHtml(alternate.hreflang)}" href="${escapeHtml(absolute(siteUrl, alternate.path))}" />`,
+      );
+    }
   }
 
   if (meta.jsonLd) {
@@ -56,6 +77,7 @@ export function applyMeta(template: string, meta: PageMeta, siteUrl?: string, si
   }
 
   return template
+    .replace(/<html lang="[^"]*"/, () => `<html lang="${escapeHtml(lang)}"`)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
     .replace(
       /(<meta\s+name="description"\s+content=")[^"]*(")/,
@@ -69,10 +91,23 @@ export function applyMeta(template: string, meta: PageMeta, siteUrl?: string, si
     );
 }
 
-export function buildSitemap(paths: readonly string[], siteUrl: string): string {
-  const urls = paths.map((path) => `  <url><loc>${escapeHtml(siteUrl + (path === '/' ? '/' : path))}</loc></url>`);
+export interface SitemapEntry {
+  path: string;
+  alternates?: readonly Alternate[];
+}
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+export function buildSitemap(entries: readonly (string | SitemapEntry)[], siteUrl: string): string {
+  const urls = entries.map((entry) => {
+    const { path, alternates = [] } = typeof entry === 'string' ? { path: entry } : entry;
+    const links = alternates.map(
+      (alternate) =>
+        `<xhtml:link rel="alternate" hreflang="${escapeHtml(alternate.hreflang)}" href="${escapeHtml(absolute(siteUrl, alternate.path))}"/>`,
+    );
+
+    return `  <url><loc>${escapeHtml(absolute(siteUrl, path))}</loc>${links.join('')}</url>`;
+  });
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
 export function buildRobots(siteUrl: string | undefined): string {

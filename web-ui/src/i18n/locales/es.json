@@ -566,5 +566,9 @@
     "cause_aborted": "Detenido.",
     "explainWithAi": "Explicar con IA",
     "explainTooLong": "Solo se envían al asistente los primeros {{max}} caracteres."
+  },
+  "seo": {
+    "homeDescription": "Herramientas gratuitas y de código abierto para desarrolladores, en tu navegador. Sin registro.",
+    "toolDescription": "{{description}} Herramienta online gratuita, sin registro."
   }
 }

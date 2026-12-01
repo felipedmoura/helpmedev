@@ -32,6 +32,7 @@
       "_features/*": ["./src/features/*"],
       "_hooks/*": ["./src/hooks/*"],
       "_i18n": ["./src/i18n"],
+      "_i18n/*": ["./src/i18n/*"],
       "_models/*": ["./src/types/models/*"],
       "_state/*": ["./src/state/*"],
       "_types/*": ["./src/types/*"],

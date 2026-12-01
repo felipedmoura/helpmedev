@@ -14,6 +14,7 @@ import { findTool } from '_features/Tools/registry';
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
 import { toolPath } from '_hooks/app/links';
 import { Overlay } from '_layout/overlay';
+import { changeLocale } from '_i18n/change-locale';
 import { usePreferences } from '_state/preferences-context';
 import { useToolLists, useUsage } from '_state/usage-context';
 import { Kbd } from '_ui';
@@ -173,7 +174,7 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
           id: `language-${locale}`,
           label: t('palette.actions.language', { language: LocaleInfo[locale].nativeName }),
           icon: Languages,
-          run: () => void i18n.changeLanguage(locale),
+          run: () => void changeLocale(i18n, locale),
         })),
     ];
 

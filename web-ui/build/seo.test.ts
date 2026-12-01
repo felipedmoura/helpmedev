@@ -29,6 +29,29 @@ describe('applyMeta', () => {
     expect(html).toContain('content="summary_large_image"');
   });
 
+  it('sets the language and links every alternate, so search engines pair the translations', () => {
+    const html = applyMeta(
+      `<!doctype html><html lang="en"><head><title>x</title></head><body><div id="root"></div></body></html>`,
+      {
+        ...meta,
+        path: '/pt/tools/json-formatter',
+        lang: 'pt',
+        alternates: [
+          { hreflang: 'en', path: '/tools/json-formatter' },
+          { hreflang: 'pt', path: '/pt/tools/json-formatter' },
+          { hreflang: 'x-default', path: '/tools/json-formatter' },
+        ],
+      },
+      'https://example.org',
+    );
+
+    expect(html).toContain('<html lang="pt"');
+    expect(html).toContain('<link rel="canonical" href="https://example.org/pt/tools/json-formatter" />');
+    expect(html).toContain('hreflang="en" href="https://example.org/tools/json-formatter"');
+    expect(html).toContain('hreflang="pt" href="https://example.org/pt/tools/json-formatter"');
+    expect(html).toContain('hreflang="x-default" href="https://example.org/tools/json-formatter"');
+  });
+
   it('omits canonical links without a site URL and keeps the home title as is', () => {
     const html = applyMeta(template, { ...meta, path: '/', title: 'HelpMeDev · Tagline' });
 
@@ -46,6 +69,9 @@ describe('site files', () => {
 
   it('builds the sitemap and robots.txt', () => {
     expect(buildSitemap(['/', '/tools/a'], 'https://a.dev')).toContain('<loc>https://a.dev/tools/a</loc>');
+    expect(buildSitemap([{ path: '/pt', alternates: [{ hreflang: 'en', path: '/' }] }], 'https://a.dev')).toContain(
+      '<loc>https://a.dev/pt</loc><xhtml:link rel="alternate" hreflang="en" href="https://a.dev/"/>',
+    );
     expect(buildRobots('https://a.dev')).toContain('Sitemap: https://a.dev/sitemap.xml');
     expect(buildRobots(undefined)).not.toContain('Sitemap');
   });

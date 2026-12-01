@@ -566,5 +566,9 @@
     "cause_aborted": "Parado.",
     "explainWithAi": "Explicar com IA",
     "explainTooLong": "Apenas os primeiros {{max}} caracteres são enviados ao assistente."
+  },
+  "seo": {
+    "homeDescription": "Ferramentas gratuitas e de código aberto para desenvolvedores, direto no navegador. Sem cadastro.",
+    "toolDescription": "{{description}} Ferramenta online gratuita, sem cadastro."
   }
 }

@@ -25,6 +25,5 @@ are hard to find through search engines, which is the main way people discover a
 ## Consequences
 
 - No runtime cost and no new server component; the CSP is unchanged (JSON-LD is data, not script).
-- Localized landing pages (`/pt/...`, `hreflang`) are not provided: locale is a client preference. If organic
-  traffic in other languages matters, a locale-prefixed route scheme would need a new ADR.
+- Localized landing pages were not provided here; [ADR 0030](0030-locale-prefixed-urls-for-seo.md) adds `/pt/...` with `hreflang`.
 - Titles/descriptions in the head are English even for users in other locales until the SPA loads.

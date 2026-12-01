@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { createServer, type Plugin } from 'vite';
 
 import { buildAgentCatalog, buildLlmsTxt, type AgentToolEntry } from './agents';
-import { applyMeta, buildRobots, buildSitemap, normalizeSiteUrl, type PageMeta } from './seo';
+import { applyMeta, buildRobots, buildSitemap, normalizeSiteUrl, type Alternate, type PageMeta } from './seo';
 
 interface PrerenderOptions {
   alias: Record<string, string>;
@@ -18,7 +18,7 @@ interface RegistryModule {
     category: string;
     tags: readonly string[];
     processing: string;
-    messages: { en: { name: string; description: string } };
+    messages: Record<'en' | 'pt', { name: string; description: string }>;
   }[];
   categoriesInUse: readonly string[];
 }
@@ -31,6 +31,7 @@ interface AgentCatalogModule {
 
 interface Locale {
   app: { name: string; tagline: string };
+  seo: { homeDescription: string; toolDescription: string };
   privacy: { title: string; summary: string };
   roadmap: { title: string; intro: string };
   agents: { title: string; summary: string };
@@ -137,84 +138,108 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
 
       try {
         const registry = (await server.ssrLoadModule('/src/features/Tools/registry.ts')) as RegistryModule;
-        const en = ((await server.ssrLoadModule('/src/i18n/locales/en.json')) as { default: Locale }).default;
+        const load = async (locale: 'en' | 'pt') =>
+          ((await server.ssrLoadModule(`/src/i18n/locales/${locale}.json`)) as { default: Locale }).default;
+        const locales = { en: await load('en'), pt: await load('pt') };
+        const en = locales.en;
         const agents = (await server.ssrLoadModule('/src/features/Agents/catalog.ts')) as AgentCatalogModule;
         const template = await readFile(join(outDir, 'index.html'), 'utf8');
-        const pages: PageMeta[] = [
-          {
-            path: '/',
-            title: `${en.app.name} · ${en.app.tagline}`,
-            description: `${en.app.tagline} Free, open-source developer tools that run in your browser. No sign-up.`,
-            heading: en.app.name,
-            jsonLd: {
-              '@type': 'WebSite',
-              name: en.app.name,
-              ...(siteUrl && {
-                potentialAction: {
-                  '@type': 'SearchAction',
-                  target: `${siteUrl}/?q={search_term_string}`,
-                  'query-input': 'required name=search_term_string',
-                },
+        const pages: PageMeta[] = [];
+
+        // English lives at the root, Portuguese under /pt (ADR 0030). Every page lists both as alternates.
+        for (const [locale, messages] of Object.entries(locales) as [keyof typeof locales, Locale][]) {
+          const prefix = locale === 'en' ? '' : `/${locale}`;
+          const at = (path: string) => (path === '/' ? prefix || '/' : `${prefix}${path}`);
+          const alternatesOf = (path: string): Alternate[] => [
+            { hreflang: 'en', path: path === '/' ? '/' : path },
+            { hreflang: 'pt', path: path === '/' ? '/pt' : `/pt${path}` },
+            { hreflang: 'x-default', path: path === '/' ? '/' : path },
+          ];
+          const page = (path: string, meta: Omit<PageMeta, 'path' | 'lang' | 'alternates'>): PageMeta => ({
+            ...meta,
+            path: at(path),
+            lang: locale,
+            alternates: alternatesOf(path),
+          });
+
+          pages.push(
+            page('/', {
+              title: `${messages.app.name} · ${messages.app.tagline}`,
+              description: `${messages.app.tagline} ${messages.seo.homeDescription}`,
+              heading: messages.app.name,
+              isHome: true,
+              jsonLd: {
+                '@type': 'WebSite',
+                name: messages.app.name,
+                inLanguage: locale,
+                ...(siteUrl && {
+                  potentialAction: {
+                    '@type': 'SearchAction',
+                    target: `${siteUrl}${at('/')}?q={search_term_string}`,
+                    'query-input': 'required name=search_term_string',
+                  },
+                }),
+              },
+            }),
+            page('/roadmap', {
+              title: messages.roadmap.title,
+              description: messages.roadmap.intro,
+              heading: messages.roadmap.title,
+            }),
+            page('/agents', {
+              title: messages.agents.title,
+              description: messages.agents.summary
+                .replace('{{count}}', String(agents.agentToolDescriptors.length))
+                .replace(
+                  '{{local}}',
+                  String(agents.agentToolDescriptors.filter((tool) => tool.runtime === 'local').length),
+                ),
+              heading: messages.agents.title,
+            }),
+            page('/benchmark', {
+              title: messages.benchmark.title,
+              description: messages.benchmark.summary,
+              heading: messages.benchmark.title,
+            }),
+            page('/assistant', {
+              title: messages.assistant.title,
+              description: messages.assistant.summary,
+              heading: messages.assistant.title,
+            }),
+            page('/privacy', {
+              title: messages.privacy.title,
+              description: messages.privacy.summary,
+              heading: messages.privacy.title,
+            }),
+            ...registry.categoriesInUse.map((category) =>
+              page(`/categories/${category}`, {
+                title: messages.categories[category]?.name ?? category,
+                description: messages.categories[category]?.description ?? messages.app.tagline,
+                heading: messages.categories[category]?.name ?? category,
               }),
-            },
-          },
-          {
-            path: '/roadmap',
-            title: en.roadmap.title,
-            description: en.roadmap.intro,
-            heading: en.roadmap.title,
-          },
-          {
-            path: '/agents',
-            title: en.agents.title,
-            description: en.agents.summary
-              .replace('{{count}}', String(agents.agentToolDescriptors.length))
-              .replace(
-                '{{local}}',
-                String(agents.agentToolDescriptors.filter((tool) => tool.runtime === 'local').length),
-              ),
-            heading: en.agents.title,
-          },
-          {
-            path: '/benchmark',
-            title: en.benchmark.title,
-            description: en.benchmark.summary,
-            heading: en.benchmark.title,
-          },
-          {
-            path: '/assistant',
-            title: en.assistant.title,
-            description: en.assistant.summary,
-            heading: en.assistant.title,
-          },
-          {
-            path: '/privacy',
-            title: en.privacy.title,
-            description: en.privacy.summary,
-            heading: en.privacy.title,
-          },
-          ...registry.categoriesInUse.map((category) => ({
-            path: `/categories/${category}`,
-            title: en.categories[category]?.name ?? category,
-            description: en.categories[category]?.description ?? en.app.tagline,
-            heading: en.categories[category]?.name ?? category,
-          })),
-          ...registry.tools.map((tool) => ({
-            path: `/tools/${tool.id}`,
-            title: tool.messages.en.name,
-            description: tool.messages.en.description,
-            heading: tool.messages.en.name,
-            jsonLd: {
-              '@type': 'SoftwareApplication',
-              name: tool.messages.en.name,
-              description: tool.messages.en.description,
-              applicationCategory: 'DeveloperApplication',
-              operatingSystem: 'Any',
-              keywords: tool.tags.join(', '),
-              offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            },
-          })),
-        ];
+            ),
+            ...registry.tools.map((tool) => {
+              const { name, description } = tool.messages[locale];
+              const summary = messages.seo.toolDescription.replace('{{description}}', description);
+
+              return page(`/tools/${tool.id}`, {
+                title: name,
+                description: summary,
+                heading: name,
+                jsonLd: {
+                  '@type': 'SoftwareApplication',
+                  name,
+                  description: summary,
+                  inLanguage: locale,
+                  applicationCategory: 'DeveloperApplication',
+                  operatingSystem: 'Any',
+                  keywords: tool.tags.join(', '),
+                  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+                },
+              });
+            }),
+          );
+        }
 
         for (const page of pages) {
           const file = page.path === '/' ? join(outDir, 'index.html') : join(outDir, page.path, 'index.html');
@@ -233,7 +258,7 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
           await writeFile(
             join(outDir, 'sitemap.xml'),
             buildSitemap(
-              pages.map((page) => page.path),
+              pages.map((page) => ({ path: page.path, alternates: page.alternates })),
               siteUrl,
             ),
           );
