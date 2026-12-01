@@ -12,8 +12,10 @@ import { toolPath } from '_hooks/app/links';
 
 import { agentToolDescriptors, localAgentTools } from '../catalog';
 import { AgentErrorCode, type AgentCallResult, type AgentError, type AgentToolDescriptor } from '../contract';
+import { findContentTopics, listContentSources, searchContent } from '_api/fetchers/content';
 import { executeAgentTool, toJsonValue } from '../execute';
 import { input, short } from '../schema';
+import { contentToolDescriptors } from '../tools/content';
 import { networkToolDescriptors } from '../tools/network';
 import { validateInput } from '../validate';
 
@@ -29,6 +31,23 @@ const serverCalls: Record<string, ServerCall> = {
   web_inspect: (body) => inspectWeb(routes.tools.web.inspect, body as never),
   cep_lookup: (body) => lookupCep(routes.tools.br.cep, body as never),
   cnpj_lookup: (body) => lookupCnpj(routes.tools.br.cnpj, body as never),
+  content_search: async (body) => {
+    const page = await searchContent(routes.content.search, body, Number(body.page ?? 1), new AbortController().signal);
+
+    return {
+      data: page.data,
+      meta: {
+        page: page.meta.current_page,
+        per_page: page.meta.per_page,
+        total: page.meta.total,
+        last_page: page.meta.last_page,
+      },
+    };
+  },
+  content_topics: (): Promise<unknown> => findContentTopics(routes.content.topics, new AbortController().signal),
+  content_sources: async (): Promise<unknown> => ({
+    data: await listContentSources(routes.content.sources, new AbortController().signal),
+  }),
 };
 
 /** Maps an API failure to the agent error envelope, with a recovery hint. */
@@ -110,7 +129,9 @@ function serverBinding(descriptor: AgentToolDescriptor): AgentToolBinding {
 const agentToolsByWebTool = new Map<string, string[]>();
 
 for (const tool of agentToolDescriptors) {
-  agentToolsByWebTool.set(tool.webToolId, [...(agentToolsByWebTool.get(tool.webToolId) ?? []), tool.name]);
+  if (tool.webToolId) {
+    agentToolsByWebTool.set(tool.webToolId, [...(agentToolsByWebTool.get(tool.webToolId) ?? []), tool.name]);
+  }
 }
 
 /** Page-level tools: they let an agent find any of the 150+ web tools and show one to the person. */
@@ -226,7 +247,7 @@ export function buildBindings({
       descriptor: tool,
       execute: (raw: Record<string, unknown>) => executeAgentTool(localAgentTools, tool.name, raw),
     })),
-    ...(serverTools ? networkToolDescriptors.map(serverBinding) : []),
+    ...(serverTools ? [...networkToolDescriptors, ...contentToolDescriptors].map(serverBinding) : []),
     ...pageBindings(navigate),
   ];
 }

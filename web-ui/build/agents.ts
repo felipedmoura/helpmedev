@@ -6,7 +6,8 @@ export interface AgentToolEntry {
   description: string;
   group: string;
   runtime: 'local' | 'server';
-  webToolId: string;
+  webToolId?: string;
+  webPath?: string;
   inputSchema: unknown;
   outputSchema: unknown;
   annotations: Record<string, unknown>;
@@ -61,7 +62,7 @@ export function buildAgentCatalog(tools: readonly AgentToolEntry[], version: str
         description: tool.description,
         group: tool.group,
         runtime: tool.runtime,
-        webPage: absolute(`/tools/${tool.webToolId}`, siteUrl),
+        webPage: absolute(tool.webPath ?? `/tools/${tool.webToolId ?? ''}`, siteUrl),
         inputSchema: tool.inputSchema,
         outputSchema: tool.outputSchema,
         annotations: tool.annotations,

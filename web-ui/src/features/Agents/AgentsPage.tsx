@@ -78,10 +78,10 @@ function ToolRow({ tool }: { tool: AgentToolDescriptor }) {
           {t(`processing.${tool.runtime === 'local' ? ToolProcessing.Client : ToolProcessing.Server}.label`)}
         </Badge>
         <Link
-          to={toolPath(tool.webToolId)}
+          to={tool.webToolId ? toolPath(tool.webToolId) : (tool.webPath ?? '/')}
           className="text-ink-muted hover:text-ink text-sm underline-offset-4 hover:underline"
         >
-          {t('name', { ns: toolNamespace(tool.webToolId) })}
+          {tool.webToolId ? t('name', { ns: toolNamespace(tool.webToolId) }) : t('resources.sections.discover.name')}
         </Link>
       </div>
       <details className="group">

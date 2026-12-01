@@ -3,6 +3,7 @@ import { brazilTools } from './tools/brazil';
 import { dataTools } from './tools/data';
 import { developerTools } from './tools/developer';
 import { llmTools } from './tools/llm';
+import { contentToolDescriptors } from './tools/content';
 import { networkToolDescriptors } from './tools/network';
 import { securityTools } from './tools/security';
 import { webTools } from './tools/web';
@@ -24,6 +25,7 @@ export const localAgentTools: readonly AgentTool[] = [
 export const agentToolDescriptors: readonly AgentToolDescriptor[] = [
   ...localAgentTools.map(describeTool),
   ...networkToolDescriptors,
+  ...contentToolDescriptors,
 ];
 
 export function findAgentTool(name: string): AgentToolDescriptor | undefined {

@@ -19,7 +19,11 @@ describe('agent catalog', () => {
 
   it('links every tool to a registered web tool', () => {
     agentToolDescriptors.forEach((tool) => {
-      expect(findTool(tool.webToolId), `${tool.name} → ${tool.webToolId}`).toBeDefined();
+      if (tool.webToolId) {
+        expect(findTool(tool.webToolId), `${tool.name} → ${tool.webToolId}`).toBeDefined();
+      } else {
+        expect(tool.webPath, `${tool.name} needs a web tool or a page`).toMatch(/^\//);
+      }
     });
   });
 

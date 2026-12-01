@@ -140,6 +140,80 @@ describe('WebMCP', () => {
     });
   });
 
+  it('offers the discovered-content tools only to server-tool permission, through the same REST endpoints', async () => {
+    const requests: URL[] = [];
+
+    mockApi((raw) => {
+      const url = new URL(raw, 'http://localhost');
+
+      if (!url.pathname.startsWith('/api/v1/content')) {
+        return undefined;
+      }
+
+      requests.push(url);
+
+      if (url.pathname === '/api/v1/content/topics') {
+        return { status: 200, body: { data: { generated_at: '2026-12-01T00:00:00Z', topics: [], technologies: [] } } };
+      }
+      if (url.pathname === '/api/v1/content/sources') {
+        return { status: 200, body: { data: [{ slug: 'go-blog', name: 'The Go Blog' }] } };
+      }
+
+      return {
+        status: 200,
+        body: {
+          data: [{ id: '1', title: 'Go 1.27' }],
+          meta: { current_page: 2, last_page: 3, per_page: 10, total: 25 },
+        },
+      };
+    });
+    const browser = installModelContext();
+    const user = userEvent.setup();
+    renderApp('/agents');
+
+    await waitFor(() => {
+      expect(browser.tools.has('dns_lookup')).toBe(false);
+    });
+    expect(browser.tools.has('content_search')).toBe(false);
+
+    await user.click(await screen.findByRole('checkbox', { name: 'Also allow tools that send input to the server' }));
+    await waitFor(() => {
+      expect(browser.tools.has('content_search')).toBe(true);
+    });
+    expect(browser.tools.get('content_search')?.annotations?.untrustedContentHint).toBe(true);
+    expect(browser.tools.get('content_search')?.annotations?.readOnlyHint).toBe(true);
+
+    await expect(
+      browser.call('content_search', { topic: ['cybersecurity', 'apis'], kind: 'advisory', since: '7d', page: 2 }),
+    ).resolves.toMatchObject({
+      ok: true,
+      data: { data: [{ title: 'Go 1.27' }], meta: { page: 2, per_page: 10, total: 25, last_page: 3 } },
+    });
+
+    const search = requests.find((url) => url.pathname === '/api/v1/content');
+
+    expect(search?.searchParams.getAll('topic[]')).toEqual(['cybersecurity', 'apis']);
+    expect(search?.searchParams.get('kind')).toBe('advisory');
+    expect(search?.searchParams.get('since')).toBe('7d');
+    expect(search?.searchParams.get('page')).toBe('2');
+
+    await expect(browser.call('content_topics', {})).resolves.toMatchObject({ ok: true, data: { topics: [] } });
+    await expect(browser.call('content_sources', {})).resolves.toMatchObject({
+      ok: true,
+      data: { data: [{ slug: 'go-blog' }] },
+    });
+
+    // Closed schemas: a typo or a made-up topic is an error the model can read, not a silent no-op.
+    await expect(browser.call('content_search', { topics: ['backend'] })).resolves.toMatchObject({
+      ok: false,
+      error: { code: 'invalid_input' },
+    });
+    await expect(browser.call('content_search', { topic: ['gardening'] })).resolves.toMatchObject({
+      ok: false,
+      error: { code: 'invalid_input', details: [{ path: '/topic/0' }] },
+    });
+  });
+
   it('builds the MCP endpoint from a relative or absolute API base', () => {
     expect(remoteMcpUrl('https://helpmedev.dev', '/api')).toBe('https://helpmedev.dev/api/v1/mcp');
     expect(remoteMcpUrl('https://helpmedev.dev/', 'https://api.helpmedev.dev/api/')).toBe(

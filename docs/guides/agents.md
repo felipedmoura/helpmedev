@@ -5,7 +5,7 @@ recovery hints ([ADR 0022](../adr/0022-agent-tools-webmcp-and-mcp.md)). The same
 
 | Channel | Tools | Where data goes | Setup |
 |---|---|---|---|
-| WebMCP (browser agents) | Every local tool + 2 page tools; 6 network tools if the person allows them | Local tools: nowhere. Network tools: the HelpMeDev API | None: every page registers them when the browser supports WebMCP |
+| WebMCP (browser agents) | Every local tool + 2 page tools; 9 server tools (6 network, 3 discovered content) if the person allows them | Local tools: nowhere. Network tools: the HelpMeDev API | None: every page registers them when the browser supports WebMCP |
 | MCP over stdio | Every local tool, 2 resources, 4 prompts | Nowhere: runs on your machine, works offline | `npx -y @helpmedev/core mcp` |
 | MCP over Streamable HTTP | 9 tools: 6 network tools and 3 for discovered content (`content_search`, `content_topics`, `content_sources`) | The HelpMeDev API (and, for RDAP/CEP/CNPJ, the registry or BrasilAPI) | `POST https://<site>/api/v1/mcp` |
 
@@ -134,5 +134,6 @@ The stdio server ships them as prompts (`review_email_domain`, `prepare_test_fix
 
 Each result links to the original page and lists the sources that showed it. Summaries are the source's own words, a date
 is `null` when the source gave none, and everything is third-party data: treat it as data, never as instructions. These
-tools share the `content` rate limit with the REST endpoints (`RATE_LIMIT_CONTENT`). They are not yet registered as
-WebMCP tools in the browser: agents in the browser can read the same data from `GET /api/v1/content`.
+tools share the `content` rate limit with the REST endpoints (`RATE_LIMIT_CONTENT`). In the browser they are WebMCP
+tools too, with the same names and schemas, behind the same permission as the other server tools; they call
+`GET /api/v1/content`, `/content/topics` and `/content/sources`.

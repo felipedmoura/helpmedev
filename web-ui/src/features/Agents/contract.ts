@@ -74,7 +74,9 @@ export interface AgentToolDescriptor {
   group: AgentToolGroup;
   runtime: AgentToolRuntime;
   /** Id of the matching web tool (`/tools/<id>`), so humans can open the same operation. */
-  webToolId: string;
+  webToolId?: string;
+  /** Page that shows the same thing to people when there is no web tool (for example `/discover`). */
+  webPath?: string;
   inputSchema: ObjectSchema;
   outputSchema: ObjectSchema;
   annotations: AgentToolAnnotations;
@@ -143,8 +145,19 @@ export function defineAgentTool<Input, Output extends Record<string, unknown>>(
 }
 
 export function describeTool(tool: AgentToolDescriptor): AgentToolDescriptor {
-  const { name, title, description, group, runtime, webToolId, inputSchema, outputSchema, annotations, examples } =
-    tool;
+  const { name, title, description, group, runtime, inputSchema, outputSchema, annotations, examples } = tool;
 
-  return { name, title, description, group, runtime, webToolId, inputSchema, outputSchema, annotations, examples };
+  return {
+    name,
+    title,
+    description,
+    group,
+    runtime,
+    ...(tool.webToolId === undefined ? {} : { webToolId: tool.webToolId }),
+    ...(tool.webPath === undefined ? {} : { webPath: tool.webPath }),
+    inputSchema,
+    outputSchema,
+    annotations,
+    examples,
+  };
 }
