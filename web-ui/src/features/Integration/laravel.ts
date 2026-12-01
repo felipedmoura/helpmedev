@@ -6,6 +6,8 @@
 const documents = 'HelpMeDev\\Laravel\\Documents';
 const rules = 'HelpMeDev\\Laravel\\Rules';
 const dates = 'HelpMeDev\\Laravel\\Dates';
+const cards = 'HelpMeDev\\Laravel\\Cards';
+const banking = 'HelpMeDev\\Laravel\\Banking';
 const payments = 'HelpMeDev\\Laravel\\Payments';
 
 function validator(rule: string, example: string): string {
@@ -95,5 +97,50 @@ export const laravelSnippets: Readonly<Record<string, string>> = {
     `    // $holiday->id (HolidayId), ->date (DateTimeImmutable), ->optional (carnival, Corpus Christi)`,
     `}`,
     `BrazilianHolidays::easter(2026)->format('Y-m-d'); // '2026-04-05'`,
+  ].join('\n'),
+  'cns-validator': validator('Cns', '700000000000005'),
+  'cns-generator': generator('Cns', 'Cns::generate(definitive: true);'),
+  'nfe-access-key-validator': [
+    `use ${rules}\\NfeAccessKey;`,
+    `use ${documents}\\NfeAccessKey as NfeAccessKeyDocument;`,
+    ``,
+    `// Form validation`,
+    `$request->validate(['key' => ['required', new NfeAccessKey]]);`,
+    ``,
+    `// Read the parts of a key (null when invalid)`,
+    `$info = NfeAccessKeyDocument::parse($key);`,
+    `$info?->uf;        // 'SP'`,
+    `$info?->model;     // '55' (NF-e)`,
+    `$info?->cnpjValid; // true`,
+  ].join('\n'),
+  'nfe-access-key-generator': generator('NfeAccessKey', "NfeAccessKey::generate(uf: 'RJ', model: '65');"),
+  'credit-card-validator': [
+    `use ${rules}\\CreditCard;`,
+    `use ${cards}\\CreditCard as Card;`,
+    ``,
+    `// Form validation: Luhn and the length of the detected brand`,
+    `$request->validate(['card' => ['required', new CreditCard]]);`,
+    ``,
+    `$result = Card::validate('4111 1111 1111 1111');`,
+    `$result->valid; // true`,
+    `$result->brand; // CardBrand::Visa`,
+  ].join('\n'),
+  'credit-card-generator': [
+    `use ${cards}\\{CardBrand, CreditCard};`,
+    ``,
+    `$card = CreditCard::generate(CardBrand::Visa); // null picks a brand`,
+    `$card->number; $card->expiry; $card->cvv; // passes Luhn, belongs to nobody: tests only`,
+  ].join('\n'),
+  'bank-account-validator': [
+    `use ${rules}\\BankAccount;`,
+    `use ${banking}\\Bank;`,
+    ``,
+    `// "agency[-dv] account-dv"; Banco do Brasil, Bradesco and Itaú`,
+    `$request->validate(['account' => ['required', new BankAccount(Bank::Itau)]]);`,
+  ].join('\n'),
+  'bank-account-generator': [
+    `use ${banking}\\{Bank, BankAccount};`,
+    ``,
+    `BankAccount::generate(Bank::Bradesco)->format(); // '7410-1 / 8975347-3' (tests only)`,
   ].join('\n'),
 };
