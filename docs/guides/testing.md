@@ -33,6 +33,19 @@
   `packages/core`); the HTTP MCP endpoint: discovery, legacy handshake, tool calls matching the REST contract,
   validation errors, shared rate limits, routing headers, origins, token and audit (Pest); and an end-to-end WebMCP
   call plus `/llms.txt`, `/agent-tools.json` and `/api/v1/mcp` against the running stack (Playwright).
+- **Content ingestion** ([ADR 0031](../adr/0031-automated-content-ingestion.md)): connectors run against **recorded real
+  responses** (`api/tests/Fixtures/Content/`, trimmed from the live APIs) through the real `SourceHttp`, `NetkitClient`
+  and a faked netkit. A **contract test** is a dataset over every connector (`connectorCases()`): valid items with unique
+  ids and public URLs, config rules that accept the config and hosts it declares, requests that stay on those hosts,
+  nothing but `InvalidPayload` on garbage. Also covered: RSS entity-expansion refusal, `SourceHttp` retries, backoff
+  and error mapping, each pipeline stage (sanitization of hostile HTML, URL canonicalization, deduplication including
+  reworded titles, classification determinism and evidence, scoring, publication policy), the engine end to end (health
+  transitions and doubling waits, 304s, quota, one failing source leaving others untouched, an exception never reaching
+  the caller and never leaking into the stored run), source sync (idempotent on the shipped file, runtime state
+  untouched), retention, review, jobs and their schedule, the operations report numbers, the CLI and the audit and span
+  contents (counters and codes, never URLs or titles). Netkit's fetch is tested in Go against local TLS servers (host
+  allow-list, redirects, private addresses, size and content-type caps). Helpers in `api/tests/Pest.php`:
+  `runConnector`, `fakeSources`, `rssXml`, `rssSource`, `normalizedItem`.
 - **Input history**: limits (entries per tool, tools, size), duplicates, hostile storage contents, credential tools,
   opt-in/opt-out deleting data, and the privacy page toggle (`state/history.test.ts`, `Kit/history.test.tsx`).
 - **Web**: tool logic (JSON formatting incl. big numbers and error positions, Base64 incl. UTF-8 and URL-safe,

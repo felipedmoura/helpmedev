@@ -1,0 +1,351 @@
+{
+  "uid": "helpmedev-content-ingestion",
+  "title": "Content ingestion",
+  "tags": [
+    "helpmedev",
+    "content"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "editable": false,
+  "description": "Automated content discovery: runs, failures and latency per source, derived from traces (ADR 0031). Counters per run, queue and item states: `php artisan content:status`.",
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "Traces in Jaeger",
+      "url": "/explore?left=%7B%22datasource%22:%22helpmedev-jaeger%22%7D",
+      "type": "link"
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Runs per hour by outcome",
+      "description": "Synchronizations that finished, by how they ended: success, not_modified (the source confirmed nothing changed) or failed.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helpmedev-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helpmedev-prometheus"
+          },
+          "expr": "sum by (helpmedev_content_outcome) (increase(traces_span_metrics_calls_total{span_name=\"content.ingest\"}[1h]))",
+          "legendFormat": "{{helpmedev_content_outcome}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Runs per hour by source",
+      "description": "Which sources are being synchronized and how often.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helpmedev-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helpmedev-prometheus"
+          },
+          "expr": "sum by (helpmedev_content_source) (increase(traces_span_metrics_calls_total{span_name=\"content.ingest\"}[1h]))",
+          "legendFormat": "{{helpmedev_content_source}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Share of runs that failed, by source",
+      "description": "A source that keeps failing backs off on its own; this shows which ones and how persistently. Details: `content:status`.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helpmedev-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helpmedev-prometheus"
+          },
+          "expr": "sum by (helpmedev_content_source) (increase(traces_span_metrics_calls_total{span_name=\"content.ingest\",helpmedev_content_outcome=\"failed\"}[1h])) / sum by (helpmedev_content_source) (increase(traces_span_metrics_calls_total{span_name=\"content.ingest\"}[1h]))",
+          "legendFormat": "{{helpmedev_content_source}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "stacking": {
+              "mode": "none"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Run duration p95 by source",
+      "description": "Whole synchronization: fetch, parsing, classification and storage.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helpmedev-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helpmedev-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, helpmedev_content_source) (rate(traces_span_metrics_duration_milliseconds_bucket{span_name=\"content.ingest\"}[1h])))",
+          "legendFormat": "{{helpmedev_content_source}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "stacking": {
+              "mode": "none"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Fetch latency p95 by source",
+      "description": "Time the source takes to answer, through netkit (ADR 0032).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helpmedev-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helpmedev-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, helpmedev_content_source) (rate(traces_span_metrics_duration_milliseconds_bucket{span_name=\"content.fetch\"}[1h])))",
+          "legendFormat": "{{helpmedev_content_source}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "stacking": {
+              "mode": "none"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Run duration p50 by source",
+      "description": "Typical synchronization time.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "helpmedev-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "helpmedev-prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le, helpmedev_content_source) (rate(traces_span_metrics_duration_milliseconds_bucket{span_name=\"content.ingest\"}[1h])))",
+          "legendFormat": "{{helpmedev_content_source}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "stacking": {
+              "mode": "none"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

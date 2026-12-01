@@ -3,6 +3,9 @@
 namespace App\Providers;
 
 use App\Enums\RateLimit;
+use App\Services\Content\Pipeline\Classifier;
+use App\Services\Content\Pipeline\Enricher;
+use App\Services\Content\Pipeline\NullEnricher;
 use App\Services\Content\Taxonomy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -15,6 +18,10 @@ final class AppServiceProvider extends ServiceProvider
     {
         // Rule data kept in Git; parsed and validated once per process.
         $this->app->singleton(Taxonomy::class, static fn (): Taxonomy => Taxonomy::fromFile(database_path('data/taxonomy.json')));
+        // Compiles the phrase patterns once per process.
+        $this->app->singleton(Classifier::class);
+        // Enrichment is optional (ADR 0031): the default adds nothing and needs no provider.
+        $this->app->bind(Enricher::class, NullEnricher::class);
     }
 
     public function boot(): void

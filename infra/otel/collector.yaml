@@ -15,10 +15,13 @@ connectors:
     histogram:
       explicit:
         buckets: [10ms, 25ms, 50ms, 100ms, 250ms, 500ms, 1s, 2.5s, 5s, 10s]
-    # Only what ADR 0011 allows on spans: the tool and how its call ended, never arguments or callers.
+    # Only what ADR 0011 allows on spans: the tool and how its call ended, never arguments or callers; and, for content
+    # ingestion (ADR 0031), which configured source ran and how the run ended (slugs come from Git, not from users).
     dimensions:
       - name: gen_ai.tool.name
       - name: helpmedev.mcp.outcome
+      - name: helpmedev.content.source
+      - name: helpmedev.content.outcome
     exclude_dimensions: []
     metrics_flush_interval: 15s
 

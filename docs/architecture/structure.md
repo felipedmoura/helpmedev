@@ -5,7 +5,7 @@
 ├── api/                         Laravel API (PHP 8.5, Laravel 13)
 │   ├── app/
 │   │   ├── Builders/             Custom Eloquent builders (query scopes)
-│   │   ├── Console/Commands/     Artisan commands (resources:sync)
+│   │   ├── Console/Commands/     Artisan commands (resources:sync) and Content/ (content:status, ingest, review, ...)
 │   │   ├── Data/<Domain>/        Immutable data objects between layers
 │   │   ├── Enums/                Centralized enums (ErrorCode, Locale, CacheKey, RateLimit, Log/LogAction, …)
 │   │   ├── Events/<Domain>/      Domain events
@@ -16,13 +16,15 @@
 │   │   │   ├── Middleware/       Request id, request log, locale, JSON negotiation, MCP endpoint guard
 │   │   │   ├── Requests/         FormRequest base + <Domain>/ requests
 │   │   │   └── Resources/        JSON contracts per domain
-│   │   ├── Jobs/<Domain>/        Queued jobs
+│   │   ├── Jobs/<Domain>/        Queued jobs (Health/, Content/: ingestion, dispatch, retention)
 │   │   ├── Listeners/Logs/       Audit listeners (one per domain)
 │   │   ├── Models/               Eloquent models
 │   │   ├── Rules/                Custom validation rules
-│   │   └── Services/             Use cases; Mcp/ (MCP server, tool registry, Tools/ per network tool)
+│   │   └── Services/             Use cases; Mcp/ (MCP server, tool registry, Tools/ per network tool);
+│   │                             Content/ (IngestionService, Taxonomy, Connectors/ one class per source type, Pipeline/ one class per stage)
 │   ├── config/helpmedev.php      App-specific settings (rate limits, cache TTLs, health)
-│   ├── database/                 migrations/, factories/, data/{resources,roadmap}.json (curated content)
+│   ├── database/                 migrations/, factories/, data/{resources,roadmap}.json (curated content),
+│   │                             data/content-sources.json and taxonomy.json (ingestion sources and classification rules)
 │   ├── lang/{en,pt,es,fr}/       Server-side translations
 │   ├── routes/api/               index.php → v1.php (versioned)
 │   ├── tests/{Feature,Unit}/     Pest
@@ -60,7 +62,7 @@
 │   ├── evals/                    Tool-calling benchmark of the agent tools: datasets, graders, providers (ADR 0024)
 │   └── search-eval/              Retrieval benchmark of the tool search: datasets, baselines, embedding models (ADR 0026)
 ├── services/
-│   └── netkit/                   Go network service (cmd/, internal/{dns,netguard,webinspect,rdap,brasilapi,httpapi}, api/openapi.yaml)
+│   └── netkit/                   Go network service (cmd/, internal/{dns,netguard,webinspect,rdap,brasilapi,fetch,httpapi}, api/openapi.yaml)
 ├── infra/                        Redis start script, Postgres dev init, nginx real-ip snippets
 ├── deploy/blue-green/            Blue-green router and Compose overrides (ADR 0023)
 ├── docs/                         Architecture, guides, ADRs, API contract

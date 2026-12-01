@@ -1,0 +1,292 @@
+[
+  {
+    "ghsa_id": "GHSA-ghv9-86vm-4v8m",
+    "cve_id": "CVE-2026-137199",
+    "url": "https://api.github.com/advisories/GHSA-ghv9-86vm-4v8m",
+    "html_url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+    "summary": "cross-spawn: Command injection on Windows when spawning batch files",
+    "description": "### Impact\n\nOn Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it.\n\nA batch file that forwards its arguments, e.g. with `%*`, makes `cmd.exe` parse them a second time. `cross-spawn` only accounted for that second parse when the batch file was an npm cmd-shim located in `node_modules/.bin`. For any other batch file, such as `npm.cmd`, globally installed package shims or user batch files, a crafted argument could break out of its quotes and run arbitrary commands:\n\n```js\nconst spawn = require('cross-spawn');\n\n// Runs calc.exe on Windows\nspawn.sync('npm', ['\" & calc & \"']);\n```\n\nThe following were also affected:\n\n- Batch file detection could be bypassed with trailing dots or spaces in the command name (e.g. `tool.bat `), which Windows strips, similar to Node.js' CVE-2024-36138.\n- `%VAR%` in an argument was expanded if an environment variable named `VAR^` existed.\n- `!VAR!` in an argument was expanded if delayed expansion was enabled in the registry.\n\nApplications are affected if they pass untrusted input as arguments to a command that runs through `cmd.exe` on Windows. Other platforms aren't affected, and neither is `options.shell`, which doesn't escape the command or its arguments by design.\n\n### Patches\n\nThis is fixed in `7.1.0` and `6.0.7`. Batch file arguments are now escaped with double quotes, like Rust does since the BatBadBut vulnerability (CVE-2024-24576), `%` is neutralized, `cmd.exe` runs with `/e:on /v:off`, batch files are detected after stripping trailing dots and spaces, and line breaks, which `cmd.exe` can't escape, are rejected with a `TypeError`.\n\nSome limitations can't be fixed by any escaping, such as batch files that use `%~1` unquoted. Please see the \"Windows argument escaping\" section of the README.\n\n### Workarounds\n\nValidate untrusted input so that only a safe subset is allowed, and call executables directly rather than through batch files.\n\n### Credits\n\nThanks to Duong Bui Thai ([LinkedIn](https://www.linkedin.com/in/thaiducng/)) for privately reporting the quote breakout through batch files outside `node_modules/.bin` and the `!VAR!` expansion under delayed expansion, and to @mohd-akram for publicly reporting the batch file injection in #171.",
+    "type": "reviewed",
+    "severity": "critical",
+    "repository_advisory_url": "https://api.github.com/repos/moxystudio/node-cross-spawn/security-advisories/GHSA-ghv9-86vm-4v8m",
+    "source_code_location": "https://github.com/moxystudio/node-cross-spawn",
+    "identifiers": [
+      {
+        "value": "GHSA-ghv9-86vm-4v8m",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-137199",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-137199",
+      "https://github.com/moxystudio/node-cross-spawn/issues/171",
+      "https://github.com/moxystudio/node-cross-spawn/pull/191",
+      "https://github.com/moxystudio/node-cross-spawn/pull/192",
+      "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a",
+      "https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b",
+      "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.7",
+      "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0",
+      "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+    ],
+    "published_at": "2026-12-01T02:58:48Z",
+    "updated_at": "2026-12-01T02:58:49Z",
+    "github_reviewed_at": "2026-12-01T02:58:48Z",
+    "nvd_published_at": "2026-11-30T21:17:25Z",
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "cross-spawn"
+        },
+        "vulnerable_version_range": ">= 7.0.0, < 7.1.0",
+        "first_patched_version": "7.1.0",
+        "vulnerable_functions": []
+      },
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "cross-spawn"
+        },
+        "vulnerable_version_range": "< 6.0.7",
+        "first_patched_version": "6.0.7",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "score": 9.2
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-78",
+        "name": "Improper Neutralization of Special Elements used in an OS Command"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "mohd-akram",
+          "id": 1823771,
+          "node_id": "MDQ6VXNlcjE4MjM3NzE=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/1823771?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/mohd-akram",
+          "html_url": "https://github.com/mohd-akram",
+          "followers_url": "https://api.github.com/users/mohd-akram/followers",
+          "following_url": "https://api.github.com/users/mohd-akram/following{/other_user}",
+          "gists_url": "https://api.github.com/users/mohd-akram/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/mohd-akram/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/mohd-akram/subscriptions",
+          "organizations_url": "https://api.github.com/users/mohd-akram/orgs",
+          "repos_url": "https://api.github.com/users/mohd-akram/repos",
+          "events_url": "https://api.github.com/users/mohd-akram/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/mohd-akram/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "finder"
+      }
+    ],
+    "comments": 1,
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    }
+  },
+  {
+    "ghsa_id": "GHSA-v775-f652-7rv6",
+    "cve_id": "CVE-2026-137200",
+    "url": "https://api.github.com/advisories/GHSA-v775-f652-7rv6",
+    "html_url": "https://github.com/advisories/GHSA-v775-f652-7rv6",
+    "summary": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
+    "description": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unhandled socket errors** when processing invalid upgrade requests. If a client sends an upgrade request to a non-Engine.IO path and disconnects abruptly (e.g., via `ECONNRESET`) before the destruction timeout fires, the socket emits an error event with no listener attached, causing the Node.js process to crash with an **uncaught exception**.\n\n### Proof of concept\n\n```js\nimport net from \"node:net\";\nimport http from \"node:http\";\nimport { Server } from \"engine.io\";\n\n// Start a vulnerable Engine.IO server\nconst engine = new Server();\nconst server = http.createServer();\nengine.attach(server);\n\nserver.listen(3000, () => {\n  console.log(\"Vulnerable server listening on port 3000\");\n\n  // Attacker: Send an invalid upgrade request and disconnect abruptly\n  const socket = net.connect(3000, () => {\n    socket.write(\n      \"GET / HTTP/1.1\\r\\n\" +\n      \"Connection: Upgrade\\r\\n\" +\n      \"Upgrade: websocket\\r\\n\" +\n      \"\\r\\n\"\n    );\n    // Disconnect before the 1000ms timeout\n    setTimeout(() => socket.resetAndDestroy(), 10);\n  });\n});\n```\n\n**Expected Result:** The server crashes with:\n\n```\nUnhandled 'error' event (ECONNRESET)\n```\n\n### Patches\n\nFixed in:\n\n- `engine.io@6.6.12` (via commit https://github.com/socketio/socket.io/commit/f8e8746492f4118c7ef6a40e51f9c26fdc3ecc31)\n\n### Workarounds\n\nIn vulnerable versions, the issue can be mitigated by registering a listener for the `error` event:\n\n```js\nimport http from \"node:http\";\nimport { Server } from \"engine.io\";\n\nconst engine = new Server();\nconst server = http.createServer();\n\n// WORKAROUND: Add a global \"upgrade\" handler to catch ALL sockets\nserver.on(\"upgrade\", (req, socket, head) => {\n  socket.on(\"error\", (err) => {\n    console.debug(`[Workaround] Upgrade error: ${err.message}`);\n  });\n});\n\nengine.attach(server);\n\nserver.listen(3000);\n```\n\nNote: This is a **temporary mitigation**. Upgrading to `engine.io@6.6.12` and above is the recommended fix.\n\n### Credits\n\nThe vulnerability was responsibly disclosed by [YuSheng Chen](https://github.com/samuel871211).",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": "https://api.github.com/repos/socketio/socket.io/security-advisories/GHSA-v775-f652-7rv6",
+    "source_code_location": "https://github.com/socketio/socket.io",
+    "identifiers": [
+      {
+        "value": "GHSA-v775-f652-7rv6",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-137200",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/socketio/socket.io/security/advisories/GHSA-v775-f652-7rv6",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-137200",
+      "https://github.com/socketio/socket.io/commit/f8e8746492f4118c7ef6a40e51f9c26fdc3ecc31",
+      "https://github.com/socketio/socket.io/releases/tag/engine.io@6.6.12",
+      "https://github.com/advisories/GHSA-v775-f652-7rv6"
+    ],
+    "published_at": "2026-12-01T02:56:43Z",
+    "updated_at": "2026-12-01T02:56:44Z",
+    "github_reviewed_at": "2026-12-01T02:56:43Z",
+    "nvd_published_at": "2026-11-30T21:17:25Z",
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "engine.io"
+        },
+        "vulnerable_version_range": "< 6.6.12",
+        "first_patched_version": "6.6.12",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-248",
+        "name": "Uncaught Exception"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "samuel871211",
+          "id": 55658154,
+          "node_id": "MDQ6VXNlcjU1NjU4MTU0",
+          "avatar_url": "https://avatars.githubusercontent.com/u/55658154?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/samuel871211",
+          "html_url": "https://github.com/samuel871211",
+          "followers_url": "https://api.github.com/users/samuel871211/followers",
+          "following_url": "https://api.github.com/users/samuel871211/following{/other_user}",
+          "gists_url": "https://api.github.com/users/samuel871211/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/samuel871211/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/samuel871211/subscriptions",
+          "organizations_url": "https://api.github.com/users/samuel871211/orgs",
+          "repos_url": "https://api.github.com/users/samuel871211/repos",
+          "events_url": "https://api.github.com/users/samuel871211/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/samuel871211/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter"
+      }
+    ],
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 7.5
+    }
+  },
+  {
+    "ghsa_id": "GHSA-637h-v79h-mvqf",
+    "cve_id": "CVE-2026-137181",
+    "url": "https://api.github.com/advisories/GHSA-637h-v79h-mvqf",
+    "html_url": "https://github.com/advisories/GHSA-637h-v79h-mvqf",
+    "summary": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
+    "description": "In OpenFGA, the Check or BatchCheck APIs, as well as ListObjects or StreamedListObjects with `--listObjects-pipeline-enabled=false`, could return incorrect results.\n\n### Preconditions\n\nThis applies if all of the following are true:\n\n1. An application uses Check, BatchCheck, or ListObjects/StreamedListObjects with `--listObjects-pipeline-enabled=false` to enforce access, and\n2. The authorization model contains a relation that (directly or through other relations) uses `and`, `or` or `but not`, and\n3. One of the following occurs:\n    - A request reaches its server-side deadline (`--request-timeout`, or `--listObjects-deadline` for ListObjects) before evaluation finishes. That request could return an incorrect result.\n    - Check query caching is enabled (`--check-query-cache-enabled`) and a Check is cancelled before it finishes due to a client cancellation, a deadline, or OpenFGA cancelling a branch once another branch has settled the result. The check could cache an incorrect result that later requests reuse.\n\n### Fix\n\nUpgrade to OpenFGA v1.23.0 or greater.\n\n### Acknowledgements\n\nOpenFGA would like to thank @andrewloux for the discovery, responsible disclosure, and remediation.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": "https://api.github.com/repos/openfga/openfga/security-advisories/GHSA-637h-v79h-mvqf",
+    "source_code_location": "https://github.com/openfga/openfga",
+    "identifiers": [
+      {
+        "value": "GHSA-637h-v79h-mvqf",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-137181",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/openfga/openfga/security/advisories/GHSA-637h-v79h-mvqf",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-137181",
+      "https://github.com/openfga/openfga/commit/9b420733fc2ef7607e3287405ebaad144c90775e",
+      "https://github.com/openfga/openfga/releases/tag/v1.23.0",
+      "https://github.com/advisories/GHSA-637h-v79h-mvqf"
+    ],
+    "published_at": "2026-12-01T02:54:09Z",
+    "updated_at": "2026-12-01T02:54:10Z",
+    "github_reviewed_at": "2026-12-01T02:54:09Z",
+    "nvd_published_at": "2026-11-30T18:18:37Z",
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "go",
+          "name": "github.com/openfga/openfga"
+        },
+        "vulnerable_version_range": ">= 1.10.3, < 1.23.0",
+        "first_patched_version": "1.23.0",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": 0.0
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:H/VA:N/SC:H/SI:H/SA:N",
+        "score": 7.1
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-863",
+        "name": "Incorrect Authorization"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "andrewloux",
+          "id": 996681,
+          "node_id": "MDQ6VXNlcjk5NjY4MQ==",
+          "avatar_url": "https://avatars.githubusercontent.com/u/996681?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/andrewloux",
+          "html_url": "https://github.com/andrewloux",
+          "followers_url": "https://api.github.com/users/andrewloux/followers",
+          "following_url": "https://api.github.com/users/andrewloux/following{/other_user}",
+          "gists_url": "https://api.github.com/users/andrewloux/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/andrewloux/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/andrewloux/subscriptions",
+          "organizations_url": "https://api.github.com/users/andrewloux/orgs",
+          "repos_url": "https://api.github.com/users/andrewloux/repos",
+          "events_url": "https://api.github.com/users/andrewloux/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/andrewloux/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "finder"
+      }
+    ],
+    "comments": 6,
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    }
+  }
+]

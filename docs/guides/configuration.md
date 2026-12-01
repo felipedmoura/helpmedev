@@ -47,6 +47,35 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `NETKIT_INSPECT_TIMEOUT` | `15` | Seconds the API waits for a web inspection (netkit itself stops after 12). |
 | `CORS_ALLOWED_ORIGINS` | empty | Comma-separated origins for cross-origin API use. Empty = same-origin only. Also the browser origins (besides `APP_URL`) allowed to call the MCP endpoint. |
 | `HELPMEDEV_VERSION` | `0.1.0` | Reported by `GET /api/v1`. |
+
+### Content ingestion ([ADR 0031](../adr/0031-automated-content-ingestion.md))
+
+Every variable is optional: with none set, ingestion runs with these defaults. Sources are in `api/database/data/content-sources.json`
+([guide](content-sources.md)).
+
+| Variable | Default | Description |
+|---|---|---|
+| `CONTENT_INGESTION_ENABLED` | `true` | `false` stops scheduled collection. The tools and the curated catalog are unaffected. |
+| `CONTENT_DEFAULT_INTERVAL_MINUTES` | `60` | Interval for sources that do not set their own. |
+| `CONTENT_MAX_ITEMS_PER_RUN` | `100` | Newest items read from one fetch. |
+| `CONTENT_AUTO_PUBLISH_MIN_QUALITY` | `0.4` | Items scoring below wait for review; below half of it they are rejected. |
+| `CONTENT_REVIEW_BELOW_RELIABILITY` | `40` | Items from sources below this reliability (0-100) always wait for review. |
+| `CONTENT_ARCHIVE_AFTER_DAYS` | `90` | Public items older than this (by publication date) leave the feed. |
+| `CONTENT_PURGE_REJECTED_AFTER_DAYS` | `30` | Rejected and failed items are forgotten after this. |
+| `CONTENT_RUN_RETENTION_DAYS` | `30` | Run history kept for `content:status` and dashboards. |
+| `CONTENT_FETCH_MAX_ATTEMPTS` | `3` | Tries per request on timeouts and 5xx, with exponential backoff and jitter. |
+| `CONTENT_HOST_REQUESTS_PER_MINUTE` | `30` | Courtesy budget per external host, across all sources. |
+| `GITHUB_TOKEN` | empty | Optional. Raises GitHub's limits (search 10/min and REST 60/h unauthenticated). A token with no scopes is enough. Server-side only. |
+| `STACK_EXCHANGE_KEY` | empty | Optional. Raises the Stack Exchange quota from 300 to 10,000 requests a day. |
+| `RATE_LIMIT_CONTENT` | `120` | Requests per minute per IP for the content API (added with it). |
+
+### netkit fetch ([ADR 0032](../adr/0032-netkit-allow-listed-fetch.md))
+
+| Variable | Default | Description |
+|---|---|---|
+| `NETKIT_FETCH_ENABLED` | `true` | `false` removes `POST /v1/fetch`: content sources then degrade (code `netkit_unavailable`) while everything else keeps working. |
+| `NETKIT_FETCH_MAX_BYTES` | `5242880` | Cap on the decoded body of one fetch (1 KiB to 32 MiB). |
+
 | `HELPMEDEV_DOCUMENTATION_URL` | empty | Reported by `GET /api/v1`. |
 
 ## Tracing (API and netkit)

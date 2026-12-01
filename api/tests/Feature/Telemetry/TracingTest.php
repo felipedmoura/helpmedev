@@ -1,7 +1,9 @@
 <?php
 
 use App\Jobs\Health\ProbeDependenciesJob;
+use App\Services\Content\IngestionService;
 use App\Telemetry\Tracing;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Http;
@@ -11,6 +13,8 @@ use OpenTelemetry\SDK\Trace\ImmutableSpan;
 use OpenTelemetry\SDK\Trace\SpanExporter\InMemoryExporter;
 use OpenTelemetry\SDK\Trace\SpanProcessor\SimpleSpanProcessor;
 use OpenTelemetry\SDK\Trace\TracerProvider;
+
+uses(RefreshDatabase::class);
 
 /**
  * Replaces the configured provider with one that records spans in memory.
@@ -194,3 +198,30 @@ it('records rejected tool arguments as an outcome on the span', function () {
 
     expect(spanNamed($exporter, 'execute_tool dns_lookup')->getAttributes()->get('helpmedev.mcp.outcome'))->toBe('invalid_input');
 });
+
+it('records one span per ingestion run with the source and outcome, and no URL, title or credential', function () {
+    config(['helpmedev.content.credentials.github_token' => 'ghp_topsecret', 'helpmedev.content.fetch_max_attempts' => 1]);
+    $exporter = recordSpans();
+
+    fakeSources(['https://blog.example.org/feed.xml' => rssXml([['title' => 'Laravel 13 queue news', 'link' => 'https://blog.example.org/private-looking-path', 'categories' => ['laravel']]])]);
+    app(IngestionService::class)->run(rssSource(attributes: ['slug' => 'my-blog']));
+
+    $ingest = spanNamed($exporter, 'content.ingest')->getAttributes()->toArray();
+    $fetch = spanNamed($exporter, 'content.fetch')->getAttributes()->toArray();
+
+    expect($ingest)->toMatchArray([
+        'helpmedev.content.source' => 'my-blog',
+        'helpmedev.content.connector' => 'rss',
+        'helpmedev.content.outcome' => 'success',
+        'helpmedev.content.fetched' => 1,
+        'helpmedev.content.created' => 1,
+        'helpmedev.content.duplicates' => 0,
+    ])->and($fetch)->toMatchArray(['helpmedev.content.source' => 'my-blog']);
+
+    $everything = json_encode(array_map(fn (ImmutableSpan $span) => $span->getAttributes()->toArray(), spans($exporter)));
+
+    expect($everything)->not->toContain('private-looking-path')
+        ->and($everything)->not->toContain('Laravel 13')
+        ->and($everything)->not->toContain('ghp_topsecret')
+        ->and($everything)->not->toContain('feed.xml');
+})->skip(fn () => !extension_loaded('pdo_pgsql'), 'Needs the database.');

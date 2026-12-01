@@ -55,6 +55,19 @@ x-api-env: &api-env
   NETKIT_TIMEOUT: ${NETKIT_TIMEOUT:-5}
   NETKIT_INSPECT_TIMEOUT: ${NETKIT_INSPECT_TIMEOUT:-15}
   NETKIT_CONNECT_TIMEOUT: ${NETKIT_CONNECT_TIMEOUT:-1}
+  CONTENT_INGESTION_ENABLED: ${CONTENT_INGESTION_ENABLED:-true}
+  CONTENT_DEFAULT_INTERVAL_MINUTES: ${CONTENT_DEFAULT_INTERVAL_MINUTES:-60}
+  CONTENT_MAX_ITEMS_PER_RUN: ${CONTENT_MAX_ITEMS_PER_RUN:-100}
+  CONTENT_AUTO_PUBLISH_MIN_QUALITY: ${CONTENT_AUTO_PUBLISH_MIN_QUALITY:-0.4}
+  CONTENT_REVIEW_BELOW_RELIABILITY: ${CONTENT_REVIEW_BELOW_RELIABILITY:-40}
+  CONTENT_ARCHIVE_AFTER_DAYS: ${CONTENT_ARCHIVE_AFTER_DAYS:-90}
+  CONTENT_PURGE_REJECTED_AFTER_DAYS: ${CONTENT_PURGE_REJECTED_AFTER_DAYS:-30}
+  CONTENT_RUN_RETENTION_DAYS: ${CONTENT_RUN_RETENTION_DAYS:-30}
+  CONTENT_FETCH_MAX_ATTEMPTS: ${CONTENT_FETCH_MAX_ATTEMPTS:-3}
+  CONTENT_HOST_REQUESTS_PER_MINUTE: ${CONTENT_HOST_REQUESTS_PER_MINUTE:-30}
+  GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+  STACK_EXCHANGE_KEY: ${STACK_EXCHANGE_KEY:-}
+  RATE_LIMIT_CONTENT: ${RATE_LIMIT_CONTENT:-120}
   OTEL_ENABLED: ${OTEL_ENABLED:-false}
   OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
   OTEL_TRACES_SAMPLER_RATIO: ${OTEL_TRACES_SAMPLER_RATIO:-1}
@@ -91,7 +104,7 @@ services:
   # then exits. Everything else that uses the database starts after it succeeded.
   migrate:
     <<: *api-service
-    command: ["sh", "-c", "php artisan migrate --force --isolated && php artisan resources:sync && php artisan roadmap:sync"]
+    command: ["sh", "-c", "php artisan migrate --force --isolated && php artisan resources:sync && php artisan roadmap:sync && php artisan content:sources-sync"]
     networks: [backend]
     restart: "no"
     healthcheck:
@@ -104,7 +117,7 @@ services:
 
   worker:
     <<: *api-service
-    command: ["php", "artisan", "queue:work", "redis", "--queue=default", "--sleep=1", "--tries=1", "--max-time=3600"]
+    command: ["php", "artisan", "queue:work", "redis", "--queue=default,ingestion", "--sleep=1", "--tries=1", "--max-time=3600"]
     # Process check only; end-to-end liveness is the queue heartbeat in GET /api/v1/health.
     healthcheck:
       test: ["CMD", "pgrep", "-f", "artisan queue:work"]

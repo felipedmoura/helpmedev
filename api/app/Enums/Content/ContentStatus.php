@@ -30,11 +30,12 @@ enum ContentStatus: string
     }
 
     /**
-     * Whether a person reviewing the quarantine may still move the item.
+     * Whether a person may still decide on the item: held back for review, or rejected by the rules (a false negative
+     * of the classifier is worth recovering).
      */
     public function isReviewable(): bool
     {
-        return $this === self::Quarantined;
+        return in_array($this, [self::Quarantined, self::Rejected], true);
     }
 
     public function isFinal(): bool

@@ -41,12 +41,12 @@ flowchart LR
 |---|---|---|---|
 | `web-ui` | React 19, TypeScript, Vite, Tailwind 4; nginx in production | Catalog, search, tool UIs, client-side processing, i18n (en/pt/es/fr). Reverse proxy for `/api`, security headers, edge rate limit. | Yes (only entrypoint) |
 | `api` | PHP 8.5, Laravel 13, FrankenPHP | Versioned REST API: validation, per-IP rate limiting, localization, error envelope, caching, orchestration of internal services, audit events. | Via web-ui only (published on :8000 in development) |
-| `worker` | same image as `api` | Processes queued jobs (currently the dependency probe). | No |
-| `scheduler` | same image as `api` | Dispatches scheduled jobs every minute. | No |
+| `worker` | same image as `api` | Processes queued jobs: the dependency probe (`default` queue) and content ingestion (`ingestion` queue, [ADR 0031](../adr/0031-automated-content-ingestion.md)). | No |
+| `scheduler` | same image as `api` | Dispatches scheduled jobs: the probe every minute, due content sources every five minutes, retention daily. | No |
 | `netkit` | Go 1.27 (stdlib + OpenTelemetry) | Network tooling: concurrent DNS resolution against a fixed upstream, and SSRF-guarded web inspection ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)). | No (internal network) |
 | `redis` | Redis 8 (no persistence) | Cache, queue, rate-limit counters, health results. | No |
 | `postgres` | PostgreSQL 18 | Curated Resources/Discover catalog ([ADR 0010](../adr/0010-postgresql-for-the-curated-catalog.md)). | No |
-| `migrate` | same image as `api`, one-shot | Runs migrations and `resources:sync` before the API starts. | No |
+| `migrate` | same image as `api`, one-shot | Runs migrations, `resources:sync`, `roadmap:sync` and `content:sources-sync` before the API starts. | No |
 | `otel-collector` | OpenTelemetry Collector (profile `observability`) | Receives traces from the API and netkit, forwards them to Jaeger and derives metrics from spans ([ADR 0028](../adr/0028-agent-observability.md)). | No |
 | `prometheus`, `grafana` | Prometheus, Grafana (profile `observability`) | Store the span metrics and show the "Agents / MCP tool calls" dashboard. | Grafana in development only (loopback) |
 | `jaeger` | Jaeger 2 (profile `observability`) | Trace storage and UI for OpenTelemetry ([ADR 0011](../adr/0011-opentelemetry-tracing.md)). | UI in development only |
@@ -105,6 +105,17 @@ a vote (idempotent, rate limited). The browser sends a random id and the API sto
 paginated `ExternalResourceResource` collection, localized by `Accept-Language`. Content changes only through
 `api/database/data/resources.json` and `php artisan resources:sync` (run by the `migrate` service).
 
+**Content ingestion (discover, don't curate).** `scheduler` → `DispatchDueSourcesJob` queues one unique `IngestSourceJob`
+per due source on the `ingestion` queue → `worker` → `IngestionService::run` → the source's `Connector` asks through
+`SourceHttp` (per-host budget, retries, backoff, conditional requests) → `NetkitClient::fetch` → netkit `POST /v1/fetch`
+(https on 443, allow-listed hosts, public addresses only, bounded size and type; the only container with egress) → the
+source. Each item then goes through validate → normalize (HTML to text) → deduplicate (source id, canonical URL, title,
+similarity) → classify (taxonomy rules, evidence kept) → enrich (optional hook, off by default) → score → publication
+policy (published, quarantined, rejected or archived) → persist. The run's counters and the source's health, cursor and
+next attempt are stored in one transaction, and a failing source backs off on its own without affecting the others.
+Operators read `content:status` (computed from those tables); see
+[ADR 0031](../adr/0031-automated-content-ingestion.md), [ADR 0032](../adr/0032-netkit-allow-listed-fetch.md).
+
 **Tracing (opt-in).** With `OTEL_ENABLED=true`, the API opens a server span per request (continuing an incoming
 `traceparent`), a client span per netkit call (propagating `traceparent`), and netkit a server span plus one span
 per resolved record type. Spans carry the request id but no user input; see ADR 0011.
@@ -124,6 +135,7 @@ heartbeat in Redis → `GET /api/v1/health` reads them ([ADR 0009](../adr/0009-o
   ports 80/443/8080/8443, with bounded time, headers and bodies ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)).
 - Containers run as non-root with `cap_drop: ALL`, `no-new-privileges` and, in production, read-only root
   filesystems.
+- Content ingestion treats every external field as untrusted: HTML is reduced to text, URLs are canonicalized and refused unless public http(s), XML entity declarations are refused, netkit enforces the host allow-list and size cap, and optional credentials (`GITHUB_TOKEN`, `STACK_EXCHANGE_KEY`) stay on the server, go only to their own host and are never logged ([ADR 0031](../adr/0031-automated-content-ingestion.md)).
 - Tool input is stored only if the user turns on the opt-in input history (off by default, this browser only, bounded,
   never for credential tools; [ADR 0019](../adr/0019-opt-in-input-history.md)).
 - Local-first: tools marked `Client` never call the API; `web-ui/e2e/privacy.spec.ts` enforces it. Shared links keep

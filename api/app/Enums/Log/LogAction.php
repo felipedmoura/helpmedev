@@ -10,6 +10,13 @@ enum LogAction: string
     case Br_CepLookupPerformed = 'br.cep_lookup_performed';
     case Br_CnpjLookupPerformed = 'br.cnpj_lookup_performed';
 
+    case Content_IngestionRunCompleted = 'content.ingestion_run_completed';
+    case Content_ItemStatusChanged = 'content.item_status_changed';
+    case Content_Pruned = 'content.pruned';
+    case Content_SourceEnabledChanged = 'content.source_enabled_changed';
+    case Content_SourceHealthChanged = 'content.source_health_changed';
+    case Content_SourcesSynced = 'content.sources_synced';
+
     case Dns_LookupPerformed = 'dns.lookup_performed';
     case Dns_ReversePerformed = 'dns.reverse_performed';
 

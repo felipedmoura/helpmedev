@@ -1,0 +1,72 @@
+{
+  "exhaustive": {
+    "nbHits": true,
+    "typo": true
+  },
+  "exhaustiveNbHits": true,
+  "exhaustiveTypo": true,
+  "hits": [
+    {
+      "_tags": [
+        "story",
+        "author_rreyes1979",
+        "story_50698903",
+        "front_page"
+      ],
+      "author": "rreyes1979",
+      "created_at": "2026-11-30T12:24:47Z",
+      "created_at_i": 1796041487,
+      "num_comments": 419,
+      "objectID": "50698903",
+      "points": 851,
+      "story_id": 50698903,
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "updated_at": "2026-12-01T06:23:45Z",
+      "url": "https://github.com/QuixiAI/nvdriver"
+    },
+    {
+      "_tags": [
+        "story",
+        "author_nwcs",
+        "story_50707834",
+        "front_page"
+      ],
+      "author": "nwcs",
+      "created_at": "2026-11-30T22:55:32Z",
+      "created_at_i": 1796079332,
+      "num_comments": 283,
+      "objectID": "50707834",
+      "points": 497,
+      "story_id": 50707834,
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "updated_at": "2026-12-01T06:23:45Z",
+      "url": "https://cirg.org/statements/1/"
+    },
+    {
+      "_tags": [
+        "story",
+        "author_denysvitali",
+        "story_50699609",
+        "front_page"
+      ],
+      "author": "denysvitali",
+      "created_at": "2026-11-30T13:35:52Z",
+      "created_at_i": 1796045752,
+      "num_comments": 885,
+      "objectID": "50699609",
+      "points": 439,
+      "story_id": 50699609,
+      "story_text": "<a href=\"https:&#x2F;&#x2F;www.cnn.com&#x2F;2026&#x2F;11&#x2F;30&#x2F;tech&#x2F;anthropic-pause-ai-models-safety-concerns\" rel=\"nofollow\">https:&#x2F;&#x2F;www.cnn.com&#x2F;2026&#x2F;11&#x2F;30&#x2F;tech&#x2F;anthropic-pause-ai-model...</a>",
+      "title": "We Must Pace the Frontier, Part 2",
+      "updated_at": "2026-12-01T06:23:45Z",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    }
+  ],
+  "hitsPerPage": 3,
+  "nbHits": 30,
+  "nbPages": 10,
+  "page": 0,
+  "processingTimeMS": 1,
+  "query": "",
+  "serverTimeMS": 4
+}

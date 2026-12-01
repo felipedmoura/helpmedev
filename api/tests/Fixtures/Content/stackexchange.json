@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "tags": [
+        "php",
+        "laravel",
+        "authentication",
+        "salesforce"
+      ],
+      "owner": {
+        "account_id": 14871945,
+        "reputation": 93,
+        "user_id": 10739226,
+        "user_type": "registered",
+        "profile_image": "https://lh3.googleusercontent.com/-zaF1TVbAFvA/AAAAAAAAAAI/AAAAAAAAAFo/bxB2XVut13A/s256-rj/photo.jpg",
+        "display_name": "Payal Desai",
+        "link": "https://stackoverflow.com/users/10739226/payal-desai"
+      },
+      "is_answered": true,
+      "view_count": 213,
+      "answer_count": 1,
+      "score": 4,
+      "last_activity_date": 1790594816,
+      "creation_date": 1790583822,
+      "last_edit_date": 1790584806,
+      "question_id": 80006395,
+      "content_license": "CC BY-SA 4.0",
+      "link": "https://stackoverflow.com/questions/80006395/moving-existing-salesforce-sso-users-to-laravel-login-how-should-passwords-be",
+      "title": "Moving existing Salesforce SSO users to Laravel login - how should passwords be handled?"
+    },
+    {
+      "tags": [
+        "php",
+        "laravel"
+      ],
+      "owner": {
+        "account_id": 8004738,
+        "reputation": 47,
+        "user_id": 10373571,
+        "user_type": "registered",
+        "profile_image": "https://i.sstatic.net/iZWaE.jpg?s=256",
+        "display_name": "fenix_63",
+        "link": "https://stackoverflow.com/users/10373571/fenix-63"
+      },
+      "is_answered": true,
+      "view_count": 265,
+      "answer_count": 2,
+      "score": 1,
+      "last_activity_date": 1794063384,
+      "creation_date": 1793974006,
+      "last_edit_date": 1794063384,
+      "question_id": 80015156,
+      "content_license": "CC BY-SA 4.0",
+      "link": "https://stackoverflow.com/questions/80015156/laravel-13-installation-issues",
+      "title": "Laravel 13 installation issues"
+    },
+    {
+      "tags": [
+        "laravel",
+        "native-php"
+      ],
+      "owner": {
+        "account_id": 11882811,
+        "reputation": 63,
+        "user_id": 8696056,
+        "user_type": "registered",
+        "profile_image": "https://www.gravatar.com/avatar/ce30adfe7a7aa9acc45745136ffdfe15?s=256&d=identicon&r=PG&f=y&so-version=2",
+        "display_name": "Yanakin",
+        "link": "https://stackoverflow.com/users/8696056/yanakin"
+      },
+      "is_answered": true,
+      "view_count": 92,
+      "accepted_answer_id": 80008463,
+      "answer_count": 1,
+      "score": 1,
+      "last_activity_date": 1791462603,
+      "creation_date": 1791301036,
+      "question_id": 80008281,
+      "content_license": "CC BY-SA 4.0",
+      "link": "https://stackoverflow.com/questions/80008281/enable-regular-web-access-of-nativephp-application",
+      "title": "Enable regular web access of NativePHP application"
+    }
+  ],
+  "has_more": true,
+  "quota_max": 300,
+  "quota_remaining": 299
+}

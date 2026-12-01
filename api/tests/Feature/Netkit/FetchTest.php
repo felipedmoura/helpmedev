@@ -8,23 +8,6 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
-/**
- * @return array<string, mixed>
- */
-function netkitFetchPayload(int $status = 200, string $body = '{"hits":[]}'): array
-{
-    return [
-        'status' => $status,
-        'final_url' => 'https://hn.algolia.com/api/v1/search',
-        'content_type' => 'application/json',
-        'etag' => '"abc"',
-        'last_modified' => 'Tue, 01 Dec 2026 10:00:00 GMT',
-        'rate_limit_remaining' => 9990,
-        'body' => $body,
-        'duration_ms' => 87,
-    ];
-}
-
 function fetchData(): FetchData
 {
     return new FetchData(url: 'https://hn.algolia.com/api/v1/search', allowedHosts: ['hn.algolia.com']);

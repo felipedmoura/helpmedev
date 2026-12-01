@@ -1,0 +1,592 @@
+[
+  {
+    "slug": "php-releases",
+    "connector": "rss",
+    "name": "PHP releases",
+    "homepage_url": "https://www.php.net/releases/",
+    "config": {
+      "feed_url": "https://www.php.net/releases/feed.php",
+      "kind": "release",
+      "tags": [
+        "php"
+      ],
+      "max_items": 10
+    },
+    "auto_publish": true,
+    "reliability": 95,
+    "interval_minutes": 720,
+    "default_topics": [
+      "programming_languages",
+      "backend"
+    ]
+  },
+  {
+    "slug": "laravel-framework-releases",
+    "connector": "rss",
+    "name": "Laravel framework releases",
+    "homepage_url": "https://github.com/laravel/framework/releases",
+    "config": {
+      "feed_url": "https://github.com/laravel/framework/releases.atom",
+      "kind": "release",
+      "title_prefix": "Laravel",
+      "tags": [
+        "laravel"
+      ],
+      "max_items": 10
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "react-releases",
+    "connector": "rss",
+    "name": "React releases",
+    "homepage_url": "https://github.com/react/react/releases",
+    "config": {
+      "feed_url": "https://github.com/react/react/releases.atom",
+      "kind": "release",
+      "title_prefix": "React",
+      "tags": [
+        "react"
+      ],
+      "max_items": 10
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "vue-releases",
+    "connector": "rss",
+    "name": "Vue releases",
+    "homepage_url": "https://github.com/vuejs/core/releases",
+    "config": {
+      "feed_url": "https://github.com/vuejs/core/releases.atom",
+      "kind": "release",
+      "title_prefix": "Vue",
+      "tags": [
+        "vue"
+      ],
+      "max_items": 10
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "django-releases",
+    "connector": "rss",
+    "name": "Django releases (PyPI)",
+    "homepage_url": "https://pypi.org/project/django/",
+    "config": {
+      "feed_url": "https://pypi.org/rss/project/django/releases.xml",
+      "kind": "release",
+      "title_prefix": "Django",
+      "tags": [
+        "django"
+      ],
+      "max_items": 10
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 720
+  },
+  {
+    "slug": "go-blog",
+    "connector": "rss",
+    "name": "The Go Blog",
+    "homepage_url": "https://go.dev/blog/",
+    "config": {
+      "feed_url": "https://go.dev/blog/feed.atom",
+      "tags": [
+        "golang"
+      ]
+    },
+    "auto_publish": true,
+    "reliability": 95,
+    "interval_minutes": 360,
+    "default_topics": [
+      "programming_languages"
+    ]
+  },
+  {
+    "slug": "rust-blog",
+    "connector": "rss",
+    "name": "The Rust Blog",
+    "homepage_url": "https://blog.rust-lang.org/",
+    "config": {
+      "feed_url": "https://blog.rust-lang.org/feed.xml",
+      "tags": [
+        "rust"
+      ]
+    },
+    "auto_publish": true,
+    "reliability": 95,
+    "interval_minutes": 360,
+    "default_topics": [
+      "programming_languages"
+    ]
+  },
+  {
+    "slug": "nodejs-blog",
+    "connector": "rss",
+    "name": "Node.js blog",
+    "homepage_url": "https://nodejs.org/en/blog",
+    "config": {
+      "feed_url": "https://nodejs.org/en/feed/blog.xml",
+      "tags": [
+        "nodejs"
+      ],
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "kubernetes-blog",
+    "connector": "rss",
+    "name": "Kubernetes blog",
+    "homepage_url": "https://kubernetes.io/blog/",
+    "config": {
+      "feed_url": "https://kubernetes.io/feed.xml",
+      "tags": [
+        "kubernetes"
+      ],
+      "max_items": 25
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "typescript-blog",
+    "connector": "rss",
+    "name": "TypeScript blog",
+    "homepage_url": "https://devblogs.microsoft.com/typescript/",
+    "config": {
+      "feed_url": "https://devblogs.microsoft.com/typescript/feed/",
+      "tags": [
+        "typescript"
+      ]
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "postgresql-news",
+    "connector": "rss",
+    "name": "PostgreSQL news",
+    "homepage_url": "https://www.postgresql.org/about/newsarchive/",
+    "config": {
+      "feed_url": "https://www.postgresql.org/news.rss",
+      "tags": [
+        "postgresql"
+      ]
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 360,
+    "default_topics": [
+      "databases"
+    ]
+  },
+  {
+    "slug": "github-blog",
+    "connector": "rss",
+    "name": "The GitHub Blog",
+    "homepage_url": "https://github.blog/",
+    "config": {
+      "feed_url": "https://github.blog/feed/",
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 85,
+    "interval_minutes": 180
+  },
+  {
+    "slug": "cloudflare-blog",
+    "connector": "rss",
+    "name": "The Cloudflare Blog",
+    "homepage_url": "https://blog.cloudflare.com/",
+    "config": {
+      "feed_url": "https://blog.cloudflare.com/rss/",
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 85,
+    "interval_minutes": 240
+  },
+  {
+    "slug": "docker-blog",
+    "connector": "rss",
+    "name": "Docker blog",
+    "homepage_url": "https://www.docker.com/blog/",
+    "config": {
+      "feed_url": "https://www.docker.com/feed/",
+      "tags": [
+        "docker"
+      ],
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 85,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "aws-news-blog",
+    "connector": "rss",
+    "name": "AWS News Blog",
+    "homepage_url": "https://aws.amazon.com/blogs/aws/",
+    "config": {
+      "feed_url": "https://aws.amazon.com/blogs/aws/feed/",
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 85,
+    "interval_minutes": 240,
+    "default_topics": [
+      "cloud_computing"
+    ]
+  },
+  {
+    "slug": "mozilla-hacks",
+    "connector": "rss",
+    "name": "Mozilla Hacks",
+    "homepage_url": "https://hacks.mozilla.org/",
+    "config": {
+      "feed_url": "https://hacks.mozilla.org/feed/"
+    },
+    "auto_publish": true,
+    "reliability": 85,
+    "interval_minutes": 720,
+    "default_topics": [
+      "frontend"
+    ]
+  },
+  {
+    "slug": "web-dev",
+    "connector": "rss",
+    "name": "web.dev",
+    "homepage_url": "https://web.dev/blog",
+    "config": {
+      "feed_url": "https://web.dev/static/blog/feed.xml"
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 720,
+    "default_topics": [
+      "frontend"
+    ]
+  },
+  {
+    "slug": "chrome-developers",
+    "connector": "rss",
+    "name": "Chrome for Developers blog",
+    "homepage_url": "https://developer.chrome.com/blog",
+    "config": {
+      "feed_url": "https://developer.chrome.com/static/blog/feed.xml"
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 720,
+    "default_topics": [
+      "frontend"
+    ]
+  },
+  {
+    "slug": "netflix-tech-blog",
+    "connector": "rss",
+    "name": "Netflix Technology Blog",
+    "homepage_url": "https://netflixtechblog.com/",
+    "config": {
+      "feed_url": "https://netflixtechblog.com/feed"
+    },
+    "auto_publish": true,
+    "reliability": 80,
+    "interval_minutes": 720
+  },
+  {
+    "slug": "hugging-face-blog",
+    "connector": "rss",
+    "name": "Hugging Face blog",
+    "homepage_url": "https://huggingface.co/blog",
+    "config": {
+      "feed_url": "https://huggingface.co/blog/feed.xml",
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 80,
+    "interval_minutes": 360,
+    "default_topics": [
+      "artificial_intelligence",
+      "machine_learning"
+    ]
+  },
+  {
+    "slug": "openai-news",
+    "connector": "rss",
+    "name": "OpenAI news",
+    "homepage_url": "https://openai.com/news/",
+    "config": {
+      "feed_url": "https://openai.com/news/rss.xml",
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 70,
+    "interval_minutes": 360,
+    "default_topics": [
+      "artificial_intelligence"
+    ]
+  },
+  {
+    "slug": "cncf-blog",
+    "connector": "rss",
+    "name": "CNCF blog",
+    "homepage_url": "https://www.cncf.io/blog/",
+    "config": {
+      "feed_url": "https://www.cncf.io/feed/",
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 80,
+    "interval_minutes": 360,
+    "default_topics": [
+      "cloud_computing",
+      "devops",
+      "open_source"
+    ]
+  },
+  {
+    "slug": "stackoverflow-blog",
+    "connector": "rss",
+    "name": "The Stack Overflow Blog",
+    "homepage_url": "https://stackoverflow.blog/",
+    "config": {
+      "feed_url": "https://stackoverflow.blog/feed/"
+    },
+    "auto_publish": true,
+    "reliability": 70,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "infoq",
+    "connector": "rss",
+    "name": "InfoQ",
+    "homepage_url": "https://www.infoq.com/",
+    "config": {
+      "feed_url": "https://feed.infoq.com/",
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 80,
+    "interval_minutes": 240
+  },
+  {
+    "slug": "laravel-news",
+    "connector": "rss",
+    "name": "Laravel News",
+    "homepage_url": "https://laravel-news.com/",
+    "config": {
+      "feed_url": "https://feed.laravel-news.com/",
+      "tags": [
+        "laravel"
+      ]
+    },
+    "auto_publish": true,
+    "reliability": 75,
+    "interval_minutes": 360,
+    "default_topics": [
+      "backend",
+      "frameworks"
+    ]
+  },
+  {
+    "slug": "redis-blog",
+    "connector": "rss",
+    "name": "Redis blog",
+    "homepage_url": "https://redis.io/blog/",
+    "config": {
+      "feed_url": "https://redis.io/blog/feed/",
+      "tags": [
+        "redis"
+      ],
+      "max_items": 30
+    },
+    "auto_publish": true,
+    "reliability": 80,
+    "interval_minutes": 720,
+    "default_topics": [
+      "databases"
+    ]
+  },
+  {
+    "slug": "hacker-news",
+    "connector": "hacker_news",
+    "name": "Hacker News (front page)",
+    "homepage_url": "https://news.ycombinator.com/",
+    "config": {
+      "min_points": 150,
+      "hits": 50
+    },
+    "auto_publish": true,
+    "reliability": 65,
+    "interval_minutes": 60
+  },
+  {
+    "slug": "devto-top",
+    "connector": "devto",
+    "name": "DEV Community (top articles)",
+    "homepage_url": "https://dev.to/",
+    "config": {
+      "tags": [
+        "php",
+        "laravel",
+        "javascript",
+        "python",
+        "devops",
+        "ai",
+        "security"
+      ],
+      "top": 7,
+      "per_page": 20,
+      "min_reactions": 25
+    },
+    "auto_publish": true,
+    "reliability": 55,
+    "interval_minutes": 360
+  },
+  {
+    "slug": "github-repos-mcp",
+    "connector": "github_repositories",
+    "name": "GitHub: new MCP projects",
+    "homepage_url": "https://github.com/topics/mcp",
+    "config": {
+      "query": "topic:mcp",
+      "created_within_days": 30,
+      "min_stars": 50,
+      "per_page": 25
+    },
+    "auto_publish": true,
+    "reliability": 55,
+    "interval_minutes": 720,
+    "default_topics": [
+      "mcp_agents",
+      "open_source"
+    ]
+  },
+  {
+    "slug": "github-repos-ai-agents",
+    "connector": "github_repositories",
+    "name": "GitHub: new AI agent projects",
+    "homepage_url": "https://github.com/topics/ai-agents",
+    "config": {
+      "query": "topic:ai-agents",
+      "created_within_days": 30,
+      "min_stars": 100,
+      "per_page": 25
+    },
+    "auto_publish": true,
+    "reliability": 55,
+    "interval_minutes": 720,
+    "default_topics": [
+      "artificial_intelligence",
+      "open_source"
+    ]
+  },
+  {
+    "slug": "github-repos-developer-tools",
+    "connector": "github_repositories",
+    "name": "GitHub: new developer tools",
+    "homepage_url": "https://github.com/topics/developer-tools",
+    "config": {
+      "query": "topic:developer-tools",
+      "created_within_days": 30,
+      "min_stars": 50,
+      "per_page": 25
+    },
+    "auto_publish": true,
+    "reliability": 55,
+    "interval_minutes": 720,
+    "default_topics": [
+      "developer_tools",
+      "open_source"
+    ]
+  },
+  {
+    "slug": "github-advisories",
+    "connector": "github_advisories",
+    "name": "GitHub Advisory Database (high and critical)",
+    "homepage_url": "https://github.com/advisories",
+    "config": {
+      "severities": [
+        "high",
+        "critical"
+      ],
+      "per_page": 50
+    },
+    "auto_publish": true,
+    "reliability": 90,
+    "interval_minutes": 120,
+    "default_topics": [
+      "cybersecurity"
+    ]
+  },
+  {
+    "slug": "stack-overflow",
+    "connector": "stack_exchange",
+    "name": "Stack Overflow (top questions)",
+    "homepage_url": "https://stackoverflow.com/questions",
+    "config": {
+      "tags": [
+        "php",
+        "laravel",
+        "docker",
+        "postgresql",
+        "kubernetes"
+      ],
+      "days": 30,
+      "min_score": 3,
+      "page_size": 20
+    },
+    "auto_publish": true,
+    "reliability": 60,
+    "interval_minutes": 720
+  },
+  {
+    "slug": "hugging-face-models",
+    "connector": "hugging_face",
+    "name": "Hugging Face: trending models",
+    "homepage_url": "https://huggingface.co/models",
+    "config": {
+      "feed": "models",
+      "limit": 20
+    },
+    "auto_publish": true,
+    "reliability": 60,
+    "interval_minutes": 360,
+    "default_topics": [
+      "artificial_intelligence",
+      "machine_learning"
+    ]
+  },
+  {
+    "slug": "hugging-face-papers",
+    "connector": "hugging_face",
+    "name": "Hugging Face: daily papers",
+    "homepage_url": "https://huggingface.co/papers",
+    "config": {
+      "feed": "papers",
+      "limit": 20
+    },
+    "auto_publish": true,
+    "reliability": 75,
+    "interval_minutes": 360,
+    "default_topics": [
+      "artificial_intelligence",
+      "machine_learning"
+    ]
+  }
+]

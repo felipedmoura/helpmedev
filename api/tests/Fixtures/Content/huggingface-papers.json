@@ -1,0 +1,168 @@
+[
+  {
+    "paper": {
+      "id": "2611.37952",
+      "authors": [
+        {
+          "_id": "6b0e66f2becd2691b8376651",
+          "name": "Lei Zhu",
+          "hidden": false
+        },
+        {
+          "_id": "6b0e66f2becd2691b8376652",
+          "name": "Zexuan Qiu",
+          "hidden": false
+        },
+        {
+          "_id": "6b0e66f2becd2691b8376653",
+          "name": "Zhiwei Li",
+          "hidden": false
+        },
+        {
+          "_id": "6b0e66f2becd2691b8376654",
+          "name": "Zhongwei Wan",
+          "hidden": false
+        }
+      ],
+      "publishedAt": "2026-11-27T00:00:00.000Z",
+      "submittedOnDailyAt": "2026-12-01T00:00:00.000Z",
+      "title": "Native Position Reindexing for Sparse Attention",
+      "submittedOnDailyBy": {
+        "_id": "64992836929f17f581559e9b",
+        "avatarUrl": "/avatars/ef8eff453a2641dd162328ee89e3ec1f.svg",
+        "isPro": false,
+        "fullname": "Lei ZHU",
+        "user": "rayleizhu",
+        "type": "user",
+        "name": "rayleizhu"
+      },
+      "summary": "Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, limiting relative distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these query-dependent positions rather than merely tolerate them. Applying this rule to rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). A challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention; we address it with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points (74.10 to 80.24) and 4.40 HELMET points (42.97 to 47.37). At 512K---eight times the training length---it retains about 90\\% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates co-designing positional encodings with sparse attention, reframing sparsity not merely as a computational constraint but as an opportunity for better long-context modeling.",
+      "upvotes": 1,
+      "discussionId": "6b0e66f2becd2691b837665c",
+      "projectPage": "https://www.alphaxiv.org/abs/2611.37952",
+      "githubRepo": "https://github.com/Tencent-Hunyuan/RiRoPE",
+      "githubRepoAddedBy": "user",
+      "organization": {
+        "_id": "6645f953c39288df638dbdd5",
+        "name": "Tencent-Hunyuan",
+        "fullname": "Tencent Hunyuan",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/62d22496c58f969c152bcefd/woKSjt2wXvBNKussyYPsa.png"
+      }
+    },
+    "publishedAt": "2026-11-26T19:00:00.000Z",
+    "title": "Native Position Reindexing for Sparse Attention",
+    "summary": "Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention, letting long-range interactions share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, limiting relative distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these query-dependent positions rather than merely tolerate them. Applying this rule to rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). A challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention; we address it with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points (74.10 to 80.24) and 4.40 HELMET points (42.97 to 47.37). At 512K---eight times the training length---it retains about 90\\% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates co-designing positional encodings with sparse attention, reframing sparsity not merely as a computational constraint but as an opportunity for better long-context modeling.",
+    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.37952.png",
+    "numComments": 1,
+    "submittedBy": {
+      "_id": "64992836929f17f581559e9b",
+      "avatarUrl": "/avatars/ef8eff453a2641dd162328ee89e3ec1f.svg",
+      "fullname": "Lei ZHU",
+      "name": "rayleizhu",
+      "type": "user",
+      "isPro": false,
+      "isHf": false,
+      "isHfAdmin": false,
+      "isMod": false,
+      "followerCount": 3,
+      "isUserFollowing": false
+    },
+    "organization": {
+      "_id": "6645f953c39288df638dbdd5",
+      "name": "Tencent-Hunyuan",
+      "fullname": "Tencent Hunyuan",
+      "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/62d22496c58f969c152bcefd/woKSjt2wXvBNKussyYPsa.png"
+    },
+    "isAuthorParticipating": false
+  },
+  {
+    "paper": {
+      "id": "2611.40933",
+      "authors": [
+        {
+          "_id": "6b0e6663becd2691b8376645",
+          "name": "Yuandong Yang",
+          "hidden": false
+        },
+        {
+          "_id": "6b0e6663becd2691b8376646",
+          "name": "Xiangyu Zeng",
+          "hidden": false
+        },
+        {
+          "_id": "6b0e6663becd2691b8376647",
+          "name": "Yuhan Zhu",
+          "hidden": false
+        },
+        {
+          "_id": "6b0e6663becd2691b8376648",
+          "name": "Zhiqiu Zhang",
+          "hidden": false
+        }
+      ],
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "submittedOnDailyAt": "2026-12-01T00:00:00.000Z",
+      "title": "LiveCue: Your VLM Is Secretly a Proactive Streaming Assistant",
+      "submittedOnDailyBy": {
+        "_id": "61bda7dda3082b8d007d6195",
+        "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/61bda7dda3082b8d007d6195/5PC9bEYaDDKR6_mbmEy9x.jpeg",
+        "isPro": false,
+        "fullname": "Yuhan Zhu",
+        "user": "ZhuYuhan",
+        "type": "user",
+        "name": "ZhuYuhan"
+      },
+      "summary": "Streaming video assistants must follow ongoing user tasks and decide whether, when, and what to report as events unfold. These requirements differ from the query-driven generation paradigm of conventional vision-language models (VLMs), and recent approaches increasingly develop this capability through specialized streaming training. We revisit this trend and ask how far general-purpose VLMs can go without any additional training. We first provide a comprehensive analysis of the paradigm difference and of how these models behave when moving from query-driven responses to continuous proactive interaction. Our analysis shows that existing VLMs can already produce strong task-relevant answers, while struggling to translate this ability into reliable continuous interaction: their reports are not consistently shaped by user intent, task progress, and prior deliveries. Guided by this analysis, we introduce LiveCue, a training-free harness built from a few simple designs that organize the existing capabilities of frozen VLMs. LiveCue selects reusable interaction specifications according to user intent and commits each delivered response to task-appropriate state while pacing subsequent inference, guiding when to wait, respond, or provide an update. Without any training, LiveCue leads all compared streaming-trained models and agent frameworks on six proactive interaction benchmarks, and it improves consistently across three VLMs as the backbone becomes more capable. These findings show that general-purpose VLMs already hold much of what proactive interaction requires and lack mainly its organization; once organized, they form a strong and often overlooked basis against whicch the gains of specialized streaming training can be measured.",
+      "upvotes": 1,
+      "discussionId": "6b0e6663becd2691b837664e",
+      "ai_summary": "A training-free harness organizes frozen vision-language models to support continuous proactive streaming interaction and outperforms specialized streaming-trained models across proactive benchmarks.",
+      "ai_keywords": [
+        "vision-language models",
+        "VLMs",
+        "streaming training",
+        "query-driven generation",
+        "continuous proactive interaction",
+        "frozen VLMs",
+        "training-free harness",
+        "interaction specifications",
+        "task-appropriate state",
+        "pacing inference",
+        "streaming-trained models",
+        "agent frameworks",
+        "proactive interaction benchmarks"
+      ],
+      "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "organization": {
+        "_id": "62c77fde1e080b83746468bd",
+        "name": "MCG-NJU",
+        "fullname": "Multimedia Computing Group-Nanjing University",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/OIFtHl-mDBM_5SqyR9T8f.png"
+      }
+    },
+    "publishedAt": "2026-11-29T19:00:00.000Z",
+    "title": "LiveCue: Your VLM Is Secretly a Proactive Streaming Assistant",
+    "summary": "Streaming video assistants must follow ongoing user tasks and decide whether, when, and what to report as events unfold. These requirements differ from the query-driven generation paradigm of conventional vision-language models (VLMs), and recent approaches increasingly develop this capability through specialized streaming training. We revisit this trend and ask how far general-purpose VLMs can go without any additional training. We first provide a comprehensive analysis of the paradigm difference and of how these models behave when moving from query-driven responses to continuous proactive interaction. Our analysis shows that existing VLMs can already produce strong task-relevant answers, while struggling to translate this ability into reliable continuous interaction: their reports are not consistently shaped by user intent, task progress, and prior deliveries. Guided by this analysis, we introduce LiveCue, a training-free harness built from a few simple designs that organize the existing capabilities of frozen VLMs. LiveCue selects reusable interaction specifications according to user intent and commits each delivered response to task-appropriate state while pacing subsequent inference, guiding when to wait, respond, or provide an update. Without any training, LiveCue leads all compared streaming-trained models and agent frameworks on six proactive interaction benchmarks, and it improves consistently across three VLMs as the backbone becomes more capable. These findings show that general-purpose VLMs already hold much of what proactive interaction requires and lack mainly its organization; once organized, they form a strong and often overlooked basis against whicch the gains of specialized streaming training can be measured.",
+    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.40933.png",
+    "numComments": 1,
+    "submittedBy": {
+      "_id": "61bda7dda3082b8d007d6195",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/61bda7dda3082b8d007d6195/5PC9bEYaDDKR6_mbmEy9x.jpeg",
+      "fullname": "Yuhan Zhu",
+      "name": "ZhuYuhan",
+      "type": "user",
+      "isPro": false,
+      "isHf": false,
+      "isHfAdmin": false,
+      "isMod": false,
+      "followerCount": 14,
+      "isUserFollowing": false
+    },
+    "organization": {
+      "_id": "62c77fde1e080b83746468bd",
+      "name": "MCG-NJU",
+      "fullname": "Multimedia Computing Group-Nanjing University",
+      "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/OIFtHl-mDBM_5SqyR9T8f.png"
+    },
+    "isAuthorParticipating": false
+  }
+]

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:php="http://php.net/ns/releases">
+    <title>PHP.net releases</title>
+    <link href="/releases.atom" rel="self"/>
+    <icon>/images/news/php-logo.gif</icon>
+    <author>
+        <name>Webmaster</name>
+        <uri>http://php.net/contact</uri>
+        <email>php-webmaster@lists.php.net</email>
+    </author>
+    <id>http://php.net/releases/index.php</id>
+    <updated>2026-11-19T00:00:00+00:00</updated>
+    <entry>
+        <title>PHP 8.6.0 released!</title>
+        <id>http://php.net/releases/8_6_0.php</id>
+        <php:version>8.6.0</php:version>
+        <published>2026-11-19T00:00:00+00:00</published>
+        <summary type="html">There is a new PHP release in town!</summary>
+        
+        
+        
+        <updated>2026-11-19T00:00:00+00:00</updated>
+        <content src="http://php.net/releases/8_6_0.php" type="application/xhtml+xml"/>
+    </entry>
+<entry>
+        <title>PHP 8.5.13 released!</title>
+        <id>http://php.net/releases/8_5_13.php</id>
+        <php:version>8.5.13</php:version>
+        <published>2026-11-19T00:00:00+00:00</published>
+        <summary type="html">There is a new PHP release in town!</summary>
+        
+        
+        
+        <php:tag>security</php:tag>
+        <updated>2026-11-19T00:00:00+00:00</updated>
+        <content src="http://php.net/releases/8_5_13.php" type="application/xhtml+xml"/>
+    </entry>
+</feed>
