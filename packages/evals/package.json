@@ -17,7 +17,7 @@
     "openai": "^7.65.0"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.11",
     "typescript": "~6.0.3"
   }
 }
