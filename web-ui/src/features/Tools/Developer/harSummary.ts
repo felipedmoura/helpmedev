@@ -1,6 +1,6 @@
 import type { HarEntry } from './har';
 
-/** Longest summary, in characters: it travels in the URL fragment to the assistant. */
+/** Most requests listed: the summary travels in the URL fragment to the assistant, which holds about 6,000 characters. */
 const MAX_LINES = 60;
 
 /**

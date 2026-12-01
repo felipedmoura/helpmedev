@@ -1,5 +1,3 @@
-import { hashText } from './hash';
-
 /** The precomputed vectors of every tool (int8, base64) written by packages/search-eval/src/export-vectors.ts. */
 export interface ToolVectors {
   model: string;
@@ -35,5 +33,3 @@ export function decodeLanguage(file: ToolVectors, language: string): Float32Arra
     ),
   );
 }
-
-export { hashText };

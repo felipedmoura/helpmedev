@@ -473,7 +473,16 @@
     "getKey": "Get an API key from Anthropic",
     "model": "Model",
     "sendsTo": "Sends to Anthropic",
-    "sendsToHint": "Pressing this sends the text to the Anthropic API with your key. It does not go through HelpMeDev."
+    "sendsToHint": "Pressing this sends the text to the Anthropic API with your key. It does not go through HelpMeDev.",
+    "error_auth": "Anthropic rejected the key. Check it or create a new one.",
+    "error_permission": "This key is not allowed to use that model.",
+    "error_billing": "The Anthropic account needs credit or a payment method.",
+    "error_not_found": "Anthropic does not know this model. Pick another one.",
+    "error_rate_limit": "Rate limited by Anthropic. Try again in a moment.",
+    "error_overloaded": "The Anthropic API is busy. Try again in a moment.",
+    "error_bad_request": "Anthropic rejected the request (the text may be too long for the model).",
+    "error_network": "Could not reach the Anthropic API from this browser.",
+    "error_other": "Something went wrong while asking Claude."
   },
   "assistant": {
     "name": "Assistant",
@@ -535,15 +544,6 @@
     "cause_refusal": "Claude declined to answer this request.",
     "cause_max_tokens": "The answer was cut off by the length limit.",
     "cause_aborted": "Stopped.",
-    "error_auth": "Anthropic rejected the key. Check it or create a new one.",
-    "error_permission": "This key is not allowed to use that model.",
-    "error_billing": "The Anthropic account needs credit or a payment method.",
-    "error_not_found": "Anthropic does not know this model. Pick another one.",
-    "error_rate_limit": "Rate limited by Anthropic. Try again in a moment.",
-    "error_overloaded": "The Anthropic API is busy. Try again in a moment.",
-    "error_bad_request": "Anthropic rejected the request (the text may be too long for the model).",
-    "error_network": "Could not reach the Anthropic API from this browser.",
-    "error_other": "Something went wrong while asking Claude.",
     "explainWithAi": "Explain with AI",
     "explainTooLong": "Only the first {{max}} characters are sent to the assistant."
   }

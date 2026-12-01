@@ -36,12 +36,14 @@ export function useToolSearch(query: string) {
   );
 
   const keywordResults = useMemo(() => searchTools(tools, query, describe), [query, describe]);
-  // The keyword leg of the fusion is the BM25 ranking, as in the benchmark (ADR 0026).
+  const fusing = wanted && semantic.status === 'ready';
+  // The keyword leg of the fusion is the BM25 ranking, as in the benchmark (ADR 0026). Only computed when it is used:
+  // without the model, each keystroke would rank the whole catalog twice for nothing.
   const relevanceIds = useMemo(
-    () => (query.trim() ? rankTools(tools, query, describe).map((tool) => tool.id) : []),
-    [query, describe],
+    () => (fusing && query.trim() ? rankTools(tools, query, describe).map((tool) => tool.id) : []),
+    [fusing, query, describe],
   );
-  const ranking = useSemanticRanking(query, i18n.language, wanted && semantic.status === 'ready', relevanceIds);
+  const ranking = useSemanticRanking(query, i18n.language, fusing, relevanceIds);
 
   return useMemo(() => {
     if (!ranking) {

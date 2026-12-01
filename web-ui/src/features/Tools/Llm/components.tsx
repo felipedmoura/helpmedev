@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { AiKeyPanel, ModelSelect, SendsToAnthropicBadge } from '_features/Ai/AiKeyPanel';
 import { classifyClaudeError, countTokensExact, type ClaudeErrorKind } from '_features/Ai/client';
@@ -134,6 +135,8 @@ type ExactState =
 
 export function TokenCounter() {
   const { t } = useToolTranslation();
+  // Anthropic errors are shared with the assistant, in the common namespace.
+  const { t: common } = useTranslation();
   const shared = useSharedState(tokenOptions);
   const initial = useInitialInput();
   const [values, setValues] = useState(shared.values);
@@ -215,7 +218,7 @@ export function TokenCounter() {
           </div>
         )}
         {shown.status === 'done' && <Alert>{t('exactValue', { value: shown.tokens, model: shown.model })}</Alert>}
-        {shown.status === 'error' && <Alert tone="danger">{t(`error_${shown.kind}`)}</Alert>}
+        {shown.status === 'error' && <Alert tone="danger">{common(`ai.error_${shown.kind}`)}</Alert>}
       </section>
     </div>
   );

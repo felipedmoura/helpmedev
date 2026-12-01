@@ -473,7 +473,16 @@
     "getKey": "Obtenir une clé d'API chez Anthropic",
     "model": "Modèle",
     "sendsTo": "Envoie à Anthropic",
-    "sendsToHint": "Ce bouton envoie le texte à l'API Anthropic avec votre clé. Il ne passe pas par HelpMeDev."
+    "sendsToHint": "Ce bouton envoie le texte à l'API Anthropic avec votre clé. Il ne passe pas par HelpMeDev.",
+    "error_auth": "Anthropic a refusé la clé. Vérifiez-la ou créez-en une nouvelle.",
+    "error_permission": "Cette clé n’a pas accès à ce modèle.",
+    "error_billing": "Le compte Anthropic a besoin de crédit ou d’un moyen de paiement.",
+    "error_not_found": "Anthropic ne connaît pas ce modèle. Choisissez-en un autre.",
+    "error_rate_limit": "Limite de requêtes Anthropic atteinte. Réessayez dans un instant.",
+    "error_overloaded": "L’API Anthropic est surchargée. Réessayez dans un instant.",
+    "error_bad_request": "Anthropic a refusé la requête (le texte est peut-être trop long pour le modèle).",
+    "error_network": "Impossible de joindre l’API Anthropic depuis ce navigateur.",
+    "error_other": "Un problème est survenu en interrogeant Claude."
   },
   "assistant": {
     "name": "Assistant",
@@ -535,15 +544,6 @@
     "cause_refusal": "Claude a refusé de répondre à cette demande.",
     "cause_max_tokens": "La réponse a été coupée par la limite de longueur.",
     "cause_aborted": "Arrêté.",
-    "error_auth": "Anthropic a refusé la clé. Vérifiez-la ou créez-en une nouvelle.",
-    "error_permission": "Cette clé n’a pas accès à ce modèle.",
-    "error_billing": "Le compte Anthropic a besoin de crédit ou d’un moyen de paiement.",
-    "error_not_found": "Anthropic ne connaît pas ce modèle. Choisissez-en un autre.",
-    "error_rate_limit": "Limite de requêtes Anthropic atteinte. Réessayez dans un instant.",
-    "error_overloaded": "L’API Anthropic est surchargée. Réessayez dans un instant.",
-    "error_bad_request": "Anthropic a refusé la requête (le texte est peut-être trop long pour le modèle).",
-    "error_network": "Impossible de joindre l’API Anthropic depuis ce navigateur.",
-    "error_other": "Un problème est survenu en interrogeant Claude.",
     "explainWithAi": "Expliquer avec l’IA",
     "explainTooLong": "Seuls les {{max}} premiers caractères sont envoyés à l’assistant."
   }

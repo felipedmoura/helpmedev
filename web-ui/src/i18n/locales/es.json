@@ -473,7 +473,16 @@
     "getKey": "Obtener una clave de API en Anthropic",
     "model": "Modelo",
     "sendsTo": "Envía a Anthropic",
-    "sendsToHint": "Al pulsar se envía el texto a la API de Anthropic con tu clave. No pasa por HelpMeDev."
+    "sendsToHint": "Al pulsar se envía el texto a la API de Anthropic con tu clave. No pasa por HelpMeDev.",
+    "error_auth": "Anthropic rechazó la clave. Revísala o crea una nueva.",
+    "error_permission": "Esta clave no puede usar ese modelo.",
+    "error_billing": "La cuenta de Anthropic necesita crédito o un método de pago.",
+    "error_not_found": "Anthropic no conoce este modelo. Elige otro.",
+    "error_rate_limit": "Límite de peticiones de Anthropic alcanzado. Inténtalo de nuevo en un momento.",
+    "error_overloaded": "La API de Anthropic está ocupada. Inténtalo de nuevo en un momento.",
+    "error_bad_request": "Anthropic rechazó la petición (el texto puede ser demasiado largo para el modelo).",
+    "error_network": "No se pudo acceder a la API de Anthropic desde este navegador.",
+    "error_other": "Algo salió mal al consultar a Claude."
   },
   "assistant": {
     "name": "Asistente",
@@ -535,15 +544,6 @@
     "cause_refusal": "Claude rechazó responder a esta petición.",
     "cause_max_tokens": "La respuesta se cortó por el límite de longitud.",
     "cause_aborted": "Detenido.",
-    "error_auth": "Anthropic rechazó la clave. Revísala o crea una nueva.",
-    "error_permission": "Esta clave no puede usar ese modelo.",
-    "error_billing": "La cuenta de Anthropic necesita crédito o un método de pago.",
-    "error_not_found": "Anthropic no conoce este modelo. Elige otro.",
-    "error_rate_limit": "Límite de peticiones de Anthropic alcanzado. Inténtalo de nuevo en un momento.",
-    "error_overloaded": "La API de Anthropic está ocupada. Inténtalo de nuevo en un momento.",
-    "error_bad_request": "Anthropic rechazó la petición (el texto puede ser demasiado largo para el modelo).",
-    "error_network": "No se pudo acceder a la API de Anthropic desde este navegador.",
-    "error_other": "Algo salió mal al consultar a Claude.",
     "explainWithAi": "Explicar con IA",
     "explainTooLong": "Solo se envían al asistente los primeros {{max}} caracteres."
   }

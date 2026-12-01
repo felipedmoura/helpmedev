@@ -8,53 +8,6 @@ import type * as Components from './components';
 
 const load = (name: keyof typeof Components) => lazyNamed(() => import('./components'), name);
 
-const claudeErrors = {
-  en: {
-    error_auth: 'Anthropic rejected the key. Check it or create a new one.',
-    error_permission: 'This key is not allowed to use that model or endpoint.',
-    error_billing: 'The Anthropic account needs credit or a payment method.',
-    error_not_found: 'Anthropic does not know this model. Pick another one.',
-    error_rate_limit: 'Rate limited by Anthropic. Try again in a moment.',
-    error_overloaded: 'The Anthropic API is busy. Try again in a moment.',
-    error_bad_request: 'Anthropic rejected the request (it may be too long for the model).',
-    error_network: 'Could not reach the Anthropic API from this browser.',
-    error_other: 'The Anthropic API returned an error.',
-  },
-  pt: {
-    error_auth: 'A Anthropic recusou a chave. Confira-a ou crie uma nova.',
-    error_permission: 'Esta chave não pode usar esse modelo ou endpoint.',
-    error_billing: 'A conta da Anthropic precisa de créditos ou de um meio de pagamento.',
-    error_not_found: 'A Anthropic não conhece este modelo. Escolha outro.',
-    error_rate_limit: 'Limite de requisições da Anthropic atingido. Tente de novo em instantes.',
-    error_overloaded: 'A API da Anthropic está sobrecarregada. Tente de novo em instantes.',
-    error_bad_request: 'A Anthropic recusou a requisição (talvez seja longa demais para o modelo).',
-    error_network: 'Não foi possível acessar a API da Anthropic a partir deste navegador.',
-    error_other: 'A API da Anthropic retornou um erro.',
-  },
-  es: {
-    error_auth: 'Anthropic rechazó la clave. Revísala o crea una nueva.',
-    error_permission: 'Esta clave no puede usar ese modelo o endpoint.',
-    error_billing: 'La cuenta de Anthropic necesita crédito o un método de pago.',
-    error_not_found: 'Anthropic no conoce este modelo. Elige otro.',
-    error_rate_limit: 'Límite de peticiones de Anthropic alcanzado. Inténtalo de nuevo en un momento.',
-    error_overloaded: 'La API de Anthropic está ocupada. Inténtalo de nuevo en un momento.',
-    error_bad_request: 'Anthropic rechazó la petición (puede ser demasiado larga para el modelo).',
-    error_network: 'No se pudo acceder a la API de Anthropic desde este navegador.',
-    error_other: 'La API de Anthropic devolvió un error.',
-  },
-  fr: {
-    error_auth: 'Anthropic a refusé la clé. Vérifiez-la ou créez-en une nouvelle.',
-    error_permission: "Cette clé n'a pas accès à ce modèle ou à ce point d'accès.",
-    error_billing: 'Le compte Anthropic a besoin de crédit ou d’un moyen de paiement.',
-    error_not_found: 'Anthropic ne connaît pas ce modèle. Choisissez-en un autre.',
-    error_rate_limit: 'Limite de requêtes Anthropic atteinte. Réessayez dans un instant.',
-    error_overloaded: "L'API Anthropic est surchargée. Réessayez dans un instant.",
-    error_bad_request: 'Anthropic a refusé la requête (elle est peut-être trop longue pour le modèle).',
-    error_network: "Impossible de joindre l'API Anthropic depuis ce navigateur.",
-    error_other: "L'API Anthropic a renvoyé une erreur.",
-  },
-};
-
 export const tokenCounter = defineKitTool({
   id: 'llm-token-counter',
   category: ToolCategory.Ai,
@@ -74,7 +27,6 @@ export const tokenCounter = defineKitTool({
   ),
   extra: {
     en: {
-      ...claudeErrors.en,
       expectedOutput: 'Expected output tokens',
       estimateValue: '≈ {{value}} tokens (likely {{low}}–{{high}})',
       characters_one: '{{count}} character',
@@ -97,7 +49,6 @@ export const tokenCounter = defineKitTool({
       exactValue: '{{value}} input tokens on {{model}} (counted by the Anthropic API, free of charge).',
     },
     pt: {
-      ...claudeErrors.pt,
       expectedOutput: 'Tokens de saída esperados',
       estimateValue: '≈ {{value}} tokens (provavelmente {{low}}–{{high}})',
       characters_one: '{{count}} caractere',
@@ -120,7 +71,6 @@ export const tokenCounter = defineKitTool({
       exactValue: '{{value}} tokens de entrada no {{model}} (contados pela API da Anthropic, sem custo).',
     },
     es: {
-      ...claudeErrors.es,
       expectedOutput: 'Tokens de salida esperados',
       estimateValue: '≈ {{value}} tokens (probablemente {{low}}–{{high}})',
       characters_one: '{{count}} carácter',
@@ -143,7 +93,6 @@ export const tokenCounter = defineKitTool({
       exactValue: '{{value}} tokens de entrada en {{model}} (contados por la API de Anthropic, sin costo).',
     },
     fr: {
-      ...claudeErrors.fr,
       expectedOutput: 'Tokens de sortie attendus',
       estimateValue: '≈ {{value}} tokens (probablement {{low}}–{{high}})',
       characters_one: '{{count}} caractère',

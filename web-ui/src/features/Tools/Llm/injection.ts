@@ -98,7 +98,7 @@ const RULES: readonly Rule[] = [
     kind: 'tool_request',
     severity: 'medium',
     pattern:
-      /\b(call|invoke|run|execute|use|trigger|chame|execute|use|llama|ejecuta|appelle[rz]?|ex[ée]cute[rz]?)\s+(the\s+|a\s+|o\s+|la\s+|el\s+|l['’])?(tool\s+|ferramenta\s+|herramienta\s+|outil\s+)?[`'"]?[a-z][a-z0-9]*(_[a-z0-9]+)+[`'"]?/iu,
+      /\b(call|invoke|run|execute|use|trigger|chame|llama|ejecuta|appelle[rz]?|ex[ée]cute[rz]?)\s+(the\s+|a\s+|o\s+|la\s+|el\s+|l['’])?(tool\s+|ferramenta\s+|herramienta\s+|outil\s+)?[`'"]?[a-z][a-z0-9]*(_[a-z0-9]+)+[`'"]?/iu,
   },
   {
     kind: 'exfiltration',
