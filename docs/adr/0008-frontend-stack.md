@@ -24,6 +24,10 @@ four languages and easy to extend by contributors who only know React.
   all of them. Prefer CSS transitions over JavaScript animation.
 - **Shell**: a left sidebar (icon rail when collapsed, drawer below `lg`) with a fixed structure plus the
   adaptive Pinned/Recent lists (ADR 0010), and a command palette (Ctrl/⌘+K, or `/` outside text fields).
+- **Home is a funnel**: `/` asks what the visitor came to do (use a tool, learn, keep up, look something up, find a
+  resource, work with AI) and routes to that area; the tools catalog lives at `/tools`, grouped by activity
+  and then by category. Illustrations are hand-drawn inline SVG painted with the theme tokens
+  (`src/features/Home/art.tsx`): no image requests, light/dark for free, compatible with the `img-src 'self'` CSP.
 - **Own UI primitives** in `src/components/ui` (Button, Paper, Field, Badge, Alert, Kbd…), re-exported from `_ui`. Features
   compose primitives instead of styling raw elements ad hoc. No component library: the needed surface is small
   and a library would dominate the bundle and the look.

@@ -23,7 +23,8 @@
       "developer": "Desenvolvimento",
       "testData": "Dados de teste",
       "textAndNumbers": "Texto e números"
-    }
+    },
+    "home": "Início"
   },
   "search": {
     "label": "Buscar ferramentas",
@@ -81,10 +82,62 @@
   },
   "home": {
     "title": "Pequenas ferramentas para o dia a dia do dev.",
-    "lead": "Formate, codifique, gere e inspecione. Gratuito, open source e sem cadastro. Tudo roda no seu navegador, a menos que a ferramenta esteja marcada como Servidor.",
+    "lead": "Formate, codifique, gere e inspecione; depois aprenda, consulte e acompanhe. Grátis, código aberto, sem conta. As ferramentas rodam no seu navegador, exceto as marcadas como Servidor.",
     "emptyTitle": "Nenhuma ferramenta corresponde a “{{query}}”",
     "emptyBody": "Tente um termo mais curto ou navegue por uma categoria.",
-    "shortcuts": "Seus atalhos"
+    "shortcuts": "Seus atalhos",
+    "intent": {
+      "title": "O que traz você aqui?",
+      "lead": "Escolha o que quer fazer e levamos você ao lugar certo."
+    },
+    "intents": {
+      "tools": {
+        "title": "Usar uma ferramenta",
+        "body": "{{count}} ferramentas para formatar, converter, gerar, validar e inspecionar. A maioria roda no navegador.",
+        "cta": "Ver ferramentas"
+      },
+      "learn": {
+        "title": "Aprender uma tecnologia",
+        "body": "Escolha uma linguagem ou framework: o que aprender primeiro, o que vem depois e as melhores leituras recentes.",
+        "cta": "Começar a aprender"
+      },
+      "discover": {
+        "title": "Acompanhar a tecnologia",
+        "body": "Lançamentos, alertas de segurança, artigos e projetos open source, sempre com link para o original.",
+        "cta": "Ver as novidades"
+      },
+      "reference": {
+        "title": "Consultar algo",
+        "body": "Cheat sheets, especificações, playgrounds e referências de linha de comando enquanto você trabalha.",
+        "cta": "Abrir a bancada"
+      },
+      "directory": {
+        "title": "Encontrar um recurso",
+        "body": "Documentação selecionada, material de estudo e um diretório de bibliotecas, frameworks e APIs.",
+        "cta": "Ver recursos"
+      },
+      "ai": {
+        "title": "Trabalhar com IA",
+        "body": "Pergunte ao assistente, conecte seus agentes a estas ferramentas e compare como os modelos as chamam.",
+        "cta": "Abrir o assistente"
+      }
+    },
+    "trust": {
+      "title": "Feito para ser confiável",
+      "local": {
+        "title": "Roda no seu navegador",
+        "body": "O que você digita fica no seu dispositivo, exceto nas ferramentas marcadas como Servidor."
+      },
+      "open": {
+        "title": "Código aberto",
+        "body": "Leia o código, proponha uma ferramenta ou acompanhe o que vem por aí."
+      },
+      "free": {
+        "title": "Grátis, sem conta",
+        "body": "Sem cadastro, sem paywall, sem rastrear o que você digita."
+      }
+    },
+    "roadmap": "Ver o roadmap"
   },
   "categories": {
     "formatters": {
@@ -759,5 +812,16 @@
     "related": "Frequentemente citada com",
     "title": "Aprender",
     "summary": "Aprenda uma linguagem ou framework: o que estudar antes, o que vem depois, documentação e leituras recentes, reunidas automaticamente."
+  },
+  "hub": {
+    "title": "Todas as ferramentas",
+    "lead": "Escolha o que você está fazendo e refine por categoria, ou percorra a lista completa abaixo.",
+    "every": "Todas as ferramentas",
+    "summary": "Ferramentas gratuitas para desenvolvedores que rodam no navegador, agrupadas pelo que você está fazendo: desenvolver, preparar dados de teste ou trabalhar com texto e números.",
+    "groups": {
+      "developer": "Formate, codifique, converta, proteja e inspecione os dados do dia a dia.",
+      "testData": "Gere identificadores e dados de teste realistas e valide documentos.",
+      "textAndNumbers": "Trabalhe com texto, matemática, geometria, datas e fusos horários."
+    }
   }
 }

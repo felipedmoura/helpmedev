@@ -23,7 +23,8 @@
       "developer": "Développement",
       "testData": "Données de test",
       "textAndNumbers": "Texte et nombres"
-    }
+    },
+    "home": "Accueil"
   },
   "search": {
     "label": "Rechercher des outils",
@@ -81,10 +82,62 @@
   },
   "home": {
     "title": "De petits outils pour le quotidien des devs.",
-    "lead": "Formatez, encodez, générez et inspectez. Gratuit, open source et sans compte. Tout s’exécute dans votre navigateur, sauf les outils marqués Serveur.",
+    "lead": "Formatez, encodez, générez et inspectez, puis apprenez, consultez et restez à jour. Gratuit, open source, sans compte. Les outils s’exécutent dans votre navigateur sauf mention Serveur.",
     "emptyTitle": "Aucun outil ne correspond à « {{query}} »",
     "emptyBody": "Essayez un terme plus court ou parcourez une catégorie.",
-    "shortcuts": "Vos raccourcis"
+    "shortcuts": "Vos raccourcis",
+    "intent": {
+      "title": "Qu’est-ce qui vous amène ?",
+      "lead": "Choisissez ce que vous voulez faire et nous vous guidons au bon endroit."
+    },
+    "intents": {
+      "tools": {
+        "title": "Utiliser un outil",
+        "body": "{{count}} petits outils pour formater, convertir, générer, valider et inspecter. La plupart tournent dans le navigateur.",
+        "cta": "Voir les outils"
+      },
+      "learn": {
+        "title": "Apprendre une technologie",
+        "body": "Choisissez un langage ou un framework : quoi apprendre d’abord, la suite et les meilleures lectures récentes.",
+        "cta": "Commencer à apprendre"
+      },
+      "discover": {
+        "title": "Suivre la tech",
+        "body": "Versions, avis de sécurité, articles et projets open source, toujours liés à la source.",
+        "cta": "Voir les nouveautés"
+      },
+      "reference": {
+        "title": "Consulter une référence",
+        "body": "Aide-mémoire, spécifications, playgrounds et références en ligne de commande pendant que vous travaillez.",
+        "cta": "Ouvrir l’établi"
+      },
+      "directory": {
+        "title": "Trouver une ressource",
+        "body": "Documentation choisie, supports d’apprentissage et annuaire de bibliothèques, frameworks et API.",
+        "cta": "Voir les ressources"
+      },
+      "ai": {
+        "title": "Travailler avec l’IA",
+        "body": "Interrogez l’assistant, connectez vos agents à ces outils et comparez la façon dont les modèles les appellent.",
+        "cta": "Ouvrir l’assistant"
+      }
+    },
+    "trust": {
+      "title": "Conçu pour inspirer confiance",
+      "local": {
+        "title": "Tourne dans votre navigateur",
+        "body": "Ce que vous saisissez reste sur votre appareil, sauf pour les outils marqués Serveur."
+      },
+      "open": {
+        "title": "Open source",
+        "body": "Lisez le code, proposez un outil ou suivez la suite."
+      },
+      "free": {
+        "title": "Gratuit, sans compte",
+        "body": "Sans inscription, sans paywall, sans suivi de ce que vous saisissez."
+      }
+    },
+    "roadmap": "Voir la feuille de route"
   },
   "categories": {
     "formatters": {
@@ -759,5 +812,16 @@
     "related": "Souvent mentionnée avec",
     "title": "Apprendre",
     "summary": "Apprenez un langage ou un framework : quoi étudier d’abord, la suite, la documentation et des lectures récentes, réunies automatiquement."
+  },
+  "hub": {
+    "title": "Tous les outils",
+    "lead": "Choisissez ce que vous faites et affinez par catégorie, ou parcourez la liste complète ci-dessous.",
+    "every": "Tous les outils",
+    "summary": "Outils gratuits pour développeurs qui tournent dans le navigateur, regroupés selon ce que vous faites : développer, préparer des données de test ou travailler le texte et les nombres.",
+    "groups": {
+      "developer": "Formatez, encodez, convertissez, sécurisez et inspectez les données du quotidien.",
+      "testData": "Générez des identifiants et des données de test réalistes et validez des documents.",
+      "textAndNumbers": "Travaillez le texte, les maths, la géométrie, les dates et les fuseaux horaires."
+    }
   }
 }

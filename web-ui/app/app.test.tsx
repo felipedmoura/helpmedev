@@ -12,10 +12,27 @@ describe('catalog', () => {
     mockApi(() => undefined);
   });
 
-  it('lists tools grouped by category and shows the API status', async () => {
+  it('asks what the visitor wants to do instead of listing every tool', async () => {
     renderApp('/');
 
     expect(screen.getByRole('heading', { level: 1, name: 'Small tools for everyday dev work.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'What brings you here?' })).toBeInTheDocument();
+    expect(main().getByRole('link', { name: 'Use a tool' })).toHaveAttribute('href', '/tools');
+    expect(main().getByRole('link', { name: 'Learn a technology' })).toHaveAttribute('href', '/learn');
+    expect(main().getByRole('link', { name: 'Keep up with tech' })).toHaveAttribute('href', '/discover');
+    expect(main().getByRole('link', { name: 'Look something up' })).toHaveAttribute('href', '/workbench');
+    expect(main().getByRole('link', { name: 'Find a resource' })).toHaveAttribute('href', '/resources');
+    expect(main().getByRole('link', { name: 'Work with AI' })).toHaveAttribute('href', '/assistant');
+    expect(main().getByRole('link', { name: 'Developer' })).toHaveAttribute('href', '/tools#developer');
+    expect(main().queryByRole('link', { name: /JSON Formatter/ })).not.toBeInTheDocument();
+    expect(await screen.findByText('All systems operational')).toBeInTheDocument();
+  });
+
+  it('lists tools grouped by what the visitor is doing and by category', async () => {
+    renderApp('/tools');
+
+    expect(screen.getByRole('heading', { level: 1, name: 'All tools' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Test data' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Formatters' })).toBeInTheDocument();
     expect(main().getByRole('link', { name: /JSON Formatter/ })).toHaveAttribute('href', '/tools/json-formatter');
     expect(await screen.findByText('All systems operational')).toBeInTheDocument();
@@ -53,7 +70,7 @@ describe('catalog', () => {
 
   it('switches language', async () => {
     const user = userEvent.setup();
-    renderApp('/');
+    renderApp('/tools');
 
     await user.click(screen.getByRole('combobox', { name: 'Language' }));
     await user.click(screen.getByRole('option', { name: 'Português' }));

@@ -35,6 +35,7 @@ interface Locale {
   privacy: { title: string; summary: string };
   roadmap: { title: string; intro: string };
   learn: { title: string; summary: string };
+  hub: { title: string; summary: string };
   resources: {
     sections: { discover: { name: string; description: string }; workbench: { name: string; description: string } };
   };
@@ -211,6 +212,11 @@ export function prerender({ alias, siteUrl: rawSiteUrl }: PrerenderOptions): Plu
                 description: messages.resources.sections.workbench.description,
                 inLanguage: locale,
               },
+            }),
+            page('/tools', {
+              title: messages.hub.title,
+              description: messages.hub.summary,
+              heading: messages.hub.title,
             }),
             page('/learn', {
               title: messages.learn.title,

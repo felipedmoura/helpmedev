@@ -35,7 +35,7 @@ test('resolves DNS records through the API', async ({ page }) => {
 });
 
 test('remembers the selected language', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/tools');
 
   await page.getByRole('combobox', { name: 'Language' }).click();
   await page.getByRole('option', { name: 'Français' }).click();

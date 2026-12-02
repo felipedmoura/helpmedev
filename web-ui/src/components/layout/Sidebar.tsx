@@ -10,6 +10,7 @@ import {
   PanelLeftOpen,
   Route,
   Search,
+  LayoutGrid,
   type LucideIcon,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +24,7 @@ import { LocaleSwitcher } from '_features/Common/LocaleSwitcher';
 import { ThemeToggle } from '_features/Common/ThemeToggle';
 import { categoriesInUse, toolsInCategory } from '_features/Tools/registry';
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
-import { categoryPath, homePath, toolPath } from '_hooks/app/links';
+import { categoryPath, homePath, toolPath, toolsPath } from '_hooks/app/links';
 import { usePreferences } from '_state/preferences-context';
 import { useToolLists, useUsage } from '_state/usage-context';
 import { Button, Eyebrow, Kbd } from '_ui';
@@ -193,9 +194,12 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
 
   return (
     <nav aria-label={t('nav.primary')} className="flex flex-col gap-3">
-      <ul>
+      <ul className="flex flex-col gap-0.5">
         <li>
-          <NavItem to={homePath} end icon={Home} label={t('nav.allTools')} collapsed={collapsed} />
+          <NavItem to={homePath} end icon={Home} label={t('nav.home')} collapsed={collapsed} />
+        </li>
+        <li>
+          <NavItem to={toolsPath} end icon={LayoutGrid} label={t('nav.allTools')} collapsed={collapsed} />
         </li>
       </ul>
 

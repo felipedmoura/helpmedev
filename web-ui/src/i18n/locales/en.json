@@ -23,7 +23,8 @@
       "developer": "Developer",
       "testData": "Test data",
       "textAndNumbers": "Text & numbers"
-    }
+    },
+    "home": "Home"
   },
   "search": {
     "label": "Search tools",
@@ -81,10 +82,62 @@
   },
   "home": {
     "title": "Small tools for everyday dev work.",
-    "lead": "Format, encode, generate and inspect. Free, open source, no account. Everything runs in your browser unless a tool is marked Server.",
+    "lead": "Format, encode, generate and inspect, then learn, look things up and keep up. Free, open source, no account. Tools run in your browser unless marked Server.",
     "emptyTitle": "No tool matches “{{query}}”",
     "emptyBody": "Try a shorter term or browse a category.",
-    "shortcuts": "Your shortcuts"
+    "shortcuts": "Your shortcuts",
+    "intent": {
+      "title": "What brings you here?",
+      "lead": "Pick what you want to do and we will take you to the right place."
+    },
+    "intents": {
+      "tools": {
+        "title": "Use a tool",
+        "body": "{{count}} small tools to format, convert, generate, validate and inspect. Most run in your browser.",
+        "cta": "Browse tools"
+      },
+      "learn": {
+        "title": "Learn a technology",
+        "body": "Pick a language or framework: what to learn first, what comes next and the best recent reading.",
+        "cta": "Start learning"
+      },
+      "discover": {
+        "title": "Keep up with tech",
+        "body": "Releases, security advisories, articles and open-source projects, always linked to the original.",
+        "cta": "See what is new"
+      },
+      "reference": {
+        "title": "Look something up",
+        "body": "Cheat sheets, specifications, playgrounds and command-line references while you work.",
+        "cta": "Open the workbench"
+      },
+      "directory": {
+        "title": "Find a resource",
+        "body": "Curated documentation, learning material and a directory of libraries, frameworks and APIs.",
+        "cta": "Browse resources"
+      },
+      "ai": {
+        "title": "Work with AI",
+        "body": "Ask the assistant, connect your own agents to these tools and compare how models call them.",
+        "cta": "Open the assistant"
+      }
+    },
+    "trust": {
+      "title": "Built to be trusted",
+      "local": {
+        "title": "Runs in your browser",
+        "body": "Your input stays on your device unless a tool is marked Server."
+      },
+      "open": {
+        "title": "Open source",
+        "body": "Read the code, propose a tool or follow what is coming next."
+      },
+      "free": {
+        "title": "Free, no account",
+        "body": "No sign-up, no paywall, no tracking of what you type."
+      }
+    },
+    "roadmap": "See the roadmap"
   },
   "categories": {
     "formatters": {
@@ -759,5 +812,16 @@
     "related": "Often mentioned with",
     "title": "Learn",
     "summary": "Learn a language or framework: what to learn first, what comes next, documentation and recent reading, gathered automatically."
+  },
+  "hub": {
+    "title": "All tools",
+    "lead": "Pick what you are doing and narrow down to a category, or scan the full list below.",
+    "every": "Every tool",
+    "summary": "Free developer tools that run in your browser, grouped by what you are doing: developing, preparing test data, or working with text and numbers.",
+    "groups": {
+      "developer": "Format, encode, convert, secure and inspect everyday developer data.",
+      "testData": "Generate realistic identifiers and test data, and validate documents.",
+      "textAndNumbers": "Handle text, maths, geometry, dates and time zones."
+    }
   }
 }

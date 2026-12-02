@@ -8,7 +8,7 @@ import { ProcessingBadge } from '_features/Catalog/ProcessingBadge';
 import { IntegrationPanel } from '_features/Integration/IntegrationPanel';
 import { ToolProvider } from '_features/Tools/ToolContext';
 import { toolNamespace, type ToolManifest } from '_features/Tools/types';
-import { categoryPath, homePath } from '_hooks/app/links';
+import { categoryPath, toolsPath } from '_hooks/app/links';
 import { useDocumentTitle } from '_hooks/app/useDocumentTitle';
 import { useOnlineStatus } from '_hooks/app/useOnlineStatus';
 import { ErrorBoundary } from '_layout/error-boundary';
@@ -39,7 +39,7 @@ export function ToolPage({ tool }: { tool: ToolManifest }) {
           <nav aria-label={t('nav.breadcrumb')}>
             <ol className="text-ink-subtle flex flex-wrap items-center gap-1 font-mono text-xs">
               <li>
-                <Link to={homePath} className="hover:text-ink">
+                <Link to={toolsPath} className="hover:text-ink">
                   {t('nav.allTools')}
                 </Link>
               </li>
