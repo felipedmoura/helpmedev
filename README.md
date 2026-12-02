@@ -213,6 +213,13 @@ Guides: [getting started](docs/guides/getting-started.md) · [configuration](doc
 Contributions are welcome — new tools especially. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
+## Credits
+
+HelpMeDev is open source ([MIT](LICENSE)), at [github.com/felipedmoura/helpmedev](https://github.com/felipedmoura/helpmedev).
+Started by [Felipe Moura](https://www.linkedin.com/in/felipedmoura/) and shaped by everyone who contributes.
+Contributors are listed on the Community page of the app; you can add yourself as described in
+[CONTRIBUTING.md](CONTRIBUTING.md#credits).
+
 ## License
 
 [MIT](LICENSE)

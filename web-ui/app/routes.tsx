@@ -6,6 +6,7 @@ import { RootLayout } from '_app/_layout';
 import { AgentsRoute } from '_app/agents';
 import { AssistantRoute } from '_app/assistant';
 import { BenchmarkRoute } from '_app/benchmark';
+import { CommunityRoute } from '_app/community';
 import { CategoryRoute } from '_app/categories/[categoryId]';
 import { DiscoverRoute } from '_app/discover';
 import { WorkbenchRoute } from '_app/workbench';
@@ -30,6 +31,7 @@ export const routes: RouteObject[] = [
       { path: 'resources', element: <ResourcesRoute /> },
       { path: 'discover', element: <DiscoverRoute /> },
       { path: 'workbench', element: <WorkbenchRoute /> },
+      { path: 'community', element: <CommunityRoute /> },
       { path: 'privacy', element: <PrivacyRoute /> },
       { path: 'learn', element: <LearnRoute /> },
       { path: 'roadmap', element: <RoadmapRoute /> },

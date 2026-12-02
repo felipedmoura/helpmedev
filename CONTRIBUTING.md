@@ -53,6 +53,13 @@ Do not add AI co-author trailers.
 - No new dependency without a short justification in the PR description (maintenance, size, license).
 - Structural changes come with an ADR ([docs/adr](docs/adr/README.md)).
 
+## Credits
+
+HelpMeDev was started by [Felipe Moura](https://www.linkedin.com/in/felipedmoura/) and is shaped by everyone
+who contributes. After your first merged contribution you are welcome to add yourself to the `contributors`
+list in [`web-ui/src/config/people.ts`](web-ui/src/config/people.ts) (your name, a public LinkedIn link and, if you like, your GitHub).
+It is optional, and it shows on the Community page.
+
 ## Review
 
 Maintainers review for correctness, security, privacy, accessibility and consistency with the

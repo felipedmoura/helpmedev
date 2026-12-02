@@ -107,6 +107,6 @@ Every variable is optional: with none set, ingestion runs with these defaults. S
 |---|---|---|
 | `SEMANTIC_SEARCH` | `true` | Production image build argument: download and serve the optional smart search model (about 150 MB, [ADR 0026](../adr/0026-tool-search-bm25-and-optional-semantic-search.md)). `false` builds an image without it and hides the checkbox. In development, run `node web-ui/scripts/prepare-models.mjs` once to try it. |
 | `VITE_API_URL` | `/api` | API base URL. Keep same-origin unless you also configure CORS. |
-| `VITE_REPOSITORY_URL` | empty | Shows a "Source code" link in the footer and enables the roadmap's "Suggest an idea" button (a pre-filled GitHub issue; hidden without it). |
+| `VITE_REPOSITORY_URL` | `https://github.com/felipedmoura/helpmedev` | Repository behind the "Source code" link in the footer, the Community page and the roadmap's "Suggest an idea" button (a pre-filled GitHub issue). Set it on a fork. |
 | `VITE_SITE_URL` | empty | Public origin (e.g. `https://helpmedev.example`). Enables canonical links and `sitemap.xml` in the build (ADR 0014). |
 | `VITE_API_PROXY_TARGET` | `http://localhost:8000` | Dev server proxy target (`http://api:8000` in Compose). |

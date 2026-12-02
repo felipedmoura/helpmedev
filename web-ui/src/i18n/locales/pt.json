@@ -250,7 +250,8 @@
     "license": "Open source sob a licença MIT.",
     "privacy": "Sem contas. Sem rastreamento.",
     "source": "Código-fonte",
-    "privacyLink": "Detalhes de privacidade"
+    "privacyLink": "Detalhes de privacidade",
+    "community": "Iniciado por Felipe Moura, feito com a comunidade"
   },
   "resources": {
     "sections": {
@@ -824,5 +825,17 @@
       "testData": "Gere identificadores e dados de teste realistas e valide documentos.",
       "textAndNumbers": "Trabalhe com texto, matemática, geometria, datas e fusos horários."
     }
+  },
+  "community": {
+    "eyebrow": "Comunidade",
+    "title": "As pessoas por trás do HelpMeDev",
+    "summary": "O HelpMeDev é open source (MIT) e feito por todos que ajudam a melhorá-lo, seja com código, tradução, relato de bug ou uma ideia.",
+    "startedTitle": "Iniciado por",
+    "founderRole": "Fundador e mantenedor",
+    "contributorsTitle": "Contribuidores",
+    "empty": "Seu nome pode ser o primeiro por aqui.",
+    "join": "Contribuiu com algo? Adicione seu nome e LinkedIn no seu pull request.",
+    "joinLink": "Como contribuir",
+    "repository": "Código aberto no GitHub"
   }
 }
