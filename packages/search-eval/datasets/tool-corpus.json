@@ -1338,6 +1338,32 @@
    }
   },
   {
+   "id": "csr-generator",
+   "category": "security",
+   "tags": [
+    "csr",
+    "self-signed",
+    "autoassinado",
+    "openssl req",
+    "generate certificate",
+    "localhost",
+    "san",
+    "private key"
+   ],
+   "name": {
+    "en": "CSR & Self-Signed Certificate Generator",
+    "pt": "Gerador de CSR e Certificado Autoassinado",
+    "es": "Generador de CSR y Certificado Autofirmado",
+    "fr": "Générateur de CSR et de certificat auto-signé"
+   },
+   "description": {
+    "en": "Generate a private key and a certificate signing request or a self-signed certificate (with SANs) in your browser. Nothing is sent anywhere.",
+    "pt": "Gere uma chave privada e uma requisição de certificado (CSR) ou um certificado autoassinado (com SANs) no navegador. Nada é enviado.",
+    "es": "Genera una clave privada y una solicitud de certificado (CSR) o un certificado autofirmado (con SAN) en tu navegador. No se envía nada.",
+    "fr": "Générez une clé privée et une demande de certificat (CSR) ou un certificat auto-signé (avec SAN) dans votre navigateur. Rien n’est envoyé."
+   }
+  },
+  {
    "id": "asn1-inspector",
    "category": "converters",
    "tags": [

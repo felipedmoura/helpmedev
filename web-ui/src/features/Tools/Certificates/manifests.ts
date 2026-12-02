@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { FileKey2, FileSearch, Link2, ShieldCheck, Workflow } from 'lucide-react';
+import { FilePlus2, FileKey2, FileSearch, Link2, ShieldCheck, Workflow } from 'lucide-react';
 
 import { ToolCategory } from '_enums/Tool/ToolCategory';
 import { ToolProcessing } from '_enums/Tool/ToolProcessing';
@@ -10,6 +10,7 @@ import {
   certificateChainMessages,
   certificateDecoderMessages,
   csrDecoderMessages,
+  certificateGeneratorMessages,
   keyMatcherMessages,
 } from './messages';
 
@@ -100,4 +101,34 @@ export const asn1Inspector = defineTool({
   ],
 });
 
-export const certificateTools = [certificateDecoder, csrDecoder, certificateChain, keyMatcher, asn1Inspector] as const;
+export const certificateGenerator = defineTool({
+  id: 'csr-generator',
+  category: ToolCategory.Security,
+  icon: FilePlus2,
+  tags: [
+    'csr',
+    'self-signed',
+    'autoassinado',
+    'openssl req',
+    'generate certificate',
+    'localhost',
+    'san',
+    'private key',
+  ],
+  processing: ToolProcessing.Client,
+  component: lazy(() => import('./CertificateGenerator')),
+  messages: certificateGeneratorMessages,
+  references: [
+    { label: 'RFC 2986 (PKCS #10)', url: 'https://www.rfc-editor.org/rfc/rfc2986' },
+    { label: 'RFC 5280 (X.509)', url: 'https://www.rfc-editor.org/rfc/rfc5280' },
+  ],
+});
+
+export const certificateTools = [
+  certificateDecoder,
+  csrDecoder,
+  certificateChain,
+  keyMatcher,
+  certificateGenerator,
+  asn1Inspector,
+] as const;

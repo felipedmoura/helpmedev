@@ -16,6 +16,7 @@ export const historyExcludedTools: ReadonlySet<string> = new Set([
   // Pasted material may include private keys.
   'certificate-key-matcher',
   'asn1-inspector',
+  'csr-generator',
 ]);
 
 export interface HistoryEntry {
