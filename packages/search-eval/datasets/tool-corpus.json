@@ -1224,6 +1224,149 @@
    }
   },
   {
+   "id": "certificate-decoder",
+   "category": "security",
+   "tags": [
+    "x509",
+    "ssl",
+    "tls",
+    "certificate",
+    "certificado",
+    "pem",
+    "der",
+    "crt",
+    "cer",
+    "openssl x509",
+    "san",
+    "expiry",
+    "validade",
+    "icp-brasil",
+    "fingerprint"
+   ],
+   "name": {
+    "en": "Certificate Decoder (X.509)",
+    "pt": "Decodificador de Certificado (X.509)",
+    "es": "Decodificador de Certificados (X.509)",
+    "fr": "Décodeur de certificat (X.509)"
+   },
+   "description": {
+    "en": "Upload or paste a PEM/DER certificate and read its dates, subject, issuer, names, key, extensions and fingerprints. Runs in your browser.",
+    "pt": "Envie ou cole um certificado PEM/DER e veja datas, titular, emissor, nomes, chave, extensões e impressões digitais. Roda no navegador.",
+    "es": "Sube o pega un certificado PEM/DER y consulta fechas, titular, emisor, nombres, clave, extensiones y huellas digitales. Funciona en tu navegador.",
+    "fr": "Importez ou collez un certificat PEM/DER et lisez ses dates, sujet, émetteur, noms, clé, extensions et empreintes. Fonctionne dans votre navigateur."
+   }
+  },
+  {
+   "id": "csr-decoder",
+   "category": "security",
+   "tags": [
+    "csr",
+    "pkcs10",
+    "certificate request",
+    "requisicao",
+    "openssl req",
+    "pem",
+    "san"
+   ],
+   "name": {
+    "en": "CSR Decoder (PKCS#10)",
+    "pt": "Decodificador de CSR (PKCS#10)",
+    "es": "Decodificador de CSR (PKCS#10)",
+    "fr": "Décodeur de CSR (PKCS#10)"
+   },
+   "description": {
+    "en": "Paste or open a certificate signing request and check its subject, names, key and signature before sending it to a CA.",
+    "pt": "Cole ou abra uma requisição de assinatura de certificado e confira titular, nomes, chave e assinatura antes de enviá-la a uma CA.",
+    "es": "Pega o abre una solicitud de firma de certificado y revisa titular, nombres, clave y firma antes de enviarla a una CA.",
+    "fr": "Collez ou ouvrez une demande de signature de certificat et vérifiez sujet, noms, clé et signature avant de l’envoyer à une CA."
+   }
+  },
+  {
+   "id": "certificate-chain",
+   "category": "security",
+   "tags": [
+    "chain",
+    "cadeia",
+    "intermediate",
+    "intermediario",
+    "root",
+    "bundle",
+    "fullchain",
+    "ssl",
+    "tls",
+    "hostname"
+   ],
+   "name": {
+    "en": "Certificate Chain Checker",
+    "pt": "Verificador de Cadeia de Certificados",
+    "es": "Verificador de Cadena de Certificados",
+    "fr": "Vérificateur de chaîne de certificats"
+   },
+   "description": {
+    "en": "Paste a certificate bundle (leaf, intermediates, root) and check order, issuers, signatures, expiry and hostname coverage.",
+    "pt": "Cole um pacote de certificados (folha, intermediários, raiz) e confira ordem, emissores, assinaturas, validade e cobertura do hostname.",
+    "es": "Pega un paquete de certificados (hoja, intermedios, raíz) y comprueba orden, emisores, firmas, caducidad y cobertura del hostname.",
+    "fr": "Collez un lot de certificats (feuille, intermédiaires, racine) et vérifiez l’ordre, les émetteurs, les signatures, l’expiration et la couverture du nom d’hôte."
+   }
+  },
+  {
+   "id": "certificate-key-matcher",
+   "category": "security",
+   "tags": [
+    "private key",
+    "chave privada",
+    "match",
+    "modulus",
+    "csr",
+    "certificate",
+    "openssl",
+    "pkcs8",
+    "rsa",
+    "ecdsa"
+   ],
+   "name": {
+    "en": "Certificate, CSR and Key Matcher",
+    "pt": "Comparador de Certificado, CSR e Chave",
+    "es": "Comparador de Certificado, CSR y Clave",
+    "fr": "Comparateur certificat, CSR et clé"
+   },
+   "description": {
+    "en": "Check whether a certificate, a CSR and a private or public key belong together, by comparing their public keys. Runs in your browser.",
+    "pt": "Verifique se um certificado, uma CSR e uma chave privada ou pública combinam, comparando as chaves públicas. Roda no navegador.",
+    "es": "Comprueba si un certificado, una CSR y una clave privada o pública van juntos, comparando sus claves públicas. Funciona en tu navegador.",
+    "fr": "Vérifiez si un certificat, une CSR et une clé privée ou publique vont ensemble en comparant leurs clés publiques. Fonctionne dans votre navigateur."
+   }
+  },
+  {
+   "id": "asn1-inspector",
+   "category": "converters",
+   "tags": [
+    "asn.1",
+    "asn1",
+    "der",
+    "ber",
+    "pem",
+    "base64",
+    "hex",
+    "openssl asn1parse",
+    "pkcs",
+    "cms",
+    "oid"
+   ],
+   "name": {
+    "en": "ASN.1 / PEM / DER Inspector",
+    "pt": "Inspetor ASN.1 / PEM / DER",
+    "es": "Inspector ASN.1 / PEM / DER",
+    "fr": "Inspecteur ASN.1 / PEM / DER"
+   },
+   "description": {
+    "en": "Decode any DER structure (certificates, keys, CMS, PKCS) into a readable tree and convert between PEM, Base64 and hex.",
+    "pt": "Decodifique qualquer estrutura DER (certificados, chaves, CMS, PKCS) em uma árvore legível e converta entre PEM, Base64 e hexadecimal.",
+    "es": "Decodifica cualquier estructura DER (certificados, claves, CMS, PKCS) en un árbol legible y convierte entre PEM, Base64 y hexadecimal.",
+    "fr": "Décodez n’importe quelle structure DER (certificats, clés, CMS, PKCS) en arbre lisible et convertissez entre PEM, Base64 et hexadécimal."
+   }
+  },
+  {
    "id": "document-mask",
    "category": "text",
    "tags": [

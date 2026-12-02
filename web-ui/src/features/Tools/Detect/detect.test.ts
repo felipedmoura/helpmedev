@@ -60,3 +60,18 @@ describe('detectTools', () => {
     expect(handoffPath('/tools/json-formatter', '{"a": 1}')).toBe('/tools/json-formatter#_i=%7B%22a%22%3A+1%7D');
   });
 });
+
+describe('certificate detection', () => {
+  it('recognizes certificates and requests but never forwards private keys', () => {
+    expect(detectTools('-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----')).toEqual(
+      expect.arrayContaining(['certificate-decoder', 'certificate-chain']),
+    );
+    expect(detectTools('-----BEGIN CERTIFICATE REQUEST-----\nMIIB\n-----END CERTIFICATE REQUEST-----')).toContain(
+      'csr-decoder',
+    );
+
+    const key = detectTools('-----BEGIN PRIVATE KEY-----\nMIIB\n-----END PRIVATE KEY-----');
+
+    expect(key).toEqual(['redactor']);
+  });
+});

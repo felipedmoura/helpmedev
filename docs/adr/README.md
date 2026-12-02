@@ -40,5 +40,6 @@ A superseded ADR is kept and marked as such; it is never rewritten.
 | [0031](0031-automated-content-ingestion.md) | Automated content ingestion: discover, don't curate | Accepted |
 | [0032](0032-netkit-allow-listed-fetch.md) | Content connectors fetch through netkit's allow-listed `/v1/fetch` | Accepted |
 | [0033](0033-local-interest-model.md) | Personalization from a profile that never leaves the browser | Accepted |
+| [0034](0034-certificate-tools-in-the-browser.md) | Certificate tools parse and verify in the browser | Accepted |
 
 New ADR: copy the latest file, increment the number, and add it to this table in the same pull request as the change.

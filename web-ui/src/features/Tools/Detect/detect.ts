@@ -68,6 +68,13 @@ export function detectTools(raw: string): string[] {
   if (/^(sudo\s+)?docker\s+(container\s+)?run\s/.test(text)) {
     add('docker-compose-converter');
   }
+  // Only public certificate material is handed to other tools through the URL; private keys are never forwarded.
+  if (/^-----BEGIN CERTIFICATE REQUEST-----/.test(text)) {
+    add('csr-decoder');
+  }
+  if (/^-----BEGIN (TRUSTED |X509 )?CERTIFICATE-----/.test(text)) {
+    add('certificate-decoder', 'certificate-chain');
+  }
   if (
     /AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abprs]-|-----BEGIN [A-Z ]*PRIVATE KEY|sk_live_|(password|secret|token)\s*[=:]/i.test(
       text,

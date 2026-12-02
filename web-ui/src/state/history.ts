@@ -13,6 +13,9 @@ export const historyExcludedTools: ReadonlySet<string> = new Set([
   'totp-generator',
   'bcrypt-hash',
   'hash-generator',
+  // Pasted material may include private keys.
+  'certificate-key-matcher',
+  'asn1-inspector',
 ]);
 
 export interface HistoryEntry {
