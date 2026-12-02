@@ -130,7 +130,38 @@ describe('navigation and personalization', () => {
     expect(sidebar().getByRole('button', { name: /Network/ })).toHaveAttribute('aria-expanded', 'false');
     expect(sidebar().getByRole('button', { name: /Generators/ })).toHaveAttribute('aria-expanded', 'true');
     expect(sidebar().queryByRole('link', { name: /JSON Formatter/ })).not.toBeInTheDocument();
+  });
+
+  it('starts as a short menu of areas and switches to the tools view from All tools', async () => {
+    const user = userEvent.setup();
+    renderApp('/');
+
+    const links = sidebar()
+      .getAllByRole('link')
+      .map((link) => link.textContent);
+    expect(links).toEqual([
+      'Home',
+      'All tools',
+      'Resources',
+      'Discover',
+      'Workbench',
+      'Learn',
+      'Roadmap',
+      'For agents',
+      'Assistant',
+      'Benchmark',
+    ]);
+    expect(sidebar().queryByRole('button', { name: /Formatters/ })).not.toBeInTheDocument();
+
+    await user.click(sidebar().getByRole('link', { name: 'All tools' }));
+
+    expect(sidebar().getByRole('button', { name: /Formatters/ })).toBeInTheDocument();
+    expect(sidebar().queryByRole('link', { name: 'Resources' })).not.toBeInTheDocument();
+
+    await user.click(sidebar().getByRole('button', { name: 'Main menu' }));
+
     expect(sidebar().getByRole('link', { name: 'Resources' })).toHaveAttribute('href', '/resources');
+    expect(sidebar().queryByRole('button', { name: /Formatters/ })).not.toBeInTheDocument();
   });
 
   it('lists opened tools under Recent without changing the fixed structure', async () => {
@@ -261,8 +292,13 @@ describe('mobile menu', () => {
 
     await user.click(screen.getByRole('button', { name: 'Menu' }));
     const dialog = screen.getByRole('dialog', { name: 'Menu' });
-    await user.click(within(dialog).getByRole('button', { name: /Network/ }));
-    expect(within(dialog).getByRole('link', { name: /DNS Lookup/ })).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('link', { name: 'All tools' }));
+    // Navigating closes the drawer; the tools view is then reached from the page's own sidebar and menu.
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+    await user.click(within(screen.getByRole('dialog', { name: 'Menu' })).getByRole('button', { name: /Network/ }));
+    expect(
+      within(screen.getByRole('dialog', { name: 'Menu' })).getByRole('link', { name: /DNS Lookup/ }),
+    ).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

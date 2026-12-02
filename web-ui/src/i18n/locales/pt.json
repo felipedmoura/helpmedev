@@ -24,7 +24,8 @@
       "testData": "Dados de teste",
       "textAndNumbers": "Texto e números"
     },
-    "home": "Início"
+    "home": "Início",
+    "backToMenu": "Menu principal"
   },
   "search": {
     "label": "Buscar ferramentas",

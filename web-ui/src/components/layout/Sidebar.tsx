@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  ArrowLeft,
   Bot,
   ChevronRight,
   Gauge,
@@ -174,11 +175,8 @@ function SearchTrigger({ collapsed }: { collapsed: boolean }) {
   );
 }
 
-/**
- * Navigation body shared by the desktop sidebar and the mobile drawer. The
- * structure (categories, sections) is fixed; only "Pinned" and "Recent" adapt.
- */
-export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
+/** Tools view of the sidebar: back to the menu, then Pinned/Recent and the categories with their tools. */
+function ToolsNav({ collapsed, onBack }: { collapsed: boolean; onBack: () => void }) {
   const { t } = useTranslation();
   const { clearHistory } = useUsage();
   const lists = useToolLists({ recent: 3 });
@@ -194,14 +192,21 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
 
   return (
     <nav aria-label={t('nav.primary')} className="flex flex-col gap-3">
-      <ul className="flex flex-col gap-0.5">
-        <li>
-          <NavItem to={homePath} end icon={Home} label={t('nav.home')} collapsed={collapsed} />
-        </li>
-        <li>
-          <NavItem to={toolsPath} end icon={LayoutGrid} label={t('nav.allTools')} collapsed={collapsed} />
-        </li>
-      </ul>
+      <div className="flex flex-col gap-1">
+        <button
+          type="button"
+          onClick={onBack}
+          title={collapsed ? t('nav.backToMenu') : undefined}
+          className={cx(
+            'text-ink-muted hover:bg-paper-sunken hover:text-ink focus-visible:ring-accent/40 flex h-7 w-full cursor-pointer items-center gap-2.5 rounded-sm text-sm transition-colors focus-visible:ring-4 focus-visible:outline-none',
+            collapsed ? 'justify-center' : 'px-2',
+          )}
+        >
+          <ArrowLeft aria-hidden className="size-4 shrink-0" />
+          <span className={collapsed ? 'sr-only' : 'truncate'}>{t('nav.backToMenu')}</span>
+        </button>
+        <NavItem to={toolsPath} end icon={LayoutGrid} label={t('nav.allTools')} collapsed={collapsed} />
+      </div>
 
       {lists.pinned.length > 0 && (
         <NavSection label={t('nav.pinned')} collapsed={collapsed}>
@@ -337,8 +342,23 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
           </div>
         );
       })}
+    </nav>
+  );
+}
 
-      <NavSection label={t('nav.explore')} collapsed={collapsed}>
+/** Main view of the sidebar: one flat list of the areas of the site. "All tools" opens the tools view. */
+function MainNav({ collapsed }: { collapsed: boolean }) {
+  const { t } = useTranslation();
+
+  return (
+    <nav aria-label={t('nav.primary')}>
+      <ul className="flex flex-col gap-0.5">
+        <li>
+          <NavItem to={homePath} end icon={Home} label={t('nav.home')} collapsed={collapsed} />
+        </li>
+        <li>
+          <NavItem to={toolsPath} end icon={LayoutGrid} label={t('nav.allTools')} collapsed={collapsed} />
+        </li>
         {resourceSections.map((section) => (
           <li key={section}>
             <NavItem
@@ -364,9 +384,34 @@ export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
         <li>
           <NavItem to="/benchmark" icon={Gauge} label={t('benchmark.name')} collapsed={collapsed} />
         </li>
-      </NavSection>
+      </ul>
     </nav>
   );
+}
+
+const inToolsArea = (pathname: string) => pathname.startsWith(toolsPath) || pathname.startsWith('/categories/');
+
+/**
+ * Navigation body shared by the desktop sidebar and the mobile drawer. It starts as the short menu of areas; inside
+ * the tools area (`/tools`, a category, a tool) it becomes the tools view, with a way back to the menu. "Back" does
+ * not navigate: it hides the tools view for the page being shown, and any navigation re-evaluates it.
+ */
+export function SidebarNav({ collapsed = false }: { collapsed?: boolean }) {
+  const { pathname } = useLocation();
+  const [backAt, setBackAt] = useState<string | null>(null);
+
+  if (inToolsArea(pathname) && backAt !== pathname) {
+    return (
+      <ToolsNav
+        collapsed={collapsed}
+        onBack={() => {
+          setBackAt(pathname);
+        }}
+      />
+    );
+  }
+
+  return <MainNav collapsed={collapsed} />;
 }
 
 /** Desktop sidebar (≥lg). Collapses to an icon rail; the choice is remembered. */
