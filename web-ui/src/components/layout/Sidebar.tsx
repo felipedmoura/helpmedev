@@ -346,45 +346,44 @@ function ToolsNav({ collapsed, onBack }: { collapsed: boolean; onBack: () => voi
   );
 }
 
-/** Main view of the sidebar: one flat list of the areas of the site. "All tools" opens the tools view. */
+/** Main view of the sidebar: the areas of the site in three groups separated by dividers. "All tools" opens the tools view. */
 function MainNav({ collapsed }: { collapsed: boolean }) {
   const { t } = useTranslation();
+  const groups: { to: string; icon: LucideIcon; label: string; end?: boolean }[][] = [
+    [
+      { to: homePath, icon: Home, label: t('nav.home'), end: true },
+      { to: toolsPath, icon: LayoutGrid, label: t('nav.allTools'), end: true },
+    ],
+    [
+      ...resourceSections.map((section) => ({
+        to: ResourceSectionInfo[section].path,
+        icon: ResourceSectionInfo[section].icon,
+        label: t(`resources.sections.${section}.name`),
+      })),
+      { to: '/learn', icon: GraduationCap, label: t('learn.name') },
+      { to: '/roadmap', icon: Route, label: t('roadmap.name') },
+    ],
+    [
+      { to: '/agents', icon: Bot, label: t('agents.name') },
+      { to: '/assistant', icon: MessageSquareText, label: t('assistant.name') },
+      { to: '/benchmark', icon: Gauge, label: t('benchmark.name') },
+    ],
+  ];
 
   return (
-    <nav aria-label={t('nav.primary')}>
-      <ul className="flex flex-col gap-0.5">
-        <li>
-          <NavItem to={homePath} end icon={Home} label={t('nav.home')} collapsed={collapsed} />
-        </li>
-        <li>
-          <NavItem to={toolsPath} end icon={LayoutGrid} label={t('nav.allTools')} collapsed={collapsed} />
-        </li>
-        {resourceSections.map((section) => (
-          <li key={section}>
-            <NavItem
-              to={ResourceSectionInfo[section].path}
-              icon={ResourceSectionInfo[section].icon}
-              label={t(`resources.sections.${section}.name`)}
-              collapsed={collapsed}
-            />
-          </li>
-        ))}
-        <li>
-          <NavItem to="/learn" icon={GraduationCap} label={t('learn.name')} collapsed={collapsed} />
-        </li>
-        <li>
-          <NavItem to="/roadmap" icon={Route} label={t('roadmap.name')} collapsed={collapsed} />
-        </li>
-        <li>
-          <NavItem to="/agents" icon={Bot} label={t('agents.name')} collapsed={collapsed} />
-        </li>
-        <li>
-          <NavItem to="/assistant" icon={MessageSquareText} label={t('assistant.name')} collapsed={collapsed} />
-        </li>
-        <li>
-          <NavItem to="/benchmark" icon={Gauge} label={t('benchmark.name')} collapsed={collapsed} />
-        </li>
-      </ul>
+    <nav aria-label={t('nav.primary')} className="flex flex-col gap-2">
+      {groups.map((items, index) => (
+        <div key={index} className="flex flex-col gap-2">
+          {index > 0 && <hr className="border-line mx-2" />}
+          <ul className="flex flex-col gap-0.5">
+            {items.map((item) => (
+              <li key={item.to}>
+                <NavItem {...item} collapsed={collapsed} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }
