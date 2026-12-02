@@ -31,6 +31,10 @@ export const routes = {
     },
     web: {
       inspect: _('v1', 'tools', 'web', 'inspect'),
+      files: _('v1', 'tools', 'web', 'files'),
+    },
+    tls: {
+      check: _('v1', 'tools', 'tls', 'check'),
     },
     domain: {
       rdap: _('v1', 'tools', 'domain', 'rdap'),

@@ -13,6 +13,8 @@ use App\Services\Mcp\Tools\DnsLookupTool;
 use App\Services\Mcp\Tools\DnsReverseTool;
 use App\Services\Mcp\Tools\DomainRdapTool;
 use App\Services\Mcp\Tools\McpTool;
+use App\Services\Mcp\Tools\TlsCheckTool;
+use App\Services\Mcp\Tools\WebFilesTool;
 use App\Services\Mcp\Tools\WebInspectTool;
 use Illuminate\Contracts\Container\Container;
 
@@ -27,6 +29,8 @@ final class McpToolRegistry
         McpToolName::DnsReverse->value => DnsReverseTool::class,
         McpToolName::DomainRdap->value => DomainRdapTool::class,
         McpToolName::WebInspect->value => WebInspectTool::class,
+        McpToolName::WebFiles->value => WebFilesTool::class,
+        McpToolName::TlsCheck->value => TlsCheckTool::class,
         McpToolName::CepLookup->value => CepLookupTool::class,
         McpToolName::CnpjLookup->value => CnpjLookupTool::class,
         McpToolName::ContentSearch->value => ContentSearchTool::class,

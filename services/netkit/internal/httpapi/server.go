@@ -14,7 +14,9 @@ import (
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/fetch"
 	"helpmedev/netkit/internal/rdap"
+	"helpmedev/netkit/internal/sitefiles"
 	"helpmedev/netkit/internal/telemetry"
+	"helpmedev/netkit/internal/tlscheck"
 	"helpmedev/netkit/internal/webinspect"
 )
 
@@ -48,12 +50,32 @@ type ContentFetcher interface {
 	Fetch(ctx context.Context, req fetch.Request) (fetch.Result, error)
 }
 
+// TLSChecker is implemented by *tlscheck.Service.
+type TLSChecker interface {
+	Check(ctx context.Context, host string, port int) (tlscheck.Result, error)
+}
+
+// SiteReader is implemented by *sitefiles.Service.
+type SiteReader interface {
+	Read(ctx context.Context, rawURL string) (sitefiles.Result, error)
+}
+
 // Option enables an optional route.
 type Option func(*handlers)
 
 // WithFetcher registers POST /v1/fetch (allow-listed source fetching for the API's content connectors, ADR 0032).
 func WithFetcher(fetcher ContentFetcher) Option {
 	return func(h *handlers) { h.fetch = fetcher }
+}
+
+// WithTLSChecker registers POST /v1/tls/check (certificate chain, trust and protocol support of a public host).
+func WithTLSChecker(checker TLSChecker) Option {
+	return func(h *handlers) { h.tls = checker }
+}
+
+// WithSiteReader registers POST /v1/web/files (robots.txt, sitemap.xml, security.txt, llms.txt and the home page).
+func WithSiteReader(reader SiteReader) Option {
+	return func(h *handlers) { h.site = reader }
 }
 
 // NewHandler wires routes and middleware. inspector, registry and brazil may be nil, which leaves their routes unregistered.
@@ -76,6 +98,14 @@ func NewHandler(logger *slog.Logger, lookuper DNSLookuper, inspector WebInspecto
 
 	if registry != nil {
 		mux.Handle("POST /v1/rdap/domain", traced("POST /v1/rdap/domain", requireToken(token, http.HandlerFunc(h.lookupRDAP))))
+	}
+
+	if h.tls != nil {
+		mux.Handle("POST /v1/tls/check", traced("POST /v1/tls/check", requireToken(token, http.HandlerFunc(h.checkTLS))))
+	}
+
+	if h.site != nil {
+		mux.Handle("POST /v1/web/files", traced("POST /v1/web/files", requireToken(token, http.HandlerFunc(h.readSiteFiles))))
 	}
 
 	if h.fetch != nil {

@@ -24,7 +24,9 @@ import (
 	"helpmedev/netkit/internal/fetch"
 	"helpmedev/netkit/internal/httpapi"
 	"helpmedev/netkit/internal/rdap"
+	"helpmedev/netkit/internal/sitefiles"
 	"helpmedev/netkit/internal/telemetry"
+	"helpmedev/netkit/internal/tlscheck"
 	"helpmedev/netkit/internal/webinspect"
 )
 
@@ -65,7 +67,10 @@ func run() error {
 
 	resolver := dns.NewUpstreamResolver(cfg.DNSUpstream, cfg.LookupTimeout)
 	service := dns.NewService(resolver, cfg.DNSUpstream, cfg.LookupTimeout, cfg.MaxInFlight)
-	var options []httpapi.Option
+	options := []httpapi.Option{
+		httpapi.WithTLSChecker(tlscheck.NewService(tlscheck.Config{Timeout: 12 * time.Second})),
+		httpapi.WithSiteReader(sitefiles.NewService(sitefiles.Config{Timeout: 12 * time.Second})),
+	}
 	if cfg.FetchEnabled {
 		options = append(options, httpapi.WithFetcher(fetch.NewService(fetch.Config{MaxBytes: cfg.FetchMaxBytes})))
 	}

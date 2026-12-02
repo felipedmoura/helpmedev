@@ -121,6 +121,10 @@ var allowedPorts = map[string]bool{"": true, "80": true, "443": true, "8080": tr
 // Parse validates the input and returns the normalized URL.
 func Parse(raw string) (*url.URL, error) { return parse(raw, false) }
 
+// ParseWith is Parse with the port allow-list optionally lifted (tests only: httptest listens on random ports).
+// Sibling packages that connect to user-chosen sites use it so the whole service shares one URL policy.
+func ParseWith(raw string, anyPort bool) (*url.URL, error) { return parse(raw, anyPort) }
+
 func parse(raw string, anyPort bool) (*url.URL, error) {
 	raw = strings.TrimSpace(raw)
 

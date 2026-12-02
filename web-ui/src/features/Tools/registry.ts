@@ -10,6 +10,8 @@ import { domainRdap } from '_features/Tools/DomainRdap/manifest';
 import { reverseDns } from '_features/Tools/ReverseDns/manifest';
 import { emailAuth } from '_features/Tools/EmailAuth/manifest';
 import { webInspect } from '_features/Tools/WebInspect/manifest';
+import { tlsCheck } from '_features/Tools/TlsCheck/manifest';
+import { siteFiles } from '_features/Tools/SiteFiles/manifest';
 import { hashGenerator } from '_features/Tools/HashGenerator/manifest';
 import { jsonFormatter } from '_features/Tools/JsonFormatter/manifest';
 import { jwtDecoder } from '_features/Tools/JwtDecoder/manifest';
@@ -55,6 +57,8 @@ export const tools: readonly ToolManifest[] = [
   dnsLookup,
   emailAuth,
   webInspect,
+  tlsCheck,
+  siteFiles,
   domainRdap,
   cepLookup,
   cnpjLookup,

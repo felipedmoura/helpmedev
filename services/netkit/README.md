@@ -1,6 +1,6 @@
 # netkit
 
-Internal Go service for network tooling: concurrent DNS lookups, SSRF-guarded web inspection and RDAP domain lookups.
+Internal Go service for network tooling: concurrent DNS lookups, SSRF-guarded web inspection, TLS certificate checks, public site files and RDAP domain lookups.
 It is reachable only from the API on the internal Docker network ([ADR 0005](../../docs/adr/0005-go-netkit-service.md)).
 
 - Language: Go 1.27, standard library plus the official OpenTelemetry modules (tracing, opt-in).
@@ -20,6 +20,12 @@ It is reachable only from the API on the internal Docker network ([ADR 0005](../
   in `internal/netguard`.
 - **Inspect URLs** (`internal/webinspect`): GET without reading bodies, up to 5 redirects followed manually, headers and
   TLS certificate (trust, expiry, SANs, key) per hop. The host is resolved here and only public addresses are dialed.
+- **Check TLS** (`internal/tlscheck`): handshake with a public host (443, 465, 636, 853, 993, 995 or 8443; TLS on connect only),
+  then one handshake per protocol version in parallel. Returns the session, the chain with PEM, trust for the host and
+  which of TLS 1.0 to 1.3 the host accepts. Nothing is sent after the handshake.
+- **Read site files** (`internal/sitefiles`): the home page, `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt` and
+  `/llms.txt` of a site's origin, in parallel. The paths are constants, redirects are re-validated, only text-like
+  bodies are returned (256 KiB for the home page, 128 KiB for the rest) and certificates are verified.
 - **Look up domain registration** (`internal/rdap`): finds the TLD's RDAP server in the IANA bootstrap file (cached 24 h,
   HTTPS only) and returns registrar, status, dates, name servers and DNSSEC. Contact entities are never extracted.
 
@@ -33,10 +39,12 @@ Not its job: rate limiting, caching, localization, auditing — the API handles 
 | POST | `/v1/dns/lookup` | `X-Internal-Token` when configured | `{ "hostname": "example.com", "types": ["A", "MX"] }` |
 | POST | `/v1/dns/reverse` | same | `{ "ip": "1.1.1.1" }`: PTR names, each with `confirmed` (resolves back to the IP) |
 | POST | `/v1/web/inspect` | same | `{ "url": "https://example.com" }`: hops with status, headers, TLS; fetch failures are per-hop `error` codes |
+| POST | `/v1/tls/check` | same | `{ "host": "example.com", "port": 443 }`: session, chain, trust and accepted protocol versions; handshake failures are an `error` code |
+| POST | `/v1/web/files` | same | `{ "url": "https://example.com" }`: status, content type and text of five fixed files of the origin |
 | POST | `/v1/rdap/domain` | same | `{ "domain": "example.com" }`: registrar, status, dates, name servers, DNSSEC |
 
 Errors: `{"error": {"code": "...", "message": "..."}}` with `invalid_request`, `invalid_hostname`,
-`invalid_types`, `invalid_url`, `invalid_domain`, `invalid_ip` (400), `unauthorized` (401), `not_found` (404, RDAP: unregistered),
+`invalid_types`, `invalid_url`, `invalid_domain`, `invalid_ip`, `invalid_target` (400), `unauthorized` (401), `not_found` (404, RDAP: unregistered),
 `payload_too_large` (413), `unsupported_tld` (422, RDAP), `internal_error` (500), `registry_unavailable` (502).
 
 Hostnames accept one leading-underscore service label (`_dmarc`, `_domainkey`); `my_host.com` is still rejected.
@@ -56,7 +64,7 @@ Hostnames accept one leading-underscore service label (`_dmarc`, `_domainkey`); 
 ## Failure handling
 
 - HTTP server timeouts: read header 2s, read 5s, write 15s, idle 60s; header limit 8 KiB; body limit 4 KiB.
-- Web inspection stops after 12 s in total; RDAP requests after 8 s, with a 1 MiB body cap and at most 3 HTTPS-only redirects.
+- Web inspection, TLS checks and site file reads stop after 12 s in total; RDAP requests after 8 s, with a 1 MiB body cap and at most 3 HTTPS-only redirects.
 - Lookup deadline per request; types that miss it report `timeout`.
 - Panics are recovered and answered with `500 internal_error`.
 - Graceful shutdown on SIGTERM (10s).

@@ -9,6 +9,8 @@ use HelpMeDev\Laravel\Network\Data\CnpjLookup;
 use HelpMeDev\Laravel\Network\Data\DnsLookup;
 use HelpMeDev\Laravel\Network\Data\DomainRdap;
 use HelpMeDev\Laravel\Network\Data\ReverseDns;
+use HelpMeDev\Laravel\Network\Data\SiteFiles;
+use HelpMeDev\Laravel\Network\Data\TlsCheck;
 use HelpMeDev\Laravel\Network\Data\WebInspection;
 use HelpMeDev\Laravel\Network\Enums\ApiErrorCode;
 use HelpMeDev\Laravel\Network\Enums\DnsRecordType;
@@ -69,6 +71,21 @@ final class HelpMeDevClient
     public function inspectUrl(string $url): WebInspection
     {
         return WebInspection::fromArray($this->post('tools/web/inspect', ['url' => $url]));
+    }
+
+    /**
+     * Connects to a public host over TLS and reports its certificate chain, trust and accepted protocol versions.
+     * The port, when given, must be one of 443, 465, 636, 853, 993, 995 or 8443.
+     */
+    public function tlsCheck(string $hostname, ?int $port = null): TlsCheck
+    {
+        return TlsCheck::fromArray($this->post('tools/tls/check', ['hostname' => $hostname] + ($port === null ? [] : ['port' => $port])));
+    }
+
+    /** Reads the home page, robots.txt, sitemap.xml, security.txt and llms.txt from the origin of a public URL. */
+    public function siteFiles(string $url): SiteFiles
+    {
+        return SiteFiles::fromArray($this->post('tools/web/files', ['url' => $url]));
     }
 
     /**

@@ -33,6 +33,8 @@ const flatRoutes: string[] = [
   routes.tools.br.cep,
   routes.tools.br.cnpj,
   routes.tools.web.inspect,
+  routes.tools.web.files,
+  routes.tools.tls.check,
 ].map((route) => `/${route.slice(1).join('/')}`);
 
 describe('server endpoints', () => {

@@ -95,6 +95,19 @@
       "fields": {
         "url": "Public http(s) URL on port 80, 443, 8080 or 8443. `https://` is assumed without a scheme."
       }
+    },
+    "tls-check": {
+      "summary": "Certificate chain, trust, negotiated session and accepted TLS versions of a public host.",
+      "fields": {
+        "hostname": "Public hostname, e.g. example.com. A scheme, path or :port is tolerated and stripped.",
+        "port": "TLS-on-connect port: 443 (default), 465, 636, 853, 993, 995 or 8443."
+      }
+    },
+    "site-files": {
+      "summary": "The home page and the public files robots.txt, sitemap.xml, security.txt and llms.txt of a site's origin.",
+      "fields": {
+        "url": "Any public http(s) URL of the site; only its origin is used. Port 80, 443, 8080 or 8443. `https://` is assumed without a scheme."
+      }
     }
   }
 }

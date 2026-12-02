@@ -23,4 +23,6 @@ return [
     'cep' => 'O :attribute deve ter 8 dígitos, como 01001-000.',
     'cnpj' => 'O :attribute não é válido: confira os 14 caracteres e os dois dígitos verificadores.',
     'regex' => 'O formato de :attribute é inválido.',
+    'not_regex' => 'O formato de :attribute é inválido.',
+    'in' => 'O :attribute selecionado é inválido.',
 ];

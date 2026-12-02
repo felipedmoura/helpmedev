@@ -9,6 +9,8 @@ use App\Data\Dns\ReverseData;
 use App\Data\Domain\RdapData;
 use App\Data\Netkit\FetchData;
 use App\Data\Netkit\FetchResult;
+use App\Data\Tls\CheckData;
+use App\Data\Web\FilesData;
 use App\Data\Web\InspectData;
 use App\Enums\Dns\DnsRecordType;
 use App\Exceptions\Netkit\FetchFailedException;
@@ -102,6 +104,54 @@ final class NetkitClient
 
         if (!is_array($payload)) {
             Log::warning('netkit.invalid_payload', ['operation' => 'web.inspect']);
+
+            throw new NetkitUnavailableException;
+        }
+
+        return $payload;
+    }
+
+    /**
+     * @return array<array-key, mixed> Raw TLS check payload.
+     *
+     * @throws NetkitUnavailableException
+     */
+    public function checkTls(CheckData $data): array
+    {
+        $response = $this->send(
+            'tls.check',
+            fn (PendingRequest $request): Response => $request->post('/v1/tls/check', ['host' => $data->hostname, 'port' => $data->port]),
+            timeout: (float) config('services.netkit.inspect_timeout'),
+        );
+
+        $payload = $response->json();
+
+        if (!is_array($payload)) {
+            Log::warning('netkit.invalid_payload', ['operation' => 'tls.check']);
+
+            throw new NetkitUnavailableException;
+        }
+
+        return $payload;
+    }
+
+    /**
+     * @return array<array-key, mixed> Raw site files payload.
+     *
+     * @throws NetkitUnavailableException
+     */
+    public function readSiteFiles(FilesData $data): array
+    {
+        $response = $this->send(
+            'web.files',
+            fn (PendingRequest $request): Response => $request->post('/v1/web/files', ['url' => $data->url]),
+            timeout: (float) config('services.netkit.inspect_timeout'),
+        );
+
+        $payload = $response->json();
+
+        if (!is_array($payload)) {
+            Log::warning('netkit.invalid_payload', ['operation' => 'web.files']);
 
             throw new NetkitUnavailableException;
         }

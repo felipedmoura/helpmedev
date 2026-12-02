@@ -95,6 +95,19 @@
       "fields": {
         "url": "URL http(s) publique sur les ports 80, 443, 8080 ou 8443. Sans schéma, `https://` est supposé."
       }
+    },
+    "tls-check": {
+      "summary": "Chaîne de certificats, confiance, session négociée et versions TLS acceptées par un hôte public.",
+      "fields": {
+        "hostname": "Nom d’hôte public, par exemple example.com. Un schéma, un chemin ou :port est toléré et retiré.",
+        "port": "Port avec TLS dès la connexion : 443 (par défaut), 465, 636, 853, 993, 995 ou 8443."
+      }
+    },
+    "site-files": {
+      "summary": "La page d’accueil et les fichiers publics robots.txt, sitemap.xml, security.txt et llms.txt de l’origine d’un site.",
+      "fields": {
+        "url": "Toute URL http(s) publique du site ; seule son origine est utilisée. Port 80, 443, 8080 ou 8443. `https://` est supposé sans schéma."
+      }
     }
   }
 }

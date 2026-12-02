@@ -1,7 +1,7 @@
 import { dnsRecordTypes } from '_enums/Dns/DnsRecordType';
 
 import { AgentToolGroup, type AgentToolDescriptor } from '../contract';
-import { anyOut, input, list, output, short, stringOut } from '../schema';
+import { anyOut, input, integer, list, output, short, stringOut } from '../schema';
 
 /**
  * Tools that need the network and therefore run on the HelpMeDev API (ADR 0003). They are served by the API's MCP
@@ -87,6 +87,56 @@ export const networkToolDescriptors: readonly AgentToolDescriptor[] = [
     }),
     annotations: network,
     examples: [{ summary: 'Security headers of a site', input: { url: 'https://example.com' } }],
+  },
+  {
+    ...server,
+    name: 'web_files',
+    title: 'Site files (home page, robots.txt, sitemap.xml, security.txt, llms.txt)',
+    description: `Reads the public files that describe a website from its own origin: the home page, /robots.txt, /sitemap.xml, /.well-known/security.txt and /llms.txt. Each file reports status, content type, size and, for 2xx text responses, the first 6000 bytes of the body. Only these five fixed paths are requested; private and internal addresses are refused.${untrusted}`,
+    webToolId: 'site-files',
+    inputSchema: input(
+      {
+        url: short('Any public http(s) URL of the site; only its origin is used. Port 80, 443, 8080 or 8443.', {
+          minLength: 4,
+          maxLength: 2048,
+        }),
+      },
+      ['url'],
+    ),
+    outputSchema: output({
+      origin: stringOut('Origin that was read.'),
+      files: anyOut('{ name, path, status, content_type, bytes, truncated, body, error } per file.'),
+    }),
+    annotations: network,
+    examples: [{ summary: 'SEO and crawler files of a site', input: { url: 'https://example.com' } }],
+  },
+  {
+    ...server,
+    name: 'tls_check',
+    title: 'TLS certificate and protocol check',
+    description: `Connects to a public host over TLS and returns the negotiated protocol and cipher, the certificate chain (subject, issuer, validity, days left, SANs, key type, SHA-256, PEM), whether the chain is trusted and covers the hostname, OCSP stapling, and which of TLS 1.0, 1.1, 1.2 and 1.3 the server accepts. No application data is sent. Private and internal addresses are refused. Paste the returned PEMs into the certificate tools to inspect them further.${untrusted}`,
+    webToolId: 'tls-check',
+    inputSchema: input(
+      {
+        hostname: short('Public hostname, e.g. example.com. A scheme, path or :port is tolerated and stripped.', {
+          minLength: 1,
+          maxLength: 253,
+        }),
+        port: { ...integer('TLS-on-connect port.', 443, 8443, 443), enum: [443, 465, 636, 853, 993, 995, 8443] },
+      },
+      ['hostname'],
+    ),
+    outputSchema: output({
+      host: stringOut('Host that was checked.'),
+      error: anyOut('Failure code when no handshake completed, otherwise null.'),
+      trust: anyOut('{ trusted, hostname_matches, verify_error } or null.'),
+      chain: anyOut(
+        '{ subject, issuer, not_after, days_left, dns_names, key_type, sha256, is_ca, pem } per certificate, leaf first.',
+      ),
+      protocols: anyOut('{ name, supported } for TLS 1.0, 1.1, 1.2 and 1.3.'),
+    }),
+    annotations: network,
+    examples: [{ summary: 'Expiry and protocols of a site', input: { hostname: 'example.com' } }],
   },
   {
     ...server,

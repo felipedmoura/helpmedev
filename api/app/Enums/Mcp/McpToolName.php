@@ -12,6 +12,8 @@ enum McpToolName: string
     case DnsReverse = 'dns_reverse';
     case DomainRdap = 'domain_rdap';
     case WebInspect = 'web_inspect';
+    case WebFiles = 'web_files';
+    case TlsCheck = 'tls_check';
     case CepLookup = 'cep_lookup';
     case CnpjLookup = 'cnpj_lookup';
     case ContentSearch = 'content_search';

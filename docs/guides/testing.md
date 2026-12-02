@@ -57,7 +57,8 @@
   rendering tests (routing, search, language and theme switching, DNS tool against a mocked API).
 - **netkit**: config validation, hostname validation, concurrent lookup ordering, error classification, timeouts,
   HTTP handler contract (auth, body limits, unknown fields, panics). Outbound code is tested adversarially:
-  `webinspect` covers the address filter (loopback, private, link-local, CGNAT, NAT64, IPv4-mapped IPv6), URL parsing
+  `tlscheck` and `sitefiles` reuse the same dialer and are tested against local TLS servers (trust, expiry, hostname,
+  protocol versions, redirects to forbidden targets, oversize and binary bodies); `webinspect` covers the address filter (loopback, private, link-local, CGNAT, NAT64, IPv4-mapped IPv6), URL parsing
   (schemes, ports, credentials, numeric hosts), redirect loops, redirects to forbidden targets, TLS trust/expiry and
   timeouts; `rdap` covers bootstrap caching, HTTPS-only servers and error mapping, against local TLS servers.
 - **E2E**: health indicator, search → local tool, DNS lookup through nginx → API → netkit → real DNS,

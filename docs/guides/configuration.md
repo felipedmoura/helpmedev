@@ -34,6 +34,7 @@ Generate them with `./scripts/generate-secrets.sh`. Never commit `.env`.
 | `RATE_LIMIT_DNS_LOOKUP` | `20` | Requests per minute per IP for DNS lookups. |
 | `RATE_LIMIT_ROADMAP_VOTE` | `30` | Roadmap votes (and undo) per minute per IP. |
 | `RATE_LIMIT_WEB_INSPECT` | `10` | Requests per minute per IP for the HTTP inspector. |
+| `RATE_LIMIT_TLS_CHECK` / `RATE_LIMIT_SITE_FILES` | `10` / `10` | Requests per minute per IP for the TLS certificate check (five connections each) and the site files reader (five requests each). |
 | `RATE_LIMIT_DOMAIN_RDAP` / `RDAP_CACHE_TTL` | `10` / `600` | Requests per minute per IP for domain registration lookups, and seconds an answer is cached. |
 | `RATE_LIMIT_BR_LOOKUP` | `20` | Requests per minute per IP for CEP and CNPJ lookups (both routes together). |
 | `RATE_LIMIT_MCP` | `120` | JSON-RPC messages per minute per IP on the MCP endpoint. Tool calls also count against their tool's own limit (shared with the REST route). |

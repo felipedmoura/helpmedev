@@ -35,3 +35,24 @@ export interface WebInspectResult {
   too_many_redirects: boolean;
   hops: WebHop[];
 }
+
+export interface SiteFile {
+  /** home, robots, sitemap, security or llms. */
+  name: string;
+  path: string;
+  final_url: string | null;
+  status: number | null;
+  content_type: string | null;
+  bytes: number;
+  truncated: boolean;
+  /** Third-party text of a 2xx response: display it as text, never as markup. */
+  body: string | null;
+  error: string | null;
+  duration_ms: number;
+}
+
+export interface SiteFilesResult {
+  origin: string;
+  duration_ms: number;
+  files: SiteFile[];
+}

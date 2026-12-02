@@ -213,3 +213,56 @@ it('asks for the base URL when it is not configured', function () {
 
     expect(fn () => HelpMeDev::cep('01001000'))->toThrow(HelpMeDevException::class, 'HELPMEDEV_API_URL');
 });
+
+it('checks TLS with the chain, trust and protocol support', function () {
+    Http::fake(['*' => Http::response(['data' => [
+        'host' => 'example.com', 'port' => 443, 'duration_ms' => 150, 'error' => null,
+        'session' => ['version' => 'TLS 1.3', 'cipher_suite' => 'TLS_AES_128_GCM_SHA256', 'alpn' => 'h2', 'ocsp_stapled' => false],
+        'trust' => ['trusted' => true, 'hostname_matches' => true, 'verify_error' => null],
+        'chain' => [['subject' => 'CN=example.com', 'issuer' => 'CN=R11', 'not_before' => '2026-10-01T00:00:00Z', 'not_after' => '2027-01-01T00:00:00Z',
+            'days_left' => 31, 'dns_names' => ['example.com'], 'ip_addresses' => [], 'key_type' => 'ECDSA P-256', 'signature_algorithm' => 'ECDSA-SHA384',
+            'serial' => 'AB', 'sha256' => 'cd', 'is_ca' => false, 'pem' => "-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n"]],
+        'protocols' => [['name' => 'TLS 1.2', 'supported' => true], ['name' => 'TLS 1.3', 'supported' => true], ['name' => 'TLS 1.0', 'supported' => false]],
+    ]])]);
+
+    $check = HelpMeDev::tlsCheck('example.com', 443);
+
+    expect($check->session->version)->toBe('TLS 1.3')
+        ->and($check->trust->trusted)->toBeTrue()
+        ->and($check->chain[0]->daysLeft)->toBe(31)
+        ->and($check->chain[0]->notAfter->format('Y'))->toBe('2027')
+        ->and($check->accepts('TLS 1.3'))->toBeTrue()
+        ->and($check->accepts('TLS 1.0'))->toBeFalse()
+        ->and($check->accepts('SSL 3.0'))->toBeFalse()
+        ->and($check->pem())->toBe("-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n");
+
+    Http::assertSent(fn ($request) => str_ends_with($request->url(), '/tools/tls/check') && $request['hostname'] === 'example.com' && $request['port'] === 443);
+});
+
+it('omits the port when none is given and reports a failed handshake', function () {
+    Http::fake(['*' => Http::response(['data' => ['host' => 'example.com', 'port' => 443, 'duration_ms' => 5, 'error' => 'timeout', 'chain' => [], 'protocols' => []]])]);
+
+    $check = HelpMeDev::tlsCheck('example.com');
+
+    expect($check->error)->toBe('timeout')->and($check->session)->toBeNull()->and($check->chain)->toBe([]);
+
+    Http::assertSent(fn ($request) => !array_key_exists('port', $request->data()));
+});
+
+it('reads the public files of a site', function () {
+    Http::fake(['*' => Http::response(['data' => [
+        'origin' => 'https://example.com', 'duration_ms' => 200,
+        'files' => [
+            ['name' => 'robots', 'path' => '/robots.txt', 'final_url' => 'https://example.com/robots.txt', 'status' => 200, 'content_type' => 'text/plain', 'bytes' => 14, 'truncated' => false, 'body' => "User-agent: *\n", 'duration_ms' => 40],
+            ['name' => 'sitemap', 'path' => '/sitemap.xml', 'status' => 404, 'bytes' => 0, 'truncated' => false, 'duration_ms' => 30],
+        ],
+    ]])]);
+
+    $site = HelpMeDev::siteFiles('example.com/page');
+
+    expect($site->origin)->toBe('https://example.com')
+        ->and($site->file('robots')->found())->toBeTrue()
+        ->and($site->file('robots')->body)->toBe("User-agent: *\n")
+        ->and($site->file('sitemap')->found())->toBeFalse()
+        ->and($site->file('llms'))->toBeNull();
+});

@@ -2,7 +2,8 @@ import { ApiError, NetworkError } from '_api/client';
 import { lookupCep, lookupCnpj } from '_api/fetchers/br';
 import { lookupDns, reverseDns } from '_api/fetchers/dns';
 import { lookupRdap } from '_api/fetchers/domain';
-import { inspectWeb } from '_api/fetchers/web';
+import { checkTls } from '_api/fetchers/tls';
+import { inspectWeb, readSiteFiles } from '_api/fetchers/web';
 import { routes } from '_api/routes';
 import { HttpStatus } from '_enums/HttpStatus';
 import type { ToolCategory } from '_enums/Tool/ToolCategory';
@@ -29,6 +30,8 @@ const serverCalls: Record<string, ServerCall> = {
   dns_reverse: (body) => reverseDns(routes.tools.dns.reverse, body as never),
   domain_rdap: (body) => lookupRdap(routes.tools.domain.rdap, body as never),
   web_inspect: (body) => inspectWeb(routes.tools.web.inspect, body as never),
+  web_files: (body) => readSiteFiles(routes.tools.web.files, body as never),
+  tls_check: (body) => checkTls(routes.tools.tls.check, body as never),
   cep_lookup: (body) => lookupCep(routes.tools.br.cep, body as never),
   cnpj_lookup: (body) => lookupCnpj(routes.tools.br.cnpj, body as never),
   content_search: async (body) => {

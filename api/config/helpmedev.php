@@ -16,6 +16,9 @@ return [
         'api' => (int) env('RATE_LIMIT_API', 120),
         'dns_lookup' => (int) env('RATE_LIMIT_DNS_LOOKUP', 20),
         'web_inspect' => (int) env('RATE_LIMIT_WEB_INSPECT', 10),
+        // Each TLS check opens five connections and each site read five requests, hence the same low default.
+        'tls_check' => (int) env('RATE_LIMIT_TLS_CHECK', 10),
+        'site_files' => (int) env('RATE_LIMIT_SITE_FILES', 10),
         'domain_rdap' => (int) env('RATE_LIMIT_DOMAIN_RDAP', 10),
         'br_lookup' => (int) env('RATE_LIMIT_BR_LOOKUP', 20),
         'roadmap_vote' => (int) env('RATE_LIMIT_ROADMAP_VOTE', 30),

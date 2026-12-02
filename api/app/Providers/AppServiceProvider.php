@@ -42,6 +42,14 @@ final class AppServiceProvider extends ServiceProvider
             (int) config('helpmedev.rate_limits.web_inspect'),
         )->by((string) $request->ip()));
 
+        RateLimiter::for(RateLimit::TlsCheck->value, static fn (Request $request): Limit => Limit::perMinute(
+            (int) config('helpmedev.rate_limits.tls_check'),
+        )->by((string) $request->ip()));
+
+        RateLimiter::for(RateLimit::SiteFiles->value, static fn (Request $request): Limit => Limit::perMinute(
+            (int) config('helpmedev.rate_limits.site_files'),
+        )->by((string) $request->ip()));
+
         RateLimiter::for(RateLimit::RoadmapVote->value, static fn (Request $request): Limit => Limit::perMinute(
             (int) config('helpmedev.rate_limits.roadmap_vote'),
         )->by((string) $request->ip()));

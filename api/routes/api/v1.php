@@ -9,6 +9,8 @@ use App\Http\Controllers\ExternalResourceController;
 use App\Http\Controllers\McpController;
 use App\Http\Controllers\MetaController;
 use App\Http\Controllers\RoadmapController;
+use App\Http\Controllers\TlsCheckController;
+use App\Http\Controllers\WebFilesController;
 use App\Http\Controllers\WebInspectController;
 use App\Http\Middleware\ProtectMcpEndpoint;
 use App\Http\Middleware\PublicCache;
@@ -73,8 +75,13 @@ use Illuminate\Support\Facades\Route;
             Route::post('rdap', 'lookup')->middleware('throttle:'.RateLimit::DomainRdap->value);
         });
 
-        Route::prefix('web')->controller(WebInspectController::class)->group(static function () {
-            Route::post('inspect', 'inspect')->middleware('throttle:'.RateLimit::WebInspect->value);
+        Route::prefix('web')->group(static function () {
+            Route::post('inspect', [WebInspectController::class, 'inspect'])->middleware('throttle:'.RateLimit::WebInspect->value);
+            Route::post('files', [WebFilesController::class, 'files'])->middleware('throttle:'.RateLimit::SiteFiles->value);
+        });
+
+        Route::prefix('tls')->controller(TlsCheckController::class)->group(static function () {
+            Route::post('check', 'check')->middleware('throttle:'.RateLimit::TlsCheck->value);
         });
     });
 })();

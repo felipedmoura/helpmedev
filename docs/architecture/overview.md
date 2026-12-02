@@ -1,7 +1,7 @@
 # Architecture overview
 
 HelpMeDev is a catalog of developer tools. Most tools run entirely in the browser; the few that cannot
-(DNS, email-authentication, HTTP inspection and domain registration lookups) go through the API, which orchestrates
+(DNS, email-authentication, HTTP inspection, TLS certificate checks, site files and domain registration lookups) go through the API, which orchestrates
 internal services. The same pure logic is also published as `@helpmedev/core` and a CLI
 ([ADR 0018](../adr/0018-core-package-and-cli.md)).
 
@@ -78,6 +78,14 @@ redirect, never reads response bodies (inspection) or contact entities (RDAP), a
 Results are not stored; RDAP answers are cached for `RDAP_CACHE_TTL`. Audit events carry counts and outcomes, never
 URLs, domains or headers ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)).
 
+**TLS check and site files.** `POST /api/v1/tools/tls/check` (`hostname`, optional `port`) and `/tools/web/files` (`url`)
+follow the same path (`PublicHostname` / `PublicUrl` → service → `NetkitClient` → netkit, own rate limits). netkit opens
+TLS connections only to public addresses on TLS-on-connect ports (the default handshake plus one per protocol version,
+nothing sent afterwards), or requests five fixed paths of the site's own origin and returns bounded text. Neither result
+is stored, and audit events carry counts and flags only ([ADR 0035](../adr/0035-tls-and-site-inspection.md)). The
+certificate tools (decoder, CSR, chain, key matcher, ASN.1) never reach the API: they parse and verify in the browser
+([ADR 0034](../adr/0034-certificate-tools-in-the-browser.md)).
+
 **CEP and CNPJ lookups.** `POST /api/v1/tools/br/cep` (`cep`) or `/tools/br/cnpj` (`cnpj`) → validation (`Cep` /
 `Cnpj`, alphanumeric CNPJ included) → `BrLookupService` (cache: CEP 7 days, CNPJ 1 day) → `NetkitClient` → netkit
 `internal/brasilapi`, which calls BrasilAPI over the same public-only dialer. The number is disclosed to BrasilAPI;
@@ -131,7 +139,7 @@ heartbeat in Redis → `GET /api/v1/health` reads them ([ADR 0009](../adr/0009-o
 - No arbitrary code execution: tools operate on data only; the API never evaluates user input.
 - Internal services are on internal Docker networks; netkit additionally requires `X-Internal-Token` in
   production and resolves DNS only through a fixed upstream (no internal name disclosure). Its outbound web requests
-  (inspector, RDAP) are SSRF-guarded: public addresses only, checked at connection time and on every redirect, on
+  (inspector, TLS check, site files, RDAP) are SSRF-guarded: public addresses only, checked at connection time and on every redirect, on
   ports 80/443/8080/8443, with bounded time, headers and bodies ([ADR 0017](../adr/0017-ssrf-guarded-outbound-inspection.md)).
 - Containers run as non-root with `cap_drop: ALL`, `no-new-privileges` and, in production, read-only root
   filesystems.

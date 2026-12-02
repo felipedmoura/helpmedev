@@ -35,5 +35,8 @@ enum LogAction: string
     case Roadmap_Synced = 'roadmap.synced';
     case Roadmap_VoteChanged = 'roadmap.vote_changed';
 
+    case Tls_CheckPerformed = 'tls.check_performed';
+
     case Web_InspectionPerformed = 'web.inspection_performed';
+    case Web_SiteFilesRead = 'web.site_files_read';
 }

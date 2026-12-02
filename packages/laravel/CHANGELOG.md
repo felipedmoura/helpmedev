@@ -17,6 +17,7 @@ First release, developed in the HelpMeDev monorepo ([ADR 0029](../../docs/adr/00
 - Pix "copia e cola": build a static code, read any BR Code, CRC-16.
 - Brazilian national holidays and business-day arithmetic.
 - SPF, DKIM and DMARC analyzers and a Content-Security-Policy analyzer, returning findings with stable codes.
-- A typed client of the HelpMeDev API for DNS, reverse DNS, RDAP, CEP, CNPJ and HTTP inspection, with the
+- A typed client of the HelpMeDev API for DNS, reverse DNS, RDAP, CEP, CNPJ, HTTP inspection, TLS certificate checks
+  and public site files (robots.txt, sitemap.xml, security.txt, llms.txt), with the
   `HelpMeDev` facade and typed exceptions.
 - Supports PHP 8.2 to 8.5 and Laravel 11, 12 and 13 (Laravel 13 needs PHP 8.3).

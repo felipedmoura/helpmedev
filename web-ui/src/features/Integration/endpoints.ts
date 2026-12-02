@@ -241,6 +241,92 @@ const httpInspector: ServerEndpoint = {
   laravel: { method: 'inspectUrl', args: "'example.com'", use: '' },
 };
 
+const tlsCheck: ServerEndpoint = {
+  id: 'tls-check',
+  path: '/tools/tls/check',
+  fields: [
+    { name: 'hostname', type: 'string', required: true },
+    { name: 'port', type: 'integer', required: false },
+  ],
+  request: { hostname: 'example.com', port: 443 },
+  response: {
+    host: 'example.com',
+    port: 443,
+    duration_ms: 187,
+    error: null,
+    session: { version: 'TLS 1.3', cipher_suite: 'TLS_AES_128_GCM_SHA256', alpn: 'h2', ocsp_stapled: false },
+    trust: { trusted: true, hostname_matches: true, verify_error: null },
+    chain: [
+      {
+        subject: 'CN=example.com',
+        issuer: 'CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1,O=DigiCert Inc,C=US',
+        not_before: '2026-01-15T00:00:00Z',
+        not_after: '2027-02-14T23:59:59Z',
+        days_left: 75,
+        dns_names: ['example.com', 'www.example.com'],
+        ip_addresses: [],
+        key_type: 'RSA 2048',
+        signature_algorithm: 'SHA256-RSA',
+        serial: '0A1B2C3D',
+        sha256: '9d6f…c1e2',
+        is_ca: false,
+        pem: '-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----\n',
+      },
+    ],
+    protocols: [
+      { name: 'TLS 1.0', supported: false },
+      { name: 'TLS 1.1', supported: false },
+      { name: 'TLS 1.2', supported: true },
+      { name: 'TLS 1.3', supported: true },
+    ],
+  },
+  perMinute: 10,
+  thirdParty: false,
+  mayBeUnavailable: true,
+  laravel: { method: 'tlsCheck', args: "'example.com'", use: '' },
+};
+
+const siteFiles: ServerEndpoint = {
+  id: 'site-files',
+  path: '/tools/web/files',
+  fields: [{ name: 'url', type: 'string', required: true }],
+  request: { url: 'https://example.com' },
+  response: {
+    origin: 'https://example.com',
+    duration_ms: 241,
+    files: [
+      {
+        name: 'robots',
+        path: '/robots.txt',
+        final_url: 'https://example.com/robots.txt',
+        status: 200,
+        content_type: 'text/plain',
+        bytes: 54,
+        truncated: false,
+        body: 'User-agent: *\nDisallow: /admin\nSitemap: https://example.com/sitemap.xml\n',
+        error: null,
+        duration_ms: 63,
+      },
+      {
+        name: 'security',
+        path: '/.well-known/security.txt',
+        final_url: 'https://example.com/.well-known/security.txt',
+        status: 404,
+        content_type: 'text/html',
+        bytes: 0,
+        truncated: false,
+        body: null,
+        error: null,
+        duration_ms: 41,
+      },
+    ],
+  },
+  perMinute: 10,
+  thirdParty: false,
+  mayBeUnavailable: true,
+  laravel: { method: 'siteFiles', args: "'example.com'", use: '' },
+};
+
 /** Endpoint of each web tool that calls the API. The e-mail check reads DNS through the lookup route. */
 export const serverEndpoints: Readonly<Record<string, ServerEndpoint>> = {
   'dns-lookup': dnsLookup,
@@ -250,4 +336,6 @@ export const serverEndpoints: Readonly<Record<string, ServerEndpoint>> = {
   'cep-lookup': cepLookup,
   'cnpj-lookup': cnpjLookup,
   'http-inspector': httpInspector,
+  'tls-check': tlsCheck,
+  'site-files': siteFiles,
 };

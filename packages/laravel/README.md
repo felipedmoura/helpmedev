@@ -152,6 +152,8 @@ HelpMeDev::domainRdap('example.com')->expiresAt; // DateTimeImmutable|null
 HelpMeDev::cep('01001-000')->city;               // 'São Paulo'
 HelpMeDev::cnpj('00.000.000/0001-91')->legalName;
 HelpMeDev::inspectUrl('example.com')->lastHop()->tls?->daysLeft;
+HelpMeDev::tlsCheck('example.com')->chain[0]->daysLeft;        // days until the leaf certificate expires
+HelpMeDev::siteFiles('example.com')->file('robots')?->body;    // robots.txt text, or null
 ```
 
 | Method | Route | Returns |
@@ -162,6 +164,8 @@ HelpMeDev::inspectUrl('example.com')->lastHop()->tls?->daysLeft;
 | `cep(cep)` | `POST /tools/br/cep` | `CepLookup` |
 | `cnpj(cnpj)` | `POST /tools/br/cnpj` | `CnpjLookup` |
 | `inspectUrl(url)` | `POST /tools/web/inspect` | `WebInspection` |
+| `tlsCheck(hostname, port)` | `POST /tools/tls/check` | `TlsCheck` |
+| `siteFiles(url)` | `POST /tools/web/files` | `SiteFiles` |
 
 - Results are typed read-only objects, never arrays. "Not found" (CEP, CNPJ, RDAP) is an ordinary result: check
   `found()` or `outcome`.

@@ -39,6 +39,8 @@ export const inputToolIds: readonly string[] = [
   'cidr-calculator',
   'base-converter',
   'http-inspector',
+  'tls-check',
+  'site-files',
   'domain-rdap',
   'reverse-dns',
   'curl-converter',

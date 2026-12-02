@@ -3755,6 +3755,74 @@
    }
   },
   {
+   "id": "tls-check",
+   "category": "network",
+   "tags": [
+    "tls",
+    "ssl",
+    "certificate",
+    "certificado",
+    "https",
+    "expiry",
+    "validade",
+    "chain",
+    "cadeia",
+    "tls 1.3",
+    "protocols",
+    "cipher",
+    "ocsp",
+    "openssl s_client",
+    "ssllabs",
+    "smtps",
+    "imaps"
+   ],
+   "name": {
+    "en": "TLS Certificate & Protocol Checker",
+    "pt": "Verificador de Certificado e Protocolos TLS",
+    "es": "Verificador de Certificado y Protocolos TLS",
+    "fr": "Vérificateur de certificat et de protocoles TLS"
+   },
+   "description": {
+    "en": "Connect to a host and see its certificate chain, expiry, trust, hostname coverage and which TLS versions it accepts. Works for HTTPS, SMTPS, IMAPS and more.",
+    "pt": "Conecte a um host e veja a cadeia de certificados, validade, confiança, cobertura do hostname e quais versões de TLS ele aceita. Serve para HTTPS, SMTPS, IMAPS e mais.",
+    "es": "Conéctate a un host y consulta su cadena de certificados, caducidad, confianza, cobertura del hostname y qué versiones de TLS acepta. Sirve para HTTPS, SMTPS, IMAPS y más.",
+    "fr": "Connectez-vous à un hôte et consultez sa chaîne de certificats, son expiration, sa confiance, la couverture du nom d’hôte et les versions de TLS acceptées. Pour HTTPS, SMTPS, IMAPS et plus."
+   }
+  },
+  {
+   "id": "site-files",
+   "category": "network",
+   "tags": [
+    "robots.txt",
+    "sitemap",
+    "sitemap.xml",
+    "security.txt",
+    "llms.txt",
+    "seo",
+    "meta tags",
+    "open graph",
+    "title",
+    "description",
+    "canonical",
+    "hreflang",
+    "json-ld",
+    "crawler",
+    "site audit"
+   ],
+   "name": {
+    "en": "Site Files & Metadata (robots.txt, sitemap, security.txt)",
+    "pt": "Arquivos e Metadados do Site (robots.txt, sitemap, security.txt)",
+    "es": "Archivos y Metadatos del Sitio (robots.txt, sitemap, security.txt)",
+    "fr": "Fichiers et métadonnées du site (robots.txt, sitemap, security.txt)"
+   },
+   "description": {
+    "en": "Enter a URL and see the site’s home page metadata (title, Open Graph, canonical, hreflang), robots.txt, sitemap.xml, security.txt and llms.txt, with SEO and security findings.",
+    "pt": "Informe uma URL e veja os metadados da home (título, Open Graph, canonical, hreflang), robots.txt, sitemap.xml, security.txt e llms.txt, com achados de SEO e segurança.",
+    "es": "Introduce una URL y consulta los metadatos de la home (título, Open Graph, canonical, hreflang), robots.txt, sitemap.xml, security.txt y llms.txt, con hallazgos de SEO y seguridad.",
+    "fr": "Saisissez une URL et consultez les métadonnées de la page d’accueil (titre, Open Graph, canonical, hreflang), robots.txt, sitemap.xml, security.txt et llms.txt, avec des constats SEO et sécurité."
+   }
+  },
+  {
    "id": "domain-rdap",
    "category": "network",
    "tags": [

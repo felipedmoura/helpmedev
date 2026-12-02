@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'port' => 'porta',
     'hostname' => 'nome do host',
     'ip' => 'endereço IP',
     'voter' => 'identificador de voto',

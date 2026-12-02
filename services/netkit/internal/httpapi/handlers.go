@@ -10,6 +10,8 @@ import (
 	"helpmedev/netkit/internal/dns"
 	"helpmedev/netkit/internal/fetch"
 	"helpmedev/netkit/internal/rdap"
+	"helpmedev/netkit/internal/sitefiles"
+	"helpmedev/netkit/internal/tlscheck"
 	"helpmedev/netkit/internal/webinspect"
 )
 
@@ -20,6 +22,8 @@ type handlers struct {
 	rdap   DomainLooker
 	br     BrazilLooker
 	fetch  ContentFetcher
+	tls    TLSChecker
+	site   SiteReader
 }
 
 type lookupRequest struct {
@@ -80,6 +84,63 @@ func (h *handlers) inspectWeb(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		h.logger.ErrorContext(r.Context(), "web inspection failed", "error", err)
 		writeError(w, http.StatusInternalServerError, "internal_error", "inspection failed")
+	default:
+		writeJSON(w, http.StatusOK, result)
+	}
+}
+
+type tlsRequest struct {
+	Host string `json:"host"`
+	Port int    `json:"port"`
+}
+
+// checkTLS never logs the host: it is user input.
+func (h *handlers) checkTLS(w http.ResponseWriter, r *http.Request) {
+	var req tlsRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with host and optional port")
+
+		return
+	}
+
+	result, err := h.tls.Check(r.Context(), req.Host, req.Port)
+
+	switch {
+	case errors.Is(err, tlscheck.ErrInvalidTarget):
+		writeError(w, http.StatusBadRequest, "invalid_target", err.Error())
+	case err != nil:
+		h.logger.ErrorContext(r.Context(), "tls check failed", "error", err)
+		writeError(w, http.StatusInternalServerError, "internal_error", "check failed")
+	default:
+		writeJSON(w, http.StatusOK, result)
+	}
+}
+
+// readSiteFiles never logs the URL or any body: both are user data.
+func (h *handlers) readSiteFiles(w http.ResponseWriter, r *http.Request) {
+	var req inspectRequest
+
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, MaxBodyBytes))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_request", "request body must be a JSON object with url")
+
+		return
+	}
+
+	result, err := h.site.Read(r.Context(), req.URL)
+
+	switch {
+	case errors.Is(err, sitefiles.ErrInvalidURL):
+		writeError(w, http.StatusBadRequest, "invalid_url", err.Error())
+	case err != nil:
+		h.logger.ErrorContext(r.Context(), "site files failed", "error", err)
+		writeError(w, http.StatusInternalServerError, "internal_error", "read failed")
 	default:
 		writeJSON(w, http.StatusOK, result)
 	}

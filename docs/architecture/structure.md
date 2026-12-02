@@ -44,7 +44,7 @@
 │   │   │   ├── Privacy/          Privacy page (stored data, clear button)
 │   │   │   ├── Roadmap/          Public roadmap board (columns, cards, anonymous votes)
 │   │   │   └── Tools/            registry.ts, types.ts, ToolPage/, one folder per custom tool (JsonFormatter,
-│   │   │                         DnsLookup, EmailAuth, WebInspect, DomainRdap, BrLookup…), Kit/ (generic components,
+│   │   │                         DnsLookup, EmailAuth, WebInspect, TlsCheck, SiteFiles, DomainRdap, BrLookup, Certificates…), Kit/ (generic components,
 │   │   │                         permalinks, Send to), Detect/ (smart paste) and domain folders (Documents,
 │   │   │                         Identity, Strings, Math, Dates, Misc, Developer)
 │   │   ├── hooks/{app,ui}/       Navigation helpers, clipboard, document title
@@ -62,7 +62,7 @@
 │   ├── evals/                    Tool-calling benchmark of the agent tools: datasets, graders, providers (ADR 0024)
 │   └── search-eval/              Retrieval benchmark of the tool search: datasets, baselines, embedding models (ADR 0026)
 ├── services/
-│   └── netkit/                   Go network service (cmd/, internal/{dns,netguard,webinspect,rdap,brasilapi,fetch,httpapi}, api/openapi.yaml)
+│   └── netkit/                   Go network service (cmd/, internal/{dns,netguard,webinspect,tlscheck,sitefiles,rdap,brasilapi,fetch,httpapi}, api/openapi.yaml)
 ├── infra/                        Redis start script, Postgres dev init, nginx real-ip snippets
 ├── deploy/blue-green/            Blue-green router and Compose overrides (ADR 0023)
 ├── docs/                         Architecture, guides, ADRs, API contract
