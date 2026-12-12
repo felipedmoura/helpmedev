@@ -230,7 +230,7 @@ services:
   grafana:
     <<: *hardening
     profiles: [observability]
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.0
     environment:
       # Set GRAFANA_ADMIN_PASSWORD before publishing Grafana anywhere beyond localhost.
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
