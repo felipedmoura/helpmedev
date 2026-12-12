@@ -12,7 +12,7 @@ services:
       - ./infra/nginx/real-ip-cloudflare.conf:/etc/nginx/snippets/real-ip.conf:ro
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.11.2
+    image: cloudflare/cloudflared:2026.12.0
     command: ["tunnel", "--no-autoupdate", "--metrics", "127.0.0.1:2000", "run"]
     environment:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?TUNNEL_TOKEN is required (Cloudflare Zero Trust > Tunnels)}
